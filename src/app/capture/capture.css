@@ -1,0 +1,148 @@
+/* ── Hoja «Apuntar» ───────────────────────────────────────────────────── */
+/* Las tres losetas, siempre del mismo ancho y con el sueño a la derecha. Con la letra grande sus nombres se
+   parten con los guiones blandos de actions.tsx y las tres columnas aguantan; solo cuando ni el trozo más largo
+   cabe en un tercio, van una debajo de otra con el icono al lado. */
+
+.capture-sheet .sheet__body {
+  container-type: inline-size;
+}
+
+.capture-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+
+.capture-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--tile-pad-x);
+  min-height: 108px;
+  border-radius: var(--r-lg);
+  /* 003 P2 (puerta 2, losetas A): cristal semiopaco de su color sobre el blanco de la hoja, sin desenfoque. */
+  background: var(--cat-tile-bg);
+  border: 1px solid var(--cat-tile-edge);
+  box-shadow: var(--cat-tile-shadow);
+  color: var(--ink);
+  text-align: left;
+}
+
+.capture-tile[aria-pressed='true'] {
+  background: var(--cat);
+  color: var(--paper);
+}
+
+.capture-tile__icon {
+  background: var(--cat-tile-icon);
+  box-shadow: var(--cat-chip-shadow);
+}
+
+/* Durmiendo, la loseta del sueño va en cristal de noche, como el bloque del sueño de Hoy (decisión de la familia,
+   25/10/2026; en cristal desde 003 P2): de --night-2 a --night-3, con borde y sombra de --night-glow. */
+.capture-tile.cat-sleep[aria-pressed='true'] {
+  background: var(--night-tile-bg);
+  border-color: var(--night-tile-edge);
+  box-shadow: var(--night-tile-shadow);
+  color: var(--night-ink);
+}
+
+.capture-tile.cat-sleep[aria-pressed='true'] .capture-tile__icon {
+  background: var(--night-tile-icon);
+  box-shadow: var(--night-tile-icon-shadow);
+  color: var(--night-seg-nap);
+}
+
+.capture-tile__label {
+  font-weight: var(--fw-title-m);
+  font-size: var(--fs-body-m);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Los guiones blandos («des-per-tado», «mo-mento») solo cuando hacen falta: cada nombre va entero mientras su palabra
+   más larga cabe en la loseta, y cada loseta mira la suya. Medido en la etiqueta (Google Sans Flex 600 a --fs-body-m
+   = 14 px, en el móvil de pruebas el 10/11/2026) y redondeado hacia arriba; el corte es 3 × (la palabra + 2 × --tile-pad-x)
+   + 2 × --s-2 de hueco:
+   - las de una palabra de 9 letras o más (.capture-tile--long, CaptureSheet.tsx): «despertado», 5,83 em (5,85, unos
+     5,12 rem) = 15,4 rem + 76 px. A 412 dp va entera, en dos líneas; a 360 dp, «Se ha des-/pertado», también en dos
+     (con el cálculo a 15 px y sin guiones salía en tres);
+   - las demás: «momento», 4,88 em (4,9, unos 4,29 rem) = 12,9 rem + 76 px. A 360 dp, «Foto o / momento», entera.
+   capture.css.test.ts los vuelve a calcular. */
+.capture-tile__split {
+  display: none;
+}
+
+@container (max-width: calc(15.4rem + 76px)) {
+  .capture-tile--long .capture-tile__whole {
+    display: none;
+  }
+
+  .capture-tile--long .capture-tile__split {
+    display: inline;
+  }
+}
+
+@container (max-width: calc(12.9rem + 76px)) {
+  .capture-tile__whole {
+    display: none;
+  }
+
+  .capture-tile__split {
+    display: inline;
+  }
+}
+
+/* La letra grande de Android no la ve ninguna consulta (textScale.ts): por su tramo. */
+:root[data-text='l'] .capture-tile__whole {
+  display: none;
+}
+
+:root[data-text='l'] .capture-tile__split {
+  display: inline;
+}
+
+/* 3 × («mento», el trozo más largo, 3,27 em a --fs-body-m = 14 px; 3,3 em, unos 2,89 rem, más 2 × --tile-pad-x de
+   relleno) + 2 × --s-2 de hueco = 8,7 rem + 76 px. Un @container no admite var(): si cambian esos tokens, se
+   recalcula (capture.css.test.ts). En una columna el nombre cabe entero, sin guiones. Con la letra muy grande de
+   Android, igual. */
+@container (max-width: calc(8.7rem + 76px)) {
+  .capture-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
+  }
+
+  .capture-tile {
+    flex-direction: row;
+    align-items: center;
+    min-height: 0;
+    padding: var(--s-3);
+  }
+
+  .capture-tile__whole {
+    display: inline;
+  }
+
+  .capture-tile__split {
+    display: none;
+  }
+}
+
+:root[data-text='xl'] .capture-tiles {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+}
+
+:root[data-text='xl'] .capture-tile {
+  flex-direction: row;
+  align-items: center;
+  min-height: 0;
+  padding: var(--s-3);
+}
+
+.capture-group {
+  margin-top: var(--s-5);
+  margin-bottom: 0;
+}

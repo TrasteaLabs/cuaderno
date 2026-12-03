@@ -1,0 +1,837 @@
+/*
+ * Tokens de diseño. Ningún componente usa colores, radios, letra, sombras ni tiempos sueltos: todo sale de
+ * aquí (lo cuenta `npm run check:tokens`, con un tope que solo baja).
+ * Dirección «Cristal», el lenguaje de la casa (docs/DISENO.md, D82): una escena de luz detrás, cristal
+ * encima, letra Google Sans Flex redonda. Salvia, nube y melocotón siguen siendo el color de Cuaderno;
+ * el índigo de la noche, solo en lo del sueño (`[data-night]`).
+ *
+ * Bloques, en este orden: claro (:root) · oscuro (sistema y ajuste) · trabajo ([data-scene='work']) ·
+ * noche ([data-night]) · menos animaciones · opaco (Reducir transparencia, sistema y sin backdrop-filter).
+ * Valores: maqueta de la variante B de Cristal (encargo 001) y cristal.md §3–5.
+ */
+:root {
+  color-scheme: light;
+
+  /* Superficies */
+  --paper: #f3f5f4;
+  --paper-sunk: #e8ecea;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --scrim: rgb(24 38 31 / 0.4);
+
+  /* Texto (H3: 4,5:1 o más sobre su cristal y sobre la escena; lo comprueba tokens.contrast.test.ts) */
+  --ink: #1f332a;
+  --ink-2: #3c4e45;
+  --ink-3: #44544c;
+  --link: #2f5a3d;
+  /* «Hoy» y lo que se recuerda: melocotón como texto; el punto cálido, más claro */
+  --today: #7e3e24;
+  --dot: #e39a78;
+  --line: rgb(31 51 42 / 0.1);
+  --line-strong: #c8d3cd;
+
+  /* Acción principal: tinta en claro, blanco en oscuro (cristal.md §5) */
+  --action: #1f332a;
+  --on-action: #ffffff;
+  --focus: #1f332a;
+
+  /* Acento: salvia oscura (selección, enlaces, interruptores) */
+  --accent: #3f6b4c;
+  --accent-ink: #ffffff;
+  --accent-soft: #dce8dd;
+  --accent-text: #2f5a3d;
+
+  /*
+   * Material (D82). Cristal: relleno de --glass-1 (arriba) a --glass-2 (abajo), borde de luz y sombra.
+   * Desenfoque solo en lo quieto con contenido detrás (la barra de pestañas).
+   * Opaco: hojas, diálogos, avisos, el visor y el texto largo.
+   */
+  --glass-1: rgb(255 255 255 / 0.76);
+  --glass-2: rgb(255 255 255 / 0.62);
+  --glass-work-1: rgb(255 255 255 / 0.93);
+  --glass-work-2: rgb(255 255 255 / 0.86);
+  --glass-ctl-1: rgb(255 255 255 / 0.58);
+  --glass-ctl-2: rgb(255 255 255 / 0.42);
+  --glass-edge: rgb(255 255 255 / 0.78);
+  --glass-shine: rgb(255 255 255 / 0.95);
+  --glass-shadow: 0 10px 30px -12px rgb(31 51 42 / 0.22);
+  --glass-blur: blur(22px) saturate(170%);
+  --opaque: rgb(250 251 250 / 0.95);
+  --sheet: rgb(249 250 249 / 0.97);
+  --sheet-edge: rgb(31 51 42 / 0.06);
+  /* La escena de trabajo: nube con un velo salvia arriba (sale de --paper y --accent, así vale en claro y oscuro). */
+  --scene-work: radial-gradient(130% 42% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 72%), var(--paper);
+  --veil: rgb(12 18 15 / 0.35);
+  --skeleton: rgb(31 51 42 / 0.07);
+  /*
+   * La capa de estado de M3 (Cristal 1.3, D24 de la casa; 011): al pulsar, un fondo del 10 % del color de su texto,
+   * en CSS, sin seguir al dedo; con ratón, al pasar por encima, del 8 %. Se aplica en `state-layer.css`.
+   */
+  --state-press: 10%;
+  --state-hover: 8%;
+  --state-layer: linear-gradient(color-mix(in srgb, currentColor var(--state-press), transparent), color-mix(in srgb, currentColor var(--state-press), transparent));
+  --state-layer-hover: linear-gradient(color-mix(in srgb, currentColor var(--state-hover), transparent), color-mix(in srgb, currentColor var(--state-hover), transparent));
+
+  /* Texto atenuado (la unidad de una cifra, el tamaño en un chip): 4,5:1 medido con esta opacidad (011). */
+  --fade-text: 80%;
+
+  /* Categorías (pastillas, puntos e iconos; nunca grandes bloques) */
+  --c-memory: #864023;
+  --c-memory-soft: rgb(246 228 218 / 0.9);
+  --c-health: #2f5d4c;
+  --c-health-soft: rgb(219 233 226 / 0.9);
+  --c-growth: #1f5c66;
+  --c-growth-soft: rgb(216 231 235 / 0.9);
+  --c-food: #714e02;
+  --c-food-soft: rgb(241 231 207 / 0.9);
+  --c-sleep: #465184;
+  --c-sleep-soft: rgb(227 230 243 / 0.9);
+  --c-papers: #41566b;
+  --c-papers-soft: rgb(224 230 236 / 0.9);
+  /* Gráficas: noche y siesta (validadas para daltonismo y contraste, D21), banda de referencia y punto */
+  --chart-night: #43549c;
+  --chart-nap: #b07f2e;
+  --chart-band: rgb(31 51 42 / 0.1);
+  --chart-dot: #2f5a3d;
+
+  /*
+   * Noche: los colores propios del sueño (D52). Los usan las piezas del sueño; el ámbito
+   * `[data-night]` de abajo pone además su texto y su cristal.
+   */
+  --night: #1b2140;
+  --night-deep: #11152b;
+  --night-ink: #eef0fa;
+  --night-ink-2: #cfd5f7;
+  --night-ink-3: #9fa6cb;
+  --night-line: #2f3762;
+  --night-seg-night: #a4b0f5;
+  --night-seg-nap: #e9c79f;
+  --night-2: #262d52;
+  --night-3: #363f6d;
+  --night-ink-on-seg: #1b2140;
+  --night-glow: #8f9bff;
+  --night-star: #dfe3ff;
+  /* Los tonos de la 2.ª, 3.ª y 4.ª siesta en las gráficas: el arena de la siesta mezclado con --night-2 (011). */
+  --chart-tone-2: 84%;
+  --chart-tone-3: 70%;
+  --chart-tone-4: 56%;
+  /* Las pantallas del sueño (Sueño de hoy y Sueño) pintan sus listas, gráficas y guía con estos. */
+  --night-shadow: 0 0 0 1px color-mix(in srgb, var(--night-deep) 40%, transparent), 0 10px 32px color-mix(in srgb, var(--night-glow) 14%, transparent);
+  --night-accent-soft: #2c3566;
+  --night-accent-text: #c3cbfa;
+  --night-c-sleep: #b4bdf2;
+  --night-c-sleep-soft: #2a3260;
+  --night-guide-ink: #cfd3ee;
+
+  /* Guía general (información que no es de ella) */
+  --guide-bg: #e9efeb;
+  --guide-line: #c7d5cc;
+  --guide-ink: #3a4a41;
+
+  --danger: #a3372b;
+  --danger-soft: #f6dcd7;
+  --ok: #3f6b4c;
+
+  /*
+   * Letra (cristal.md §4). Google Sans Flex en toda la interfaz, redondez 50 en el texto y 100 en las cifras.
+   * Segunda letra solo en sus momentos (lo vigila fonts.test.ts): DM Serif Display, su nombre en las
+   * cabeceras de Hoy y del expediente y el título de las guías; Newsreader, las cartas y su voz; Caveat, los
+   * álbumes y las notas pegadas.
+   */
+  --font-ui: 'Google Sans Flex', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'DM Serif Display', 'Georgia', serif;
+  --font-letter: 'Newsreader', 'Georgia', serif;
+  --font-hand: 'Caveat Variable', 'Caveat', cursive;
+  /* Lo que se lee como código: la muestra del archivo exportado. */
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --rond-text: 50;
+  --rond-figure: 100;
+  /* Espaciado entre letras (Cristal 1.6; encargo 012): −0,02 em en los display (36 o más); 0 en el resto. */
+  --ls-display: -0.02em;
+
+  /*
+   * Escala por rol (encargo 002, inventario L1-L17): la de Material 3, en px de CSS (= dp), con los valores de la
+   * maqueta aprobada. Una sola para Android y para el iPhone por la web. Los pesos de M3 (500) y la negrita de la casa
+   * (700) en los títulos; espaciado entre letras 0. Con la letra del sistema grande, el cuerpo (16 y menos) crece entero y
+   * lo de más de 16 crece menos, sin que se invierta el orden de la escala (como la curva no lineal de Android 14; el
+   * WebView la aumenta en línea recta). Por eso esos tamaños van como 1rem + lo que pasan de 16 por --big-k, que vale 1
+   * a letra normal y baja con el zoom (textScale.ts lo apunta en --text-zoom): a 200 %, lo de 32 crece 1,25 veces y el
+   * título de 22, 1,6, siempre por encima del cuerpo, que crece 2.
+   */
+  --text-zoom: 1;
+  --big-k: calc(max(0.5, 1 - 0.5 * (var(--text-zoom) - 1)) / var(--text-zoom));
+  --fw-medium: 500;
+  /* Su nombre en las cabeceras de Hoy y del expediente (DM Serif Display), el mismo en las dos (L18). */
+  --fs-name: calc(1rem + 1.5rem * var(--big-k));
+  --lh-name: calc(1rem + 1.75rem * var(--big-k));
+  /* La cifra protagonista (ninguna pantalla la usa aún). Fina: las cifras grandes son de la casa. */
+  --fs-display-l: calc(1rem + 2.5625rem * var(--big-k));
+  --lh-display-l: calc(1rem + 3rem * var(--big-k));
+  --fw-display-l: 300;
+  /* La cifra destacada: el reloj del aviso, una cifra de ficha (L10). */
+  --fs-display-m: calc(1rem + 1.8125rem * var(--big-k));
+  --lh-display-m: calc(1rem + 2.25rem * var(--big-k));
+  --fw-display-m: 400;
+  --fs-display-s: calc(1rem + 1.25rem * var(--big-k));
+  --lh-display-s: calc(1rem + 1.75rem * var(--big-k));
+  --fw-display-s: 400;
+  /* Los títulos grandes: un mes, Tendencias, la bienvenida, el título de una guía. La negrita es de la casa. */
+  --fs-headline-l: calc(1rem + 1rem * var(--big-k));
+  --lh-headline-l: calc(1rem + 1.5rem * var(--big-k));
+  --fw-headline-l: 700;
+  /* El título de pantalla (L7) y las cifras de 28. */
+  --fs-headline-m: calc(1rem + 0.75rem * var(--big-k));
+  --lh-headline-m: calc(1rem + 1.25rem * var(--big-k));
+  --fw-headline-m: 700;
+  /* El título de un diálogo y las cifras de 24 (el día del diario). */
+  --fs-headline-s: calc(1rem + 0.5rem * var(--big-k));
+  --lh-headline-s: calc(1rem + 1rem * var(--big-k));
+  --fw-headline-s: var(--fw-medium);
+  /* La barra superior y el título de una hoja (L6, L9). */
+  --fs-title-l: calc(1rem + 0.375rem * var(--big-k));
+  --lh-title-l: calc(1rem + 0.75rem * var(--big-k));
+  --fw-title-l: var(--fw-medium);
+  /* Las secciones (L8, a 600 como en la maqueta) y lo que destaca en una fila. */
+  --fs-title-m: 1rem;
+  --lh-title-m: 1.5rem;
+  --fw-title-m: 600;
+  --fs-title-s: 0.875rem;
+  --lh-title-s: 1.25rem;
+  --fw-title-s: var(--fw-medium);
+  /* El titular de una fila y los campos (L2, L15: nunca menos de 16, o Safari amplía la página). */
+  --fs-body-l: 1rem;
+  --lh-body-l: 1.5rem;
+  --fw-body-l: 400;
+  /* El apoyo de una fila y la línea de datos (L3). */
+  --fs-body-m: 0.875rem;
+  --lh-body-m: 1.25rem;
+  --fw-body-m: 400;
+  /* El pie y la ayuda (L4). */
+  --fs-body-s: 0.75rem;
+  --lh-body-s: 1rem;
+  --fw-body-s: 400;
+  /* Los botones y los chips (L5). */
+  --fs-label-l: 0.875rem;
+  --lh-label-l: 1.25rem;
+  --fw-label-l: var(--fw-medium);
+  /* El botón grande (el de abajo de un formulario, el «+»): 16 (L5). */
+  --fs-label-xl: 1rem;
+  /* Las etiquetas de la barra de pestañas (L12) y las de los campos. */
+  --fs-label-m: 0.75rem;
+  --lh-label-m: 1rem;
+  --fw-label-m: var(--fw-medium);
+  /* Rótulos que no caben a 12: los ejes de los gráficos, el día de la semana. */
+  --fs-label-s: 0.6875rem;
+  --lh-label-s: 1rem;
+  --fw-label-s: var(--fw-medium);
+
+  /* Espaciado (pasos de 4) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --gutter: 20px;
+
+  /* Radios (cristal.md §5): concéntricos, el de dentro es el de fuera menos el margen */
+  --r-xs: 3px;
+  --r-mark: 6px;
+  /* Miniaturas y losetas pequeñas dentro de una fila (un icono, una foto de 40 px). */
+  --r-tile: 9px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 22px;
+  --r-card: 28px;
+  --r-sheet: 32px;
+  --r-full: 999px;
+
+  --shadow-1: 0 1px 2px rgb(31 51 42 / 0.06), 0 1px 1px rgb(31 51 42 / 0.04);
+  --shadow-2: 0 6px 24px rgb(31 51 42 / 0.12), 0 2px 6px rgb(31 51 42 / 0.06);
+  --shadow-photo: 0 1px 3px rgb(31 51 42 / 0.18);
+
+  --tap: 48px;
+  --nav-h: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  /* Cuaderno de prueba: franja fija arriba, inconfundible con el real; tan alta como un toque */
+  --demo-h: var(--tap);
+  --demo-bg: #2f4b5c;
+  --demo-ink: #ffffff;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /*
+   * Movimiento (cristal.md §3, D82). Una curva de la casa para casi todo y --ease-out para lo pequeño que
+   * responde al tocar. Nunca «ease-in» ni rebotes. Salir dura el 70 % de entrar. Desde JS se leen con
+   * `tokenMs` y `tokenEase` (`src/ui/motion.ts`): ningún tiempo se escribe a mano.
+   */
+  /*
+   * Las curvas de Material 3 (encargo 002, inventario M5): la estándar para los fundidos y lo que cambia sin moverse, y
+   * la *emphasized decelerate* para lo que entra por tiempo (`--ease-enter`, la `curva.entrada` del manual; hasta el 012
+   * se llamaba `--ease-out`). `--ease-house` conserva el nombre en sus usos y vale la estándar.
+   *
+   * Las de la web de Cristal 1.6 (D27 de la casa; encargo 012): `--ease-out` para pulsar y para la cifra que viaja, y
+   * `--ease-hoja` para la hoja al abrir, al cerrar y al soltarla. Con sus tiempos: el hundido (`--sink-scale` en
+   * `--dur-sink`), la hoja (abre, cierra y vuelve a su sitio) y la cifra (`--dur-travel`).
+   */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-house: var(--ease-standard);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-hoja: cubic-bezier(0.32, 0.72, 0, 1);
+  --sink-scale: 0.97;
+  --dur-sink: 160ms;
+  --dur-sheet-open: 500ms;
+  --dur-sheet-close: 350ms;
+  --dur-sheet-back: 250ms;
+  --dur-travel: 500ms;
+  /* El eje X de M3 (D84, M2): lo que recorre la pantalla que entra y la de debajo. */
+  --shift-axis: 30px;
+  --dur-fast: 200ms;
+  --dur: 300ms;
+  --dur-wide: 420ms;
+  --dur-exit: var(--dur);
+  --dur-figure: 700ms;
+  --dur-scene: 900ms;
+  /* La noche del bloque del sueño: el resplandor, el amanecer y lo que tarda en salir cada estrella tras la anterior. */
+  --dur-glow: 900ms;
+  --dur-dawn: 1400ms;
+  --star-step: 90ms;
+  /* Arranque en frío: lo de Hoy sube 8 px, con 60 ms entre un bloque y el siguiente. */
+  --boot-rise: 8px;
+  --boot-step: 60ms;
+  --dur-reduced: 150ms;
+  /* Lo que late sin parar: el punto de «en marcha», el de grabar y la rueda de espera. */
+  --dur-pulse: 2400ms;
+  --dur-blink: 1200ms;
+  --dur-spin: 900ms;
+  --ease-linear: linear;
+
+  /*
+   * Muelles (D83; cristal.md §3, D22 de la casa): amortiguación y rigidez. Todo lo que cambia de posición, tamaño o
+   * forma va con muelle y conserva la velocidad del dedo: rápido para cerrar una hoja, menús y chips; normal para
+   * abrirla y para que vuelva al soltarla; amplio para lo que ocupa toda la pantalla; efecto para el velo. Desde JS, `tokenSpring` y `animateSpring` (`src/ui/motion/spring.ts`).
+   */
+  --spring-fast: 0.9 1400;
+  --spring-normal: 0.9 700;
+  --spring-wide: 0.9 300;
+  --spring-effect: 1 1600;
+  /*
+   * Los mismos muelles, de 0 a 1 y sin velocidad, para lo que se mueve por CSS sin dedo (`springLinear` de spring.ts;
+   * `tokens.spring.test.ts` comprueba que coinciden). Su duración es lo que tardan en asentarse.
+   */
+  --ease-spring-fast: linear(0, 0.079, 0.217, 0.367, 0.506, 0.626, 0.722, 0.798, 0.855, 0.898, 0.929, 0.951, 0.967, 0.978, 0.985, 0.991, 0.994, 0.996, 0.998, 0.999, 0.999, 1, 1, 1);
+  --dur-spring-fast: 230ms;
+  --ease-spring-normal: linear(0, 0.042, 0.123, 0.223, 0.329, 0.432, 0.526, 0.611, 0.684, 0.746, 0.798, 0.841, 0.876, 0.904, 0.927, 0.944, 0.958, 0.969, 0.977, 0.983, 0.988, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 0.999, 1, 1, 1);
+  --dur-spring-normal: 300ms;
+  --ease-spring-wide: linear(0, 0.019, 0.058, 0.112, 0.175, 0.243, 0.311, 0.379, 0.445, 0.507, 0.565, 0.619, 0.668, 0.712, 0.751, 0.786, 0.817, 0.844, 0.868, 0.889, 0.907, 0.922, 0.935, 0.946, 0.956, 0.964, 0.971, 0.976, 0.981, 0.985, 0.988, 0.991, 0.993, 0.995, 0.996, 0.997, 0.998, 0.999, 0.999, 1, 1, 1, 1, 1);
+  --dur-spring-wide: 430ms;
+  --ease-spring-effect: linear(0, 0.088, 0.231, 0.38, 0.512, 0.623, 0.712, 0.781, 0.835, 0.875, 0.906, 0.93, 0.947, 0.961, 0.971, 0.978, 0.984, 0.988, 0.991, 0.993, 0.995, 0.996, 0.997, 0.998, 0.998, 0.999, 0.999, 0.999, 1, 1, 1);
+  --dur-spring-effect: 300ms;
+
+  /*
+   * Álbum (D34): papel impreso. Es lo que sale en el PDF, así que no cambia en modo oscuro.
+   */
+  --album-paper: #f6f1e8;
+  --album-sage: #dce7da;
+  --album-peach: #f5e5d8;
+  --album-sand: #efe5cf;
+  --album-ink: #1f332a;
+  --album-ink-2: #4c5c54;
+  --album-accent: #2f5a3d;
+  --album-heart: #985033;
+  --album-frame: #ffffff;
+  --album-tape: rgb(222 205 166 / 0.82);
+  --album-shadow: 0 0.6cqw 1.8cqw rgb(31 51 42 / 0.18);
+  --album-doodle-sage: #6f9a79;
+  --album-doodle-gold: #c9974a;
+  --album-doodle-peach: #d4876a;
+
+  /*
+   * Sobre una foto o un vídeo (visor, cámara, recortar, insignias de las losetas): blanco y velo negro,
+   * iguales en claro y en oscuro, porque lo de debajo es la foto, no el papel.
+   */
+  --photo-ink: #ffffff;
+  --photo-ink-soft: rgb(255 255 255 / 0.25);
+  --photo-black: #000000;
+  --photo-viewer: #0d0b0a;
+  --photo-veil: rgb(0 0 0 / 0.55);
+  --photo-veil-strong: rgb(0 0 0 / 0.75);
+  --photo-fade-top: linear-gradient(rgb(0 0 0 / 0.5), transparent);
+  --photo-crop-veil: 0 0 0 100vmax var(--photo-veil);
+  --photo-lift: 0 1px 4px rgb(0 0 0 / 0.4);
+  --photo-glint: drop-shadow(0 0 2px rgb(255 255 255 / 0.9));
+  /*
+   * La lente o el zoom elegidos de la cámara (003 P1): el dorado de la siesta sobre un círculo más oscuro que la
+   * pastilla, como en la cámara del móvil. Se lee con la foto blanca o negra debajo (tokens.contrast.test.ts).
+   */
+  --camera-zoom-on-ink: var(--night-seg-nap);
+  --camera-zoom-on-bg: rgb(0 0 0 / 0.45);
+  /* Y su aro, por dentro: sobre algo negro, el círculo no se distingue de la pastilla (003 P4). */
+  --ring-camera-on: inset 0 0 0 2px var(--camera-zoom-on-ink);
+
+  /*
+   * El cristal de su color (003 P2, puerta 2): los chips y las losetas de Apuntar llevan un tinte de su categoría
+   * (--cat), brillo y borde de luz. Sin desenfoque: la fila de chips se desplaza y la hoja se arrastra. El texto va
+   * en --ink (tokens.contrast.test.ts). Lo que depende de --cat se calcula en cada .cat-* (abajo, tras los velos).
+   */
+  --chip-tint: 18%;
+  --chip-edge: 36%;
+  --chip-on-edge: 55%;
+  --tile-tint: 22%;
+  --tile-tint-low: 13%;
+  --tile-edge: 26%;
+  --tile-icon-tint: 14%;
+  --tile-pad-x: 10px;
+  --tint-base: rgb(255 255 255 / 0.55);
+  --tint-sheen: rgb(255 255 255 / 0.55);
+  --tint-sheen-edge: rgb(255 255 255 / 0.75);
+  /* Durmiendo, la loseta del sueño en cristal de noche: de --night-2 a --night-3, con borde y sombra de --night-glow. */
+  --night-tile-sheen: rgb(255 255 255 / 0.14);
+  --night-tile-bg: linear-gradient(160deg, var(--night-tile-sheen) 0%, transparent 46%), linear-gradient(0deg, var(--night-2), var(--night-3));
+  --night-tile-edge: color-mix(in srgb, var(--night-glow) 34%, transparent);
+  --night-tile-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 22px color-mix(in srgb, var(--night-glow) 22%, transparent);
+  --night-tile-icon: rgb(255 255 255 / 0.08);
+  --night-tile-icon-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+
+  /* Resplandores de la noche (lo del sueño y la cámara): salen de los --night-*, que no cambian con el tema. */
+  --night-float: 0 10px 28px color-mix(in srgb, var(--night-deep) 70%, transparent);
+  --night-glow-on: 0 0 12px color-mix(in srgb, var(--night-glow) 40%, transparent);
+  --night-glow-mark: 0 0 8px color-mix(in srgb, var(--night-glow) 70%, transparent);
+  --night-glow-nap: 0 0 8px color-mix(in srgb, var(--night-seg-nap) 60%, transparent);
+  --night-shutter: 0 0 0 5px var(--night), 0 0 0 8px var(--night-ink);
+  /*
+   * La tortuga del asistente (005, diseno.md › «La tortuga»): salvia la piel, oliva el caparazón, crema el hocico y
+   * el borde. Todo color-mix de tokens que ya existen; en oscuro, más clara para leerse. No están en [data-night]:
+   * apoyada en la tarjeta del sueño, conserva los del tema. Su silueta, 3:1 en tokens.contrast.test.ts.
+   */
+  --turtle-skin: color-mix(in srgb, var(--accent) 56%, var(--surface));
+  --turtle-skin-hi: color-mix(in srgb, var(--accent) 20%, var(--surface));
+  --turtle-skin-lo: color-mix(in srgb, var(--accent) 86%, var(--ink));
+  --turtle-shell: color-mix(in srgb, color-mix(in srgb, var(--accent) 70%, var(--c-food)) 88%, var(--surface));
+  --turtle-shell-hi: color-mix(in srgb, var(--turtle-shell) 45%, var(--surface));
+  --turtle-shell-lo: color-mix(in srgb, var(--turtle-shell) 70%, var(--ink));
+  --turtle-rim: color-mix(in srgb, var(--c-food) 32%, var(--surface));
+  --turtle-cream: color-mix(in srgb, var(--c-food) 12%, var(--surface));
+  --turtle-cheek: var(--dot);
+  --turtle-eye: var(--ink);
+  --turtle-shine: var(--surface);
+  --turtle-shade: color-mix(in srgb, var(--ink) 16%, transparent);
+  /* La banda que pide encima del bloque en el que se apoya (0 sin tortuga, lo pone TurtlePerch) y lo que sus aletas bajan sobre él. */
+  --turtle-perch: 64px;
+  --turtle-sink: 4px;
+  /* Lo que el hilo de la conversación deja libre abajo para la tortuga apoyada en el campo (P6). */
+  --chat-perch: 44px;
+}
+
+/*
+ * Velos de tinta y anillos. Van en :root y en [data-night] porque dependen de --ink, --line y --accent,
+ * que la noche cambia: cada bloque los vuelve a calcular con los suyos.
+ * Velos (P4, sobre el papel y las hojas opacas, donde --glass-ctl no se distingue): --ctl-* los botones
+ * secundarios y los chips, --field-* los campos y el selector, --ink-wash lo elegido suave (la píldora
+ * de la barra, el interruptor apagado).
+ */
+:where(:root, [data-night]) {
+  --ctl-fill: color-mix(in srgb, var(--ink) 6%, transparent);
+  --ctl-edge: color-mix(in srgb, var(--ink) 14%, transparent);
+  --field-fill: color-mix(in srgb, var(--ink) 4%, transparent);
+  --field-edge: color-mix(in srgb, var(--ink) 18%, transparent);
+  --ink-wash: color-mix(in srgb, var(--ink) 8%, transparent);
+  /* La píldora de la pestaña elegida (encargo 002, C1): más que --ink-wash en claro, para que se note sobre la luz. */
+  --nav-pill: color-mix(in srgb, var(--ink) 13%, transparent);
+  /* El botón desactivado de M3 (006 P3, «Apuntar» sin nada marcado): la tinta al 12 % de fondo y al 50 % el texto. */
+  --disabled-fill: color-mix(in srgb, var(--ink) 12%, transparent);
+  --disabled-ink: color-mix(in srgb, var(--ink) 50%, transparent);
+
+  /* Anillos por dentro: el contorno de lo vacío, lo marcado y lo de hoy. */
+  --ring-hair: inset 0 0 0 1px var(--line);
+  --ring-edge: inset 0 0 0 1.5px var(--line-strong);
+  --ring-mark: inset 0 0 0 2px var(--line-strong);
+  --ring-check: inset 0 0 0 2px var(--ink-3);
+  --ring-chosen: inset 0 0 0 3px var(--accent);
+  --ring-today: inset 0 0 0 2px var(--c-memory);
+  --ring-sleep: inset 0 0 0 1.5px var(--c-sleep);
+  --ring-food: inset 0 0 0 2px var(--c-food);
+  --ring-food-soft: inset 0 0 0 1.5px var(--c-food);
+  --ring-food-strong: inset 0 0 0 3px var(--c-food);
+  --ring-papers-on: inset 0 0 0 6px var(--c-papers);
+  /* Halos por fuera: separan un punto o un avatar de lo que tiene detrás. */
+  --halo-edge: 0 0 0 1.5px var(--line-strong);
+  --halo-ink: 0 0 0 2px var(--ink);
+  --halo-paper: 0 0 0 2px var(--paper);
+  --halo-chosen: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  --halo-now: 0 0 0 4px var(--accent-soft);
+}
+
+/*
+ * El cristal de su color (003 P2): se calcula en cada elemento con su --cat (las .cat-* de base.css), por eso va
+ * aquí y no en :root, donde --cat no existe. Chips: tinte sobre --tint-base con el brillo arriba; elegido, la tinta
+ * guarda un filo de su color. Losetas: tinte sobre --surface (la hoja es opaca: no hay cristal sobre cristal),
+ * brillo en diagonal, borde de luz arriba y sombra de su color.
+ */
+:where(.cat-memory, .cat-health, .cat-growth, .cat-food, .cat-sleep, .cat-papers) {
+  --cat-chip-bg: linear-gradient(180deg, var(--tint-sheen) 0%, transparent 70%), color-mix(in srgb, var(--cat) var(--chip-tint), var(--tint-base));
+  --cat-chip-edge: color-mix(in srgb, var(--cat) var(--chip-edge), transparent);
+  --cat-chip-shadow: inset 0 1px 0 var(--tint-sheen-edge);
+  --cat-chip-on-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat) var(--chip-on-edge), transparent), inset 0 1px 0 var(--tint-sheen-edge);
+  --cat-tile-bg:
+    linear-gradient(160deg, var(--tint-sheen) 0%, transparent 46%),
+    linear-gradient(0deg, color-mix(in srgb, var(--cat) var(--tile-tint), transparent), color-mix(in srgb, var(--cat) var(--tile-tint-low), transparent)),
+    var(--surface);
+  --cat-tile-edge: color-mix(in srgb, var(--cat) var(--tile-edge), transparent);
+  --cat-tile-shadow: inset 0 1px 0 var(--tint-sheen-edge), inset 0 -10px 24px color-mix(in srgb, var(--cat) 8%, transparent), 0 8px 20px color-mix(in srgb, var(--cat) 14%, transparent);
+  --cat-tile-icon: linear-gradient(180deg, var(--tint-sheen), transparent), color-mix(in srgb, var(--cat) var(--tile-icon-tint), var(--surface));
+}
+
+/* ---------- Oscuro (según el sistema, salvo que se elija claro; o elegido a mano) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #111815;
+    --paper-sunk: #0e1312;
+    --surface: #1a2220;
+    --surface-raised: #212a27;
+    --scrim: rgb(0 0 0 / 0.55);
+    --ink: rgb(255 255 255 / 0.93);
+    --ink-2: rgb(255 255 255 / 0.74);
+    --ink-3: rgb(255 255 255 / 0.7);
+    --link: #b2d8bc;
+    --today: #edb394;
+    --dot: #e9a989;
+    --line: rgb(255 255 255 / 0.1);
+    --line-strong: #3a4842;
+    --action: #f1f5f2;
+    --on-action: #14201a;
+    --focus: #ffffff;
+    --accent: #8fbc9b;
+    --accent-ink: #0f1c14;
+    --accent-soft: #233528;
+    --accent-text: #b0d6ba;
+    --glass-1: rgb(30 40 36 / 0.66);
+    --glass-2: rgb(19 27 24 / 0.76);
+    --glass-work-1: rgb(31 41 37 / 0.9);
+    --glass-work-2: rgb(25 34 31 / 0.94);
+    --glass-ctl-1: rgb(255 255 255 / 0.13);
+    --glass-ctl-2: rgb(255 255 255 / 0.08);
+    --glass-edge: rgb(255 255 255 / 0.13);
+    --glass-shine: rgb(255 255 255 / 0.14);
+    --glass-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+    --tint-base: rgb(255 255 255 / 0.04);
+    --tint-sheen: rgb(255 255 255 / 0.1);
+    --tint-sheen-edge: rgb(255 255 255 / 0.14);
+    --opaque: rgb(24 32 29 / 0.96);
+    --sheet: rgb(23 31 28 / 0.97);
+    --sheet-edge: rgb(255 255 255 / 0.08);
+    --veil: rgb(0 0 0 / 0.45);
+    --nav-pill: color-mix(in srgb, var(--ink) 9%, transparent);
+    --skeleton: rgb(255 255 255 / 0.08);
+    --c-memory: #edb394;
+    --c-memory-soft: rgb(61 42 33 / 0.85);
+    --c-health: #a3d1bb;
+    --c-health-soft: rgb(32 51 43 / 0.85);
+    --c-growth: #9cd0da;
+    --c-growth-soft: rgb(28 48 54 / 0.85);
+    --c-food: #e3c283;
+    --c-food-soft: rgb(54 45 27 / 0.85);
+    --c-sleep: #b6bee9;
+    --c-sleep-soft: rgb(38 42 64 / 0.85);
+    --c-papers: #b3c6d8;
+    --c-papers-soft: rgb(36 48 57 / 0.85);
+    --chart-night: #7d8de0;
+    --chart-nap: #b98330;
+    --chart-band: rgb(255 255 255 / 0.12);
+    --chart-dot: #b2d8bc;
+    --guide-bg: #1c2522;
+    --guide-line: #34413b;
+    --guide-ink: #c9d4cd;
+    --danger: #f08e80;
+    --danger-soft: #42221d;
+    --ok: #8fbc9b;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 8px 28px rgb(0 0 0 / 0.5);
+    --shadow-photo: 0 1px 3px rgb(0 0 0 / 0.5);
+    /* La tortuga (005): más clara, para leerse sobre lo oscuro. */
+    --turtle-skin: color-mix(in srgb, var(--accent) 82%, var(--paper));
+    --turtle-skin-hi: color-mix(in srgb, var(--accent) 62%, var(--ink));
+    --turtle-skin-lo: color-mix(in srgb, var(--accent) 52%, var(--paper));
+    --turtle-shell: color-mix(in srgb, color-mix(in srgb, var(--accent) 55%, var(--c-food)) 72%, var(--paper));
+    --turtle-shell-hi: color-mix(in srgb, var(--turtle-shell) 62%, var(--ink));
+    --turtle-shell-lo: color-mix(in srgb, var(--turtle-shell) 60%, var(--paper));
+    --turtle-rim: color-mix(in srgb, var(--c-food) 70%, var(--ink));
+    --turtle-cream: color-mix(in srgb, var(--c-food) 22%, var(--ink));
+    --turtle-cheek: var(--dot);
+    --turtle-eye: var(--accent-ink);
+    --turtle-shine: var(--ink);
+    --turtle-shade: color-mix(in srgb, var(--paper-sunk) 70%, transparent);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #111815;
+  --paper-sunk: #0e1312;
+  --surface: #1a2220;
+  --surface-raised: #212a27;
+  --scrim: rgb(0 0 0 / 0.55);
+  --ink: rgb(255 255 255 / 0.93);
+  --ink-2: rgb(255 255 255 / 0.74);
+  --ink-3: rgb(255 255 255 / 0.7);
+  --link: #b2d8bc;
+  --today: #edb394;
+  --dot: #e9a989;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: #3a4842;
+  --action: #f1f5f2;
+  --on-action: #14201a;
+  --focus: #ffffff;
+  --accent: #8fbc9b;
+  --accent-ink: #0f1c14;
+  --accent-soft: #233528;
+  --accent-text: #b0d6ba;
+  --glass-1: rgb(30 40 36 / 0.66);
+  --glass-2: rgb(19 27 24 / 0.76);
+  --glass-work-1: rgb(31 41 37 / 0.9);
+  --glass-work-2: rgb(25 34 31 / 0.94);
+  --glass-ctl-1: rgb(255 255 255 / 0.13);
+  --glass-ctl-2: rgb(255 255 255 / 0.08);
+  --glass-edge: rgb(255 255 255 / 0.13);
+  --glass-shine: rgb(255 255 255 / 0.14);
+  --glass-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5);
+  --tint-base: rgb(255 255 255 / 0.04);
+  --tint-sheen: rgb(255 255 255 / 0.1);
+  --tint-sheen-edge: rgb(255 255 255 / 0.14);
+  --opaque: rgb(24 32 29 / 0.96);
+  --sheet: rgb(23 31 28 / 0.97);
+  --sheet-edge: rgb(255 255 255 / 0.08);
+  --veil: rgb(0 0 0 / 0.45);
+  --nav-pill: color-mix(in srgb, var(--ink) 9%, transparent);
+  --skeleton: rgb(255 255 255 / 0.08);
+  --c-memory: #edb394;
+  --c-memory-soft: rgb(61 42 33 / 0.85);
+  --c-health: #a3d1bb;
+  --c-health-soft: rgb(32 51 43 / 0.85);
+  --c-growth: #9cd0da;
+  --c-growth-soft: rgb(28 48 54 / 0.85);
+  --c-food: #e3c283;
+  --c-food-soft: rgb(54 45 27 / 0.85);
+  --c-sleep: #b6bee9;
+  --c-sleep-soft: rgb(38 42 64 / 0.85);
+  --c-papers: #b3c6d8;
+  --c-papers-soft: rgb(36 48 57 / 0.85);
+  --chart-night: #7d8de0;
+  --chart-nap: #b98330;
+  --chart-band: rgb(255 255 255 / 0.12);
+  --chart-dot: #b2d8bc;
+  --guide-bg: #1c2522;
+  --guide-line: #34413b;
+  --guide-ink: #c9d4cd;
+  --danger: #f08e80;
+  --danger-soft: #42221d;
+  --ok: #8fbc9b;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 8px 28px rgb(0 0 0 / 0.5);
+  --shadow-photo: 0 1px 3px rgb(0 0 0 / 0.5);
+  /* La tortuga (005): más clara, para leerse sobre lo oscuro. */
+  --turtle-skin: color-mix(in srgb, var(--accent) 82%, var(--paper));
+  --turtle-skin-hi: color-mix(in srgb, var(--accent) 62%, var(--ink));
+  --turtle-skin-lo: color-mix(in srgb, var(--accent) 52%, var(--paper));
+  --turtle-shell: color-mix(in srgb, color-mix(in srgb, var(--accent) 55%, var(--c-food)) 72%, var(--paper));
+  --turtle-shell-hi: color-mix(in srgb, var(--turtle-shell) 62%, var(--ink));
+  --turtle-shell-lo: color-mix(in srgb, var(--turtle-shell) 60%, var(--paper));
+  --turtle-rim: color-mix(in srgb, var(--c-food) 70%, var(--ink));
+  --turtle-cream: color-mix(in srgb, var(--c-food) 22%, var(--ink));
+  --turtle-cheek: var(--dot);
+  --turtle-eye: var(--accent-ink);
+  --turtle-shine: var(--ink);
+  --turtle-shade: color-mix(in srgb, var(--paper-sunk) 70%, transparent);
+}
+
+/* ---------- Trabajo: escena casi lisa y cristal más opaco (formularios, listas, guías) ---------- */
+[data-scene='work'] {
+  --glass-1: var(--glass-work-1);
+  --glass-2: var(--glass-work-2);
+}
+
+/*
+ * ---------- Noche: solo lo del sueño (D82) ----------
+ * El bloque del sueño, su hoja, Sueño de hoy, Sueño, la cámara y «Mirar juntas». Nunca en
+ * :root ni en la escena: dormirse no cambia nada fuera de ellas. Igual en claro y en oscuro.
+ */
+[data-night] {
+  --ink: #eef0fa;
+  --ink-2: #c6cbea;
+  --ink-3: #c4c9ea;
+  --link: #c9cffb;
+  --today: #f2bca2;
+  --dot: #efc2ae;
+  --line: rgb(255 255 255 / 0.1);
+  --action: #e9c79f;
+  --on-action: #1b2140;
+  --focus: #ffffff;
+  --glass-1: rgb(40 47 88 / 0.72);
+  --glass-2: rgb(22 27 58 / 0.84);
+  --glass-ctl-1: rgb(255 255 255 / 0.14);
+  --glass-ctl-2: rgb(255 255 255 / 0.08);
+  --glass-edge: rgb(143 155 255 / 0.26);
+  --glass-shine: rgb(255 255 255 / 0.16);
+  --glass-shadow: 0 12px 34px -12px rgb(9 12 32 / 0.55), 0 0 24px -8px rgb(143 155 255 / 0.25);
+  --opaque: rgb(28 34 66 / 0.97);
+  --sheet: rgb(27 33 64 / 0.97);
+  --sheet-edge: rgb(143 155 255 / 0.22);
+  --skeleton: rgb(255 255 255 / 0.08);
+  --danger: #f08e80;
+  --chart-band: rgb(255 255 255 / 0.12);
+  --chart-dot: #c9cffb;
+  /* Las pantallas del sueño: papel, listas, acentos y gráficas pasan a la noche cambiando solo los tokens. */
+  color-scheme: dark;
+  --paper: var(--night);
+  --paper-sunk: var(--night-deep);
+  --surface: color-mix(in srgb, var(--night-2) 88%, transparent);
+  --surface-raised: var(--night-3);
+  --line-strong: var(--night-3);
+  --accent: var(--night-seg-night);
+  --accent-ink: var(--night-ink-on-seg);
+  --accent-soft: var(--night-accent-soft);
+  --accent-text: var(--night-accent-text);
+  --c-sleep: var(--night-c-sleep);
+  --c-sleep-soft: var(--night-c-sleep-soft);
+  --c-food: var(--night-seg-nap);
+  --chart-night: var(--night-seg-night);
+  --chart-nap: var(--night-seg-nap);
+  --guide-bg: color-mix(in srgb, var(--night-2) 70%, transparent);
+  --guide-line: var(--night-3);
+  --guide-ink: var(--night-guide-ink);
+  --shadow-1: none;
+  --shadow-2: 0 8px 28px rgb(0 0 0 / 0.45);
+  color: var(--ink);
+}
+
+/* DM Serif Display solo tiene un peso: que el navegador no invente negritas falsas. */
+:root {
+  font-synthesis-weight: none;
+}
+
+/* ---------- Menos animaciones (sistema o ajuste): sin desplazamientos ni arranque ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-wide: 0ms;
+    --dur-figure: 0ms;
+    --dur-scene: 0ms;
+    --dur-glow: 0ms;
+    --dur-dawn: 0ms;
+    --star-step: 0ms;
+    --boot-rise: 0px;
+    --boot-step: 0ms;
+    /* Los bucles (lo que late, parpadea o gira) se paran: con duración 0 no se repiten (011). */
+    --dur-pulse: 0ms;
+    --dur-blink: 0ms;
+    --dur-spin: 0ms;
+    --dur-spring-fast: 0ms;
+    --dur-spring-normal: 0ms;
+    --dur-spring-wide: 0ms;
+    --dur-spring-effect: 0ms;
+  }
+}
+
+:root[data-motion='reduced'] {
+  --dur-spring-fast: 0ms;
+  --dur-spring-normal: 0ms;
+  --dur-spring-wide: 0ms;
+  --dur-spring-effect: 0ms;
+  --dur-fast: 0ms;
+  --dur: 0ms;
+  --dur-wide: 0ms;
+  --dur-figure: 0ms;
+  --dur-scene: 0ms;
+  --dur-glow: 0ms;
+  --dur-dawn: 0ms;
+  --star-step: 0ms;
+  --boot-rise: 0px;
+  --boot-step: 0ms;
+  --dur-pulse: 0ms;
+  --dur-blink: 0ms;
+  --dur-spin: 0ms;
+}
+
+/*
+ * ---------- Opaco (H4) ----------
+ * Con «Reducir transparencia», con el ajuste del sistema o si el navegador no sabe desenfocar: sin
+ * desenfoque y el cristal pasa a su material opaco. Va al final para ganar a trabajo y noche.
+ */
+:root[data-transparency='reduced'],
+:root[data-transparency='reduced'] [data-scene],
+:root[data-transparency='reduced'] [data-night] {
+  --glass-blur: none;
+  --glass-1: var(--opaque);
+  --glass-2: var(--opaque);
+  --glass-ctl-1: var(--opaque);
+  --glass-ctl-2: var(--opaque);
+  --tint-base: var(--opaque);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  /* Con los selectores del oscuro (0,2,0), que si no ganarían a :root y el cristal oscuro seguiría translúcido. */
+  :root,
+  :root:not([data-theme='light']),
+  :root[data-theme='dark'],
+  [data-scene],
+  [data-night] {
+    --glass-blur: none;
+    --glass-1: var(--opaque);
+    --glass-2: var(--opaque);
+    --glass-ctl-1: var(--opaque);
+    --glass-ctl-2: var(--opaque);
+    --tint-base: var(--opaque);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* Con los selectores del oscuro (0,2,0), que si no ganarían a :root y el cristal oscuro seguiría translúcido. */
+  :root,
+  :root:not([data-theme='light']),
+  :root[data-theme='dark'],
+  [data-scene],
+  [data-night] {
+    --glass-blur: none;
+    --glass-1: var(--opaque);
+    --glass-2: var(--opaque);
+    --glass-ctl-1: var(--opaque);
+    --glass-ctl-2: var(--opaque);
+    --tint-base: var(--opaque);
+  }
+}
+
+/*
+ * Más contraste del sistema (`prefers-contrast: more`; Cristal 1.6, encargo 012): como «reducir transparencia», todo
+ * el cristal opaco y sin desenfoque, y además el borde marcado (en el tono del texto terciario, que llega a 4,5:1).
+ */
+@media (prefers-contrast: more) {
+  /* Con los selectores del oscuro (0,2,0), que si no ganarían a :root y el cristal oscuro seguiría translúcido. */
+  :root,
+  :root:not([data-theme='light']),
+  :root[data-theme='dark'],
+  [data-scene],
+  [data-night] {
+    --glass-blur: none;
+    --glass-1: var(--opaque);
+    --glass-2: var(--opaque);
+    --glass-ctl-1: var(--opaque);
+    --glass-ctl-2: var(--opaque);
+    --tint-base: var(--opaque);
+    --glass-edge: var(--ink-3);
+    --glass-shine: var(--ink-3);
+  }
+}
+
+/* Safari anterior a 17.2 no tiene `linear()`: lo que va por CSS, con la curva de la casa (lo del dedo va por JS). */
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring-fast: var(--ease-house);
+    --ease-spring-normal: var(--ease-house);
+    --ease-spring-wide: var(--ease-house);
+    --ease-spring-effect: var(--ease-house);
+  }
+}

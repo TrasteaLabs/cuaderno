@@ -1,0 +1,89 @@
+/*
+ * La capa de estado de M3 (Cristal 1.3, D24 de la casa; encargo 011). Sustituye a la luz que seguía al dedo (001): al pulsar,
+ * un fondo del 10 % del color de su texto (`--state-layer`), sin JavaScript y sin seguir al dedo; con ratón, al pasar
+ * por encima, del 8 %. Es el único sitio de src/ con `:active` (lo vigila stateLayer.test.ts).
+ *
+ * Va como capa de fondo (`background-image`) encima del relleno de cada pieza, así que no pide posición ni
+ * pseudoelemento. Las piezas cuyo fondo ya es una imagen (los chips y las losetas de su color) la ponen delante de
+ * la suya, abajo. Nunca en campos de texto, en lo desactivado ni en lo marcado con `data-light="off"`.
+ */
+:where(button, a[href], [role='button'], [role='tab'], [role='link']):not(:disabled, [aria-disabled='true'], [data-light='off']):active {
+  background-image: var(--state-layer);
+}
+
+@media (hover: hover) {
+  :where(button, a[href], [role='button'], [role='tab'], [role='link']):not(:disabled, [aria-disabled='true'], [data-light='off']):hover:not(:active) {
+    background-image: var(--state-layer-hover);
+  }
+}
+
+/*
+ * El hundido al pulsar (Cristal 1.6, D27 de la casa: solo en la web; encargo 012): además de la capa, lo que se pulsa
+ * baja a `--sink-scale` en `--dur-sink` con `--ease-out`, sin seguir al dedo. Va con la propiedad `scale`, que se suma
+ * al `transform` de cada pieza en vez de pisarlo. La transición va sin especificidad: las piezas con la suya (`.btn`,
+ * `.icon-btn`) le añaden `scale`. Nada se hunde con «menos animaciones» (del sistema o de la app) ni dentro de lo que
+ * tiene sus propios gestos (`data-gesture`: se arrastra, no se pulsa), ni un grupo de SVG (`g`: los tramos del arco del
+ * sueño, que se encogerían hacia la esquina del dibujo). Toda pieza pulsable con su propia `transition` añade `scale`.
+ */
+:where(button, a[href], [role='button'], [role='tab'], [role='link']) {
+  transition: scale var(--dur-sink) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced'])
+    :where(button, a[href], [role='button'], [role='tab'], [role='link']):not(:disabled, [aria-disabled='true'], [data-light='off'], [data-gesture] *, g):active {
+    scale: var(--sink-scale);
+  }
+
+  :root:not([data-motion='reduced']) .nav__item:active .nav__pill {
+    scale: var(--sink-scale);
+  }
+}
+
+.nav__pill {
+  transition: scale var(--dur-sink) var(--ease-out);
+}
+
+/*
+ * Las pestañas de abajo (`data-light="off"` en el botón): como en la barra de M3, la capa va en la pastilla del icono,
+ * no en toda la columna (en el móvil de pruebas se veía un cuadrado que no casaba con la pastilla, 2.9.0).
+ */
+.nav__item:active .nav__pill {
+  background-image: var(--state-layer);
+}
+
+@media (hover: hover) {
+  .nav__item:hover:not(:active) .nav__pill {
+    background-image: var(--state-layer-hover);
+  }
+}
+
+/*
+ * Los chips y las losetas de su color (003 P2): la capa, delante de su cristal de color. Elegidos, van en su color
+ * sólido y les vale la regla general (la capa sobre su propio fondo); la loseta del sueño elegida, sobre la noche.
+ */
+.chip[class*='cat-']:not([aria-pressed='true']):active {
+  background: var(--state-layer), var(--cat-chip-bg);
+}
+
+.capture-tile:not([aria-pressed='true']):active {
+  background: var(--state-layer), var(--cat-tile-bg);
+}
+
+.capture-tile.cat-sleep[aria-pressed='true']:active {
+  background: var(--state-layer), var(--night-tile-bg);
+}
+
+@media (hover: hover) {
+  .chip[class*='cat-']:not([aria-pressed='true']):hover:not(:active) {
+    background: var(--state-layer-hover), var(--cat-chip-bg);
+  }
+
+  .capture-tile:not([aria-pressed='true']):hover:not(:active) {
+    background: var(--state-layer-hover), var(--cat-tile-bg);
+  }
+
+  .capture-tile.cat-sleep[aria-pressed='true']:hover:not(:active) {
+    background: var(--state-layer-hover), var(--night-tile-bg);
+  }
+}

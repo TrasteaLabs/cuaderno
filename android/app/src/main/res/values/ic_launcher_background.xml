@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Colores del icono (H11), los de scripts/build-app-icon.mjs: salvia de tokens.css (accent-text arriba,
+  accent abajo), la luz de abajo en el salvia claro (accent del tema oscuro, al 55 %) y el punto en dot.
+-->
+<resources>
+    <color name="ic_launcher_background">#3F6B4C</color>
+    <color name="ic_launcher_top">#2F5A3D</color>
+    <color name="ic_launcher_light">#8C8FBC9B</color>
+    <color name="ic_launcher_light_none">#008FBC9B</color>
+    <color name="ic_launcher_ink">#F3F5F4</color>
+    <color name="ic_launcher_dot">#E39A78</color>
+    <color name="splash_background">#F3F5F4</color>
+</resources>

@@ -1,0 +1,1963 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-variation-settings: 'ROND' var(--rond-text);
+  /* La raíz, al tamaño del sistema: los roles (--fs-*) van en rem y crecen con la letra del móvil. */
+  font-size: 100%;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+#root {
+  height: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* El anillo es para el teclado: con el dedo no sale (inputModality.ts). En los campos de texto, sí: dice dónde se escribe. */
+:root[data-input='pointer'] :focus-visible:not(input, textarea, select, [contenteditable]),
+:root[data-input='pointer'] :focus-visible:not(input, textarea, select, [contenteditable]) * {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Armazón y pantallas ─────────────────────────────────────────────── */
+
+.app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--paper);
+  padding-top: var(--safe-top);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen[data-root='true'] {
+  padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + var(--s-6));
+}
+
+.screen[data-root='false'] {
+  padding-bottom: calc(var(--safe-bottom) + var(--s-10));
+  z-index: 10;
+  box-shadow: var(--shadow-2);
+}
+
+.screen[data-hidden='true'] {
+  visibility: hidden;
+}
+
+/* La pestaña y su barra, tapadas por una pantalla entera quieta (014, D101: `stackCover.ts`): no asoman en el hueco
+   del eje X ni se pintan. */
+.screen[data-buried],
+.shell-bars[data-buried] {
+  visibility: hidden;
+}
+
+/*
+ * Pantallas (D84): entran de lado con el eje X de M3 y vuelven por el mismo camino (`motion/screenMotion.ts`, por JS);
+ * la de debajo se aparta 30 px y se apaga. Las hojas suben y se bajan con el dedo (D83, `sheetDrag.ts` y
+ * `stackGestures.ts`). Aquí no hay transición de transform que pelee con ellos. Debajo de una cubierta, la anterior
+ * se queda quieta bajo un velo (`data-covered`); mientras el muelle lleva el velo (`data-veil-live`), lo pone él.
+ */
+.screen::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--veil);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-wide) var(--ease-house);
+}
+
+/* --veil ya es el velo entero (35 % en claro); --covered-veil es la parte que se ve, de 0 a 1. */
+.screen[data-covered]::after {
+  opacity: var(--covered-veil, 1);
+}
+
+.screen[data-veil-live]::after {
+  opacity: var(--covered-veil, 0);
+  transition: none;
+}
+
+/*
+ * Lo que sale de la pila (D61). Volver la baja con muelle por JS (D83). Lo que sale de lado o se funde va por CSS,
+ * con el muelle precalculado. Si un gesto ya la llevó fuera (`data-gone`), no se toca: termina su propio recorrido.
+ */
+.screen.is-leaving {
+  pointer-events: none;
+}
+
+.screen.exit-next:not([data-gone]),
+.screen.exit-prev:not([data-gone]) {
+  transition: transform var(--dur-spring-normal) var(--ease-spring-normal) !important;
+}
+
+.screen--swap.exit-pop:not([data-gone]),
+.screen.exit-fade:not([data-gone]) {
+  transition: opacity var(--dur) var(--ease-enter) !important;
+}
+
+.screen--swap.exit-pop:not([data-gone]),
+.screen.exit-fade:not([data-gone]) {
+  opacity: 0 !important;
+}
+
+/* Pasar a la siguiente: la que sale se va por el lado contrario, a la vez que entra la otra. */
+.screen.exit-next:not([data-gone]) {
+  transform: translateX(-100%) !important;
+}
+
+.screen.exit-prev:not([data-gone]) {
+  transform: translateX(100%) !important;
+}
+
+.screen__body {
+  padding: 0 var(--gutter);
+}
+
+/* Registros en hoja (SU-09): ver, editar y apuntar sobre la lista, que se sigue viendo debajo. Su opacidad la pone la hoja según lo que ha subido (D83). */
+.stack-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--veil);
+  opacity: 0;
+}
+
+.screen.screen--sheet {
+  top: auto;
+  padding-top: 0;
+}
+
+/* Las hojas no se apartan al cubrirlas: se quedan donde están. */
+.screen--sheet::after {
+  display: none;
+}
+
+/* Sobre otra hoja la sustituye en el sitio (ver → editar), sin volver a subir. */
+.screen--swap > * {
+  animation: fade-in var(--dur-fast) var(--ease-enter);
+}
+
+/* Deslizar a los lados (SU-09): lo siguiente entra por la derecha y lo anterior, por la izquierda. */
+/*
+ * Carrusel (D63): la que entra arranca justo al lado de donde soltó el dedo la que sale (`--enter-from`)
+ * y las dos llevan el mismo muelle, así que van pegadas.
+ */
+.screen.screen--from-next {
+  animation: screen-from-next var(--dur-spring-normal) var(--ease-spring-normal);
+}
+
+.screen.screen--from-prev {
+  animation: screen-from-prev var(--dur-spring-normal) var(--ease-spring-normal);
+}
+
+/* La restaurada al abrir la app (volver donde se estaba) ya estaba ahí: ni sube ni oscurece de nuevo. */
+.stack-scrim.is-still {
+  opacity: 1;
+}
+
+@keyframes screen-from-next {
+  from {
+    transform: translateX(var(--enter-from, 100%));
+  }
+}
+
+@keyframes screen-from-prev {
+  from {
+    transform: translateX(var(--enter-from, -100%));
+  }
+}
+
+.screen--sheet .topbar {
+  top: 0;
+  margin-top: 0;
+  padding-top: 10px;
+  min-height: 62px;
+  background: linear-gradient(var(--sheet), var(--sheet)), var(--paper);
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+}
+
+
+/* El contenido de una pestaña entra por el lado hacia el que se cambió (AN-06). */
+.pane--from-next {
+  animation: pane-from-next var(--dur-spring-normal) var(--ease-spring-normal);
+}
+
+.pane--from-prev {
+  animation: pane-from-prev var(--dur-spring-normal) var(--ease-spring-normal);
+}
+
+@keyframes pane-from-next {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes pane-from-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+/* ── Barra superior de pantallas apiladas ─────────────────────────────── */
+
+/* El alto de la barra superior, sin la de estado: lo usa también la cabecera del mes pegada (timeline.css). */
+.screen {
+  --topbar-h: 56px;
+}
+
+.topbar {
+  position: sticky;
+  top: calc(-1 * var(--safe-top));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--topbar-h);
+  padding: var(--safe-top) var(--s-2) 0;
+  margin-top: calc(-1 * var(--safe-top));
+  /*
+   * Sin fondo en reposo: deja ver la escena de trabajo, sin franja (P4). Cuando el contenido pasa por debajo
+   * (`data-scrolled`, lo pone Screen.tsx), opaca y con su raya; nunca desenfoque (D82: lo que se desplaza
+   * detrás se redesenfocaría en cada fotograma).
+   */
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  isolation: isolate;
+  transition: border-color var(--dur-fast) var(--ease-enter);
+}
+
+/* El fondo, en una capa que aparece con un fundido (solo opacidad): --opaque sobre el papel, del todo opaca, para
+   que lo que pasa por debajo no se lea a través (como las hojas). */
+.topbar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--opaque), var(--opaque)), var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-enter);
+}
+
+.topbar[data-scrolled] {
+  border-bottom-color: var(--line);
+}
+
+.topbar[data-scrolled]::after {
+  opacity: 1;
+}
+
+/* Un botón con texto en la cabecera (Guardar, Apuntar) se ve de 40 px y se toca en 48, como los chips. */
+.topbar .btn {
+  position: relative;
+}
+
+.topbar .btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.topbar__title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+  font-weight: var(--fw-title-l);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: var(--title-opacity, 1);
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+/* La barra que se pliega de M3 (encargo 002, C2): con título grande debajo, el de la barra no sale hasta que aquel se va
+   (`data-collapsed`, Screen.tsx); así no hay dos títulos iguales a la vista. */
+.screen:has(.page-title) .topbar:not([data-collapsed]) .topbar__title {
+  opacity: 0;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--r-full);
+  color: var(--ink);
+  flex: none;
+}
+
+.icon-btn {
+  transition:
+    transform var(--dur-spring-fast) var(--ease-spring-fast),
+    scale var(--dur-sink) var(--ease-out),
+    background var(--dur) var(--ease-enter);
+}
+
+/* Se ve de 40 px y se toca en 48 (zona táctil de 48). */
+.icon-btn--small {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.icon-btn--small::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+/* ── Títulos ──────────────────────────────────────────────────────────── */
+
+.page-title {
+  font-weight: var(--fw-headline-m);
+  font-size: var(--fs-headline-m);
+  line-height: var(--lh-headline-m);
+  margin: var(--s-2) 0 var(--s-1);
+}
+
+.page-subtitle {
+  color: var(--ink-2);
+  margin: 0 0 var(--s-5);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.section {
+  margin-top: var(--s-8);
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+
+.section__title {
+  font-weight: var(--fw-title-m);
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+  margin: 0;
+}
+
+.section__kicker {
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+  font-weight: var(--fw-title-m);
+  color: var(--ink);
+  margin: 0 0 var(--s-2);
+}
+
+.link-btn {
+  position: relative;
+  color: var(--link);
+  font-weight: var(--fw-label-l);
+  font-size: var(--fs-body-m);
+  padding: var(--s-2) 0;
+  /* 003 P1: mide un toque entero por sí mismo (antes, 40 px y un ::after que lo agrandaba a 48). */
+  min-height: var(--tap);
+}
+
+/* Un enlace de una palabra («Salir») es más estrecho que un toque: la zona se ensancha hasta 48 sin moverlo (011). */
+.link-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0 min(0px, calc((100% - var(--tap)) / 2));
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.faint {
+  color: var(--ink-3);
+}
+
+/* ── Botones ──────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: 0 var(--s-5);
+  border-radius: var(--r-full);
+  font-weight: var(--fw-label-l);
+  font-size: var(--fs-label-l);
+  line-height: var(--lh-label-l);
+  transition:
+    transform var(--dur-spring-fast) var(--ease-spring-fast),
+    scale var(--dur-sink) var(--ease-out),
+    background var(--dur-fast) var(--ease-enter);
+  user-select: none;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Ocupado pero con el foco dentro (Buscar actualización): se ve igual que deshabilitado y el lector de pantalla no
+   lo pierde; el toque lo ignora quien lo pinta. */
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+}
+
+/* La acción principal, en tinta (blanco en oscuro): cristal.md §5. */
+.btn--primary {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+/* Secundario: un velo de tinta con su borde, que se ve igual sobre cristal, sobre la hoja y de noche. */
+.btn--secondary {
+  background: var(--ctl-fill);
+  color: var(--ink);
+  border: 1px solid var(--ctl-edge);
+}
+
+.btn--ghost {
+  color: var(--link);
+  padding: 0 var(--s-3);
+}
+
+.btn--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.btn--block {
+  width: 100%;
+  /* El botón grande de M3, a 16 (encargo 002, L5); los demás, a 14. */
+  font-size: var(--fs-label-xl);
+}
+
+.btn-row {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.btn-row > .btn {
+  flex: 1;
+}
+
+/* ── Formularios ──────────────────────────────────────────────────────── */
+
+.field {
+  display: block;
+  margin-bottom: var(--s-4);
+}
+
+.field__label {
+  display: block;
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  font-weight: var(--fw-label-l);
+  color: var(--ink-2);
+  margin-bottom: var(--s-1);
+}
+
+.field__hint {
+  display: block;
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  color: var(--ink-3);
+  margin-top: var(--s-1);
+}
+
+.field__error {
+  display: block;
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  color: var(--danger);
+  margin-top: var(--s-1);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--field-edge);
+  background: var(--field-fill);
+  font-size: var(--fs-body-l);
+  outline: 1px solid transparent;
+  transition:
+    border-color var(--dur-fast) var(--ease-enter),
+    outline-color var(--dur-fast) var(--ease-enter);
+  appearance: none;
+}
+
+/* Con el foco, el borde en el color del foco y el aro de la casa (Cristal 1.4 §12; 011). */
+.input:focus-visible {
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+}
+
+textarea.input {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input--title {
+  font-size: var(--fs-title-l);
+  font-weight: var(--fw-label-m);
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 0;
+}
+
+/* El ejemplo, en letra normal: en serif grande parecía ya escrito. */
+.input--title::placeholder {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body-l);
+  font-weight: var(--fw-body-l);
+}
+
+/* Una lista para elegir (dónde vivís, 018): el desplegable del sistema, con su flecha. */
+.select {
+  position: relative;
+}
+
+.select .input {
+  padding-right: var(--tap);
+  color: inherit;
+}
+
+/* Sin elegir aún: «Elegid la comunidad» con la tinta de un placeholder, no la de una respuesta. */
+.select .input[data-empty] {
+  color: var(--ink-3);
+}
+
+.select__icon {
+  position: absolute;
+  right: var(--s-3);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--ink-2);
+}
+
+.input-unit {
+  position: relative;
+}
+
+.input-unit .input {
+  padding-right: 56px;
+  font-variant-numeric: tabular-nums;
+}
+
+.input-unit__unit {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  font-size: var(--fs-body-m);
+  pointer-events: none;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+}
+
+.field-row--3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Tres cifras con unidad en una fila (015): a 375 px, con el hueco de la unidad de siempre, «3,25» se cortaba en «3,2». */
+.field-row--3 .input-unit .input {
+  padding-left: var(--s-3);
+  padding-right: var(--s-10);
+}
+
+.field-row--3 .input-unit__unit {
+  right: var(--s-3);
+}
+
+/* Fecha y hora juntas (014): la fecha, en palabras («Mañana, 30 nov»), más ancha que la hora; a 360 dp, a medias, se
+   cortaba. */
+.field-row:not(.field-row--3):has(> .field:first-child input[type='date']):has(> .field:nth-child(2) input[type='time']) {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+/* Que un campo de fecha u hora no empuje al de al lado fuera de un recuadro estrecho. */
+.field-row > * {
+  min-width: 0;
+}
+
+/* Con la letra muy grande, fecha y hora, una debajo de otra: en dos columnas la fecha se cortaba. */
+:root[data-text='xl'] .field-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Y los botones de adjuntar (photos.tsx), de dos en dos: en una fila sus nombres se pisaban. */
+:root[data-text='xl'] .attach-actions {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.chips--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 2px var(--gutter);
+}
+
+.chips--scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r-full);
+  background: var(--ctl-fill);
+  border: 1px solid var(--ctl-edge);
+  font-size: var(--fs-body-m);
+  font-weight: var(--fw-label-m);
+  white-space: nowrap;
+  flex: none;
+  color: var(--ink);
+}
+
+/* Lo elegido, en el color de la acción (tinta en claro, blanco en oscuro). */
+.chip[aria-pressed='true'],
+.chip[aria-checked='true'] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+
+/* 003 P2 (puerta 2, chips A): cada filtro con categoría lleva detrás un cristal de su color, en vez del punto al
+   lado. Sin desenfoque: la fila se desplaza. Elegido, en tinta como todos, con un filo de su color. */
+.chip[class*='cat-']:not([aria-pressed='true']) {
+  background: var(--cat-chip-bg);
+  border-color: var(--cat-chip-edge);
+  box-shadow: var(--cat-chip-shadow);
+}
+
+.chip[class*='cat-'][aria-pressed='true'] {
+  box-shadow: var(--cat-chip-on-shadow);
+}
+
+/* El chip se ve de 40 px, pero se toca en 48 (entre fila y fila hay 8 px de hueco). */
+.chip {
+  position: relative;
+}
+
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* ── Elegir de una lista (D49) ────────────────────────────────────────── */
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 14px;
+  border-radius: var(--r-md);
+  background: var(--field-fill);
+  border: 1px solid var(--field-edge);
+  text-align: left;
+}
+
+.pick__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pick__value {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  font-weight: var(--fw-label-m);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick.is-empty .pick__value {
+  font-weight: var(--fw-body-l);
+  color: var(--ink-3);
+}
+
+.pick__sub {
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.pick__caret {
+  flex: none;
+  color: var(--ink-3);
+}
+
+/* Una fila de los pliegues que abre una hoja: el resumen y una flecha. */
+.fold__end {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 65%;
+}
+
+.fold__end .fold__summary {
+  max-width: none;
+}
+
+.fold__end .icon {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.picker__search {
+  margin-bottom: var(--s-3);
+}
+
+.picker__group + .picker__group {
+  margin-top: var(--s-4);
+}
+
+.picker__title {
+  margin: 0;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  font-weight: var(--fw-title-m);
+  color: var(--ink-2);
+}
+
+.picker__opt,
+.picker__action {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--s-2) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.picker__list > .picker__opt:last-child {
+  border-bottom: 0;
+}
+
+.picker__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.picker__label {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  font-weight: var(--fw-label-m);
+}
+
+.picker__sub {
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+}
+
+.picker__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-3);
+  color: var(--on-action);
+}
+
+.picker__mark.is-box {
+  border-radius: var(--r-mark);
+}
+
+/* Lo elegido, en el color de la acción, como los chips. */
+.picker__opt.is-on .picker__mark {
+  background: var(--action);
+  border-color: var(--action);
+}
+
+.picker__opt:disabled .picker__label {
+  font-weight: var(--fw-body-l);
+  color: var(--ink-3);
+}
+
+.picker__opt:disabled .picker__mark {
+  visibility: hidden;
+}
+
+.picker__actions {
+  margin-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.picker__actions > .picker__action:last-child {
+  border-bottom: 0;
+}
+
+.picker__action-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.picker__action .picker__label {
+  color: var(--accent-text);
+}
+
+.picker__none {
+  padding: var(--s-4) 0;
+  color: var(--ink-3);
+}
+
+/* ── Hoja inferior ────────────────────────────────────────────────────── */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--veil);
+  /* Su opacidad la pone la hoja según lo que ha subido (D83, `sheetDrag.ts`). */
+  opacity: 0;
+}
+
+/*
+ * Hoja (D82; encargo 002, C3): la hoja modal de M3, la misma forma que la de la pila (`.screen--sheet`): pegada abajo,
+ * de borde a borde, con las esquinas de arriba redondas y su asa. Material opaco (`.glass--opaque` en Sheet.tsx, con
+ * el relleno de hoja, --sheet). Nunca cristal ni desenfoque.
+ */
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 101;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--safe-bottom);
+}
+
+/*
+ * Una sola forma de hoja (014): la suelta (`Sheet`) y la de la pila (registro, nuevo, editar) comparten material, borde,
+ * esquinas, sombra y capa. Antes la de la pila no llevaba el borde de arriba ni su propia capa.
+ */
+.sheet,
+.screen.screen--sheet {
+  max-height: calc(100% - var(--safe-top) - 10px);
+  border: 0;
+  border-top: 1px solid var(--sheet-edge);
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  /* Material de hoja (D82): --sheet sobre el papel, del todo opaco. */
+  background: linear-gradient(var(--sheet), var(--sheet)), var(--paper);
+  box-shadow: var(--glass-shadow);
+  /* En su propia capa: si no, su sombra grande se repinta en cada paso del muelle y la hoja del «+» tiraba cuatro
+     fotogramas de 80 ms al subir (visto en el móvil de pruebas tras la entrega del 002; en su capa, ninguno). */
+  will-change: transform;
+}
+
+/*
+ * --sheet lleva un 3 % de transparencia: sobre lo que hubiera detrás (el bloque del sueño, de noche) se leía su
+ * texto como un fantasma dentro de los campos (P4, visto en oscuro). Encima del papel queda del todo opaca.
+ */
+/* La hoja recibe el foco al abrirse para que el lector de pantalla entre en ella; no es un control, no lleva anillo. */
+.sheet:focus-visible,
+.screen--sheet:focus-visible {
+  outline: none;
+}
+
+.sheet.glass--opaque {
+  background: linear-gradient(var(--sheet), var(--sheet)), var(--paper);
+}
+
+.sheet--full {
+  top: calc(var(--safe-top) + 10px);
+  max-height: none;
+}
+
+.sheet__handle {
+  width: 36px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--line-strong);
+  margin: 0 auto;
+  flex: none;
+}
+
+/*
+ * El asa (D52; encargo 002, C3): se arrastra hacia abajo para cerrar la hoja y, como en M3, también se pulsa (TalkBack
+ * no arrastra): es un botón «Bajar la hoja» que se toca en 48 px aunque se vea de 20.
+ */
+.sheet__grip {
+  position: relative;
+  /* Por encima del título, para que su zona de 48 px sea de verdad suya (revisión de diseño de P4). */
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 96px;
+  height: 20px;
+  padding: 6px 0 0;
+  border: 0;
+  background: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sheet__grip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 96px;
+  height: var(--tap);
+  margin-left: -48px;
+}
+
+/* La franja de arriba de `Sheet` (encargo 003): se arrastra en toda su anchura, pero solo el asa del centro cierra. */
+.sheet__strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex: none;
+  touch-action: none;
+}
+
+/* En la hoja de la pila, el asa va arriba de su cabecera, en el centro, y por debajo de sus botones: con la letra grande,
+   «Guardar» crece hacia el centro y se pulsa él, no el asa (revisión de P4). */
+.screen--sheet .sheet__grip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  margin-left: -48px;
+  z-index: 1;
+}
+
+.screen--sheet .sheet__grip::after {
+  top: 0;
+}
+
+/* Los botones de la barra, por encima del asa; el título, por debajo (su zona de 48 px tapa el título, no un botón). */
+.screen--sheet .topbar > :is(button, .btn, .icon-btn):not(.sheet__grip) {
+  position: relative;
+  z-index: 2;
+}
+
+.sheet__head {
+  touch-action: none;
+}
+
+/* El asa y la cabecera, juntas para el gesto de bajarla; sin caja propia. */
+.sheet__top {
+  display: contents;
+}
+
+/*
+ * Sube y baja con muelle por JS (D83, `sheetDrag.ts`): ni animación ni transición de CSS, que pelearían con el dedo.
+ * Mientras baja no se toca.
+ */
+.sheet.is-leaving,
+.sheet-backdrop.is-leaving,
+.stack-scrim.is-leaving {
+  pointer-events: none;
+}
+
+.sheet__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--gutter);
+  flex: none;
+}
+
+.sheet__title {
+  flex: 1;
+  margin: 0;
+  font-weight: var(--fw-title-l);
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+}
+
+.sheet__body {
+  overflow-y: auto;
+  padding: var(--s-2) var(--gutter) var(--s-4);
+  overscroll-behavior: contain;
+}
+
+.sheet__foot {
+  flex: none;
+  padding: var(--s-3) var(--gutter) var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * Lo recién apuntado se traza (D64): una línea de SVG con pathLength="1" va de su inicio a su fin.
+ * Espera a que se vaya lo que lo tapaba (el formulario o la hoja). Con «menos animaciones», ya trazada.
+ */
+.draw-in {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: draw var(--dur-wide) var(--ease-house) var(--dur) forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Diálogo ──────────────────────────────────────────────────────────── */
+
+.dialog {
+  position: fixed;
+  z-index: 201;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(400px, calc(100% - 40px));
+  border: 1px solid var(--sheet-edge);
+  border-radius: var(--r-card);
+  padding: var(--s-6);
+  box-shadow: var(--glass-shadow);
+  animation: dialog-in var(--dur-spring-normal) var(--ease-spring-normal);
+}
+
+/* Opaco, con el relleno de las hojas (D82). */
+.dialog.glass--opaque {
+  background: linear-gradient(var(--sheet), var(--sheet)), var(--paper);
+}
+
+/* Aparece creciendo un poco desde el centro y se va encogiendo (D61). */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+}
+
+.dialog.is-leaving {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.96);
+  transition:
+    opacity var(--dur-fast) var(--ease-enter),
+    transform var(--dur-spring-fast) var(--ease-spring-fast);
+}
+
+.dialog-backdrop.is-leaving {
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-enter);
+  pointer-events: none;
+}
+
+.dialog__title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-headline-s);
+  line-height: var(--lh-headline-s);
+  font-weight: var(--fw-headline-s);
+}
+
+/* En el diálogo, los dos botones a la par si caben en una línea cada uno; si no («Seguir editando» a 360 dp, o con la
+   letra grande), uno debajo de otro y a todo lo ancho, en vez de partir su texto. */
+.dialog .btn-row {
+  flex-wrap: wrap;
+}
+
+.dialog .btn-row > .btn {
+  flex: 1 1 max-content;
+  padding: 0 var(--s-4);
+  white-space: nowrap;
+}
+
+/* Con la letra muy grande, ni a todo lo ancho cabe «Seguir editando»: entonces sí se parte, antes que salirse. */
+:root[data-text='xl'] .dialog .btn-row > .btn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dialog__text {
+  margin: 0 0 var(--s-6);
+  color: var(--ink-2);
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--scrim);
+  animation: fade-in var(--dur) var(--ease-enter);
+}
+
+/* ── Aviso inferior (snackbar) ────────────────────────────────────────── */
+
+.snackbar {
+  position: fixed;
+  z-index: 300;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--snack-offset, var(--nav-h)) + var(--safe-bottom) + 16px);
+  width: min(600px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-1) var(--s-1) var(--s-1) var(--s-5);
+  min-height: 56px;
+  border: 1px solid var(--sheet-edge);
+  border-radius: var(--r-lg);
+  box-shadow: var(--glass-shadow);
+  animation: snack-in var(--dur-spring-normal) var(--ease-spring-normal);
+}
+
+/*
+ * El aviso es opaco, con el relleno de las hojas y los diálogos (Cristal, D82; encargo 013): el papel del tema, su
+ * tinta y su borde. Sale por un portal en el cuerpo: lleva el tema, nunca la noche del bloque del sueño.
+ */
+.snackbar.glass--opaque {
+  background: linear-gradient(var(--sheet), var(--sheet)), var(--paper);
+  color: var(--ink);
+}
+
+.snackbar.is-leaving {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity var(--dur-fast) var(--ease-enter),
+    transform var(--dur-spring-fast) var(--ease-spring-fast);
+  pointer-events: none;
+}
+
+.snackbar__text {
+  flex: 1;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  font-weight: var(--fw-label-m);
+}
+
+/* «Deshacer»: un botón que se ve, la acción principal en tinta. */
+.snackbar__action {
+  flex: none;
+  min-width: var(--tap);
+  padding: 0 var(--s-4);
+}
+
+@keyframes snack-in {
+  from {
+    transform: translate(-50%, 16px);
+    opacity: 0;
+  }
+}
+
+/* ── «Menos animaciones» (encargo 002, M10) ───────────────────────────────
+   Cada clase de superficie entra y sale con un fundido de --dur-reduced (150 ms, que no baja a 0), sin moverse; lo que
+   sigue al dedo, 1:1. Las hojas, las pantallas y las cubiertas lo hacen por JS (sheetDrag.ts, screenMotion.ts). Las
+   mismas reglas con el ajuste de la app y con el del sistema. */
+:root[data-motion='reduced'] .dialog,
+:root[data-motion='reduced'] .dialog-backdrop,
+:root[data-motion='reduced'] .snackbar,
+:root[data-motion='reduced'] .screen.screen--from-next,
+:root[data-motion='reduced'] .screen.screen--from-prev,
+:root[data-motion='reduced'] .screen--swap > * {
+  animation: fade-in var(--dur-reduced) var(--ease-standard);
+}
+
+:root[data-motion='reduced'] .dialog.is-leaving,
+:root[data-motion='reduced'] .dialog-backdrop.is-leaving,
+:root[data-motion='reduced'] .snackbar.is-leaving,
+:root[data-motion='reduced'] .screen.exit-fade:not([data-gone]),
+:root[data-motion='reduced'] .screen.exit-next:not([data-gone]),
+:root[data-motion='reduced'] .screen.exit-prev:not([data-gone]),
+:root[data-motion='reduced'] .screen--swap.exit-pop:not([data-gone]) {
+  transition: opacity var(--dur-reduced) var(--ease-standard) !important;
+  opacity: 0 !important;
+}
+
+/* Sin moverse: solo se apagan. */
+:root[data-motion='reduced'] .screen.exit-next:not([data-gone]),
+:root[data-motion='reduced'] .screen.exit-prev:not([data-gone]) {
+  transform: none !important;
+}
+
+:root[data-motion='reduced'] .dialog.is-leaving {
+  transform: translate(-50%, -50%);
+}
+
+:root[data-motion='reduced'] .snackbar.is-leaving {
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .dialog,
+  :root .dialog-backdrop,
+  :root .snackbar,
+  :root .screen.screen--from-next,
+  :root .screen.screen--from-prev,
+  :root .screen--swap > * {
+    animation: fade-in var(--dur-reduced) var(--ease-standard);
+  }
+
+  :root .dialog.is-leaving,
+  :root .dialog-backdrop.is-leaving,
+  :root .snackbar.is-leaving,
+  :root .screen.exit-fade:not([data-gone]),
+  :root .screen.exit-next:not([data-gone]),
+  :root .screen.exit-prev:not([data-gone]),
+  :root .screen--swap.exit-pop:not([data-gone]) {
+    transition: opacity var(--dur-reduced) var(--ease-standard) !important;
+    opacity: 0 !important;
+  }
+
+  /* Sin moverse: solo se apagan. */
+  :root .screen.exit-next:not([data-gone]),
+  :root .screen.exit-prev:not([data-gone]) {
+    transform: none !important;
+  }
+
+  :root .dialog.is-leaving {
+    transform: translate(-50%, -50%);
+  }
+
+  :root .snackbar.is-leaving {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Filas de lista ───────────────────────────────────────────────────── */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--s-3) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.list > li:last-child > .row,
+.list > .row:last-child {
+  border-bottom: 0;
+}
+
+/* Respuesta al tocar: la capa de estado de M3 (011; `state-layer.css`), en todo lo que se toca. */
+
+.row__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  background: var(--paper-sunk);
+  color: var(--ink-2);
+}
+
+.row__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.row__title {
+  display: block;
+  font-weight: var(--fw-label-m);
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  /* Una palabra que no cabe (con la letra grande, «Almacenamiento» o el nombre de una medicina) se parte con guion
+     donde el sistema sabe, o donde haga falta; antes se cortaba con puntos suspensivos y no se leía entera. El guion se
+     queda (encargo 003): sin él, una palabra que no cabe se parte sin aviso («Crecimient / o»). «Crecimiento» en el expediente
+     a 360 dp ya cabe entero: la curvita se va a ese ancho (expediente.css). */
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.row__sub {
+  display: block;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+  margin-top: 1px;
+}
+
+.row__end {
+  flex: none;
+  color: var(--ink-3);
+  font-size: var(--fs-body-s);
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+/*
+ * ── Interruptor (Switch.tsx) ─────────────────────────────────────────────
+ * Una fila entera que se toca. El carril, a la derecha: bajo, con borde y una marca pequeña dentro que crece al
+ * encenderse (como Material 3, no el del iPhone). Encendido, en el color de la acción.
+ */
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--s-3) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.switch-row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.switch-row__label {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  font-weight: var(--fw-label-m);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.switch-row__detail {
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+}
+
+.switch__track {
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 32px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--ink-3);
+  background: var(--ink-wash);
+  transition:
+    background-color var(--dur-fast) var(--ease-enter),
+    border-color var(--dur-fast) var(--ease-enter);
+}
+
+.switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  transform: scale(0.667);
+  transition:
+    transform var(--dur-spring-fast) var(--ease-spring-fast),
+    background-color var(--dur-fast) var(--ease-enter);
+}
+
+.switch-row[aria-checked='true'] .switch__track {
+  background: var(--action);
+  border-color: var(--action);
+}
+
+.switch-row[aria-checked='true'] .switch__thumb {
+  background: var(--on-action);
+  transform: translateX(20px);
+}
+
+/* ── Cifra protagonista (Figure.tsx) ────────────────────────────────────── */
+
+.figure {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: 'ROND' var(--rond-figure);
+}
+
+/* Los display (36 o más) van a −0,02 em (Cristal 1.6; encargo 012). */
+.figure--display-m {
+  letter-spacing: var(--ls-display);
+  font-size: var(--fs-display-m);
+  line-height: var(--lh-display-m);
+  font-weight: var(--fw-display-m);
+}
+
+.figure--display-l {
+  letter-spacing: var(--ls-display);
+  font-size: var(--fs-display-l);
+  line-height: var(--lh-display-l);
+  font-weight: var(--fw-display-l);
+}
+
+.figure--headline-s {
+  font-size: var(--fs-headline-s);
+  line-height: var(--lh-headline-s);
+  font-weight: var(--fw-headline-s);
+}
+
+/* Cifras en fila (`Stat`, 015): dos o tres columnas iguales; con la letra grande o a 360 dp, una debajo de otra. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-4);
+  margin: 0;
+  padding: var(--s-4);
+  list-style: none;
+  border-radius: var(--r-card);
+}
+
+/* Con la letra muy grande, una debajo de otra (por su tramo: en Android no la ve ninguna consulta, textScale.ts). */
+:root[data-text='xl'] .stats {
+  grid-template-columns: 1fr;
+}
+
+/* Con la letra algo más grande (tramo l), menos hueco entre columnas y la palabra larga se parte antes que pisar la de al lado. */
+:root[data-text='l'] .stats {
+  column-gap: var(--s-2);
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.stat .figure {
+  flex-wrap: wrap;
+}
+
+.stat__label {
+  overflow-wrap: anywhere;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+}
+
+/* La unidad, a la mitad y atenuada (cristal.md §4; al 80 %, que da 4,5:1, 011); el espacio lo pone el propio texto. */
+.figure__unit {
+  font-size: 50%;
+  line-height: 1;
+  opacity: var(--fade-text);
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+/* ── Agenda (AgendaRow.tsx): el día en el margen ────────────────────────── */
+
+.agenda-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 68px;
+  padding: var(--s-3) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.agenda-row__date {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda-row__day {
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+  font-weight: var(--fw-label-m);
+  font-variation-settings: 'ROND' var(--rond-figure);
+}
+
+.agenda-row__month {
+  font-size: var(--fs-label-m);
+  line-height: var(--lh-label-m);
+  font-weight: var(--fw-label-m);
+  color: var(--ink-2);
+}
+
+.agenda-row__date.is-today .agenda-row__day,
+.agenda-row__date.is-today .agenda-row__month,
+.agenda-row__date.is-late .agenda-row__day,
+.agenda-row__date.is-late .agenda-row__month {
+  color: var(--today);
+}
+
+/* Sin fecha (algo por hacer): solo el punto, en medio del margen. */
+.agenda-row__date.is-undated {
+  place-items: center;
+  align-self: stretch;
+}
+
+.agenda-row__date.is-undated .agenda-row__dot {
+  position: static;
+}
+
+/* El punto cálido de hoy, arriba a la derecha del día. */
+.agenda-row__dot {
+  position: absolute;
+  top: 1px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.agenda-row__main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.agenda-row__title {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  font-weight: var(--fw-label-m);
+  overflow-wrap: break-word;
+}
+
+.agenda-row__detail {
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda-row__go {
+  color: var(--ink-3);
+}
+
+/* ── Guía general (contenido que no es de ella) ───────────────────────── */
+
+.guide {
+  position: relative;
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+  border-radius: var(--r-lg);
+  padding: var(--s-4) var(--s-4) var(--s-3);
+}
+
+.guide__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-label-m);
+  line-height: var(--lh-label-m);
+  font-weight: var(--fw-title-m);
+  color: var(--ink-3);
+  margin-bottom: var(--s-2);
+}
+
+.guide__list {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.guide__list li + li {
+  margin-top: 6px;
+}
+
+.strength {
+  display: inline-block;
+  font-size: var(--fs-label-m);
+  line-height: var(--lh-label-m);
+  font-weight: var(--fw-title-m);
+  padding: 1px 7px;
+  border-radius: var(--r-full);
+  background: var(--paper);
+  color: var(--ink-2);
+  vertical-align: 1px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.strength--orientativo {
+  background: transparent;
+  border: 1px solid var(--guide-line);
+  padding: 0 6px;
+}
+
+/* Fuentes plegadas */
+.gsource {
+  margin-top: var(--s-3);
+  font-size: var(--fs-label-m);
+  color: var(--ink-3);
+}
+
+.gsource__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: var(--fw-title-m);
+}
+
+.gsource__old {
+  display: block;
+}
+
+.gsource__list {
+  margin: var(--s-1) 0 0;
+  padding-left: 1.1em;
+}
+
+.gsource__list li + li {
+  margin-top: 4px;
+}
+
+.gsource__list a {
+  color: var(--link);
+}
+
+/* ── Estados vacíos ───────────────────────────────────────────────────── */
+
+.empty {
+  text-align: center;
+  padding: var(--s-10) var(--s-6);
+  color: var(--ink-2);
+}
+
+.empty__mark {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--s-4);
+  border-radius: 50%;
+  background: var(--paper-sunk);
+  color: var(--ink-3);
+}
+
+.empty__title {
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+  color: var(--ink);
+  margin: 0 0 var(--s-2);
+  font-weight: var(--fw-title-l);
+}
+
+.empty__text {
+  margin: 0 auto var(--s-5);
+  max-width: 30ch;
+}
+
+/* ── Fotos ────────────────────────────────────────────────────────────── */
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-mark);
+  /* Mientras llega la foto, su esqueleto: del tamaño de lo que viene (H12). */
+  background: var(--skeleton);
+  box-shadow: var(--shadow-photo);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: fade-in var(--dur) var(--ease-enter);
+}
+
+.photo img.is-ready {
+  animation: none;
+}
+
+/* ── Etiquetas ────────────────────────────────────────────────────────── */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-label-m);
+  line-height: var(--lh-label-m);
+  font-weight: var(--fw-title-m);
+  padding: 3px 9px;
+  border-radius: var(--r-full);
+  background: var(--paper-sunk);
+  color: var(--ink-2);
+}
+
+.cat-memory { --cat: var(--c-memory); --cat-soft: var(--c-memory-soft); }
+.cat-health { --cat: var(--c-health); --cat-soft: var(--c-health-soft); }
+.cat-growth { --cat: var(--c-growth); --cat-soft: var(--c-growth-soft); }
+.cat-food { --cat: var(--c-food); --cat-soft: var(--c-food-soft); }
+.cat-sleep { --cat: var(--c-sleep); --cat-soft: var(--c-sleep-soft); }
+.cat-papers { --cat: var(--c-papers); --cat-soft: var(--c-papers-soft); }
+
+.cat-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--cat-soft);
+  color: var(--cat);
+  flex: none;
+}
+
+/* ── Utilidades de carga ──────────────────────────────────────────────── */
+
+/*
+ * Esqueleto (H12): la forma de lo que viene, quieta, en --skeleton. Sin brillo que pase: en Cristal nada se mueve
+ * solo, y la forma ya dice que está llegando, sin texto de espera.
+ */
+.skeleton {
+  background: var(--skeleton);
+  border-radius: var(--r-sm);
+}
+
+.center-fill {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: var(--s-8);
+  text-align: center;
+}
+
+.section__head--kicker {
+  align-items: center;
+  margin-bottom: var(--s-1);
+}
+
+.section__head--kicker .section__kicker {
+  margin: 0;
+}
+
+/*
+ * Fecha y hora (014, `PickerField` de fields.tsx): el campo de la casa, con lo elegido en palabras y su icono; el
+ * nativo va encima, transparente, y es el que recibe el toque y el foco. Antes se veía el nativo («07/11/2026», que a
+ * 360 dp el WebView cortaba, y su icono propio).
+ */
+.when-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--field-edge);
+  background: var(--field-fill);
+  color: var(--ink);
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+}
+
+.when-field__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.when-field[data-empty='true'] .when-field__text {
+  color: var(--ink-3);
+}
+
+.when-field__icon {
+  flex: none;
+  color: var(--ink-3);
+}
+
+/* El nativo, del tamaño del campo y sin verse. A 16 px como los demás campos: con menos, Safari amplía la página. */
+.when-field__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: var(--fs-body-l);
+  cursor: pointer;
+  appearance: none;
+}
+
+.when-field__input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.when-field:has(.when-field__input:focus-visible) {
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ── Anillo del mes (encargo 001, «Arranque») ─────────────────────────── */
+
+/*
+ * Sobre el aro de su foto (`.tab-header__photo`, 72 px con 2 px de borde): como en la maqueta, el aro pasa a ser la
+ * pista (--line-strong) y encima va el tramo del mes que lleva, en el color de enlace (--link), empezando arriba.
+ * Al contar en el arranque, el tramo crece con la edad. No se toca: los toques van a la foto, que está debajo.
+ */
+.month-ring .tab-header__photo {
+  border-color: var(--line-strong);
+}
+
+.month-ring {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+}
+
+.month-ring__arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.month-ring__arc circle {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Sin valor anterior (la primera vez), su edad llega con un fundido. */
+.boot-fade {
+  animation: fade-in var(--dur-figure) var(--ease-house);
+}
+
+/* Con «menos animaciones», la cifra que cambió se funde en 150 ms en vez de contar (Cristal 1.6, D27; encargo 012). */
+:root[data-motion='reduced'] .boot-fade {
+  animation-duration: var(--dur-reduced);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-fade {
+    animation-duration: var(--dur-reduced);
+  }
+}

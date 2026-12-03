@@ -1,0 +1,1260 @@
+/*
+ * La tortuga del asistente (005; diseno.md › «La tortuga» y la maqueta tortuga-apoyada.html). Todo de tokens:
+ * colores --turtle-*, tiempos --dur-*, curvas --ease-*. Solo se anima transform y opacity.
+ */
+
+/* ---------- El dibujo ---------- */
+.turtle {
+  display: block;
+  flex: none;
+  line-height: 0;
+}
+
+.turtle__svg {
+  display: block;
+  overflow: visible;
+}
+
+/* El lado izquierdo (el expediente), en espejo: mira hacia dentro de la pantalla. */
+.turtle[data-mirror] .turtle__svg {
+  transform: scaleX(-1);
+}
+
+.t-rim {
+  fill: var(--turtle-rim);
+}
+
+.t-plate {
+  fill: none;
+  stroke: var(--turtle-shell-lo);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+}
+
+.t-freckle {
+  fill: var(--turtle-skin-lo);
+  opacity: 0.22;
+}
+
+.t-cream {
+  fill: var(--turtle-cream);
+}
+
+.t-cheek {
+  fill: var(--turtle-cheek);
+  opacity: 0.2;
+}
+
+.t-eye {
+  fill: var(--turtle-eye);
+}
+
+.t-shine {
+  fill: var(--turtle-shine);
+}
+
+.t-line {
+  fill: none;
+  stroke: var(--turtle-eye);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.t-shade {
+  fill: var(--turtle-shade);
+}
+
+.t-edge {
+  stroke: var(--turtle-skin-lo);
+  stroke-width: 0.8;
+  stroke-opacity: 0.45;
+}
+
+/* Las piezas que se mueven: cada una en su grupo, con su punto de giro. */
+.t-head,
+.t-pupils,
+.t-shellg,
+.t-talk,
+.t-eyes-open,
+.t-eyes-closed,
+.t-mouth {
+  transform-box: view-box;
+}
+
+.t-head {
+  transform-origin: 40px 52px;
+  transition: transform var(--dur-spring-wide) var(--ease-spring-wide);
+}
+
+.t-pupils {
+  transition: transform var(--dur) var(--ease-standard);
+}
+
+.t-shellg {
+  transform-origin: 58px 58px;
+}
+
+.t-talk {
+  transform-origin: 31.5px 40px;
+}
+
+.t-eyes-closed,
+.t-talk {
+  opacity: 0;
+}
+
+.t-eyes-open,
+.t-eyes-closed,
+.t-mouth,
+.t-talk {
+  transition: opacity var(--dur) var(--ease-standard);
+}
+
+/* Disponible (idle): quieta, mirando hacia dentro. No respira ni parpadea por su cuenta. */
+
+/* Pensando (en la conversación, P6): levanta la mirada y ladea la cabeza despacio, de un lado a otro. */
+.turtle[data-state='thinking'] .t-pupils {
+  transform: translate(-0.8px, -1.3px);
+}
+
+.turtle[data-state='thinking'] .t-head {
+  animation: t-ponder calc(2 * var(--dur-pulse)) var(--ease-standard) infinite alternate;
+}
+
+@keyframes t-ponder {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(4deg) translateY(-1px);
+  }
+}
+
+/* Hablando (en la conversación, P6): la boca se abre y se cierra despacio y la cabeza asiente un poco. */
+.turtle[data-state='speaking'] .t-mouth {
+  opacity: 0;
+}
+
+.turtle[data-state='speaking'] .t-talk {
+  opacity: 1;
+  animation: t-talk var(--dur-blink) var(--ease-standard) infinite;
+}
+
+.turtle[data-state='speaking'] .t-head {
+  animation: t-nod calc(2 * var(--dur-blink)) var(--ease-standard) infinite;
+}
+
+@keyframes t-talk {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  45% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes t-nod {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(1px) rotate(-1.5deg);
+  }
+}
+
+/* Descansando (hay un sueño en curso): ojos cerrados, la cabeza baja hasta las aletas y el caparazón respira, como
+   el latido del sueño. Es lo único que se mueve solo fuera de la conversación, y solo mientras duerme. */
+.turtle[data-state='resting'] .t-eyes-open {
+  opacity: 0;
+}
+
+.turtle[data-state='resting'] .t-eyes-closed {
+  opacity: 1;
+}
+
+.turtle[data-state='resting'] .t-head {
+  transform: translate(1px, 3px) rotate(5deg);
+}
+
+.turtle[data-state='resting'] .t-shellg {
+  animation: t-breathe var(--dur-pulse) var(--ease-standard) infinite alternate;
+}
+
+@keyframes t-breathe {
+  to {
+    transform: scale(1.018, 1.026);
+  }
+}
+
+/* Escuchando (006 P5, mientras dicta): la cabeza ladeada 8° hacia el campo y bajada, como quien acerca la oreja, y la
+   mirada abajo, en lo que se va escribiendo. Se mece despacio entre 7° y 10°, solo mientras escucha. */
+.turtle[data-state='listening'] .t-head {
+  transform: rotate(8deg) translate(1px, 1px);
+  animation: t-listen calc(2 * var(--dur-pulse)) var(--ease-standard) infinite alternate;
+}
+
+.turtle[data-state='listening'] .t-pupils {
+  transform: translate(1.1px, 1.2px);
+}
+
+@keyframes t-listen {
+  from {
+    transform: rotate(7deg) translate(1px, 1px);
+  }
+  to {
+    transform: rotate(10deg) translate(1.5px, 1.6px);
+  }
+}
+
+/* Celebrando (con los hitos): preparado, sin dibujar. Hasta entonces, la postura de disponible. */
+
+/* Menos animaciones: las mismas posturas, sin bucles ni recorridos; ojos y boca cambian con un fundido corto. */
+:root[data-motion='reduced'] .t-head,
+:root[data-motion='reduced'] .t-pupils,
+:root[data-motion='reduced'] .t-shellg,
+:root[data-motion='reduced'] .t-talk,
+:root[data-motion='reduced'] .t-eyes-open {
+  animation: none;
+  transition: none;
+}
+
+:root[data-motion='reduced'] .turtle[data-state='speaking'] .t-talk {
+  transform: scaleY(0.6);
+}
+
+:root[data-motion='reduced'] .t-eyes-closed,
+:root[data-motion='reduced'] .t-mouth {
+  transition: opacity var(--dur-reduced) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-head,
+  .t-pupils,
+  .t-shellg,
+  .t-talk,
+  .t-eyes-open {
+    animation: none;
+    transition: none;
+  }
+  .turtle[data-state='speaking'] .t-talk {
+    transform: scaleY(0.6);
+  }
+  /* Escuchando: la postura, quieta (esta regla pesa como la que la mece). */
+  .turtle[data-state='listening'] .t-head {
+    animation: none;
+  }
+}
+
+/* ---------- Apoyada: la banda encima del primer bloque (TurtlePerch) ---------- */
+.perch {
+  position: relative;
+}
+
+/*
+ * Con tortuga, el bloque pide su banda encima: margin-block-start = max(su margen, --turtle-perch). Lo que ya ponía la
+ * pantalla (32 px entre bloques en Hoy) llega como --perch-gap si es un hueco de flex o grid, que no se suma al margen.
+ * Dos clases para ganar a las reglas de cada pantalla (`.hoy__body > * + *`, `.hoy__body > :first-child`).
+ */
+.perch.perch[data-turtle]:not([data-titled], [data-bare]) {
+  margin-block-start: max(0px, calc(var(--turtle-perch) - var(--perch-gap, 0px)));
+}
+
+/* Con título encima (el de una Section o de una tarjeta de /sueno): la pantalla conserva su margen de arriba y la
+   banda va entre el título y la superficie, para que el dibujo no pise el título ni su acción (decidido por la
+   coordinación; ver review-p5.md). */
+.perch[data-turtle]:not([data-bare]) [data-perch-title] {
+  margin-block-end: max(var(--s-2), var(--turtle-perch));
+}
+
+/* Sin superficie en la que apoyarse (solo una línea de texto): ni tortuga ni banda. */
+.perch[data-bare] > .perch__turtle {
+  display: none;
+}
+
+/* La diana: el dibujo por encima del borde (84 × 58), a --s-4 del lado; acaba justo en el borde de la superficie
+   (--perch-edge, 0 sin título). Lo que baja del borde (--turtle-sink) es solo dibujo: un toque ahí es del bloque. */
+.perch__turtle {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: var(--s-4);
+  bottom: calc(100% - var(--perch-edge, 0px));
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.perch[data-side='start'] > .perch__turtle {
+  inset-inline-end: auto;
+  inset-inline-start: var(--s-4);
+}
+
+.perch__turtle .turtle {
+  margin-block-end: calc(-1 * var(--turtle-sink));
+  pointer-events: none;
+}
+
+.perch__turtle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* El Diario: con «Próximas citas» envuelta, el primer mes sigue pegado a ella, como sin tortuga (timeline.css). */
+.perch:has(> .diario-future) ~ .tl-month:first-of-type {
+  margin-top: 0;
+}
+
+/* Alimentación: el resumen de alérgenos no tiene relleno arriba; con la tortuga deja libres los 4 px de sus aletas
+   (al 200 %, su primera línea llegaba al borde). Como la Ficha en expediente.css. */
+.perch[data-turtle] > .allergen-summary {
+  padding-top: var(--turtle-sink);
+}
+
+/* Crecimiento: la gráfica empieza en su borde y, de bebé, la etiqueta «P97» sube hasta él; con la tortuga deja libres
+   los 4 px de sus aletas. */
+.perch[data-turtle] > .pane:has(> .growth-chart) {
+  padding-top: var(--turtle-sink);
+}
+
+/* ---------- La burbuja (P5b; diseno.md › «La burbuja») ---------- */
+/*
+ * Opaca (--sheet sobre --paper, como las hojas), dentro de la banda y a un lado de la tortuga, nunca encima de texto:
+ * su borde de abajo queda a --s-2 de la superficie y, si no cabe en dos líneas en la banda, TurtlePerch no la saca.
+ * La esquina hacia la tortuga, a --r-tile. Entra con la opacidad en --dur-wide y subiendo 6 px con el muelle ancho, en
+ * su tiempo (--dur-spring-wide: D83 no deja un muelle en un tiempo por reloj como --dur-scene, que pedía el diseño;
+ * el fundido, más largo, es lo que hace que llegue despacio); se va en --dur-fast.
+ */
+.perch__bubble {
+  --bubble-gap: 80px;
+  position: absolute;
+  /* El mismo nivel que la tortuga: va después en el DOM, así que queda encima sin un nivel nuevo. */
+  z-index: 2;
+  bottom: calc(100% - var(--perch-edge, 0px) + var(--s-2));
+  inset-inline-end: calc(var(--s-4) + var(--bubble-gap));
+  max-width: calc(100% - var(--s-4) - var(--bubble-gap));
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  /* El toque de la casa: 48 px de alto también con una línea (con dos, 56). */
+  min-block-size: var(--tap);
+  margin: 0;
+  padding: calc(var(--s-2) - 1px) calc(var(--s-2) - 1px) calc(var(--s-2) - 1px) calc(var(--s-3) - 1px);
+  border: 1px solid var(--sheet-edge);
+  border-radius: var(--r-lg) var(--r-lg) var(--r-tile) var(--r-lg);
+  background: linear-gradient(var(--sheet), var(--sheet)), var(--paper);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  text-align: start;
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  transform-origin: 100% 100%;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.perch__bubble .icon {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.perch[data-side='start'] > .perch__bubble {
+  inset-inline-end: auto;
+  inset-inline-start: calc(var(--s-4) + var(--bubble-gap));
+  border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--r-tile);
+  transform-origin: 0 100%;
+}
+
+.perch__bubble[data-on] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity var(--dur-wide) var(--ease-enter),
+    scale var(--dur-sink) var(--ease-out),
+    transform var(--dur-spring-wide) var(--ease-spring-wide);
+}
+
+.perch__bubble:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* La tortuga parpadea a la vez que sale su burbuja: es lo único que hace por su cuenta, y solo como respuesta. */
+.perch[data-bubble] > .perch__turtle .t-eyes-open {
+  transform-origin: 0 31px;
+  animation: t-blink var(--dur) var(--ease-standard);
+}
+
+@keyframes t-blink {
+  50% {
+    transform: scaleY(0.12);
+  }
+}
+
+/* Menos animaciones: solo el fundido corto, sin subir ni parpadear. */
+:root[data-motion='reduced'] .perch .perch__bubble,
+:root[data-motion='reduced'] .perch .perch__bubble[data-on] {
+  transform: none;
+  transition: opacity var(--dur-reduced) var(--ease-standard);
+}
+
+:root[data-motion='reduced'] .perch[data-bubble] > .perch__turtle .t-eyes-open {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perch .perch__bubble,
+  .perch .perch__bubble[data-on] {
+    transform: none;
+    transition: opacity var(--dur-reduced) var(--ease-standard);
+  }
+  .perch[data-bubble] > .perch__turtle .t-eyes-open {
+    animation: none;
+  }
+}
+
+/* ---------- El viaje al abrir la conversación (P6, TurtleFlyer) ---------- */
+/* La capa, encima de las pantallas (el mismo nivel que el visor, el otro viaje de la casa). Sin toques. */
+.turtle-flyer {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+}
+
+/* La copia: solo existe mientras viaja; en su capa, sin sombra ni desenfoque. */
+.turtle-flyer__copy {
+  position: absolute;
+  will-change: transform;
+}
+
+.turtle-flyer__body {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Parpadea al llegar al campo y al volver a su sitio (diseno.md › «Estados»). */
+[data-blink] .t-eyes-open {
+  animation: t-blink var(--dur) var(--ease-standard);
+}
+
+/* ---------- La conversación (P6) ---------- */
+.chat-screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* El campo va pegado abajo: la pantalla no deja su hueco de abajo. */
+.screen:has(> .chat-screen) {
+  padding-bottom: 0;
+}
+
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat__thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  padding: var(--s-2) var(--gutter) calc(var(--s-4) + var(--chat-perch));
+}
+
+.chat__empty {
+  margin: auto 0;
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+.chat__title {
+  margin: 0;
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+  font-weight: var(--fw-title-l);
+}
+
+.chat__empty p {
+  margin: 0;
+}
+
+.chat__examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+  justify-items: start;
+}
+
+/* Las preguntas de ejemplo son largas: parten en líneas con la letra grande. */
+.chat__examples .chip {
+  white-space: normal;
+  text-align: left;
+  min-height: var(--tap);
+  padding-block: var(--s-2);
+}
+
+.chat__turn {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* La pregunta, a la derecha, en un velo de tinta con la esquina de abajo a la derecha más cerrada. */
+.chat-ask {
+  justify-self: end;
+  max-width: 86%;
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-lg) var(--r-lg) var(--r-xs) var(--r-lg);
+  background: var(--ink-wash);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* La respuesta, sin burbuja: texto seguido sobre el fondo opaco. */
+.chat-answer {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+}
+
+.chat-answer > * {
+  max-width: 100%;
+}
+
+.chat-text {
+  margin: 0;
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Leer en voz alta (006 P8, H15): al pie de la respuesta, a la derecha; leyendo, `stop` relleno en un círculo de acción. */
+.chat-speak {
+  justify-self: end;
+}
+
+.chat-speak .speak {
+  color: var(--ink-2);
+}
+
+.chat-speak .speak[aria-pressed='true'] {
+  color: var(--on-action);
+  background: var(--action);
+}
+
+/* El Markdown mínimo del modelo (ModelText): negrita y listas, en la conversación y en la duda guardada. */
+.chat-text strong,
+.entry__text strong {
+  font-weight: var(--fw-title-m);
+}
+
+.model-list {
+  display: grid;
+  gap: var(--s-1);
+  padding-inline-start: var(--s-5);
+}
+
+.entry__text .model-list {
+  margin: 0 0 var(--s-3);
+}
+
+.chat-status {
+  margin: 0;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  color: var(--ink-2);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.chat-records {
+  width: 100%;
+}
+
+.chat-record--wait {
+  min-height: 64px; /* token-ok: la altura de una fila (.row) mientras se lee el registro */
+}
+
+/* La foto: la miniatura a 4:3 y el pie debajo. */
+.chat-photo {
+  width: 100%;
+  display: grid;
+  gap: var(--s-2);
+  text-align: left;
+}
+
+.chat-photo__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--paper-sunk);
+}
+
+.chat-photo__img > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.chat-card {
+  width: 100%;
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.chat-card .btn-row,
+.chat-alarm .btn-row,
+.chat-answer > .btn-row {
+  margin: 0;
+}
+
+.chat-card p {
+  margin: 0;
+}
+
+.chat-local {
+  background: var(--opaque);
+  border: 1px solid var(--line);
+}
+
+.chat-local__num {
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.chat-propose {
+  border: 1px solid var(--line-strong);
+}
+
+.chat-problem {
+  background: var(--opaque);
+  border: 1px solid var(--line);
+}
+
+.chat-problem__head,
+.chat-alarm__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  font-weight: var(--fw-title-m);
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+}
+
+/* El aviso de alarma: el único bloque que llama la atención, en --danger-soft (como .emergency). */
+.chat-alarm {
+  width: 100%;
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: grid;
+  gap: var(--s-2);
+  background: var(--danger-soft);
+  color: var(--ink);
+}
+
+.chat-alarm p {
+  margin: 0;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.chat-alarm__head .icon {
+  color: var(--danger);
+}
+
+.chat-alarm a:not(.btn) {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.chat-alarm .chat-alarm__src {
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+}
+
+/* Las marcas de origen, que pone la app. */
+.chat-origin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.chat-mark {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  font-weight: var(--fw-label-m);
+  color: var(--ink-2);
+  background: var(--ink-wash);
+}
+
+.chat-mark--guide {
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+  border: 1px solid var(--guide-line);
+}
+
+.chat-mark--guide a {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+/* Los enlaces de las fuentes van en línea: más alto de lo que se ve, para tocarlos mejor. */
+.chat-mark--guide a,
+.chat-alarm__src a {
+  padding-block: var(--s-2);
+}
+
+.chat-mark--line {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+}
+
+.chat-note {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  color: var(--ink-3);
+}
+
+/* ---------- El campo de abajo, fijo y opaco, con la tortuga apoyada en su borde ---------- */
+.chat-composer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-3) calc(var(--s-3) + var(--safe-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+/* A la izquierda, a --s-5, sobre el borde de arriba del campo; a 0,75 y sin diana. */
+.chat-perch {
+  position: absolute;
+  left: var(--s-5);
+  bottom: calc(100% - var(--turtle-sink));
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+
+.chat-composer__more {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.chat-composer__more .chip {
+  min-height: var(--tap);
+}
+
+/* «Empezar de nuevo» sin nada que empezar: atenuado, como los botones desactivados de la casa. */
+.chat-screen .icon-btn[aria-disabled='true'] {
+  opacity: 0.45; /* token-ok: como .btn[aria-disabled] de base.css */
+}
+
+.chat-composer__help {
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+}
+
+.chat-composer__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+}
+
+.chat-composer textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  max-height: 120px; /* token-ok: lo que crece el campo, de diseno.md */
+  field-sizing: content;
+  resize: none;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--field-fill);
+  border: 1px solid var(--field-edge);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+}
+
+.chat-composer textarea::placeholder {
+  color: var(--ink-3);
+}
+
+/* El campo con el micrófono dentro (006 P5, A · En el campo): el botón al final, y el texto le deja su sitio. Sin
+   dictado, el campo recupera su ancho. */
+.chat-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.chat-field[data-mic] textarea {
+  padding-inline-end: var(--tap);
+}
+
+/* Escuchando: el borde de un campo con el foco (2 px en tinta), sin que el texto salte. */
+.chat-field[data-listening] textarea {
+  border: 2px solid var(--ink);
+  padding: calc(var(--s-3) - 1px) var(--tap) calc(var(--s-3) - 1px) calc(var(--s-4) - 1px);
+}
+
+.chat-composer textarea.is-partial {
+  color: var(--ink-2);
+}
+
+.chat-mic {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+  isolation: isolate;
+}
+
+/* Escuchando: el icono relleno sobre un círculo de acción, con un aro al 35 % que late como el punto de grabar. */
+.chat-mic[aria-pressed='true'] {
+  color: var(--on-action);
+}
+
+.chat-mic[aria-pressed='true']::before,
+.chat-mic[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  border-radius: var(--r-full);
+  z-index: -1;
+}
+
+.chat-mic[aria-pressed='true']::before {
+  inset: var(--s-1);
+  background: var(--action);
+}
+
+.chat-mic[aria-pressed='true']::after {
+  inset: 2px; /* token-ok: el aro, por fuera del círculo y dentro de los 48 px del toque */
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--action) 35%, transparent); /* token-ok: el aro de diseno.md §9 */
+  animation: chat-mic-pulse var(--dur-pulse) var(--ease-standard) infinite alternate;
+}
+
+@keyframes chat-mic-pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+
+:root[data-motion='reduced'] .chat-mic[aria-pressed='true']::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-mic[aria-pressed='true']::after {
+    animation: none;
+  }
+}
+
+/* «Escuchando»: en el sitio de «Pensar más», lo que oye el lector de pantalla (H13). */
+.chat-composer__listen {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink-2);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+/* Sin permiso del micrófono (H12): una nota, no un error; hundida, no en rojo. */
+.chat-mic-note {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--paper-sunk);
+  color: var(--ink);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.chat-mic-note .btn {
+  justify-self: start;
+  margin-inline-start: calc(-1 * var(--s-3));
+}
+
+.chat-send {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--r-full);
+  display: grid;
+  place-items: center;
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.chat-send[aria-disabled='true'] {
+  opacity: 0.45; /* token-ok: el botón sin pregunta, como .btn[aria-disabled] de base.css */
+}
+
+/* ── La tarjeta de apuntar, A · Lista (006 P3; diseno.md §1–§8) ───────────
+ * De la app, no del modelo: opaca (--surface) con el borde fuerte, porque lleva controles y texto. Dentro, una fila
+ * por registro como las del Diario, con su casilla; el bloque hundido de lo que no se apunta; el pie con sus botones.
+ */
+.chat-entries {
+  width: 100%;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  animation: chat-entries-in var(--dur-scene) var(--ease-enter) both;
+}
+
+/* Entra con un fundido: sin subir, que un cambio de posición iría con muelle y al deshacer volvería a subir. */
+@keyframes chat-entries-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* El anillo de foco, hacia dentro: la tarjeta recorta lo que sale de su borde. */
+.chat-entries :focus-visible {
+  outline-offset: -2px;
+}
+
+/* Al pasar a «Apuntado», un fundido. */
+.chat-entries--done {
+  animation-name: chat-entries-fade;
+}
+
+@keyframes chat-entries-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+:root[data-motion='reduced'] .chat-entries {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-entries {
+    animation: none;
+  }
+}
+
+.chat-entries__head {
+  padding: var(--s-4) var(--s-4) var(--s-2);
+  display: grid;
+  gap: 2px;
+}
+
+.chat-entries__title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+  font-weight: var(--fw-title-m);
+}
+
+.chat-entries__lede,
+.chat-entries__left {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+}
+
+.chat-entries__left {
+  padding: var(--s-3) var(--s-4);
+  overflow-wrap: anywhere;
+}
+
+.chat-entries__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Una fila: casilla · icono de su tipo · titular, línea de datos y aviso o nota. */
+.chat-prow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-1);
+  border-top: 1px solid var(--line);
+}
+
+/* El hueco de la casilla en lo que no se puede marcar: las filas siguen alineadas. */
+.chat-prow__lead {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+}
+
+.chat-prow__icon {
+  margin-top: 6px;
+}
+
+.chat-prow__main {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--s-2);
+  display: grid;
+  gap: 2px;
+}
+
+.chat-prow__title {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  font-weight: var(--fw-label-m);
+  overflow-wrap: anywhere;
+}
+
+.chat-prow__sub {
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Desmarcada: el titular en --ink-2, como lo que se queda fuera. El aviso conserva su color. */
+.chat-prow[data-off] .chat-prow__title {
+  color: var(--ink-2);
+}
+
+/* Lo que no cuadra (H4): en el color de error de los campos y con su icono, no solo color. */
+.chat-prow__warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--danger);
+}
+
+.chat-prow__warn .icon {
+  margin-top: 2px;
+}
+
+.chat-prow__note {
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  color: var(--ink-2);
+}
+
+/* «Corregir» (P4): el lápiz detrás, en su diana de 48, pegado al borde como el icono final de una fila de M3. */
+.chat-prow__edit {
+  margin-right: calc(-1 * var(--s-3));
+  color: var(--ink-2);
+}
+
+/* «Elegirlo o crearlo»: botón de texto bajo el aviso, alineado con el texto de la fila. */
+.chat-prow__fix {
+  justify-self: start;
+  margin-left: calc(-1 * var(--s-3));
+}
+
+/* Guardado desde su formulario: en el sitio de la casilla, el visto en tinta (lo hecho va en tinta). */
+.chat-prow__done-mark {
+  display: grid;
+  place-items: center;
+  color: var(--action);
+}
+
+/* Al 200 %, el icono deja su sitio al texto: el tipo ya va en el titular (diseno.md, «Recomendadas»). */
+:root[data-text='xl'] .chat-entries .chat-prow__icon {
+  display: none;
+}
+
+/* Lo apuntado y lo que no se apunta: filas que llevan a su sitio. */
+.chat-linkrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 56px; /* token-ok: la altura de una fila de dos líneas de M3 */
+  padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4);
+  text-align: left;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.chat-linkrow > .icon {
+  color: var(--ink-2);
+  flex: none;
+}
+
+.chat-linkrow__main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.chat-linkrow__text {
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  overflow-wrap: anywhere;
+}
+
+.chat-linkrow__go {
+  color: var(--link);
+  font-size: var(--fs-label-l);
+  line-height: var(--lh-label-l);
+  font-weight: var(--fw-label-l);
+}
+
+.chat-entries__nope {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--paper-sunk);
+}
+
+.chat-entries__error {
+  margin: 0;
+  padding: var(--s-2) var(--s-4) 0;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--danger);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.chat-entries__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3) var(--s-3);
+  border-top: 1px solid var(--line);
+}
+
+.chat-entries__hint {
+  flex: 1 1 140px;
+  padding-inline-start: var(--s-1);
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+}
+
+/* «Apuntar» desactivado, el de M3: la tinta al 12 % de fondo y el texto al 50 % (no una acción apagada a medias). */
+.chat-entries__commit:disabled {
+  opacity: 1;
+  background: var(--disabled-fill);
+  color: var(--disabled-ink);
+}
+
+/* El esqueleto mientras se prepara: la forma de tres filas, quieta. */
+.chat-entries__skel-title {
+  display: block;
+  width: 60%;
+  height: 18px;
+}
+
+.chat-prow__skel-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-top: 6px;
+}
+
+.chat-prow__skel-line {
+  display: block;
+  width: 70%;
+  height: 14px;
+}
+
+.chat-prow__skel-line--long {
+  width: 90%;
+}
+
+/* La marca de IA («Redactado por IA, revisadlo»): del pediatra y de los recuerdos (007 P1). Borde discontinuo, nunca se guarda. */
+.ai-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--line-strong);
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  font-weight: var(--fw-label-m);
+}
+
+/* Los fallos de una redacción y sus botones (`DraftProblem`). */
+.draft-warn {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.draft-warn > .icon {
+  flex: none;
+  color: var(--danger);
+}
+
+.draft-warn__problem {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.draft-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}

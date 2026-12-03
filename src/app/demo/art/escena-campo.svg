@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="400" fill="#eef2ea"/>
+  <circle cx="92" cy="96" r="30" fill="#f4dcb0"/>
+  <path d="M0 230 C70 190 140 205 210 220 C280 236 340 196 400 205 L400 400 L0 400 Z" fill="#cfdfd1"/>
+  <path d="M0 270 C90 240 170 262 250 268 C320 274 360 250 400 256 L400 400 L0 400 Z" fill="#b3cbb8"/>
+  <path d="M0 312 C100 296 200 306 300 300 C340 298 370 294 400 296 L400 400 L0 400 Z" fill="#9dbda4"/>
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="40" cy="340" r="3"/><circle cx="70" cy="362" r="2.5"/><circle cx="110" cy="332" r="3"/>
+    <circle cx="300" cy="350" r="3"/><circle cx="340" cy="330" r="2.5"/><circle cx="366" cy="368" r="3"/>
+    <circle cx="140" cy="378" r="2.5"/><circle cx="262" cy="380" r="2.5"/>
+  </g>
+  <g fill="#e7c39b"><circle cx="56" cy="352" r="2.5"/><circle cx="322" cy="364" r="2.5"/><circle cx="96" cy="384" r="2.5"/></g>
+  <path d="M164 356 C154 296 172 262 206 262 C240 262 258 296 248 356 Z" fill="#f7f3ec"/>
+  <path d="M168 300 Q160 330 170 350" fill="none" stroke="#f7f3ec" stroke-width="20" stroke-linecap="round"/>
+  <path d="M244 300 Q252 330 242 350" fill="none" stroke="#f7f3ec" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="166" cy="238" r="7" fill="#f3d2bb"/>
+  <circle cx="246" cy="238" r="7" fill="#f3d2bb"/>
+  <circle cx="206" cy="234" r="40" fill="#b07d55"/>
+  <path d="M184 252 q8 8 16 2 q8 8 16 0 q8 8 14 -2" fill="none" stroke="#9a6a48" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="206" cy="212" rx="66" ry="16" fill="#e3c98f"/>
+  <path d="M172 212 C172 180 190 168 206 168 C222 168 240 180 240 212 Z" fill="#e3c98f"/>
+  <path d="M173 202 Q206 212 239 202 L240 211 Q206 220 172 211 Z" fill="#3f6b4c"/>
+  <path d="M150 214 Q206 226 262 214" fill="none" stroke="#d6b877" stroke-width="2"/>
+  <path d="M130 400 L134 360 M138 400 L146 352 M300 400 L296 356 M292 400 L284 362" stroke="#7fa287" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

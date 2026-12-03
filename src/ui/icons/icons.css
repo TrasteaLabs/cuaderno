@@ -1,0 +1,78 @@
+/*
+ * Los iconos (Material Symbols Rounded recortada, dentro de la app; encargo 001, P2). Cristal §7: peso 300 con el
+ * texto normal y 400 con el pequeño, contorno en reposo y relleno al elegir, grado −25 sobre oscuro y en la noche.
+ * Sin tamaño, el icono mide lo que su texto (1em), como hacía Phosphor.
+ */
+@font-face {
+  font-family: 'Material Symbols Rounded'; /* token-ok: el nombre de la fuente de los iconos, en su @font-face */
+  src: url('../fonts/material-symbols-rounded.woff2') format('woff2');
+  font-weight: 300 400;
+  font-style: normal;
+  font-display: block;
+}
+
+.icon {
+  --icon-fill: 0;
+  --icon-wght: 300;
+  --icon-grad: 0;
+  --icon-opsz: 24;
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  font-family: 'Material Symbols Rounded'; /* token-ok: la fuente de los iconos solo vive aquí */
+  font-size: var(--icon-size, inherit);
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings:
+    'FILL' var(--icon-fill),
+    'wght' var(--icon-wght),
+    'GRAD' var(--icon-grad),
+    'opsz' var(--icon-opsz);
+}
+.icon::before {
+  content: attr(data-glyph);
+}
+
+.icon--filled {
+  --icon-fill: 1;
+}
+
+.icon--sm {
+  --icon-size: 16px;
+  --icon-wght: 400;
+  --icon-opsz: 20;
+}
+.icon--md {
+  --icon-size: 20px;
+  --icon-opsz: 20;
+}
+.icon--lg {
+  --icon-size: 24px;
+}
+.icon--xl {
+  --icon-size: 32px;
+}
+
+:root[data-theme='dark'] .icon,
+[data-night] .icon {
+  --icon-grad: -25;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .icon {
+    --icon-grad: -25;
+  }
+}
+
+/* Un desplegable abierto: la flecha, del revés. */
+.icon--turned {
+  transform: rotate(180deg);
+}

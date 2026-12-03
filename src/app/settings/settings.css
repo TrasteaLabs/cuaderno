@@ -1,0 +1,212 @@
+/*
+ * Ajustes y sus pantallas de copias (Copia de seguridad, Sincronización). Sale de app.css (C2): se
+ * importa desde SettingsScreen, BackupScreen y SyncScreen. Lo que comparten otras pantallas (`.notice`,
+ * `.toggle`, la insignia de Hoy) sigue en app.css.
+ */
+
+/* ── Ajustes ──────────────────────────────────────────────────────────── */
+
+.settings__transparency {
+  margin-top: var(--s-4);
+}
+
+.settings__about {
+  margin-top: 0;
+}
+
+.settings__revision {
+  font-size: var(--fs-body-s);
+}
+
+/* Lo único destacado de Acerca de, y solo si una guía pasa de un año. */
+.settings__stale {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.settings__note {
+  font-size: var(--fs-body-s);
+}
+
+/* Las novedades de una versión (021): las notas de GitHub tal cual, sin Markdown. */
+.update-notes {
+  margin: 0;
+  white-space: pre-line;
+  color: var(--ink-2);
+}
+
+.settings__update {
+  margin-bottom: var(--s-3);
+}
+
+.settings__update-status {
+  font-size: var(--fs-body-s);
+  margin-bottom: 0;
+}
+
+/* ── Copias ───────────────────────────────────────────────────────────── */
+
+.backup-card {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  margin-bottom: var(--s-4);
+}
+
+.backup-card__icon {
+  flex: none;
+  color: var(--c-health);
+}
+
+/* El aviso de Sincronización: detrás de `.backup-card__icon`, que tiene la misma especificidad. */
+.sync-icon--warn {
+  color: var(--c-memory);
+}
+
+.backup-card__title {
+  margin: 0 0 var(--s-1);
+  font-weight: 600;
+}
+
+.backup-card__text {
+  margin: 0;
+  font-size: var(--fs-body-s);
+}
+
+.busy {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  background: var(--scrim);
+}
+
+.busy__box {
+  width: min(320px, calc(100% - 48px));
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-2);
+  text-align: center;
+}
+
+.busy__box p {
+  margin: 0 0 var(--s-3);
+  font-weight: 600;
+}
+
+.busy__bar {
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--paper-sunk);
+  overflow: hidden;
+}
+
+/* Crece con `scaleX` y un muelle (D83: solo transform y opacity), no con su anchura. */
+.busy__bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform var(--dur-spring-normal) var(--ease-spring-normal);
+}
+
+/* Con «menos animaciones», salta al valor nuevo. */
+:root[data-motion='reduced'] .busy__bar span {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .busy__bar span {
+    transition: none;
+  }
+}
+
+/* ── Notificaciones (014): un aviso con opciones, su fila y su hoja ──────── */
+
+/* La fila con interruptor de M3: lo elegido a la izquierda (abre la hoja) y el interruptor aparte, tras una raya. */
+.notif-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.group > .notif-row:last-child {
+  border-bottom: 0;
+}
+
+.notif-row__main {
+  flex: 1;
+  min-width: 0;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--s-3) var(--s-3) var(--s-3) 0;
+  text-align: left;
+}
+
+.notif-row__title {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  font-weight: var(--fw-label-m);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.notif-row__value {
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+}
+
+.notif-row__rule {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: 32px;
+  background: var(--line);
+}
+
+.notif-row__switch {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  /* El hueco va fuera (margen) y la capa de estado al pulsar, redonda alrededor del interruptor (014). */
+  margin-left: var(--s-3);
+  border-radius: var(--r-full);
+}
+
+.notif-row__switch[aria-checked='true'] .switch__track {
+  background: var(--action);
+  border-color: var(--action);
+}
+
+.notif-row__switch[aria-checked='true'] .switch__thumb {
+  background: var(--on-action);
+  transform: translateX(20px);
+}
+
+.notif-sheet__switch {
+  margin-bottom: var(--s-4);
+}
+
+.notif-sheet__options {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.notif-sheet__options:disabled {
+  opacity: var(--fade-text);
+}
+
+/* Almacenamiento, Su archivo y la frase de paso, en su tarjeta (015). */
+.backup-more {
+  margin-top: var(--s-4);
+}

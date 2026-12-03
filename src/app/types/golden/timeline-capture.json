@@ -1,0 +1,2740 @@
+{
+ "rows": {
+  "health 2026-11-20 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 15 mesesCita · Centro de salud10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "health 2026-11-16 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los dientesCita · Centro de salud de ejemplo10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-11-09": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 52 min en total, 1 siesta, noche 11 h 46 min",
+   "texto": "Sueño 13 h 52 · 1 siesta · noche 11 h 46",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "health 2026-11-08 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 15 mesesRevisión9,6 kg · 77,5 cm · PC 45,9 cm · 2 vacunas10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "sueño 2026-11-08": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 53 min en total, 1 siesta, noche 10 h 43 min",
+   "texto": "Sueño 12 h 53 · 1 siesta · noche 10 h 43",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-11-07": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 4 min en total, 2 siestas, noche 10 h 34 min",
+   "texto": "Sueño 13 h 04 · 2 siestas · noche 10 h 34",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-11-06": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 4 min en total, 1 siesta, noche 10 h 52 min",
+   "texto": "Sueño 13 h 04 · 1 siesta · noche 10 h 52",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-11-05 11:00": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Su voz11:00",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-11-05": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 30 min en total, 2 siestas, noche 10 h 11 min",
+   "texto": "Sueño 12 h 30 · 2 siestas · noche 10 h 11",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-11-04": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 19 min en total, 1 siesta, noche 11 h 27 min",
+   "texto": "Sueño 13 h 19 · 1 siesta · noche 11 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-11-03": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 41 min en total, 1 siesta, noche 10 h 51 min",
+   "texto": "Sueño 12 h 41 · 1 siesta · noche 10 h 51",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-11-02": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 36 min en total, 1 siesta, noche 10 h 29 min",
+   "texto": "Sueño 12 h 36 · 1 siesta · noche 10 h 29",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-11-01": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 7 min en total, 1 siesta, noche 10 h 56 min",
+   "texto": "Sueño 13 h 07 · 1 siesta · noche 10 h 56",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-31": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 30 min en total, 2 siestas, noche 10 h 53 min",
+   "texto": "Sueño 13 h 30 · 2 siestas · noche 10 h 53",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-30": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 46 min en total, 1 siesta, noche 10 h 53 min",
+   "texto": "Sueño 12 h 46 · 1 siesta · noche 10 h 53",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-29": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 57 min en total, 1 siesta, noche 10 h 53 min",
+   "texto": "Sueño 12 h 57 · 1 siesta · noche 10 h 53",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-28": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 13 min en total, 2 siestas, noche 10 h 2 min",
+   "texto": "Sueño 12 h 13 · 2 siestas · noche 10 h 02",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-27": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 59 min en total, 1 siesta, noche 11 h",
+   "texto": "Sueño 12 h 59 · 1 siesta · noche 11 h",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "word 2026-10-26 -": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Palabra nueva: más",
+   "icono": "chat",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title"
+  },
+  "sueño 2026-10-26": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 20 min en total, 1 siesta, noche 11 h 7 min",
+   "texto": "Sueño 13 h 20 · 1 siesta · noche 11 h 07",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-10-25 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "En casa de la abuela17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-10-25": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 55 min en total, 1 siesta, noche 11 h 4 min",
+   "texto": "Sueño 12 h 55 · 1 siesta · noche 11 h 04",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-24": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 46 min en total, 2 siestas, noche 10 h 13 min",
+   "texto": "Sueño 12 h 46 · 2 siestas · noche 10 h 13",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-23": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 35 min en total, 2 siestas, noche 10 h 48 min",
+   "texto": "Sueño 13 h 35 · 2 siestas · noche 10 h 48",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-22": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 40 min en total, 1 siesta, noche 10 h 47 min",
+   "texto": "Sueño 12 h 40 · 1 siesta · noche 10 h 47",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "dose 2026-10-21 20:10": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Toma20:10",
+   "icono": "medication",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "health 2026-10-21 17:30": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "OtitisEnfermedadIbuprofeno17:30",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "sueño 2026-10-21": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 28 min en total, 1 siesta, noche 11 h 16 min",
+   "texto": "Sueño 13 h 28 · 1 siesta · noche 11 h 16",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-20": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 4 min en total, 1 siesta, noche 10 h 57 min",
+   "texto": "Sueño 13 h 04 · 1 siesta · noche 10 h 57",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-18": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h en total, 2 siestas, noche 10 h 49 min",
+   "texto": "Sueño 13 h · 2 siestas · noche 10 h 49",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-17": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 24 min en total, 1 siesta, noche 11 h 25 min",
+   "texto": "Sueño 13 h 24 · 1 siesta · noche 11 h 25",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-16": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 39 min en total, 2 siestas, noche 10 h 15 min",
+   "texto": "Sueño 12 h 39 · 2 siestas · noche 10 h 15",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-15": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 42 min en total, 2 siestas, noche 10 h 13 min",
+   "texto": "Sueño 12 h 42 · 2 siestas · noche 10 h 13",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-14": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 43 min en total, 1 siesta, noche 10 h 46 min",
+   "texto": "Sueño 12 h 43 · 1 siesta · noche 10 h 46",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-13": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 13 min en total, 1 siesta, noche 11 h 16 min",
+   "texto": "Sueño 13 h 13 · 1 siesta · noche 11 h 16",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-12": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 51 min en total, 2 siestas, noche 10 h 20 min",
+   "texto": "Sueño 12 h 51 · 2 siestas · noche 10 h 20",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-10-11 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "El columpioYa pide «más, más».18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "word 2026-10-11 -": {
+   "clase": "tl-item cat-memory",
+   "etiqueta": null,
+   "texto": "3 palabras nuevas: pan, perro, adiós",
+   "icono": "chat",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title"
+  },
+  "medication 2026-10-11 -": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Paracetamol3 ml si hace falta",
+   "icono": "medication",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2026-10-11": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 36 min en total, 2 siestas, noche 10 h 11 min",
+   "texto": "Sueño 12 h 36 · 2 siestas · noche 10 h 11",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-10": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 19 min en total, 2 siestas, noche 10 h 43 min",
+   "texto": "Sueño 13 h 19 · 2 siestas · noche 10 h 43",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-08": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 57 min en total, 2 siestas, noche 10 h 17 min",
+   "texto": "Sueño 12 h 57 · 2 siestas · noche 10 h 17",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-07": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 11 min en total, 1 siesta, noche 11 h 24 min",
+   "texto": "Sueño 13 h 11 · 1 siesta · noche 11 h 24",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-06": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 17 min en total, 2 siestas, noche 10 h 52 min",
+   "texto": "Sueño 13 h 17 · 2 siestas · noche 10 h 52",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-05": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 45 min en total, 2 siestas, noche 10 h 52 min",
+   "texto": "Sueño 13 h 45 · 2 siestas · noche 10 h 52",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-10-04 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Con sus juguetes17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-10-04": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 59 min en total, 1 siesta, noche 11 h 4 min",
+   "texto": "Sueño 12 h 59 · 1 siesta · noche 11 h 04",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-03": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 32 min en total, 2 siestas, noche 10 h 6 min",
+   "texto": "Sueño 12 h 32 · 2 siestas · noche 10 h 06",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-10-02": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 3 min en total, 2 siestas, noche 10 h 45 min",
+   "texto": "Sueño 13 h 03 · 2 siestas · noche 10 h 45",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "medication 2026-10-01 09:00": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Amoxicilina2,5 ml cada 8 h · 7 días09:00",
+   "icono": "medication",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-10-01": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 12 min en total, 2 siestas, noche 10 h 36 min",
+   "texto": "Sueño 13 h 12 · 2 siestas · noche 10 h 36",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-30": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 13 min en total, 2 siestas, noche 10 h 49 min",
+   "texto": "Sueño 13 h 13 · 2 siestas · noche 10 h 49",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-29": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 52 min en total, 2 siestas, noche 10 h 9 min",
+   "texto": "Sueño 12 h 52 · 2 siestas · noche 10 h 09",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-28": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 13 min en total, 2 siestas, noche 10 h 16 min",
+   "texto": "Sueño 13 h 13 · 2 siestas · noche 10 h 16",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-27": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 18 min en total, 2 siestas, noche 10 h 42 min",
+   "texto": "Sueño 13 h 18 · 2 siestas · noche 10 h 42",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "milestone 2026-09-26 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Dice «papá»18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "word 2026-09-26 -": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Palabra nueva: papá",
+   "icono": "chat",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title"
+  },
+  "sueño 2026-09-25": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 28 min en total, 2 siestas, noche 10 h 50 min",
+   "texto": "Sueño 13 h 28 · 2 siestas · noche 10 h 50",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "family_fact 2026-09-23 -": {
+   "clase": "tl-item cat-other ",
+   "etiqueta": null,
+   "texto": "Va a la guardería por las mañanas",
+   "icono": "chat_bubble",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title"
+  },
+  "sueño 2026-09-23": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 6 min en total, 2 siestas, noche 10 h 36 min",
+   "texto": "Sueño 13 h 06 · 2 siestas · noche 10 h 36",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-22": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 39 min en total, 2 siestas, noche 10 h 44 min",
+   "texto": "Sueño 13 h 39 · 2 siestas · noche 10 h 44",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "question 2026-09-21 21:40": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "¿Puede tomar huevo entero?Para preguntar al pediatra21:40",
+   "icono": "help",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-09-21": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 1 min en total, 2 siestas, noche 10 h 35 min",
+   "texto": "Sueño 13 h 01 · 2 siestas · noche 10 h 35",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-20": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 57 min en total, 2 siestas, noche 10 h 19 min",
+   "texto": "Sueño 12 h 57 · 2 siestas · noche 10 h 19",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-19": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 59 min en total, 2 siestas, noche 10 h 28 min",
+   "texto": "Sueño 12 h 59 · 2 siestas · noche 10 h 28",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-18": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 47 min en total, 2 siestas, noche 10 h 15 min",
+   "texto": "Sueño 12 h 47 · 2 siestas · noche 10 h 15",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-17": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 57 min en total, 2 siestas, noche 10 h 35 min",
+   "texto": "Sueño 12 h 57 · 2 siestas · noche 10 h 35",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-15": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 52 min en total, 2 siestas, noche 10 h 19 min",
+   "texto": "Sueño 12 h 52 · 2 siestas · noche 10 h 19",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-14": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 59 min en total, 2 siestas, noche 10 h 51 min",
+   "texto": "Sueño 12 h 59 · 2 siestas · noche 10 h 51",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-09-13 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Después del baño17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-09-13": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 2 min en total, 2 siestas, noche 10 h 23 min",
+   "texto": "Sueño 13 h 02 · 2 siestas · noche 10 h 23",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "word 2026-09-11 -": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Palabra nueva: chupetela dice «tete»",
+   "icono": "chat",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "reminder 2026-09-11 -": {
+   "clase": "tl-item cat-other ",
+   "etiqueta": null,
+   "texto": "Pedir cita para la revisión",
+   "icono": "notifications",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title"
+  },
+  "sueño 2026-09-11": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 3 min en total, 2 siestas, noche 10 h 33 min",
+   "texto": "Sueño 13 h 03 · 2 siestas · noche 10 h 33",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-10": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 32 min en total, 2 siestas, noche 10 h 50 min",
+   "texto": "Sueño 13 h 32 · 2 siestas · noche 10 h 50",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "milestone 2026-09-09 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Primeros pasosTres pasos seguidos hasta papá.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-09-09": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 3 min en total, 2 siestas, noche 10 h 33 min",
+   "texto": "Sueño 13 h 03 · 2 siestas · noche 10 h 33",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-08": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 31 min en total, 2 siestas, noche 10 h 39 min",
+   "texto": "Sueño 13 h 31 · 2 siestas · noche 10 h 39",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-07": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 14 min en total, 2 siestas, noche 10 h 21 min",
+   "texto": "Sueño 13 h 14 · 2 siestas · noche 10 h 21",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-06": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 6 min en total, 2 siestas, noche 10 h 11 min",
+   "texto": "Sueño 13 h 06 · 2 siestas · noche 10 h 11",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-05": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 35 min en total, 2 siestas, noche 10 h 7 min",
+   "texto": "Sueño 12 h 35 · 2 siestas · noche 10 h 07",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-04": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 42 min en total, 2 siestas, noche 10 h 22 min",
+   "texto": "Sueño 12 h 42 · 2 siestas · noche 10 h 22",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-03": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 24 min en total, 2 siestas, noche 10 h 47 min",
+   "texto": "Sueño 13 h 24 · 2 siestas · noche 10 h 47",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-02": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 48 min en total, 2 siestas, noche 10 h 41 min",
+   "texto": "Sueño 12 h 48 · 2 siestas · noche 10 h 41",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-09-01": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 54 min en total, 2 siestas, noche 10 h 53 min",
+   "texto": "Sueño 13 h 54 · 2 siestas · noche 10 h 53",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-30": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 11 min en total, 2 siestas, noche 10 h 45 min",
+   "texto": "Sueño 13 h 11 · 2 siestas · noche 10 h 45",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-29": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 49 min en total, 2 siestas, noche 10 h 23 min",
+   "texto": "Sueño 12 h 49 · 2 siestas · noche 10 h 23",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "word 2026-08-27 -": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Palabra nueva: aguala dice «aba» · Señalando el vaso",
+   "icono": "chat",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2026-08-27": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 30 min en total, 2 siestas, noche 10 h 10 min",
+   "texto": "Sueño 12 h 30 · 2 siestas · noche 10 h 10",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-25": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 11 min en total, 2 siestas, noche 10 h 51 min",
+   "texto": "Sueño 13 h 11 · 2 siestas · noche 10 h 51",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-24": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 15 min en total, 2 siestas, noche 10 h 49 min",
+   "texto": "Sueño 13 h 15 · 2 siestas · noche 10 h 49",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-08-23 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "En casa de la abuela17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-08-23": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 2 min en total, 2 siestas, noche 10 h 27 min",
+   "texto": "Sueño 13 h 02 · 2 siestas · noche 10 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-22": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 52 min en total, 2 siestas, noche 10 h 33 min",
+   "texto": "Sueño 12 h 52 · 2 siestas · noche 10 h 33",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-20": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 42 min en total, 2 siestas, noche 10 h 14 min",
+   "texto": "Sueño 12 h 42 · 2 siestas · noche 10 h 14",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-19": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 29 min en total, 2 siestas, noche 10 h 27 min",
+   "texto": "Sueño 13 h 29 · 2 siestas · noche 10 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-18": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 27 min en total, 2 siestas, noche 10 h 50 min",
+   "texto": "Sueño 13 h 27 · 2 siestas · noche 10 h 50",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-17": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 7 min en total, 2 siestas, noche 10 h 49 min",
+   "texto": "Sueño 13 h 07 · 2 siestas · noche 10 h 49",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-16": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 49 min en total, 2 siestas, noche 10 h 10 min",
+   "texto": "Sueño 12 h 49 · 2 siestas · noche 10 h 10",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-15": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h en total, 2 siestas, noche 10 h 5 min",
+   "texto": "Sueño 13 h · 2 siestas · noche 10 h 05",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "word 2026-08-14 -": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Palabra nueva: no",
+   "icono": "chat",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title"
+  },
+  "sueño 2026-08-14": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 43 min en total, 2 siestas, noche 10 h 26 min",
+   "texto": "Sueño 12 h 43 · 2 siestas · noche 10 h 26",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-13": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 7 min en total, 2 siestas, noche 10 h 50 min",
+   "texto": "Sueño 13 h 07 · 2 siestas · noche 10 h 50",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "word 2026-08-12 -": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Palabra nueva: mamá",
+   "icono": "chat",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title"
+  },
+  "sueño 2026-08-12": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 23 min en total, 2 siestas, noche 10 h 9 min",
+   "texto": "Sueño 12 h 23 · 2 siestas · noche 10 h 09",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "health 2026-08-11 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 12 mesesRevisión8,9 kg · 74 cm · PC 45,1 cm · 2 vacunas10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "sueño 2026-08-11": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 14 min en total, 2 siestas, noche 10 h 55 min",
+   "texto": "Sueño 13 h 14 · 2 siestas · noche 10 h 55",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-10": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 50 min en total, 2 siestas, noche 10 h 28 min",
+   "texto": "Sueño 12 h 50 · 2 siestas · noche 10 h 28",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-08-09 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Último día17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-08-09": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 11 min en total, 2 siestas, noche 10 h 26 min",
+   "texto": "Sueño 13 h 11 · 2 siestas · noche 10 h 26",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-08-08 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Con sus regalos17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "note 2026-08-08 17:30 #2": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Paseo por el pueblo17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-08-08": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 7 min en total, 2 siestas, noche 10 h 13 min",
+   "texto": "Sueño 13 h 07 · 2 siestas · noche 10 h 13",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-08-07 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Su primer cumpleañosCon los abuelos en casa y una tarta de plátano.18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "milestone 2026-08-07 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Primer cumpleañosCon los abuelos en casa.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2026-08-07 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Atardecer en la playa17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "note 2026-08-07 -": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Tu primer añoUn año contigo. Todo ha cambiado y todo es mejor.",
+   "icono": "mail",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__letter"
+  },
+  "interview 2026-08-07 -": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Su entrevista de los 1 años1 respuestas",
+   "icono": "mic",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "album 2026-08-07 -": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Su primer año",
+   "icono": "photo_album",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title"
+  },
+  "sueño 2026-08-07": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 39 min en total, 2 siestas, noche 10 h 3 min",
+   "texto": "Sueño 12 h 39 · 2 siestas · noche 10 h 03",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-08-06 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "La víspera17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "note 2026-08-06 17:30 #2": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Primer baño en el mar17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-08-06": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 52 min en total, 2 siestas, noche 10 h 8 min",
+   "texto": "Sueño 12 h 52 · 2 siestas · noche 10 h 08",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-08-05 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Llegamos a la playa17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-08-05": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 28 min en total, 2 siestas, noche 9 h 56 min",
+   "texto": "Sueño 12 h 28 · 2 siestas · noche 9 h 56",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-04": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 10 min en total, 2 siestas, noche 10 h 39 min",
+   "texto": "Sueño 13 h 10 · 2 siestas · noche 10 h 39",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-03": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 48 min en total, 2 siestas, noche 10 h 16 min",
+   "texto": "Sueño 12 h 48 · 2 siestas · noche 10 h 16",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-08-02 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Tarde en casa17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-08-02": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 35 min en total, 2 siestas, noche 10 h 44 min",
+   "texto": "Sueño 13 h 35 · 2 siestas · noche 10 h 44",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-08-01": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 20 min en total, 2 siestas, noche 10 h 41 min",
+   "texto": "Sueño 13 h 20 · 2 siestas · noche 10 h 41",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-31": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 12 min en total, 2 siestas, noche 10 h 30 min",
+   "texto": "Sueño 13 h 12 · 2 siestas · noche 10 h 30",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-30": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 35 min en total, 2 siestas, noche 10 h 36 min",
+   "texto": "Sueño 13 h 35 · 2 siestas · noche 10 h 36",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-29": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 56 min en total, 2 siestas, noche 10 h 14 min",
+   "texto": "Sueño 12 h 56 · 2 siestas · noche 10 h 14",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-28": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 35 min en total, 2 siestas, noche 10 h 35 min",
+   "texto": "Sueño 13 h 35 · 2 siestas · noche 10 h 35",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-27": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 6 min en total, 2 siestas, noche 10 h 29 min",
+   "texto": "Sueño 13 h 06 · 2 siestas · noche 10 h 29",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-26": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 50 min en total, 2 siestas, noche 10 h 12 min",
+   "texto": "Sueño 12 h 50 · 2 siestas · noche 10 h 12",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-25": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 23 min en total, 2 siestas, noche 10 h 33 min",
+   "texto": "Sueño 13 h 23 · 2 siestas · noche 10 h 33",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-24": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 12 min en total, 2 siestas, noche 9 h 55 min",
+   "texto": "Sueño 12 h 12 · 2 siestas · noche 9 h 55",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-23": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 55 min en total, 2 siestas, noche 10 h 14 min",
+   "texto": "Sueño 12 h 55 · 2 siestas · noche 10 h 14",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-22": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 47 min en total, 2 siestas, noche 10 h 2 min",
+   "texto": "Sueño 12 h 47 · 2 siestas · noche 10 h 02",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-21": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 58 min en total, 2 siestas, noche 10 h 25 min",
+   "texto": "Sueño 12 h 58 · 2 siestas · noche 10 h 25",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-20": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 43 min en total, 2 siestas, noche 10 h 22 min",
+   "texto": "Sueño 12 h 43 · 2 siestas · noche 10 h 22",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-19": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 18 min en total, 2 siestas, noche 10 h 32 min",
+   "texto": "Sueño 13 h 18 · 2 siestas · noche 10 h 32",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-18": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 21 min en total, 2 siestas, noche 10 h 27 min",
+   "texto": "Sueño 13 h 21 · 2 siestas · noche 10 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-17": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 14 min en total, 2 siestas, noche 10 h 23 min",
+   "texto": "Sueño 13 h 14 · 2 siestas · noche 10 h 23",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-15": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 58 min en total, 2 siestas, noche 10 h 40 min",
+   "texto": "Sueño 12 h 58 · 2 siestas · noche 10 h 40",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-14": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 47 min en total, 2 siestas, noche 10 h 25 min",
+   "texto": "Sueño 12 h 47 · 2 siestas · noche 10 h 25",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-07-13": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 44 min en total, 2 siestas, noche 10 h 27 min",
+   "texto": "Sueño 12 h 44 · 2 siestas · noche 10 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-07-12 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Un rato en la alfombra17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "health 2026-07-10 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 11 mesesRevisión8,7 kg · 72,8 cm · PC 44,8 cm · 2 vacunas10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "food_try 2026-07-08 13:30": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "Huevo de gallinaSin reacción13:30",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2026-07-03 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Sus primeras NavidadesMás interesada en el papel que en los regalos.18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "milestone 2026-07-03 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Dice adiós con la mano18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-07-01": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 43 min en total, 2 siestas, noche 10 h 17 min",
+   "texto": "Sueño 12 h 43 · 2 siestas · noche 10 h 17",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-06-29": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 33 min en total, 2 siestas, noche 10 h 13 min",
+   "texto": "Sueño 12 h 33 · 2 siestas · noche 10 h 13",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-06-22 13:30": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "Huevo de gallinaSin reacción13:30",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2026-06-21 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "En casa de la abuela17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-06-21": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 34 min en total, 2 siestas, noche 9 h 59 min",
+   "texto": "Sueño 12 h 34 · 2 siestas · noche 9 h 59",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-06-19": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 49 min en total, 2 siestas, noche 10 h 4 min",
+   "texto": "Sueño 12 h 49 · 2 siestas · noche 10 h 04",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-06-18 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "PeraSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-06-16": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 22 min en total, 2 siestas, noche 10 h 27 min",
+   "texto": "Sueño 13 h 22 · 2 siestas · noche 10 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-06-12": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 57 min en total, 2 siestas, noche 10 h 31 min",
+   "texto": "Sueño 12 h 57 · 2 siestas · noche 10 h 31",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-06-10": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 31 min en total, 2 siestas, noche 10 h 1 min",
+   "texto": "Sueño 12 h 31 · 2 siestas · noche 10 h 01",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-06-06": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 23 min en total, 2 siestas, noche 10 h 38 min",
+   "texto": "Sueño 13 h 23 · 2 siestas · noche 10 h 38",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-06-05": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 11 min en total, 2 siestas, noche 10 h 19 min",
+   "texto": "Sueño 13 h 11 · 2 siestas · noche 10 h 19",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "milestone 2026-06-04 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Se pone de pieAgarrada al sofá.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-06-03 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "KiwiSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-06-03": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 58 min en total, 2 siestas, noche 10 h 32 min",
+   "texto": "Sueño 12 h 58 · 2 siestas · noche 10 h 32",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "health 2026-06-01 18:30": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Catarro con fiebreEnfermedad18:30",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "medication 2026-06-01 -": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Paracetamolsi hace falta · hasta el 6 jun",
+   "icono": "medication",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2026-06-01": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 57 min en total, 2 siestas, noche 10 h 11 min",
+   "texto": "Sueño 12 h 57 · 2 siestas · noche 10 h 11",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-05-31 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Merienda17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-05-31": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 6 min en total, 2 siestas, noche 10 h 5 min",
+   "texto": "Sueño 13 h 06 · 2 siestas · noche 10 h 05",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-05-29 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "SardinaSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2026-05-24 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Fiesta del barrio17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "food_try 2026-05-24 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "ArrozSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "milestone 2026-05-19 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "AplaudeCon la canción de los cinco lobitos.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-05-19 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "FresaSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-05-15 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "TomateSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-05-12": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 45 min en total, 2 siestas, noche 10 h 27 min",
+   "texto": "Sueño 12 h 45 · 2 siestas · noche 10 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-05-10 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Con sus juguetes17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "note 2026-05-10 17:30 #2": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "En el parque17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "food_try 2026-05-10 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "Queso frescoSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "health 2026-05-10 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 9 mesesRevisión8,2 kg · 70,2 cm · PC 44 cm10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "sueño 2026-05-07": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 58 min en total, 2 siestas, noche 10 h 8 min",
+   "texto": "Sueño 12 h 58 · 2 siestas · noche 10 h 08",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-05-05 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "PastaSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2026-05-03 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Primeras flores17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "food_try 2026-05-01 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "NaranjaSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-04-28 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "Judía verdeSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "milestone 2026-04-26 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Empieza a gatearPrimero hacia atrás.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-04-24 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "ZanahoriaSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-04-22": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 59 min en total, 2 siestas, noche 10 h 34 min",
+   "texto": "Sueño 12 h 59 · 2 siestas · noche 10 h 34",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-04-19 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "En casa de la abuela17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "food_try 2026-04-19 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "PavoSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-04-15 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "Crema de cacahueteSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-04-11 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "MangoSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-04-08 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "SalmónSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-04-08": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 4 min en total, 2 siestas, noche 10 h 11 min",
+   "texto": "Sueño 13 h 04 · 2 siestas · noche 10 h 11",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-04-04 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "En el parque con los primosPrimera vez en el parque con los primos.18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-04-04 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "Yogur naturalSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-03-30 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "CalabazaSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2026-03-29 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Jugando17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "milestone 2026-03-27 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Primer dienteAbajo, en el centro.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-03-26 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "PanSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-03-25": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 51 min en total, 2 siestas, noche 10 h 18 min",
+   "texto": "Sueño 12 h 51 · 2 siestas · noche 10 h 18",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-03-23": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 10 min en total, 2 siestas, noche 10 h 29 min",
+   "texto": "Sueño 13 h 10 · 2 siestas · noche 10 h 29",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-03-22 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "BrócoliSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-03-22": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h en total, 2 siestas, noche 10 h 17 min",
+   "texto": "Sueño 13 h · 2 siestas · noche 10 h 17",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-03-17 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "GarbanzosSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-03-14 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "Merluza / pescadillaSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-03-11 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "ManzanaSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-03-09": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 4 min en total, 2 siestas, noche 10 h 40 min",
+   "texto": "Sueño 13 h 04 · 2 siestas · noche 10 h 40",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-03-08 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Tarde en casa17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-03-08": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 33 min en total, 3 siestas, noche 9 h 26 min",
+   "texto": "Sueño 12 h 33 · 3 siestas · noche 9 h 26",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-03-07 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "Huevo de gallinaSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food 2026-03-05 -": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "Chirimoya",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title"
+  },
+  "food_try 2026-03-02 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "PolloSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-03-02": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 11 h 54 min en total, 3 siestas, noche 9 h 28 min",
+   "texto": "Sueño 11 h 54 · 3 siestas · noche 9 h 28",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "milestone 2026-02-28 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Se sienta sin apoyo18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-02-27": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 15 min en total, 3 siestas, noche 10 h 11 min",
+   "texto": "Sueño 13 h 15 · 3 siestas · noche 10 h 11",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-02-26 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "BoniatoSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-02-23 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "TerneraSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "health_fact 2026-02-23 -": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Proteína de leche de vacaAlergia",
+   "icono": "warning",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2026-02-22": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 52 min en total, 3 siestas, noche 10 h 8 min",
+   "texto": "Sueño 12 h 52 · 3 siestas · noche 10 h 08",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-02-20 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "LentejasSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-02-19": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 45 min en total, 3 siestas, noche 10 h",
+   "texto": "Sueño 12 h 45 · 3 siestas · noche 10 h",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "food_try 2026-02-16 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "PeraNotamos algo13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2026-02-15 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "En casa de la abuela17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "food_try 2026-02-13 -": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "HuevoReacción leve",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "food_try 2026-02-12 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "AguacateSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-02-09 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "PlátanoSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2026-02-09": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 12 min en total, 3 siestas, noche 9 h 59 min",
+   "texto": "Sueño 12 h 12 · 3 siestas · noche 9 h 59",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "health 2026-02-08 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 6 mesesRevisión7,3 kg · 66 cm · PC 42,5 cm · 1 vacuna10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "milestone 2026-02-05 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Primera comidaCalabacín. Cara de sorpresa total.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "food_try 2026-02-05 13:00": {
+   "clase": "tl-item cat-food ",
+   "etiqueta": null,
+   "texto": "CalabacínSin reacción13:00",
+   "icono": "restaurant",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2026-01-30 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Primera vez en la playaLa arena no le gustó nada; el agua, mucho.18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2026-01-25 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Domingo en casa17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-01-18": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 30 min en total, 3 siestas, noche 10 h 6 min",
+   "texto": "Sueño 12 h 30 · 3 siestas · noche 10 h 06",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-01-12": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 11 min en total, 3 siestas, noche 9 h 55 min",
+   "texto": "Sueño 12 h 11 · 3 siestas · noche 9 h 55",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2026-01-10": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 26 min en total, 3 siestas, noche 9 h 46 min",
+   "texto": "Sueño 12 h 26 · 3 siestas · noche 9 h 46",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-01-06 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Reyes17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2026-01-05": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 28 min en total, 3 siestas, noche 10 h 3 min",
+   "texto": "Sueño 12 h 28 · 3 siestas · noche 10 h 03",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2026-01-04 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Merienda17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "health_fact 2026-01-04 -": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "LactosaIntolerancia · resuelta",
+   "icono": "warning",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2026-01-04": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 48 min en total, 3 siestas, noche 10 h 5 min",
+   "texto": "Sueño 12 h 48 · 3 siestas · noche 10 h 05",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-12-29": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 5 min en total, 3 siestas, noche 9 h 56 min",
+   "texto": "Sueño 13 h 05 · 3 siestas · noche 9 h 56",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-12-28 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Con los primos17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "milestone 2025-12-25 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Primer giroDe boca abajo a boca arriba, en la alfombra.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2025-12-25 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Navidad17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "note 2025-12-24 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Nochebuena17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "note 2025-12-21 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Montando el belén17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2025-12-19": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 11 h 57 min en total, 3 siestas, noche 9 h 28 min",
+   "texto": "Sueño 11 h 57 · 3 siestas · noche 9 h 28",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-12-14 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "En casa de la abuela17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2025-12-10": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 50 min en total, 3 siestas, noche 9 h 54 min",
+   "texto": "Sueño 12 h 50 · 3 siestas · noche 9 h 54",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "health 2025-12-09 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 4 mesesRevisión6,3 kg · 62,5 cm · PC 40,8 cm · 5 vacunas10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "health 2025-12-05 -": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Vitamina DMedicación",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2025-12-05": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 34 min en total, 3 siestas, noche 9 h 45 min",
+   "texto": "Sueño 12 h 34 · 3 siestas · noche 9 h 45",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-12-03 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "El primer baño en la bañera grandePataleó tanto que nos mojó a los dos.18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2025-12-01": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 16 min en total, 3 siestas, noche 9 h 34 min",
+   "texto": "Sueño 12 h 16 · 3 siestas · noche 9 h 34",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "milestone 2025-11-27 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Primera carcajadaCon las pedorretas en la tripa.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2025-11-26": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 44 min en total, 3 siestas, noche 10 h 10 min",
+   "texto": "Sueño 12 h 44 · 3 siestas · noche 10 h 10",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-11-23 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Después del baño17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2025-11-22": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 13 min en total, 3 siestas, noche 9 h 35 min",
+   "texto": "Sueño 12 h 13 · 3 siestas · noche 9 h 35",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-11-19 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Lo que le hace reír estos díasQue la abuela le cante «Cucú cantaba la rana».18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2025-11-16": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 57 min en total, 3 siestas, noche 10 h 6 min",
+   "texto": "Sueño 12 h 57 · 3 siestas · noche 10 h 06",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-11-14": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 39 min en total, 3 siestas, noche 9 h 50 min",
+   "texto": "Sueño 12 h 39 · 3 siestas · noche 9 h 50",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-11-11": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 36 min en total, 3 siestas, noche 9 h 58 min",
+   "texto": "Sueño 12 h 36 · 3 siestas · noche 9 h 58",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "milestone 2025-11-10 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Sostiene la cabeza18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "monthly 2025-11-07 -": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "3 mesesYa se ríe a carcajadas",
+   "icono": "photo_frame",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2025-11-07": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 11 min en total, 3 siestas, noche 9 h 44 min",
+   "texto": "Sueño 12 h 11 · 3 siestas · noche 9 h 44",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-11-05": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 4 min en total, 3 siestas, noche 9 h 31 min",
+   "texto": "Sueño 12 h 04 · 3 siestas · noche 9 h 31",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-11-04": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 10 min en total, 3 siestas, noche 10 h 5 min",
+   "texto": "Sueño 12 h 10 · 3 siestas · noche 10 h 05",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-11-02 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Jugando17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2025-10-26": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 43 min en total, 3 siestas, noche 10 h 7 min",
+   "texto": "Sueño 12 h 43 · 3 siestas · noche 10 h 07",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-10-25": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 30 min en total, 3 siestas, noche 9 h 51 min",
+   "texto": "Sueño 12 h 30 · 3 siestas · noche 9 h 51",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-10-20": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 3 min en total, 3 siestas, noche 10 h 14 min",
+   "texto": "Sueño 13 h 03 · 3 siestas · noche 10 h 14",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-10-18": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 11 h 57 min en total, 3 siestas, noche 9 h 35 min",
+   "texto": "Sueño 11 h 57 · 3 siestas · noche 9 h 35",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-10-14": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 5 min en total, 3 siestas, noche 10 h 15 min",
+   "texto": "Sueño 13 h 05 · 3 siestas · noche 10 h 15",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-10-12 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "En casa de la abuela17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2025-10-12": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 26 min en total, 3 siestas, noche 9 h 40 min",
+   "texto": "Sueño 12 h 26 · 3 siestas · noche 9 h 40",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-10-11": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 37 min en total, 3 siestas, noche 9 h 57 min",
+   "texto": "Sueño 12 h 37 · 3 siestas · noche 9 h 57",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "health 2025-10-09 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 2 mesesRevisión5,2 kg · 57,5 cm · PC 38,6 cm · 4 vacunas10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "sueño 2025-10-08": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 28 min en total, 3 siestas, noche 9 h 34 min",
+   "texto": "Sueño 12 h 28 · 3 siestas · noche 9 h 34",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "contact 2025-10-06 -": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Hospital Reina SofíaHospital · Sanidad pública",
+   "icono": "person",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "note 2025-10-04 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Paseo por la riberaPrimer paseo largo en el carrito.18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2025-10-03": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 27 min en total, 3 siestas, noche 4 h 58 min",
+   "texto": "Sueño 12 h 27 · 3 siestas · noche 4 h 58",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-10-02": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 5 h en total, sin siestas, noche 5 h",
+   "texto": "Sueño 5 h · sin siestas · noche 5 h",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "milestone 2025-09-21 18:00": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Primera sonrisaMientras le cantábamos en el cambiador.18:00",
+   "icono": "star",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "note 2025-09-21 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Un rato en la alfombra17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2025-09-21": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 10 h 52 min en total, 4 siestas, noche 2 h 46 min",
+   "texto": "Sueño 10 h 52 · 4 siestas · noche 2 h 46",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-20": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 2 h 55 min en total, sin siestas, noche 2 h 55 min",
+   "texto": "Sueño 2 h 55 · sin siestas · noche 2 h 55",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-17": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 10 h 23 min en total, 5 siestas, noche 1 h 20 min",
+   "texto": "Sueño 10 h 23 · 5 siestas · noche 1 h 20",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-16": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 15 h 35 min en total, 4 siestas, noche 7 h 36 min",
+   "texto": "Sueño 15 h 35 · 4 siestas · noche 7 h 36",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-15": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 15 h 50 min en total, 4 siestas, noche 6 h 15 min",
+   "texto": "Sueño 15 h 50 · 4 siestas · noche 6 h 15",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-14": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 2 h 58 min en total, sin siestas, noche 2 h 58 min",
+   "texto": "Sueño 2 h 58 · sin siestas · noche 2 h 58",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-13": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 11 h 11 min en total, 5 siestas, noche 2 h 43 min",
+   "texto": "Sueño 11 h 11 · 5 siestas · noche 2 h 43",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-12": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 46 min en total, 4 siestas, noche 4 h 56 min",
+   "texto": "Sueño 13 h 46 · 4 siestas · noche 4 h 56",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-11": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 15 h 25 min en total, 4 siestas, noche 5 h 45 min",
+   "texto": "Sueño 15 h 25 · 4 siestas · noche 5 h 45",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-10": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 15 h 44 min en total, 4 siestas, noche 5 h 48 min",
+   "texto": "Sueño 15 h 44 · 4 siestas · noche 5 h 48",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-09-09 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Con la abuela17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2025-09-09": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 47 min en total, 4 siestas, noche 5 h 11 min",
+   "texto": "Sueño 12 h 47 · 4 siestas · noche 5 h 11",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "health 2025-09-08 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión del mesRevisión4,2 kg · 54 cm · PC 37 cm10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "sueño 2025-09-08": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 15 h 27 min en total, 5 siestas, noche 7 h 4 min",
+   "texto": "Sueño 15 h 27 · 5 siestas · noche 7 h 04",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-07": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 14 h 34 min en total, 3 siestas, noche 7 h 56 min",
+   "texto": "Sueño 14 h 34 · 3 siestas · noche 7 h 56",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "document 2025-09-06 -": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Tarjeta sanitariaAN0123456789",
+   "icono": "badge",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2025-09-06": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 16 h 9 min en total, 4 siestas, noche 6 h 32 min",
+   "texto": "Sueño 16 h 09 · 4 siestas · noche 6 h 32",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-05": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 14 h 59 min en total, 4 siestas, noche 5 h 56 min",
+   "texto": "Sueño 14 h 59 · 4 siestas · noche 5 h 56",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-04": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 16 h 17 min en total, 3 siestas, noche 8 h 26 min",
+   "texto": "Sueño 16 h 17 · 3 siestas · noche 8 h 26",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-03": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 3 h 32 min en total, sin siestas, noche 3 h 32 min",
+   "texto": "Sueño 3 h 32 · sin siestas · noche 3 h 32",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-09-02 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "La primera visita de los abuelosLa abuela no te soltó en toda la tarde.18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2025-09-02": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 10 h 28 min en total, 4 siestas, noche 2 h 57 min",
+   "texto": "Sueño 10 h 28 · 4 siestas · noche 2 h 57",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-09-01": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 14 h 44 min en total, 4 siestas, noche 6 h 32 min",
+   "texto": "Sueño 14 h 44 · 4 siestas · noche 6 h 32",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-31": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 13 min en total, 4 siestas, noche 5 h 34 min",
+   "texto": "Sueño 13 h 13 · 4 siestas · noche 5 h 34",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-30": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 14 h 47 min en total, 3 siestas, noche 7 h 15 min",
+   "texto": "Sueño 14 h 47 · 3 siestas · noche 7 h 15",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-29": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 16 h 47 min en total, 4 siestas, noche 8 h 10 min",
+   "texto": "Sueño 16 h 47 · 4 siestas · noche 8 h 10",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-28": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 25 min en total, 4 siestas, noche 5 h 35 min",
+   "texto": "Sueño 12 h 25 · 4 siestas · noche 5 h 35",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-08-27 -": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Para cuando seas mayorHoy has dormido sobre mi pecho toda la tarde.",
+   "icono": "mail",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__letter"
+  },
+  "sueño 2025-08-27": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 16 h 43 min en total, 5 siestas, noche 8 h 49 min",
+   "texto": "Sueño 16 h 43 · 5 siestas · noche 8 h 49",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-26": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 15 h 24 min en total, 4 siestas, noche 6 h 56 min",
+   "texto": "Sueño 15 h 24 · 4 siestas · noche 6 h 56",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-25": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 3 h 47 min en total, sin siestas, noche 3 h 47 min",
+   "texto": "Sueño 3 h 47 · sin siestas · noche 3 h 47",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-24": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 16 min en total, 5 siestas, noche 2 h 27 min",
+   "texto": "Sueño 12 h 16 · 5 siestas · noche 2 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-23": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 24 min en total, 5 siestas, noche 5 h 8 min",
+   "texto": "Sueño 12 h 24 · 5 siestas · noche 5 h 08",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-08-22 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Piececitos17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "health 2025-08-22 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 15 díasRevisión3,6 kg · 52 cm · PC 35,5 cm10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "sueño 2025-08-22": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 14 h 16 min en total, 4 siestas, noche 6 h 56 min",
+   "texto": "Sueño 14 h 16 · 4 siestas · noche 6 h 56",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-21": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 25 min en total, 3 siestas, noche 6 h 53 min",
+   "texto": "Sueño 13 h 25 · 3 siestas · noche 6 h 53",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-20": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 5 h 27 min en total, sin siestas, noche 5 h 27 min",
+   "texto": "Sueño 5 h 27 · sin siestas · noche 5 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-19": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 11 h 34 min en total, 4 siestas, noche 3 h 42 min",
+   "texto": "Sueño 11 h 34 · 4 siestas · noche 3 h 42",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-18": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 22 min en total, 4 siestas, noche 5 h 27 min",
+   "texto": "Sueño 13 h 22 · 4 siestas · noche 5 h 27",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-08-17 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Manitas17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2025-08-17": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 5 h 42 min en total, sin siestas, noche 5 h 42 min",
+   "texto": "Sueño 5 h 42 · sin siestas · noche 5 h 42",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-16": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 7 min en total, 4 siestas, noche 4 h 7 min",
+   "texto": "Sueño 12 h 07 · 4 siestas · noche 4 h 07",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-15": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 15 h 48 min en total, 4 siestas, noche 7 h 31 min",
+   "texto": "Sueño 15 h 48 · 4 siestas · noche 7 h 31",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-08-14 -": {
+   "clase": "tl-item cat-memory tl-item--special",
+   "etiqueta": null,
+   "texto": "Para cuando cumplas 18Cerrada",
+   "icono": "mail",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__letter"
+  },
+  "sueño 2025-08-14": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 13 h 16 min en total, 4 siestas, noche 6 h 25 min",
+   "texto": "Sueño 13 h 16 · 4 siestas · noche 6 h 25",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-08-13 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Su primera siesta en casa17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "sueño 2025-08-13": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 16 h 30 min en total, 3 siestas, noche 8 h 35 min",
+   "texto": "Sueño 16 h 30 · 3 siestas · noche 8 h 35",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-12": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 4 h 29 min en total, sin siestas, noche 4 h 29 min",
+   "texto": "Sueño 4 h 29 · sin siestas · noche 4 h 29",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "health 2025-08-11 10:15": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Revisión de los 3-5 díasRevisión3,12 kg · 50 cm · PC 34,4 cm10:15",
+   "icono": "medical_services",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+  },
+  "daily 2025-08-11 -": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Día 5Su primer mes, día a día",
+   "icono": "grid_view",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2025-08-11": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 12 h 50 min en total, 4 siestas, noche 4 h 46 min",
+   "texto": "Sueño 12 h 50 · 4 siestas · noche 4 h 46",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-08-10 18:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "El primer día en casaDormiste todo el camino desde el hospital.18:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2025-08-10": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 14 h 19 min en total, 4 siestas, noche 7 h 29 min",
+   "texto": "Sueño 14 h 19 · 4 siestas · noche 7 h 29",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "sueño 2025-08-09": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 16 h 40 min en total, 4 siestas, noche 7 h 24 min",
+   "texto": "Sueño 16 h 40 · 4 siestas · noche 7 h 24",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "note 2025-08-08 17:30": {
+   "clase": "tl-item cat-memory ",
+   "etiqueta": null,
+   "texto": "Primeras horas17:30",
+   "icono": "edit_note",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "vaccine 2025-08-08 12:00": {
+   "clase": "tl-item cat-health ",
+   "etiqueta": null,
+   "texto": "Anticuerpo frente al VRSHospital Materno Infantil12:00",
+   "icono": "syringe",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "sueño 2025-08-08": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 15 h 6 min en total, 5 siestas, noche 6 h 22 min",
+   "texto": "Sueño 15 h 06 · 5 siestas · noche 6 h 22",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  },
+  "child 2025-08-07 09:15": {
+   "clase": "tl-item cat-other ",
+   "etiqueta": null,
+   "texto": "Lucía09:15",
+   "icono": "child_care",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__time"
+  },
+  "nacimiento": {
+   "clase": "tl-item tl-item--special cat-memory",
+   "etiqueta": null,
+   "texto": "Nace Lucía3,25 kg · 49,5 cm · PC 34 cm · Hospital Materno Infantil09:15",
+   "icono": "child_care",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
+  },
+  "procedure 2025-08-07 -": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Inscripción en el Registro CivilHecho",
+   "icono": "folder",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "procedure 2025-08-07 - #2": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Prueba del talón y cribado auditivoHecho",
+   "icono": "folder",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "procedure 2025-08-07 - #3": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Visita puerperal (madre y bebé)Hecho",
+   "icono": "folder",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "procedure 2025-08-07 - #4": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Alta del bebé en la Seguridad SocialHecho",
+   "icono": "folder",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "procedure 2025-08-07 - #5": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Tarjeta sanitaria y pediatra (SAS)Hecho",
+   "icono": "folder",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "procedure 2025-08-07 - #6": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "EmpadronamientoHecho",
+   "icono": "folder",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "procedure 2025-08-07 - #7": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Prestación por nacimiento de la madreHecho",
+   "icono": "folder",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "procedure 2025-08-07 - #8": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Deducción por maternidadEn curso",
+   "icono": "folder",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "procedure 2025-08-07 - #9": {
+   "clase": "tl-item cat-papers ",
+   "etiqueta": null,
+   "texto": "Escuela infantil (0 a 3 años)Pendiente",
+   "icono": "folder",
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
+  },
+  "sueño 2025-08-07": {
+   "clase": "tl-item tl-item--quiet cat-sleep",
+   "etiqueta": "Sueño: 4 h 55 min en total, sin siestas, noche 4 h 55 min",
+   "texto": "Sueño 4 h 55 · sin siestas · noche 4 h 55",
+   "icono": "bed",
+   "partes": "tl-item__icon icon icon--sm tl-item__line tl-item__strong"
+  }
+ },
+ "actions": {
+  "appointment": {
+   "icon": "calendar_add_on",
+   "label": "Cita",
+   "tileLabel": null,
+   "cat": "health",
+   "porEdad": [
+    "sin nacer: Pediatra, vacunas, matrona… → \"/nuevo/health?kind=revision&cita=1&date=2026-11-11\"",
+    "0 meses: Pediatra, vacunas, matrona… → \"/nuevo/health?kind=revision&cita=1&date=2026-11-11\"",
+    "1 meses: Pediatra, vacunas, matrona… → \"/nuevo/health?kind=revision&cita=1&date=2026-11-11\"",
+    "8 meses: Pediatra, vacunas, matrona… → \"/nuevo/health?kind=revision&cita=1&date=2026-11-11\"",
+    "30 meses: Pediatra, vacunas, matrona… → \"/nuevo/health?kind=revision&cita=1&date=2027-01-01\""
+   ]
+  },
+  "document": {
+   "icon": "badge",
+   "label": "Documento",
+   "tileLabel": null,
+   "cat": "papers",
+   "porEdad": [
+    "sin nacer: - → \"/nuevo/document\"",
+    "0 meses: - → \"/nuevo/document\"",
+    "1 meses: - → \"/nuevo/document\"",
+    "8 meses: - → \"/nuevo/document\"",
+    "30 meses: - → \"/nuevo/document\""
+   ]
+  },
+  "fact": {
+   "icon": "warning",
+   "label": "Alergia o condición",
+   "tileLabel": null,
+   "cat": "health",
+   "porEdad": [
+    "sin nacer: - → \"/nuevo/health_fact\"",
+    "0 meses: - → \"/nuevo/health_fact\"",
+    "1 meses: - → \"/nuevo/health_fact\"",
+    "8 meses: - → \"/nuevo/health_fact\"",
+    "30 meses: - → \"/nuevo/health_fact\""
+   ]
+  },
+  "food": {
+   "icon": "restaurant",
+   "label": "Alimento",
+   "tileLabel": "Ali­mento",
+   "cat": "food",
+   "porEdad": [
+    "sin nacer: Uno nuevo o repetir uno → \"/nuevo/food_try\"",
+    "0 meses: Uno nuevo o repetir uno → \"/nuevo/food_try\"",
+    "1 meses: Uno nuevo o repetir uno → \"/nuevo/food_try\"",
+    "8 meses: Uno nuevo o repetir uno → \"/nuevo/food_try\"",
+    "30 meses: Uno nuevo o repetir uno → \"/nuevo/food_try\""
+   ]
+  },
+  "letter": {
+   "icon": "mail",
+   "label": "Una carta",
+   "tileLabel": null,
+   "cat": "memory",
+   "porEdad": [
+    "sin nacer: Para cuando crezca → \"/nuevo/note?letter=1\"",
+    "0 meses: Para cuando crezca → \"/nuevo/note?letter=1\"",
+    "1 meses: Para cuando crezca → \"/nuevo/note?letter=1\"",
+    "8 meses: Para cuando crezca → \"/nuevo/note?letter=1\"",
+    "30 meses: Para cuando crezca → \"/nuevo/note?letter=1\""
+   ]
+  },
+  "measurement": {
+   "icon": "straighten",
+   "label": "Medida",
+   "tileLabel": "Me­dida",
+   "cat": "growth",
+   "porEdad": [
+    "sin nacer: Peso, longitud, perímetro craneal → \"/nuevo/measurement\"",
+    "0 meses: Peso, longitud, perímetro craneal → \"/nuevo/measurement\"",
+    "1 meses: Peso, longitud, perímetro craneal → \"/nuevo/measurement\"",
+    "8 meses: Peso, longitud, perímetro craneal → \"/nuevo/measurement\"",
+    "30 meses: Peso y talla → \"/nuevo/measurement\""
+   ]
+  },
+  "medication": {
+   "icon": "medication",
+   "label": "Medicación",
+   "tileLabel": null,
+   "cat": "health",
+   "porEdad": [
+    "sin nacer: Medicina y pauta → \"/nuevo/medication\"",
+    "0 meses: Medicina y pauta → \"/nuevo/medication\"",
+    "1 meses: Medicina y pauta → \"/nuevo/medication\"",
+    "8 meses: Medicina y pauta → \"/nuevo/medication\"",
+    "30 meses: Medicina y pauta → \"/nuevo/medication\""
+   ]
+  },
+  "milestone": {
+   "icon": "star",
+   "label": "Hito",
+   "tileLabel": null,
+   "cat": "memory",
+   "porEdad": [
+    "sin nacer: Algo nuevo que ya hace → \"/nuevo/milestone\"",
+    "0 meses: Algo nuevo que ya hace → \"/nuevo/milestone\"",
+    "1 meses: Algo nuevo que ya hace → \"/nuevo/milestone\"",
+    "8 meses: Algo nuevo que ya hace → \"/nuevo/milestone\"",
+    "30 meses: Algo nuevo que ya hace → \"/nuevo/milestone\""
+   ]
+  },
+  "monthly": {
+   "icon": "photo_frame",
+   "label": "Foto del mes",
+   "tileLabel": null,
+   "cat": "memory",
+   "porEdad": [
+    "sin nacer: - → \"/nuevo/monthly\"",
+    "0 meses: La de sus primeros días → \"/recuerdos/mes/0\"",
+    "1 meses: La de su primer mes, con el encuadre del mes anterior → \"/recuerdos/mes/1\"",
+    "8 meses: La de sus 8 meses, con el encuadre del mes anterior → \"/recuerdos/mes/8\"",
+    "30 meses: La de sus 2 años y 6 meses, con el encuadre del mes anterior → \"/recuerdos/mes/30\""
+   ]
+  },
+  "past-sleep": {
+   "icon": "schedule",
+   "label": "Sueño pasado",
+   "tileLabel": null,
+   "cat": "sleep",
+   "porEdad": [
+    "sin nacer: Siesta o noche pasadas → {\"sleep\":\"past\"}",
+    "0 meses: Siesta o noche pasadas → {\"sleep\":\"past\"}",
+    "1 meses: Siesta o noche pasadas → {\"sleep\":\"past\"}",
+    "8 meses: Siesta o noche pasadas → {\"sleep\":\"past\"}",
+    "30 meses: Siesta o noche pasadas → {\"sleep\":\"past\"}"
+   ]
+  },
+  "photo": {
+   "icon": "photo_camera",
+   "label": "Foto o momento",
+   "tileLabel": "Foto o mo­mento",
+   "cat": "memory",
+   "porEdad": [
+    "sin nacer: - → \"/nuevo/note\"",
+    "0 meses: - → \"/nuevo/note\"",
+    "1 meses: - → \"/nuevo/note\"",
+    "8 meses: - → \"/nuevo/note\"",
+    "30 meses: - → \"/nuevo/note\""
+   ]
+  },
+  "procedure": {
+   "icon": "folder",
+   "label": "Trámite",
+   "tileLabel": null,
+   "cat": "papers",
+   "porEdad": [
+    "sin nacer: - → \"/nuevo/procedure\"",
+    "0 meses: - → \"/nuevo/procedure\"",
+    "1 meses: - → \"/nuevo/procedure\"",
+    "8 meses: - → \"/nuevo/procedure\"",
+    "30 meses: - → \"/nuevo/procedure\""
+   ]
+  },
+  "sleep": {
+   "icon": "bed",
+   "label": "Se ha dormido",
+   "tileLabel": null,
+   "cat": "sleep",
+   "porEdad": [
+    "sin nacer: Ahora o antes → {\"sleep\":\"toggle\"}",
+    "0 meses: Ahora o antes → {\"sleep\":\"toggle\"}",
+    "1 meses: Ahora o antes → {\"sleep\":\"toggle\"}",
+    "8 meses: Ahora o antes → {\"sleep\":\"toggle\"}",
+    "30 meses: Ahora o antes → {\"sleep\":\"toggle\"}"
+   ]
+  },
+  "vaccine": {
+   "icon": "syringe",
+   "label": "Vacuna",
+   "tileLabel": null,
+   "cat": "health",
+   "porEdad": [
+    "sin nacer: - → \"/nuevo/vaccine\"",
+    "0 meses: - → \"/nuevo/vaccine\"",
+    "1 meses: - → \"/nuevo/vaccine\"",
+    "8 meses: - → \"/nuevo/vaccine\"",
+    "30 meses: - → \"/nuevo/vaccine\""
+   ]
+  },
+  "visit": {
+   "icon": "medical_services",
+   "label": "Visita al médico",
+   "tileLabel": "Visita al mé­dico",
+   "cat": "health",
+   "porEdad": [
+    "sin nacer: Revisión, enfermedad o consulta → \"/nuevo/health\"",
+    "0 meses: Revisión, enfermedad o consulta → \"/nuevo/health\"",
+    "1 meses: Revisión, enfermedad o consulta → \"/nuevo/health\"",
+    "8 meses: Revisión, enfermedad o consulta → \"/nuevo/health\"",
+    "30 meses: Revisión, enfermedad o consulta → \"/nuevo/health\""
+   ]
+  },
+  "voice": {
+   "icon": "mic",
+   "label": "Su voz",
+   "tileLabel": null,
+   "cat": "memory",
+   "porEdad": [
+    "sin nacer: Su risa, sus palabras → \"/nuevo/note?audio=1\"",
+    "0 meses: Su risa, sus palabras → \"/nuevo/note?audio=1\"",
+    "1 meses: Su risa, sus palabras → \"/nuevo/note?audio=1\"",
+    "8 meses: Su risa, sus palabras → \"/nuevo/note?audio=1\"",
+    "30 meses: Su risa, sus palabras → \"/nuevo/note?audio=1\""
+   ]
+  },
+  "word": {
+   "icon": "chat",
+   "label": "Palabra nueva",
+   "tileLabel": null,
+   "cat": "memory",
+   "porEdad": [
+    "sin nacer: En sus palabras → \"/recuerdos/palabras?nueva=1\"",
+    "0 meses: En sus palabras → \"/recuerdos/palabras?nueva=1\"",
+    "1 meses: En sus palabras → \"/recuerdos/palabras?nueva=1\"",
+    "8 meses: En sus palabras → \"/recuerdos/palabras?nueva=1\"",
+    "30 meses: En sus palabras → \"/recuerdos/palabras?nueva=1\""
+   ]
+  }
+ }
+}

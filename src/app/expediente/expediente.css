@@ -1,0 +1,197 @@
+/*
+ * El expediente de la niña (N1, C2): lo que solo usa esta pestaña, junto a su pantalla. La cabecera es la de
+ * todas las pestañas (`TabHeader`, rows.css) y las filas, `HubRow` (rows.css).
+ */
+
+/* Mientras carga, el cuerpo guarda su sitio: las secciones llegan juntas y no empujan nada. */
+.expediente__body[aria-busy='true'] {
+  min-height: 60dvh;
+}
+
+.expediente__error {
+  margin: 0;
+}
+
+/* La cabecera: su foto delante (`asideFirst`), como en una tarjeta de identidad; el nombre y su edad al lado y el
+   engranaje a la derecha, alineado con los iconos de las otras pestañas. */
+.expediente__head .tab-header__actions {
+  margin-right: calc(var(--s-2) - var(--gutter));
+}
+
+/* La edad manda; el día en que nació va en su línea, debajo, en tinta normal (así ninguna se parte a media frase). */
+.expediente__born {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+/* ── Lo del mostrador ─────────────────────────────────────────────────── */
+
+/* Una sola tarjeta: su número (abre la Ficha) con «Copiar» al lado y, debajo, sus alergias. */
+.expediente__card {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+/* Con la tortuga apoyada (005), la tarjeta deja libres arriba los 4 px que bajan sus aletas: no tiene relleno. */
+.perch[data-turtle] > .expediente__card {
+  padding-top: var(--turtle-sink);
+}
+
+.expediente__ids {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 var(--s-2) 0 var(--s-4);
+}
+
+.expediente__id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: var(--s-2) var(--s-2) var(--s-2) 0;
+  text-align: left;
+}
+
+.expediente__id-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: var(--fs-body-m);
+  overflow-wrap: anywhere;
+}
+
+/* «NUHSA · ver su ficha» encima y el número debajo, entero: se lee de pie en un mostrador. */
+.expediente__id-label {
+  display: block;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.expediente__id-value {
+  display: block;
+  font-size: var(--fs-body-l);
+  white-space: nowrap;
+}
+
+.expediente__copy {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  border-left: 1px solid var(--line);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: var(--fs-body-s);
+}
+
+/* Con la letra grande, «Copiar» baja a su línea para que el número no se parta (los rem crecen con la letra del
+   sistema; a tamaño normal la tarjeta mide unos 21 rem). */
+@container (max-width: 20rem) {
+  .expediente__ids {
+    flex-wrap: wrap;
+  }
+
+  .expediente__copy {
+    flex-basis: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 0;
+  }
+}
+
+/* Al tocar, como una fila: se atenúa al instante y vuelve suave (D63). */
+.expediente__id,
+.expediente__copy {
+  transition:
+    opacity var(--dur) var(--ease-enter),
+    scale var(--dur-sink) var(--ease-out);
+}
+
+/* Sus alergias, en rojo y a la vista: la segunda fila de la tarjeta. */
+.expediente__allergies {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 600;
+  font-size: var(--fs-body-m);
+}
+
+/* ── Secciones ────────────────────────────────────────────────────────── */
+
+/* En «Ahora», la medicación y la próxima cita son una sola lista, con una raya entre las dos. */
+.expediente__now-list {
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.expediente__now-list > .med-now,
+.expediente__now-list > .group {
+  border-radius: 0;
+  background: none;
+  /* La agenda ya va dentro de la tarjeta de «Ahora»: sin su propio cristal (nunca cristal sobre cristal). */
+  border: 0;
+  box-shadow: none;
+}
+
+.expediente__now-list > * + * {
+  border-top: 1px solid var(--line);
+}
+
+/* En el expediente el estado de cada fila es su contenido (la fecha de la vacuna, la última medida): va entero,
+   en las líneas que haga falta, en lugar de cortarse con puntos suspensivos (sobre todo con la letra grande). */
+.expediente .hub__row .row__sub {
+  white-space: normal;
+}
+
+/* La curvita de Crecimiento (GrowthSpark): la banda de la OMS en gris suave y sus medidas en el color de la
+   gráfica grande. */
+.growth-spark {
+  flex: none;
+}
+
+/* Con la letra grande no cabe al lado de «Crecimiento» (lo cortaba): es decorativa y los números están en el texto,
+   así que se va. La consulta va en `rem`, que crecen con la letra del sistema: a tamaño normal la fila mide unos
+   20 rem; al 200 %, unos 10. A 360 dp la fila mide 17,9 rem y la curvita (96 px, 72 desde el 015) dejaba 86 px al título, que pide
+   92 para «Crecimiento» entero: con el corte en 18,5 rem se va a ese ancho; a 375 y 412 cabe (encargo 003, fila 54). */
+.expediente .hub__row {
+  container-type: inline-size;
+}
+
+@container (max-width: 18.5rem) {
+  .growth-spark {
+    display: none;
+  }
+}
+
+/* La letra grande de Android no la ve la consulta (textScale.ts): por su tramo. */
+:root[data-text='l'] .growth-spark,
+:root[data-text='xl'] .growth-spark {
+  display: none;
+}
+
+/* --line y no --paper-sunk: en oscuro, --paper-sunk es más oscuro que la fila y la banda parecía una mancha. */
+.growth-spark__band {
+  fill: var(--line);
+}
+
+.growth-spark__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.growth-spark__dot {
+  fill: var(--accent);
+}

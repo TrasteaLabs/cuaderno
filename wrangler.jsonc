@@ -1,0 +1,22 @@
+// La versión web de Cuaderno (022), en Cloudflare Workers con ficheros estáticos, como la web del estudio: sirve
+// dist-web/ tal cual (`npm run build:web`), sin código en el servidor. Las cabeceras (la política de seguridad y la
+// caché) van en web/_headers, que la compilación copia a dist-web/. Sale con cada estable (`.github/workflows/estable.yml`);
+// a mano, `npm run deploy:cloudflare` con la cuenta del estudio. La skill `publicar` lo cuenta.
+{
+  "name": "cuaderno",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist-web",
+    // Una app de una sola página: cualquier dirección que no sea un fichero abre la app, que pinta su pantalla.
+    "not_found_handling": "single-page-application",
+    // Sin redirigir /index.html a /: el service worker guarda «index.html» al instalarse y, si le llegara una
+    // redirección, al abrir la app sin conexión (o la segunda vez) la página no cargaría (ERR_FAILED).
+    "html_handling": "none",
+  },
+  // La dirección pública; el dominio trastealabs.com ya está en la misma cuenta de Cloudflare.
+  "routes": [{ "pattern": "cuaderno.trastealabs.com", "custom_domain": true }],
+  "workers_dev": false,
+  "observability": { "enabled": false },
+  // Sin métricas de uso de wrangler (la casa no manda analítica a nadie).
+  "send_metrics": false,
+}

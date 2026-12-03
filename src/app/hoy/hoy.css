@@ -1,0 +1,534 @@
+/*
+ * Hoy por bloques (H, C2): lo que solo usa Hoy, junto a su pantalla. La cabecera es la de todas las
+ * pestañas (`TabHeader`, rows.css); la agenda (`AgendaRow`, `.swipe-row`) y el cielo del sueño (D52), que
+ * comparten otras pantallas, siguen en app.css.
+ */
+
+/* Mientras carga, el cuerpo guarda su sitio: los bloques llegan juntos y no empujan nada. */
+.hoy__body[aria-busy='true'] {
+  min-height: 60dvh;
+}
+
+/* Los bloques, en pila: entre uno y otro, el aire de una sección (también tras el sueño o la medicación); el
+   primero, pegado a la cabecera, como el sueño. */
+.hoy__body > * + * {
+  margin-top: var(--s-8);
+}
+
+.hoy__body > :first-child {
+  margin-top: 0;
+}
+
+.hoy__error {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  margin: 0;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  color: var(--ink);
+}
+
+.hoy__error p {
+  margin: 0;
+}
+
+/* Su nombre en DM Serif, el mismo que en su ficha (rows.css, L18). Con la letra muy grande baja un escalón. */
+.hoy__head .tab-header__title {
+  font-size: var(--fs-name);
+  line-height: var(--lh-name);
+}
+
+/* La edad cuenta los días al abrir: la edad de verdad reserva el sitio detrás (misma celda), así la línea no salta
+   de uno a dos renglones cuando los días pasan a dos cifras. */
+.hoy__age {
+  display: grid;
+}
+
+.hoy__age > * {
+  grid-area: 1 / 1;
+}
+
+.hoy__age-reserve {
+  visibility: hidden;
+}
+
+/* Mientras carga: la forma de lo que viene, del tamaño de lo que viene, quieta. */
+.hoy__skeletons {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.hoy__skeleton {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+}
+
+.hoy__skeleton > .skeleton {
+  height: var(--s-6);
+}
+
+.hoy__skeleton--sleep {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  min-height: 140px;
+}
+
+.hoy__skeleton-arc {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
+
+.hoy__skeleton-lines {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.hoy__skeleton-lines > .skeleton {
+  height: var(--s-6);
+}
+
+.hoy__skeleton--agenda > .skeleton {
+  height: var(--s-10);
+}
+
+.hoy__skeleton--photos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+}
+
+.hoy__skeleton--photos > .skeleton {
+  aspect-ratio: 1;
+  height: auto;
+}
+
+/* ── Arranque en frío (H6): lo de Hoy sube; la escena, quieta (011) ─────────────────────── */
+
+.hoy__body--rise > * {
+  animation: hoy-rise var(--dur) var(--ease-house) backwards;
+}
+
+.hoy__body--rise > :nth-child(2) {
+  animation-delay: var(--boot-step);
+}
+.hoy__body--rise > :nth-child(3) {
+  animation-delay: calc(2 * var(--boot-step));
+}
+.hoy__body--rise > :nth-child(n + 4) {
+  animation-delay: calc(3 * var(--boot-step));
+}
+
+@keyframes hoy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--boot-rise));
+  }
+}
+
+/* La cabecera: la fecha (con «Al día») a todo el ancho, y el engranaje y la foto a la altura del nombre, que si
+   no la fecha se parte en dos líneas en cuanto el día es largo. */
+.hoy__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    'kicker kicker kicker'
+    'title actions aside'
+    'sub actions aside';
+  align-items: center;
+  gap: 0 var(--s-4);
+}
+
+.hoy__head .tab-header__titles {
+  display: contents;
+}
+
+.hoy__head .tab-header__kicker {
+  grid-area: kicker;
+}
+
+.hoy__head .tab-header__title {
+  grid-area: title;
+}
+
+.hoy__head .tab-header__sub {
+  grid-area: sub;
+}
+
+.hoy__head .tab-header__aside {
+  grid-area: aside;
+}
+
+/* El engranaje, junto a la foto (lienzo de la 2.0: los dos a la derecha). */
+.hoy__head .tab-header__actions {
+  grid-area: actions;
+  margin-right: calc(var(--s-2) - var(--s-4));
+}
+
+/* El cuaderno casi vacío. */
+.hoy__empty {
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+}
+
+.hoy__empty-title {
+  font-size: var(--fs-title-l);
+  margin: 0 0 var(--s-1);
+}
+
+.hoy__empty .muted {
+  margin: 0 0 var(--s-4);
+}
+
+/* Aún no ha nacido: la fecha prevista y «Ha nacido». */
+.expecting {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+}
+
+.expecting__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.expecting__title {
+  font-weight: 600;
+}
+
+.expecting__sub {
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.expecting__born {
+  margin-top: var(--s-3);
+}
+
+/* ── El sueño ─────────────────────────────────────────────────────────── */
+
+/* Sueño de hoy: el bloque es siempre de noche ([data-night], encargo 001): el cielo índigo sin estrellas y, dentro, lo
+   que se enciende al dormirse (`data-asleep`: ocho estrellas una a una y el resplandor de arriba) y el amanecer al
+   despertar. Nada de eso sale del bloque. El borde de luz, en app.css. */
+.sleep-day {
+  position: relative;
+  overflow: hidden;
+  padding: var(--s-4) var(--s-4) var(--s-4);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
+  color: var(--ink);
+}
+
+.sleep-day > * {
+  position: relative;
+}
+
+.sleep-day > .sleep-day__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sleep-day__star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--night-star);
+  opacity: 0;
+  animation: sleep-star-on var(--dur-wide) var(--ease-enter) calc(var(--i) * var(--star-step)) forwards;
+}
+
+.sleep-day__star:nth-child(2) {
+  left: 8%;
+  top: 14%;
+}
+.sleep-day__star:nth-child(3) {
+  left: 27%;
+  top: 62%;
+}
+.sleep-day__star:nth-child(4) {
+  left: 46%;
+  top: 10%;
+}
+.sleep-day__star:nth-child(5) {
+  left: 63%;
+  top: 48%;
+}
+.sleep-day__star:nth-child(6) {
+  left: 82%;
+  top: 18%;
+}
+.sleep-day__star:nth-child(7) {
+  left: 91%;
+  top: 70%;
+}
+.sleep-day__star:nth-child(8) {
+  left: 38%;
+  top: 86%;
+}
+.sleep-day__star:nth-child(9) {
+  left: 72%;
+  top: 84%;
+}
+
+.sleep-day__glow {
+  position: absolute;
+  inset: 0 -10% 30%;
+  background: radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, var(--night-glow) 32%, transparent), transparent 75%);
+  opacity: 0;
+  animation: sleep-glow-on var(--dur-glow) var(--ease-house) forwards;
+}
+
+/* Al despertar, amanece en el bloque: luz arena desde abajo que sube y se apaga. */
+.sleep-day__dawn {
+  position: absolute;
+  inset: 30% -10% 0;
+  background: radial-gradient(70% 100% at 50% 100%, color-mix(in srgb, var(--night-seg-nap) 42%, transparent), transparent 75%);
+  opacity: 0;
+  animation: sleep-dawn var(--dur-dawn) var(--ease-house) forwards;
+}
+
+@keyframes sleep-star-on {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sleep-glow-on {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sleep-dawn {
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.sleep-day__open {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.sleep-day__go {
+  flex: none;
+  color: var(--night-ink-2);
+}
+
+.sleep-day__status {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sleep-day__label {
+  font-size: var(--fs-body-s);
+  font-weight: var(--fw-label-l);
+  color: var(--night-ink-2);
+}
+
+.sleep-day__big {
+  font-size: var(--fs-headline-m);
+  line-height: var(--lh-headline-m);
+}
+
+/* Un rango de horas («4 h 50 – 5 h 10»), a 22 (M3 no tiene 20, encargo 002): en el móvil de pruebas y a 360 dp no cabe en la
+   columna, así que se parte tras la raya, con cada mitad entera (`keep`), en dos líneas iguales. */
+.sleep-day__big.is-long {
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+  text-wrap: balance;
+}
+
+.sleep-day__small {
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+.sleep-day__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+/* Con el sueño en marcha los botones dicen más («Se ha vuelto a dormir»): parten línea y el icono no se encoge.
+   Con la letra grande, «Se ha dormido» no cabe al lado de «Uno pasado» sin cortarse: con 9 em de base, el botón
+   principal va en su propia fila y el otro debajo, centrado. En Android los em no crecen con la letra del sistema
+   (textScale.ts): ahí lo decide su tramo, más abajo. */
+.sleep-day__main {
+  flex: 1 1 9em;
+  min-width: 0;
+  padding-inline: var(--s-3);
+  white-space: normal;
+  line-height: 1.15;
+  text-align: center;
+  border-radius: var(--r-full);
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.sleep-day__main :is(svg, .icon) {
+  flex: none;
+}
+
+.sleep-day__past {
+  flex: none;
+  margin-inline: auto;
+  padding: 0 var(--s-4);
+  white-space: normal;
+  line-height: 1.15;
+  text-align: center;
+  border-radius: var(--r-full);
+  border: 1px solid var(--glass-edge);
+  background: none;
+  color: var(--night-ink);
+}
+
+:root[data-text='xl'] .sleep-day__main {
+  flex-basis: 100%;
+}
+
+/* Cronómetro olvidado (S3). */
+/*
+ * El cronómetro olvidado (013): un aviso opaco de la noche (Cristal: los avisos, opacos), en --surface-raised del
+ * bloque (--night-3) con su tinta y su borde, sin el tono de los recuerdos que no se leía. 4,5:1 medido en
+ * tokens.contrast.test.ts.
+ */
+.sleep-day__forgot {
+  position: relative;
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--sheet-edge);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.sleep-day__forgot-title {
+  margin: 0;
+  font-weight: var(--fw-title-m);
+}
+
+.sleep-day__forgot-text {
+  margin: 2px 0 var(--s-3);
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sleep-day__forgot-actions {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.sleep-day__forgot-actions .btn {
+  flex: 1;
+}
+
+/* ── Esta semana ──────────────────────────────────────────────────────── */
+
+/* Como bloque normal (el sueño manda): tres miniaturas cuadradas. */
+.hoy-week {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hoy-week > li {
+  min-width: 0;
+  min-height: 0;
+}
+
+.hoy-week__item {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+}
+
+.hoy-week__photo.photo {
+  aspect-ratio: 1;
+  border-radius: var(--r-sm);
+  box-shadow: none;
+}
+
+/* Destacada (el sueño ya no se apunta): la última en grande y dos al lado, del alto del bloque del sueño. Las
+   pistas con `minmax(0, …)`: si no, una foto vertical las estira con su alto. */
+.hoy-week--featured {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  aspect-ratio: 3 / 2;
+}
+
+.hoy-week--featured > li:first-child {
+  grid-row: 1 / -1;
+}
+
+.hoy-week--featured[data-count='1'] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.hoy-week--featured[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.hoy-week--featured .hoy-week__item,
+.hoy-week--featured .hoy-week__photo.photo {
+  border-radius: var(--r-md);
+}
+
+.hoy-week--featured .hoy-week__photo.photo {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* ── Ideas ────────────────────────────────────────────────────────────── */
+
+/* La idea de alimento de Hoy (D26): la fila de siempre y dos acciones discretas debajo */
+.idea-food__actions {
+  display: flex;
+  gap: var(--s-5);
+  padding: 0 var(--s-4) var(--s-3) calc(var(--s-4) + 44px);
+}
+
+/* La raya va debajo de «Otra idea», que es de esta idea, y no entre la idea y su acción. */
+.idea-food > .row {
+  border-bottom: 0;
+}
+
+.list > .idea-food:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}

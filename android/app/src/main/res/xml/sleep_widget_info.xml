@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Widget del sueño (D51, D52): de 4×2 por defecto (lo de ahora y el resumen del día), estirable a
+  2×2 o a una tira de 4×1. Se repinta cada 30 minutos por si
+  acaso; los cambios llegan al momento desde la app y desde sus propios botones.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_sleep_description"
+    android:initialLayout="@layout/widget_sleep"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:previewLayout="@layout/widget_sleep_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

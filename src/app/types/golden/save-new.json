@@ -1,0 +1,774 @@
+{
+ "note {}": {
+  "entry": {
+   "type": "note",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "files": [],
+    "letter": false
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "note {\"letter\":\"1\"}": {
+  "entry": {
+   "type": "note",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "files": [],
+    "letter": true
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "note {\"audio\":\"1\"}": {
+  "entry": {
+   "type": "note",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "files": [],
+    "letter": false,
+    "title": "Su voz"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "note {\"birthday\":\"1\"}": {
+  "entry": {
+   "type": "note",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "files": [],
+    "letter": false,
+    "title": "Para tus 1 año"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "note {\"birthday\":\"3\",\"letter\":\"1\"}": {
+  "entry": {
+   "type": "note",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "files": [],
+    "letter": true,
+    "title": "Para tus 3 años"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "note {\"title\":\"En la playa\",\"date\":\"2026-08-01\"}": {
+  "entry": {
+   "type": "note",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-08-01",
+   "time": null,
+   "data": {
+    "files": [],
+    "letter": false,
+    "title": "En la playa"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "interview {}": {
+  "entry": {
+   "type": "interview",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": null,
+   "data": {
+    "age": 3,
+    "answers": [],
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "interview {\"age\":\"2\"}": {
+  "entry": {
+   "type": "interview",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": null,
+   "data": {
+    "age": 2,
+    "answers": [],
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "milestone {}": {
+  "entry": {
+   "type": "milestone",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "files": [],
+    "suggestionId": null
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "milestone {\"title\":\"Primer diente\",\"suggestion\":\"diente-1\"}": {
+  "entry": {
+   "type": "milestone",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "title": "Primer diente",
+    "files": [],
+    "suggestionId": "diente-1"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "daily {}": {
+  "entry": {
+   "type": "daily",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "day": 461,
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "daily {\"day\":\"12\"}": {
+  "entry": {
+   "type": "daily",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2025-08-18",
+   "time": null,
+   "data": {
+    "day": 12,
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "daily {\"date\":\"2025-08-10\",\"file\":\"f1\"}": {
+  "entry": {
+   "type": "daily",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2025-08-10",
+   "time": null,
+   "data": {
+    "day": 4,
+    "files": [
+     "f1"
+    ]
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "monthly {}": {
+  "entry": {
+   "type": "monthly",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "month": 15,
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "monthly {\"month\":\"4\",\"file\":\"f1\"}": {
+  "entry": {
+   "type": "monthly",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "month": 4,
+    "files": [
+     "f1"
+    ]
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "health {}": {
+  "entry": {
+   "type": "health",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "kind": "consulta",
+    "files": [],
+    "contactId": null
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "health {\"kind\":\"revision\",\"cita\":\"1\",\"date\":\"2026-11-11\"}": {
+  "entry": {
+   "type": "health",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-11",
+   "time": null,
+   "data": {
+    "kind": "revision",
+    "files": [],
+    "contactId": null
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "health {\"contact\":\"contacto-1\"}": {
+  "entry": {
+   "type": "health",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "kind": "consulta",
+    "files": [],
+    "contactId": "contacto-1"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "medication {}": {
+  "entry": {
+   "type": "medication",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "11:00",
+   "data": {
+    "everyHours": 8,
+    "days": 5,
+    "endDate": null,
+    "minHours": null
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "medication {\"name\":\"Dalsy\",\"date\":\"2026-11-12\"}": {
+  "entry": {
+   "type": "medication",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-12",
+   "time": null,
+   "data": {
+    "name": "Dalsy",
+    "everyHours": 8,
+    "days": 5,
+    "endDate": null,
+    "minHours": null
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "measurement {}": {
+  "entry": {
+   "type": "measurement",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "weightKg": null,
+    "lengthCm": null,
+    "headCm": null,
+    "position": "lying"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "vaccine {}": {
+  "entry": {
+   "type": "vaccine",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "doseIds": [],
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "vaccine {\"name\":\"Hexavalente\",\"dose\":\"hexa-2m\"}": {
+  "entry": {
+   "type": "vaccine",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "name": "Hexavalente",
+    "doseIds": [
+     "hexa-2m"
+    ],
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "health_fact {}": {
+  "entry": {
+   "type": "health_fact",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "kind": "alergia",
+    "status": "activa",
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "food_try {}": {
+  "entry": {
+   "type": "food_try",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "reaction": null,
+    "liked": null,
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "food_try {\"food\":\"huevo\",\"foodName\":\"Huevo\"}": {
+  "entry": {
+   "type": "food_try",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "foodId": "huevo",
+    "foodName": "Huevo",
+    "reaction": null,
+    "liked": null,
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "sleep {}": {
+  "entry": {
+   "type": "sleep",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "09:30",
+   "data": {
+    "start": "2026-11-10T08:30:00.000Z",
+    "end": "2026-11-10T09:30:00.000Z",
+    "kind": "siesta",
+    "wakings": null
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "sleep {\"sigue\":\"1\"}": {
+  "entry": {
+   "type": "sleep",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:00",
+   "data": {
+    "start": "2026-11-10T09:00:00.000Z",
+    "end": null,
+    "kind": "siesta",
+    "wakings": null
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "procedure {}": {
+  "entry": {
+   "type": "procedure",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "category": "otros",
+    "status": "pendiente",
+    "dueDate": null,
+    "templateId": null,
+    "documentIds": [],
+    "files": [],
+    "history": [
+     {
+      "status": "pendiente",
+      "at": "2026-11-10T09:30:00.000Z"
+     }
+    ]
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "procedure {\"title\":\"DNI\",\"category\":\"identidad\",\"template\":\"dni\"}": {
+  "entry": {
+   "type": "procedure",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "title": "DNI",
+    "category": "identidad",
+    "status": "pendiente",
+    "dueDate": null,
+    "templateId": "dni",
+    "documentIds": [],
+    "files": [],
+    "history": [
+     {
+      "status": "pendiente",
+      "at": "2026-11-10T09:30:00.000Z"
+     }
+    ]
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "document {}": {
+  "entry": {
+   "type": "document",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "category": "identidad",
+    "issuedOn": null,
+    "expiresOn": null,
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "document {\"title\":\"Pasaporte\",\"category\":\"identidad\"}": {
+  "entry": {
+   "type": "document",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "title": "Pasaporte",
+    "category": "identidad",
+    "issuedOn": null,
+    "expiresOn": null,
+    "files": []
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "contact {}": {
+  "entry": {
+   "type": "contact",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "role": "Pediatra",
+    "kind": "persona"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "contact {\"role\":\"Hospital\"}": {
+  "entry": {
+   "type": "contact",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "role": "Hospital",
+    "kind": "centro"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "word {}": {
+  "entry": {
+   "type": "word",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": null,
+   "data": {},
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "word {\"word\":\"aba\",\"date\":\"2026-09-11\"}": {
+  "entry": {
+   "type": "word",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-09-11",
+   "time": null,
+   "data": {
+    "word": "aba"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "visita completa": {
+  "entry": {
+   "type": "health",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "kind": "revision",
+    "title": "Revisión de los 15 meses",
+    "place": "Centro de salud",
+    "files": [],
+    "contactId": null
+   },
+   "deletedAt": null
+  },
+  "children": [
+   {
+    "type": "medication",
+    "childId": "@niña",
+    "parentId": "@este",
+    "date": "2026-11-10",
+    "time": "20:00",
+    "data": {
+     "name": "Dalsy",
+     "dose": "2 ml",
+     "everyHours": 8,
+     "days": 3,
+     "endDate": null,
+     "minHours": null
+    },
+    "deletedAt": null
+   },
+   {
+    "type": "measurement",
+    "childId": "@niña",
+    "parentId": "@este",
+    "date": "2026-11-10",
+    "time": "10:30",
+    "data": {
+     "weightKg": 7.5,
+     "lengthCm": 68,
+     "headCm": 43.2,
+     "position": "lying"
+    },
+    "deletedAt": null
+   },
+   {
+    "type": "vaccine",
+    "childId": "@niña",
+    "parentId": "@este",
+    "date": "2026-11-10",
+    "time": "10:30",
+    "data": {
+     "name": "Hexavalente",
+     "doseIds": [
+      "hexa-2m"
+     ],
+     "lot": "AB12",
+     "place": "Centro de salud",
+     "files": []
+    },
+    "deletedAt": null
+   },
+   {
+    "type": "medication",
+    "childId": "@niña",
+    "parentId": "@este",
+    "date": "2026-11-10",
+    "time": null,
+    "data": {
+     "name": "Apiretal",
+     "dose": "3 ml",
+     "everyHours": null,
+     "days": 5,
+     "endDate": null,
+     "minHours": 6
+    },
+    "deletedAt": null
+   }
+  ]
+ },
+ "medida en gramos": {
+  "entry": {
+   "type": "measurement",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "weightKg": 9.85,
+    "lengthCm": null,
+    "headCm": 45.5,
+    "note": "en casa",
+    "position": "lying"
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "medicina si hace falta con hora": {
+  "entry": {
+   "type": "medication",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": null,
+   "data": {
+    "name": "Apiretal",
+    "everyHours": null,
+    "days": 5,
+    "endDate": null,
+    "minHours": null
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "trámite hecho": {
+  "entry": {
+   "type": "procedure",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "title": "Empadronamiento",
+    "category": "otros",
+    "status": "hecho",
+    "dueDate": null,
+    "templateId": null,
+    "documentIds": [],
+    "files": [],
+    "history": [
+     {
+      "status": "hecho",
+      "at": "2026-11-10T09:30:00.000Z"
+     }
+    ]
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "nota con espacios": {
+  "entry": {
+   "type": "note",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-10",
+   "time": "10:30",
+   "data": {
+    "text": "hola",
+    "files": [],
+    "letter": false
+   },
+   "deletedAt": null
+  },
+  "children": []
+ },
+ "sueño de noche": {
+  "entry": {
+   "type": "sleep",
+   "childId": "@niña",
+   "parentId": null,
+   "date": "2026-11-09",
+   "time": "21:15",
+   "data": {
+    "start": "2026-11-09T20:15:00.000Z",
+    "end": "2026-11-10T06:00:00.000Z",
+    "kind": "noche",
+    "wakings": null
+   },
+   "deletedAt": null
+  },
+  "children": []
+ }
+}

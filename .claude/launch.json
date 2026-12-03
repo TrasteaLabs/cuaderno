@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "cuaderno-web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5174 },
+    { "name": "cuaderno-web-build", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "preview", "--outDir", "dist-web", "--port", "4174", "--strictPort"], "port": 4174 }
+  ]
+}

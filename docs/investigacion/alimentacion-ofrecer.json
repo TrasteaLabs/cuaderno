@@ -1,0 +1,2215 @@
+{
+ "meta": {
+  "kind": "informacion-general",
+  "generated": "2026-10-11",
+  "disclaimer": "Cómo ofrecer, preparar y conservar los alimentos. Información general de fuentes oficiales, comprobada el 11/10/2026. No se refiere a nuestra hija ni sustituye al pediatra.",
+  "rules": [
+   "Cada texto sale de una fuente leída el 11/10/2026; las citas literales están en alimentacion-ofrecer.md.",
+   "«consenso» = dos o más fuentes dicen lo mismo; «recomendación de X» = lo dice una sola; lo «NO VERIFICADO» no entra.",
+   "Los motivos (motives) clasifican las cautelas ya verificadas de alimentacion.json: su texto es un fragmento literal de esa cautela, sin añadir nada (lo comprueba un test)."
+  ]
+ },
+ "sources": [
+  {
+   "id": "nhs-first",
+   "org": "NHS",
+   "title": "Your baby's first solid foods",
+   "url": "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/",
+   "date": "2026-02-19",
+   "accessed": "2026-10-11"
+  },
+  {
+   "id": "nhs-storing",
+   "org": "NHS (Best Start in Life)",
+   "title": "Storing and reheating food (weaning)",
+   "url": "https://www.nhs.uk/best-start-in-life/baby/weaning/safe-weaning/storing-and-reheating-food/",
+   "date": null,
+   "accessed": "2026-10-11"
+  },
+  {
+   "id": "nhs-allergy",
+   "org": "NHS",
+   "title": "Food allergies in babies and young children",
+   "url": "https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/",
+   "date": "2024-10-22",
+   "accessed": "2026-10-11"
+  },
+  {
+   "id": "cdc-solids",
+   "org": "CDC",
+   "title": "When, What, and How to Introduce Solid Foods",
+   "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+   "date": "2026-04-14",
+   "accessed": "2026-10-11"
+  },
+  {
+   "id": "cdc-choking",
+   "org": "CDC",
+   "title": "Choking Hazards (Infant and Toddler Nutrition)",
+   "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html",
+   "date": "2026-03-11",
+   "accessed": "2026-10-11"
+  },
+  {
+   "id": "aap-choking",
+   "org": "AAP – HealthyChildren.org",
+   "title": "Choking Prevention for Babies & Children",
+   "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx",
+   "date": "2026-02-27",
+   "accessed": "2026-10-11"
+  },
+  {
+   "id": "aep-ac-2018",
+   "org": "AEP (Comités de Lactancia Materna y Nutrición)",
+   "title": "Recomendaciones de la AEP sobre la alimentación complementaria",
+   "url": "https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf",
+   "date": "2018-11-09",
+   "accessed": "2026-10-11"
+  },
+  {
+   "id": "aep-csv-atragantamiento-2024",
+   "org": "AEP – Comité de Soporte Vital",
+   "title": "Atragantamiento (documento)",
+   "url": "https://static.aeped.es/atragantamiento_csvaep_final_6bd02592cf.pdf",
+   "date": "2024-12-27",
+   "accessed": "2026-10-11"
+  },
+  {
+   "id": "espghan-campana-2026",
+   "org": "ESPGHAN (difundida por AEP y SEGHNP)",
+   "title": "Campaña de alimentación infantil «Mantén a tu bebé en el buen camino»: pósteres y guía de bolsillo",
+   "url": "https://www.aeped.es/actualidad/guia-bolsillo-alimentacion-del-lactante-espghan",
+   "date": "2026-04",
+   "accessed": "2026-10-08"
+  },
+  {
+   "id": "eaaci-2020",
+   "org": "EAACI",
+   "title": "Halken S et al. EAACI guideline: Preventing the development of food allergy in infants and young children (2020 update)",
+   "url": "https://doi.org/10.1111/pai.13496",
+   "date": "2021",
+   "accessed": "2026-10-08"
+  },
+  {
+   "id": "fsg-cold",
+   "org": "FoodSafety.gov (EE. UU.)",
+   "title": "Cold Food Storage Chart",
+   "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+   "date": "2023-09-19",
+   "accessed": "2026-10-11"
+  }
+ ],
+ "forms": [
+  {
+   "id": "pure",
+   "label": "Puré o chafado",
+   "text": "Triturado fino al principio; en cuanto lo maneje, chafado con tenedor y con grumos. Los grumos, no más tarde de los 8–9 meses (AEP) o entre los 8 y los 10 (ESPGHAN).",
+   "sourceIds": [
+    "aep-ac-2018",
+    "espghan-campana-2026",
+    "nhs-first",
+    "cdc-solids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "id": "mano",
+   "label": "Para coger con la mano",
+   "text": "Trozos alargados del tamaño de un dedo, para que los agarre con el puño y sobresalga un poco. Blandos: que se deshagan en la boca.",
+   "sourceIds": [
+    "nhs-first",
+    "aep-ac-2018"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "id": "trocitos",
+   "label": "Trocitos",
+   "text": "Cuando ya coge cosas pequeñas: trocitos blandos de no más de 1,3 cm (media pulgada, AAP).",
+   "sourceIds": [
+    "aep-ac-2018",
+    "aap-choking"
+   ],
+   "strength": "consenso"
+  }
+ ],
+ "formNote": {
+  "text": "Ningún método es mejor que otro: purés, trozos o una mezcla. Se avanza según lo que maneja, no por el mes.",
+  "sourceIds": [
+   "aep-ac-2018",
+   "nhs-first"
+  ],
+  "strength": "consenso"
+ },
+ "types": {
+  "verdura": {
+   "label": "Verdura",
+   "prepare": {
+    "text": "Lavada y pelada. Cocida (hervida o al horno) hasta que se chafe fácilmente con un tenedor. Las duras, nunca crudas.",
+    "sourceIds": [
+     "nhs-first",
+     "cdc-solids",
+     "aep-csv-atragantamiento-2024"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Cocida y triturada, o chafada con tenedor.",
+     "sourceIds": [
+      "cdc-solids",
+      "aep-ac-2018"
+     ]
+    },
+    "mano": {
+     "text": "Palitos cocidos y blandos, del tamaño de un dedo.",
+     "sourceIds": [
+      "nhs-first"
+     ]
+    },
+    "trocitos": {
+     "text": "Cocida, en trocitos blandos.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "cdc-solids"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "chafado",
+    "mano": "tira",
+    "trocitos": "trocitos"
+   },
+   "storage": "cocinado"
+  },
+  "fruta": {
+   "label": "Fruta blanda",
+   "prepare": {
+    "text": "Lavada, pelada y madura. Sin pepitas duras ni hueso.",
+    "sourceIds": [
+     "nhs-first",
+     "cdc-solids"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Chafada con tenedor.",
+     "sourceIds": [
+      "cdc-solids"
+     ]
+    },
+    "mano": {
+     "text": "En tiras o gajos blandos que pueda agarrar.",
+     "sourceIds": [
+      "nhs-first"
+     ]
+    },
+    "trocitos": {
+     "text": "En trocitos blandos.",
+     "sourceIds": [
+      "cdc-solids"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "chafado",
+    "mano": "tira",
+    "trocitos": "trocitos"
+   },
+   "storage": "fruta"
+  },
+  "fruta-dura": {
+   "label": "Fruta dura",
+   "prepare": {
+    "text": "Lavada y pelada. Cruda es dura: cocida, al horno o triturada.",
+    "sourceIds": [
+     "nhs-first",
+     "cdc-solids",
+     "aep-csv-atragantamiento-2024"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Cocida o al horno, y triturada o chafada.",
+     "sourceIds": [
+      "cdc-solids",
+      "aep-csv-atragantamiento-2024"
+     ]
+    },
+    "mano": {
+     "text": "Gajos cocidos o al horno, blandos.",
+     "sourceIds": [
+      "nhs-first"
+     ]
+    },
+    "trocitos": {
+     "text": "Cocida, en trocitos blandos.",
+     "sourceIds": [
+      "cdc-solids"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "chafado",
+    "mano": "tira",
+    "trocitos": "trocitos"
+   },
+   "storage": "cocinado"
+  },
+  "fruta-pequena": {
+   "label": "Fruta pequeña y redonda",
+   "prepare": {
+    "text": "Lavada, sin hueso ni semillas.",
+    "sourceIds": [
+     "nhs-first",
+     "cdc-solids"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Sin hueso y chafada.",
+     "sourceIds": [
+      "cdc-solids"
+     ]
+    },
+    "mano": {
+     "text": "En cuartos a lo largo, sin hueso.",
+     "sourceIds": [
+      "aep-csv-atragantamiento-2024"
+     ]
+    },
+    "trocitos": {
+     "text": "En cuartos a lo largo o más pequeña, sin hueso.",
+     "sourceIds": [
+      "aep-csv-atragantamiento-2024",
+      "cdc-solids"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "chafado",
+    "mano": "cuartos",
+    "trocitos": "cuartos"
+   },
+   "storage": "fruta"
+  },
+  "carne": {
+   "label": "Carne",
+   "prepare": {
+    "text": "Sin grasa, piel ni huesos. Bien cocida y tierna; nunca trozos duros o grandes.",
+    "sourceIds": [
+     "cdc-solids",
+     "nhs-first",
+     "cdc-choking",
+     "aap-choking"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Cocida y triturada, o desmigada.",
+     "sourceIds": [
+      "aep-ac-2018"
+     ]
+    },
+    "mano": {
+     "text": "Tiras de carne cocida, o picada en hamburguesas, bolitas o palitos.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "nhs-first"
+     ]
+    },
+    "trocitos": {
+     "text": "Desmigada o en trocitos pequeños y tiernos.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "aap-choking"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "desmigado",
+    "mano": "tira",
+    "trocitos": "trocitos"
+   },
+   "storage": "carne"
+  },
+  "ave": {
+   "label": "Ave",
+   "prepare": {
+    "text": "Sin piel, grasa ni huesos (revisando los pequeños). Bien cocida y tierna; nunca trozos duros o grandes.",
+    "sourceIds": [
+     "cdc-solids",
+     "nhs-first",
+     "aep-csv-atragantamiento-2024",
+     "cdc-choking"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Cocida y triturada, o desmigada.",
+     "sourceIds": [
+      "aep-ac-2018"
+     ]
+    },
+    "mano": {
+     "text": "Tiras de carne cocida, o picada en hamburguesas, bolitas o palitos.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "nhs-first"
+     ]
+    },
+    "trocitos": {
+     "text": "Desmigada o en trocitos pequeños y tiernos.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "aap-choking"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "desmigado",
+    "mano": "tira",
+    "trocitos": "trocitos"
+   },
+   "storage": "ave"
+  },
+  "pescado": {
+   "label": "Pescado",
+   "prepare": {
+    "text": "Cocinado y sin espinas: revisadlo bien antes de dárselo.",
+    "sourceIds": [
+     "nhs-first",
+     "cdc-solids",
+     "aep-csv-atragantamiento-2024"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Cocido y triturado, o desmigado.",
+     "sourceIds": [
+      "aep-ac-2018"
+     ]
+    },
+    "mano": {
+     "text": "Lascas grandes de pescado cocido, sin espinas.",
+     "sourceIds": [
+      "nhs-first"
+     ]
+    },
+    "trocitos": {
+     "text": "Desmigado en trocitos, sin espinas.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "aep-csv-atragantamiento-2024"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "desmigado",
+    "mano": "tira",
+    "trocitos": "desmigado"
+   },
+   "storage": "pescado"
+  },
+  "marisco": {
+   "label": "Marisco",
+   "prepare": {
+    "text": "Bien cocinado, nunca crudo ni poco hecho.",
+    "sourceIds": [
+     "nhs-allergy",
+     "aep-ac-2018"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Cocinado y triturado.",
+     "sourceIds": [
+      "aep-ac-2018"
+     ]
+    },
+    "trocitos": {
+     "text": "Cocinado, en trocitos pequeños.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "aap-choking"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "chafado",
+    "trocitos": "trocitos"
+   },
+   "storage": "marisco"
+  },
+  "huevo": {
+   "label": "Huevo",
+   "prepare": {
+    "text": "Siempre bien cocido: la yema y la clara, cuajadas.",
+    "sourceIds": [
+     "eaaci-2020",
+     "espghan-campana-2026",
+     "nhs-first"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Cocido y chafado.",
+     "sourceIds": [
+      "espghan-campana-2026"
+     ]
+    },
+    "mano": {
+     "text": "Huevo duro en trozos blandos que pueda agarrar.",
+     "sourceIds": [
+      "nhs-first",
+      "espghan-campana-2026"
+     ]
+    },
+    "trocitos": {
+     "text": "Huevo duro picado.",
+     "sourceIds": [
+      "espghan-campana-2026",
+      "aap-choking"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "chafado",
+    "mano": "tira",
+    "trocitos": "trocitos"
+   },
+   "storage": "huevo"
+  },
+  "legumbre": {
+   "label": "Legumbre",
+   "prepare": {
+    "text": "Bien cocida, hasta que se chafe. Enteras, no: chafadas o en puré.",
+    "sourceIds": [
+     "cdc-choking",
+     "cdc-solids",
+     "aep-ac-2018"
+    ],
+    "strength": "recomendacion de CDC"
+   },
+   "forms": {
+    "pure": {
+     "text": "Chafada o en puré; también hummus.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "cdc-solids"
+     ]
+    },
+    "mano": {
+     "text": "Tortitas de legumbre cocida y chafada, o palitos de tofu.",
+     "sourceIds": [
+      "aep-ac-2018"
+     ]
+    },
+    "trocitos": {
+     "text": "Chafada o mezclada en el plato, no en grano entero.",
+     "sourceIds": [
+      "cdc-choking"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "chafado",
+    "mano": "tira",
+    "trocitos": "chafado"
+   },
+   "storage": "cocinado"
+  },
+  "cereal": {
+   "label": "Cereal en grano",
+   "prepare": {
+    "text": "Bien cocido. Los granos enteros (trigo, cebada…), molidos o chafados.",
+    "sourceIds": [
+     "cdc-solids",
+     "aep-ac-2018"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Hervido y chafado, o en gachas con leche (materna o de fórmula) o agua.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "cdc-solids"
+     ]
+    },
+    "trocitos": {
+     "text": "Cocido y blando, mezclado en el plato.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "cdc-solids"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "cuchara",
+    "trocitos": "chafado"
+   },
+   "storage": "arroz"
+  },
+  "pasta-pan": {
+   "label": "Pasta y pan",
+   "prepare": {
+    "text": "La pasta, bien cocida y blanda. El pan, sin semillas ni trozos de frutos secos.",
+    "sourceIds": [
+     "nhs-first",
+     "cdc-choking"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "mano": {
+     "text": "Pasta cocida de formas grandes que pueda agarrar.",
+     "sourceIds": [
+      "nhs-first"
+     ]
+    },
+    "trocitos": {
+     "text": "Pasta pequeña cocida y blanda.",
+     "sourceIds": [
+      "nhs-first",
+      "aap-choking"
+     ]
+    }
+   },
+   "pictos": {
+    "mano": "tira",
+    "trocitos": "trocitos"
+   },
+   "storage": "cocinado"
+  },
+  "cereal-infantil": {
+   "label": "Cereales infantiles",
+   "prepare": {
+    "text": "Sin miel ni azúcares añadidos.",
+    "sourceIds": [
+     "aep-ac-2018"
+    ],
+    "strength": "recomendacion de AEP"
+   },
+   "forms": {
+    "pure": {
+     "text": "Disueltos en leche (materna o de fórmula) o agua, o añadidos a un puré.",
+     "sourceIds": [
+      "aep-ac-2018",
+      "cdc-solids"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "cuchara"
+   },
+   "storage": null
+  },
+  "lacteo": {
+   "label": "Lácteo",
+   "prepare": {
+    "text": "Pasteurizado y sin azúcares añadidos.",
+    "sourceIds": [
+     "nhs-first",
+     "cdc-solids"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Natural, a cucharadas o mezclado.",
+     "sourceIds": [
+      "cdc-solids"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "cuchara"
+   },
+   "storage": null
+  },
+  "queso": {
+   "label": "Queso",
+   "prepare": {
+    "text": "Pasteurizado, entero y con poca sal. Nunca en tacos grandes.",
+    "sourceIds": [
+     "nhs-first",
+     "cdc-choking",
+     "aap-choking"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Fresco o tierno, chafado o mezclado.",
+     "sourceIds": [
+      "cdc-solids"
+     ]
+    },
+    "mano": {
+     "text": "Palitos de queso curado pasteurizado.",
+     "sourceIds": [
+      "nhs-first"
+     ]
+    },
+    "trocitos": {
+     "text": "Rallado o en trocitos pequeños.",
+     "sourceIds": [
+      "aap-choking",
+      "cdc-choking"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "chafado",
+    "mano": "tira",
+    "trocitos": "trocitos"
+   },
+   "storage": null
+  },
+  "fruto-seco": {
+   "label": "Fruto seco",
+   "prepare": {
+    "text": "Molido muy fino o en crema. Nunca entero ni en trozos.",
+    "sourceIds": [
+     "nhs-allergy",
+     "nhs-first",
+     "cdc-choking",
+     "aap-choking"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Molido fino en un puré o gachas, o en crema diluida.",
+     "sourceIds": [
+      "nhs-allergy",
+      "espghan-campana-2026"
+     ]
+    },
+    "mano": {
+     "text": "En crema, untada muy fina sobre otro alimento que agarre.",
+     "sourceIds": [
+      "aap-choking",
+      "espghan-campana-2026"
+     ]
+    },
+    "trocitos": {
+     "text": "Igual: molido o en crema untada fina. Enteros, no hasta los ~5 años.",
+     "sourceIds": [
+      "nhs-first",
+      "cdc-choking"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "molido",
+    "mano": "untado",
+    "trocitos": "molido"
+   },
+   "storage": null
+  },
+  "semilla": {
+   "label": "Semilla",
+   "prepare": {
+    "text": "Finamente molida o en crema.",
+    "sourceIds": [
+     "nhs-allergy",
+     "cdc-choking"
+    ],
+    "strength": "consenso"
+   },
+   "forms": {
+    "pure": {
+     "text": "Molida y mezclada, o en crema (tahini) diluida.",
+     "sourceIds": [
+      "nhs-allergy"
+     ]
+    }
+   },
+   "pictos": {
+    "pure": "molido"
+   },
+   "storage": null
+  },
+  "procesado": {
+   "label": "Procesado",
+   "prepare": {
+    "text": "Mejor poco y tarde.",
+    "sourceIds": [
+     "aep-ac-2018"
+    ],
+    "strength": "recomendacion de AEP"
+   },
+   "forms": {},
+   "pictos": {},
+   "storage": "procesado"
+  },
+  "otro": {
+   "label": "Otro",
+   "prepare": null,
+   "forms": {},
+   "pictos": {},
+   "storage": null
+  }
+ },
+ "foodTypes": {
+  "verdura": [
+   "calabacin",
+   "calabaza",
+   "zanahoria",
+   "patata",
+   "boniato",
+   "brocoli",
+   "coliflor",
+   "judia-verde",
+   "puerro",
+   "cebolla",
+   "tomate",
+   "pimiento",
+   "berenjena",
+   "pepino",
+   "espinacas",
+   "acelgas",
+   "borraja",
+   "lechuga",
+   "apio",
+   "remolacha",
+   "alcachofa",
+   "esparrago",
+   "champinon",
+   "nabo",
+   "chirivia",
+   "col",
+   "lombarda",
+   "coles-bruselas"
+  ],
+  "fruta": [
+   "platano",
+   "melocoton",
+   "albaricoque",
+   "ciruela",
+   "mango",
+   "aguacate",
+   "naranja",
+   "mandarina",
+   "fresa",
+   "kiwi",
+   "sandia",
+   "melon",
+   "pina",
+   "higo",
+   "frambuesa",
+   "mora",
+   "caqui",
+   "nectarina",
+   "paraguaya",
+   "papaya",
+   "chirimoya",
+   "nispero"
+  ],
+  "fruta-dura": [
+   "manzana",
+   "pera",
+   "membrillo"
+  ],
+  "fruta-pequena": [
+   "tomate-cherry",
+   "uva",
+   "cereza",
+   "arandano",
+   "aceitunas"
+  ],
+  "cereal": [
+   "arroz",
+   "trigo",
+   "avena",
+   "cebada",
+   "centeno",
+   "espelta",
+   "maiz",
+   "quinoa",
+   "cuscus",
+   "mijo",
+   "trigo-sarraceno",
+   "bulgur"
+  ],
+  "pasta-pan": [
+   "pan",
+   "pasta"
+  ],
+  "cereal-infantil": [
+   "cereales-infantiles"
+  ],
+  "legumbre": [
+   "lentejas",
+   "garbanzos",
+   "alubias",
+   "guisantes",
+   "habas",
+   "soja",
+   "tofu",
+   "altramuces",
+   "hummus"
+  ],
+  "carne": [
+   "ternera",
+   "cerdo",
+   "cordero",
+   "conejo"
+  ],
+  "ave": [
+   "pollo",
+   "pavo"
+  ],
+  "procesado": [
+   "jamon-serrano",
+   "jamon-cocido",
+   "salchichas",
+   "embutidos"
+  ],
+  "pescado": [
+   "merluza",
+   "bacalao",
+   "lenguado",
+   "gallo",
+   "dorada",
+   "lubina",
+   "salmon",
+   "sardina",
+   "boqueron",
+   "caballa",
+   "trucha",
+   "atun-lata",
+   "atun-rojo",
+   "pez-espada",
+   "cazon",
+   "lucio",
+   "panga",
+   "jurel",
+   "abadejo",
+   "rape",
+   "rodaballo",
+   "salmonete"
+  ],
+  "marisco": [
+   "gamba",
+   "mejillon",
+   "almeja",
+   "calamar",
+   "sepia",
+   "pulpo",
+   "langostino",
+   "berberecho"
+  ],
+  "huevo": [
+   "huevo",
+   "huevo-codorniz"
+  ],
+  "lacteo": [
+   "yogur-natural",
+   "kefir",
+   "requeson"
+  ],
+  "queso": [
+   "queso-fresco",
+   "queso-curado",
+   "queso-moho"
+  ],
+  "fruto-seco": [
+   "cacahuete",
+   "crema-cacahuete",
+   "almendra",
+   "nuez",
+   "avellana",
+   "anacardo",
+   "pistacho",
+   "pinon"
+  ],
+  "semilla": [
+   "sesamo",
+   "pipas-girasol"
+  ]
+ },
+ "foodTypesNote": "Lo que no aparece es «otro»: sin preparación general propia (aceite, sal, bebidas, dulces, maíz dulce, pasas, dátil…). En esos, la ficha enseña solo sus líneas propias (foodSafety y motives).",
+ "foodSafety": {
+  "maiz-dulce": [
+   {
+    "motive": "atragantamiento",
+    "text": "Los granos enteros, cocidos o crudos, son un riesgo de atragantamiento: triturados o chafados.",
+    "sourceIds": [
+     "cdc-choking",
+     "cdc-solids"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "pasas": [
+   {
+    "motive": "atragantamiento",
+    "text": "Sin cocinar, las pasas son un riesgo de atragantamiento.",
+    "sourceIds": [
+     "cdc-choking"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "datil": [
+   {
+    "motive": "atragantamiento",
+    "text": "La fruta seca sin cocinar es un riesgo de atragantamiento.",
+    "sourceIds": [
+     "cdc-choking"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "fresa": [
+   {
+    "motive": "atragantamiento",
+    "text": "Nunca entera: cortada.",
+    "sourceIds": [
+     "cdc-choking",
+     "cdc-solids"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "alubias": [
+   {
+    "motive": "atragantamiento",
+    "text": "Enteras, no: chafadas o en puré.",
+    "sourceIds": [
+     "cdc-choking"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "garbanzos": [
+   {
+    "motive": "atragantamiento",
+    "text": "Enteros, no: chafados o en puré (hummus).",
+    "sourceIds": [
+     "cdc-choking"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "habas": [
+   {
+    "motive": "atragantamiento",
+    "text": "Enteras, no: chafadas o en puré.",
+    "sourceIds": [
+     "cdc-choking"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "queso-curado": [
+   {
+    "motive": "atragantamiento",
+    "text": "Nunca en tacos grandes: en palitos, rallado o en trocitos.",
+    "sourceIds": [
+     "cdc-choking",
+     "aap-choking",
+     "nhs-first"
+    ],
+    "strength": "consenso"
+   }
+  ],
+  "pan": [
+   {
+    "motive": "atragantamiento",
+    "text": "Sin semillas, trozos de frutos secos ni granos enteros.",
+    "sourceIds": [
+     "cdc-choking"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "frambuesa": [
+   {
+    "motive": "atragantamiento",
+    "text": "Nunca entera: cortada o chafada.",
+    "sourceIds": [
+     "cdc-choking"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "mora": [
+   {
+    "motive": "atragantamiento",
+    "text": "Nunca entera: cortada o chafada.",
+    "sourceIds": [
+     "cdc-choking"
+    ],
+    "strength": "recomendacion de CDC"
+   }
+  ],
+  "membrillo": [
+   {
+    "motive": "atragantamiento",
+    "text": "Crudo es duro: cocido o al horno, nunca en trozos crudos.",
+    "sourceIds": [
+     "cdc-choking",
+     "aap-choking"
+    ],
+    "strength": "consenso"
+   }
+  ]
+ },
+ "motives": {
+  "zanahoria": [
+   [
+    "atragantamiento",
+    "Cruda es dura: ofrecer cocida, al horno o triturada (atragantamiento; AEP 2018: cruda por encima de los 3 años)."
+   ]
+  ],
+  "tomate-cherry": [
+   [
+    "atragantamiento",
+    "Cortar en cuartos a lo largo (atragantamiento)."
+   ]
+  ],
+  "espinacas": [
+   [
+    "edad",
+    "Nitratos: no en el primer año"
+   ],
+   [
+    "cantidad",
+    "de 1 a 3 años, como máximo 1 ración al día."
+   ],
+   [
+    "otro",
+    "No darlas con infección gastrointestinal bacteriana."
+   ]
+  ],
+  "acelgas": [
+   [
+    "edad",
+    "Nitratos: no en el primer año"
+   ],
+   [
+    "cantidad",
+    "de 1 a 3 años, como máximo 1 ración al día."
+   ]
+  ],
+  "borraja": [
+   [
+    "edad",
+    "Nitratos: no en el primer año (AEP)."
+   ]
+  ],
+  "manzana": [
+   [
+    "atragantamiento",
+    "Cruda y dura: ofrecer cocida, al horno o triturada (atragantamiento; AEP 2018: cruda por encima de los 3 años)."
+   ]
+  ],
+  "melocoton": [
+   [
+    "atragantamiento",
+    "Quitar el hueso."
+   ]
+  ],
+  "albaricoque": [
+   [
+    "atragantamiento",
+    "Quitar el hueso."
+   ]
+  ],
+  "ciruela": [
+   [
+    "atragantamiento",
+    "Quitar el hueso."
+   ]
+  ],
+  "datil": [
+   [
+    "atragantamiento",
+    "Quitar el hueso."
+   ]
+  ],
+  "uva": [
+   [
+    "atragantamiento",
+    "Hasta al menos 4-5 años: pelada, sin semillas y cortada en cuartos a lo largo."
+   ]
+  ],
+  "cereza": [
+   [
+    "atragantamiento",
+    "Sin hueso y cortada en cuartos a lo largo."
+   ]
+  ],
+  "arandano": [
+   [
+    "atragantamiento",
+    "Cortar (forma alargada/cuartos) en niños pequeños."
+   ]
+  ],
+  "sandia": [
+   [
+    "atragantamiento",
+    "Quitar pepitas."
+   ]
+  ],
+  "pina": [
+   [
+    "atragantamiento",
+    "Muy fibrosa: trozos muy pequeños."
+   ]
+  ],
+  "pasas": [
+   [
+    "etiqueta",
+    "Puede contener sulfitos (alérgeno UE): revisar etiqueta."
+   ]
+  ],
+  "arroz": [
+   [
+    "contaminante",
+    "Variar los cereales y no basar la dieta solo en arroz (arsénico)."
+   ]
+  ],
+  "trigo": [
+   [
+    "alergeno",
+    "Gluten: introducir entre 4 y 11-12 meses, en pequeñas cantidades al inicio."
+   ]
+  ],
+  "pan": [
+   [
+    "alergeno",
+    "Gluten: introducir entre 4 y 11-12 meses, en pequeñas cantidades al inicio."
+   ]
+  ],
+  "pasta": [
+   [
+    "alergeno",
+    "Gluten (salvo pasta sin gluten)."
+   ]
+  ],
+  "avena": [
+   [
+    "alergeno",
+    "Figura en la lista UE de cereales con gluten."
+   ]
+  ],
+  "cereales-infantiles": [
+   [
+    "etiqueta",
+    "Elegir sin miel ni azúcares añadidos; pueden contener gluten (revisar etiqueta)."
+   ]
+  ],
+  "tortitas-arroz": [
+   [
+    "contaminante",
+    "CDC recomienda variar los cereales y no dar solo arroz (arsénico)."
+   ]
+  ],
+  "lentejas": [
+   [
+    "alergeno",
+    "Las legumbres no están en la lista UE de 14 alérgenos, pero son causa frecuente de alergia en niños en España."
+   ]
+  ],
+  "garbanzos": [
+   [
+    "alergeno",
+    "Las legumbres no están en la lista UE de 14 alérgenos, pero son causa frecuente de alergia en niños en España."
+   ]
+  ],
+  "guisantes": [
+   [
+    "atragantamiento",
+    "Chafados al principio."
+   ]
+  ],
+  "hummus": [
+   [
+    "alergeno",
+    "Lleva sésamo (tahini)."
+   ],
+   [
+    "etiqueta",
+    "Sin sal añadida en bebés."
+   ]
+  ],
+  "jamon-serrano": [
+   [
+    "edad",
+    "Salado y fibroso: AEP lo incluye en \"cuanto más tarde mejor, a partir de 12 meses\""
+   ],
+   [
+    "atragantamiento",
+    "trozos muy pequeños y sin grasa."
+   ]
+  ],
+  "jamon-cocido": [
+   [
+    "edad",
+    "Embutido/procesado: a partir de los 12 meses y en poca cantidad (sal)."
+   ]
+  ],
+  "salchichas": [
+   [
+    "atragantamiento",
+    "Atragantamiento: cortar a lo largo en tiras, nunca en rodajas."
+   ],
+   [
+    "edad",
+    "Procesado: a partir de 12 meses y poco."
+   ]
+  ],
+  "embutidos": [
+   [
+    "edad",
+    "Superfluos: a partir de 12 meses, cuanto más tarde y menos, mejor."
+   ]
+  ],
+  "merluza": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "bacalao": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "lenguado": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "dorada": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "lubina": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "salmon": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "sardina": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio"
+   ],
+   [
+    "atragantamiento",
+    "revisar espinas."
+   ]
+  ],
+  "boqueron": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "caballa": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "trucha": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "atun-lata": [
+   [
+    "contaminante",
+    "AESAN: especies no listadas = contenido medio en mercurio. El atún rojo (Thunnus thynnus) es de alto contenido."
+   ]
+  ],
+  "atun-rojo": [
+   [
+    "contaminante",
+    "Alto en mercurio: evitar hasta los 10 años; 10-14 años máx. 120 g/mes."
+   ]
+  ],
+  "pez-espada": [
+   [
+    "contaminante",
+    "Alto en mercurio: evitar hasta los 10 años; 10-14 años máx. 120 g/mes."
+   ]
+  ],
+  "cazon": [
+   [
+    "contaminante",
+    "Alto en mercurio: evitar hasta los 10 años; 10-14 años máx. 120 g/mes."
+   ]
+  ],
+  "lucio": [
+   [
+    "contaminante",
+    "Alto en mercurio: evitar hasta los 10 años."
+   ]
+  ],
+  "panga": [
+   [
+    "otro",
+    "AEP: seguro, aunque hay pescados blancos de mejor calidad nutricional."
+   ]
+  ],
+  "gamba": [
+   [
+    "contaminante",
+    "Bajo en mercurio."
+   ],
+   [
+    "preparacion",
+    "Bien cocinado (no crudo)."
+   ]
+  ],
+  "mejillon": [
+   [
+    "preparacion",
+    "Bien cocinado (no crudo)."
+   ]
+  ],
+  "almeja": [
+   [
+    "preparacion",
+    "Bien cocinada (no cruda)."
+   ]
+  ],
+  "calamar": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "huevo": [
+   [
+    "alergeno",
+    "Introducir sin retrasar"
+   ],
+   [
+    "preparacion",
+    "siempre bien cocido (yema y clara cuajadas)."
+   ]
+  ],
+  "huevo-codorniz": [
+   [
+    "preparacion",
+    "Bien cocido (yema y clara cuajadas)."
+   ]
+  ],
+  "leche-vaca": [
+   [
+    "edad",
+    "No como bebida principal antes de 12 meses (sí en pequeñas cantidades cocinada o mezclada)."
+   ],
+   [
+    "cantidad",
+    "Después, ~500 ml/día como máximo habitual."
+   ]
+  ],
+  "leche-cabra": [
+   [
+    "edad",
+    "No como bebida principal antes de 12 meses"
+   ],
+   [
+    "preparacion",
+    "pasteurizada."
+   ]
+  ],
+  "yogur-natural": [
+   [
+    "edad",
+    "AEP: desde los 9-10 meses en pequeñas cantidades; CDC: antes de los 12 meses."
+   ]
+  ],
+  "queso-fresco": [
+   [
+    "edad",
+    "AEP: desde los 9-10 meses; NHS: queso pasteurizado desde 6 meses."
+   ]
+  ],
+  "queso-moho": [
+   [
+    "preparacion",
+    "Listeria: evitar en bebés y niños pequeños salvo cocinado."
+   ]
+  ],
+  "kefir": [
+   [
+    "etiqueta",
+    "Sin azúcar añadido."
+   ]
+  ],
+  "cacahuete": [
+   [
+    "atragantamiento",
+    "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria."
+   ]
+  ],
+  "crema-cacahuete": [
+   [
+    "atragantamiento",
+    "No dar sola a cucharadas: untada fina o diluida en gachas/yogur."
+   ],
+   [
+    "etiqueta",
+    "Sin sal ni azúcar añadidos."
+   ]
+  ],
+  "almendra": [
+   [
+    "atragantamiento",
+    "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria."
+   ]
+  ],
+  "nuez": [
+   [
+    "atragantamiento",
+    "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria."
+   ]
+  ],
+  "avellana": [
+   [
+    "atragantamiento",
+    "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria."
+   ]
+  ],
+  "anacardo": [
+   [
+    "atragantamiento",
+    "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria."
+   ]
+  ],
+  "pistacho": [
+   [
+    "atragantamiento",
+    "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria."
+   ]
+  ],
+  "pinon": [
+   [
+    "alergeno",
+    "No figura en la lista UE de frutos de cáscara, pero puede dar alergia (semilla)."
+   ],
+   [
+    "atragantamiento",
+    "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria."
+   ]
+  ],
+  "castana": [
+   [
+    "alergeno",
+    "No figura en la lista UE de 14 alérgenos; SEICAP/AEP la cita entre los frutos secos que pueden dar alergia."
+   ]
+  ],
+  "sesamo": [
+   [
+    "atragantamiento",
+    "Semillas finamente molidas o en crema."
+   ]
+  ],
+  "pipas-girasol": [
+   [
+    "atragantamiento",
+    "Molidas en niños pequeños (semillas: atragantamiento)."
+   ],
+   [
+    "etiqueta",
+    "Sin sal."
+   ]
+  ],
+  "miel": [
+   [
+    "edad",
+    "No antes de los 12 meses (botulismo)."
+   ],
+   [
+    "otro",
+    "Azúcar libre."
+   ]
+  ],
+  "azucar": [
+   [
+    "edad",
+    "No añadir antes de los 2 años (NHS: 4 años)."
+   ]
+  ],
+  "sal": [
+   [
+    "edad",
+    "No añadir antes de los 12 meses"
+   ],
+   [
+    "cantidad",
+    "1-3 años máx. 2 g/día."
+   ]
+  ],
+  "cacao": [
+   [
+    "edad",
+    "Superfluo: a partir de 12 meses, cuanto más tarde y menos, mejor."
+   ],
+   [
+    "alergeno",
+    "El chocolate con leche contiene leche (alérgeno)."
+   ]
+  ],
+  "galletas": [
+   [
+    "edad",
+    "Superfluas: a partir de 12 meses"
+   ],
+   [
+    "etiqueta",
+    "suelen llevar azúcar y gluten."
+   ]
+  ],
+  "bolleria": [
+   [
+    "edad",
+    "Superflua: a partir de 12 meses."
+   ],
+   [
+    "alergeno",
+    "Alérgenos según receta (suele llevar gluten, huevo y leche; a veces frutos secos)."
+   ]
+  ],
+  "zumo": [
+   [
+    "edad",
+    "No antes de 12 meses (AAP)"
+   ],
+   [
+    "cantidad",
+    "después limitar. Mejor fruta entera."
+   ]
+  ],
+  "bebida-arroz": [
+   [
+    "contaminante",
+    "No como sustituto de la leche antes de los 5 años (arsénico)."
+   ]
+  ],
+  "bebida-soja": [
+   [
+    "otro",
+    "No sustituye a la leche/fórmula sin consejo del pediatra."
+   ]
+  ],
+  "bebida-almendra": [
+   [
+    "otro",
+    "No sustituye a la leche/fórmula sin consejo del pediatra."
+   ]
+  ],
+  "bebida-avena": [
+   [
+    "otro",
+    "No sustituye a la leche/fórmula sin consejo del pediatra."
+   ],
+   [
+    "alergeno",
+    "Puede contener gluten."
+   ]
+  ],
+  "agua": [
+   [
+    "otro",
+    "Desde ~6 meses, a sorbos en vaso con las comidas. Antes, con pecho a demanda, no hace falta."
+   ]
+  ],
+  "palomitas": [
+   [
+    "atragantamiento",
+    "Alto riesgo de atragantamiento hasta los 3-6 años."
+   ]
+  ],
+  "caramelos": [
+   [
+    "atragantamiento",
+    "Ninguno es seguro antes de los 5 años (atragantamiento); azúcar."
+   ]
+  ],
+  "aceitunas": [
+   [
+    "atragantamiento",
+    "Sin hueso y cortadas en cuartos a lo largo"
+   ],
+   [
+    "etiqueta",
+    "saladas."
+   ]
+  ],
+  "caldo-pastilla": [
+   [
+    "edad",
+    "Mucha sal: evitar en bebés."
+   ]
+  ],
+  "nectarina": [
+   [
+    "atragantamiento",
+    "Quitar el hueso."
+   ]
+  ],
+  "paraguaya": [
+   [
+    "atragantamiento",
+    "Quitar el hueso."
+   ]
+  ],
+  "papaya": [
+   [
+    "atragantamiento",
+    "Quitar las pepitas."
+   ]
+  ],
+  "chirimoya": [
+   [
+    "atragantamiento",
+    "Quitar las pepitas."
+   ]
+  ],
+  "nispero": [
+   [
+    "atragantamiento",
+    "Quitar el hueso."
+   ]
+  ],
+  "mijo": [
+   [
+    "alergeno",
+    "No figura en la lista UE de cereales con gluten."
+   ]
+  ],
+  "trigo-sarraceno": [
+   [
+    "alergeno",
+    "No figura en la lista UE de cereales con gluten."
+   ]
+  ],
+  "bulgur": [
+   [
+    "alergeno",
+    "Es trigo: lleva gluten. Gluten: introducir entre 4 y 11-12 meses, en pequeñas cantidades al inicio."
+   ]
+  ],
+  "sepia": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "pulpo": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "jurel": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "abadejo": [
+   [
+    "contaminante",
+    "Bajo contenido en mercurio."
+   ]
+  ],
+  "rape": [
+   [
+    "contaminante",
+    "AESAN: especie no listada = contenido medio en mercurio."
+   ],
+   [
+    "cantidad",
+    "De 0 a 10 años, 3-4 raciones de pescado a la semana, variando especies de contenido bajo y medio."
+   ]
+  ],
+  "rodaballo": [
+   [
+    "contaminante",
+    "AESAN: especie no listada = contenido medio en mercurio."
+   ],
+   [
+    "cantidad",
+    "De 0 a 10 años, 3-4 raciones de pescado a la semana, variando especies de contenido bajo y medio."
+   ]
+  ],
+  "salmonete": [
+   [
+    "contaminante",
+    "AESAN: especie no listada = contenido medio en mercurio."
+   ],
+   [
+    "cantidad",
+    "De 0 a 10 años, 3-4 raciones de pescado a la semana, variando especies de contenido bajo y medio."
+   ]
+  ],
+  "langostino": [
+   [
+    "contaminante",
+    "Bajo en mercurio."
+   ],
+   [
+    "preparacion",
+    "Bien cocinado (no crudo)."
+   ]
+  ],
+  "berberecho": [
+   [
+    "contaminante",
+    "Bajo en mercurio."
+   ],
+   [
+    "preparacion",
+    "Bien cocinado (no crudo)."
+   ]
+  ],
+  "salmorejo": [
+   [
+    "alergeno",
+    "Lleva pan (gluten)."
+   ],
+   [
+    "preparacion",
+    "Sin sal añadida en bebés."
+   ],
+   [
+    "otro",
+    "Si lleva jamón o huevo por encima, cuentan aparte (el jamón, a partir de 12 meses)."
+   ]
+  ]
+ },
+ "motivesNote": "Quedan sin motivo «Fuente de hierro» (lentejas) y «Carne roja: buena fuente de hierro» (ternera): no son cautelas, el hierro ya se marca aparte.",
+ "storage": {
+  "cocinado": [
+   {
+    "text": "Lo que preparéis para ella: enfriarlo pronto (en 1–2 horas) y guardarlo en la nevera o el congelador.",
+    "sourceIds": [
+     "nhs-storing"
+    ],
+    "strength": "recomendacion de NHS"
+   },
+   {
+    "text": "En la nevera, tomarlo en 2 días.",
+    "sourceIds": [
+     "nhs-storing"
+    ],
+    "strength": "recomendacion de NHS",
+    "other": "FoodSafety.gov da 3–4 días para sobras cocinadas en general."
+   },
+   {
+    "text": "Descongelar en la nevera o con el microondas, nunca a temperatura ambiente, y tomarlo en 24 horas.",
+    "sourceIds": [
+     "nhs-storing"
+    ],
+    "strength": "recomendacion de NHS"
+   },
+   {
+    "text": "Recalentar una sola vez, hasta que humee por dentro; remover, dejar enfriar y comprobar la temperatura.",
+    "sourceIds": [
+     "nhs-storing",
+     "nhs-first"
+    ],
+    "strength": "recomendacion de NHS"
+   },
+   {
+    "text": "Lo que deja a medias en el plato, a la basura: no se guarda ni se recalienta.",
+    "sourceIds": [
+     "nhs-storing"
+    ],
+    "strength": "recomendacion de NHS"
+   },
+   {
+    "text": "Congelado a −18 °C es seguro indefinidamente; los plazos son de calidad: guisos y sopas, 2–3 meses.",
+    "sourceIds": [
+     "fsg-cold"
+    ],
+    "strength": "recomendacion de FoodSafety.gov"
+   }
+  ],
+  "arroz": [
+   {
+    "text": "Arroz cocido: enfriarlo en 1 hora y a la nevera o al congelador. En la nevera, tomarlo en 24 horas, y no recalentarlo más de una vez.",
+    "sourceIds": [
+     "nhs-storing"
+    ],
+    "strength": "recomendacion de NHS"
+   }
+  ],
+  "raw": {
+   "ave": {
+    "fridge": "1–2 días",
+    "freezer": "9 meses, en piezas",
+    "sourceIds": [
+     "fsg-cold"
+    ]
+   },
+   "carne": {
+    "fridge": "3–5 días (filetes, chuletas, asados); picada, 1–2 días",
+    "freezer": "4–12 meses; picada, 3–4 meses",
+    "sourceIds": [
+     "fsg-cold"
+    ]
+   },
+   "pescado": {
+    "fridge": "1–3 días",
+    "freezer": "2–3 meses el azul; 6–8 meses el blanco",
+    "sourceIds": [
+     "fsg-cold"
+    ]
+   },
+   "marisco": {
+    "fridge": "Gambas, 3–5 días; calamar, 1–3 días",
+    "freezer": "6–18 meses",
+    "sourceIds": [
+     "fsg-cold"
+    ]
+   },
+   "huevo": {
+    "fridge": "3–5 semanas, en su cáscara",
+    "freezer": "En cáscara, no",
+    "sourceIds": [
+     "fsg-cold"
+    ]
+   },
+   "procesado": {
+    "fridge": "Jamón cocido loncheado, 3–5 días; salchichas crudas, 1–2 días",
+    "freezer": "1–2 meses",
+    "sourceIds": [
+     "fsg-cold"
+    ]
+   }
+  },
+  "rawNote": "Crudo: tabla de FoodSafety.gov (EE. UU., revisada el 19/09/2023), nevera a 4 °C o menos. No se encontró una tabla equivalente de AESAN con plazos por alimento. Frutas y verduras crudas: sin plazos verificados, no se muestran."
+ },
+ "meal": [
+  {
+   "title": "Sentada y erguida",
+   "text": "En la trona, con el arnés puesto, o en el regazo; nunca recostada.",
+   "sourceIds": [
+    "aep-ac-2018",
+    "nhs-first",
+    "cdc-choking"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "title": "Siempre con un adulto delante",
+   "text": "Nunca sola mientras come.",
+   "sourceIds": [
+    "aep-ac-2018",
+    "nhs-first",
+    "cdc-choking",
+    "aap-choking"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "title": "Ni en el coche ni en el carrito",
+   "text": "Ni andando, gateando o tumbada con comida en la boca.",
+   "sourceIds": [
+    "cdc-choking",
+    "aap-choking"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "title": "Con calma y sin pantallas",
+   "text": "Sin prisas ni distracciones; que no juegue ni se ría con la boca llena.",
+   "sourceIds": [
+    "cdc-choking",
+    "nhs-first",
+    "aep-csv-atragantamiento-2024"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "title": "Templado",
+   "text": "Dejar que se enfríe y comprobar la temperatura antes de dárselo.",
+   "sourceIds": [
+    "nhs-first",
+    "nhs-storing"
+   ],
+   "strength": "recomendacion de NHS"
+  },
+  {
+   "title": "Saber qué hacer",
+   "text": "Un curso práctico de primeros auxilios: la técnica no se aprende leyendo.",
+   "sourceIds": [
+    "aap-choking",
+    "aep-csv-atragantamiento-2024"
+   ],
+   "strength": "consenso"
+  }
+ ],
+ "allergens": {
+  "list": [
+   {
+    "id": "huevo",
+    "label": "Huevo",
+    "allergenIds": [
+     "huevo"
+    ],
+    "priority": true,
+    "prefer": [
+     "huevo"
+    ]
+   },
+   {
+    "id": "cacahuete",
+    "label": "Cacahuete",
+    "allergenIds": [
+     "cacahuete"
+    ],
+    "priority": true,
+    "prefer": [
+     "crema-cacahuete"
+    ]
+   },
+   {
+    "id": "frutos-cascara",
+    "label": "Frutos secos",
+    "allergenIds": [
+     "frutos-cascara"
+    ],
+    "prefer": [
+     "almendra",
+     "nuez",
+     "avellana"
+    ]
+   },
+   {
+    "id": "leche",
+    "label": "Leche de vaca",
+    "allergenIds": [
+     "leche"
+    ],
+    "prefer": [
+     "yogur-natural",
+     "queso-fresco"
+    ]
+   },
+   {
+    "id": "gluten",
+    "label": "Gluten",
+    "allergenIds": [
+     "gluten"
+    ],
+    "note": "Entre los 4 y los 11–12 meses (AEP 2018).",
+    "prefer": [
+     "pasta",
+     "pan",
+     "trigo"
+    ]
+   },
+   {
+    "id": "pescado",
+    "label": "Pescado",
+    "allergenIds": [
+     "pescado"
+    ],
+    "prefer": [
+     "merluza",
+     "bacalao",
+     "salmon"
+    ]
+   },
+   {
+    "id": "marisco",
+    "label": "Marisco",
+    "allergenIds": [
+     "crustaceos",
+     "moluscos"
+    ],
+    "prefer": [
+     "gamba",
+     "calamar"
+    ]
+   },
+   {
+    "id": "legumbres",
+    "label": "Legumbres",
+    "groups": [
+     "legumbre"
+    ],
+    "prefer": [
+     "lentejas",
+     "garbanzos"
+    ]
+   },
+   {
+    "id": "sesamo",
+    "label": "Sésamo y semillas",
+    "allergenIds": [
+     "sesamo"
+    ],
+    "prefer": [
+     "hummus",
+     "sesamo"
+    ]
+   },
+   {
+    "id": "soja",
+    "label": "Soja",
+    "allergenIds": [
+     "soja"
+    ],
+    "prefer": [
+     "tofu",
+     "soja"
+    ]
+   },
+   {
+    "id": "apio",
+    "label": "Apio",
+    "allergenIds": [
+     "apio"
+    ],
+    "prefer": [
+     "apio"
+    ]
+   },
+   {
+    "id": "mostaza",
+    "label": "Mostaza",
+    "allergenIds": [
+     "mostaza"
+    ],
+    "prefer": [
+     "mostaza"
+    ]
+   }
+  ],
+  "listNote": "Lista del NHS (22/10/2024) de alimentos que pueden causar reacciones, adaptada a los nombres del catálogo. El NHS incluye también el dióxido de azufre (sulfitos): no se añade porque no es un alimento que se ofrezca, sino algo que se mira en la etiqueta (pasas, zumos).",
+  "points": [
+   {
+    "text": "Se introducen desde los ~6 meses, como cualquier otro alimento, y de uno en uno para poder ver si hay reacción.",
+    "sourceIds": [
+     "nhs-allergy",
+     "aep-ac-2018",
+     "espghan-campana-2026"
+    ],
+    "strength": "consenso"
+   },
+   {
+    "text": "Huevo y cacahuete: retrasarlos más allá de los 6–12 meses puede aumentar el riesgo de alergia. EAACI sitúa la edad más eficaz entre los 4 y los 6 meses.",
+    "sourceIds": [
+     "nhs-allergy",
+     "eaaci-2020"
+    ],
+    "strength": "consenso"
+   },
+   {
+    "text": "Una vez introducidos, si los tolera, que formen parte de su comida habitual.",
+    "sourceIds": [
+     "nhs-allergy"
+    ],
+    "strength": "recomendacion de NHS"
+   },
+   {
+    "text": "Con eccema, una alergia ya diagnosticada o antecedentes en la familia, hablarlo antes con el pediatra.",
+    "sourceIds": [
+     "nhs-allergy",
+     "cdc-solids"
+    ],
+    "strength": "consenso"
+   }
+  ],
+  "preferNote": "«prefer»: qué alimento del catálogo sugerir primero para cada alérgeno en la idea de Hoy (el más fácil de ofrecer a un bebé). Solo ordena; no añade información."
+ },
+ "discrepancies": [
+  {
+   "topic": "Tamaño de los trozos",
+   "text": "NHS y AEP: al principio, trozos alargados del tamaño de un dedo, para agarrar con el puño. AAP: trozos de no más de media pulgada (~1,3 cm). Hablan de cosas distintas: la tira que se agarra y se roe, y el trozo que se mete entero en la boca. La app muestra cada una en su forma.",
+   "sourceIds": [
+    "nhs-first",
+    "aep-ac-2018",
+    "aap-choking"
+   ]
+  },
+  {
+   "topic": "Legumbres enteras",
+   "text": "AEP 2018 cita «judías blancas cocidas» entre los alimentos ricos en hierro para BLW; el CDC incluye las legumbres enteras entre los riesgos de atragantamiento. La app muestra la opción prudente (chafadas) y esta nota.",
+   "sourceIds": [
+    "aep-ac-2018",
+    "cdc-choking"
+   ]
+  },
+  {
+   "topic": "Comida cocinada en la nevera",
+   "text": "NHS (comida de bebés): 2 días. FoodSafety.gov (sobras en general): 3–4 días. La app muestra 2 días.",
+   "sourceIds": [
+    "nhs-storing",
+    "fsg-cold"
+   ]
+  },
+  {
+   "topic": "Primeras texturas",
+   "text": "CDC: al principio, purés muy finos. NHS: algunos bebés empiezan directamente con chafados o trozos. AEP: ningún método es mejor que otro. La app deja elegir la forma.",
+   "sourceIds": [
+    "cdc-solids",
+    "nhs-first",
+    "aep-ac-2018"
+   ]
+  },
+  {
+   "topic": "Huevo poco hecho",
+   "text": "NHS permite huevo poco hecho solo con el sello británico «Lion»; no aplica en España. AEP, ESPGHAN y EAACI: bien cocido. La app muestra bien cocido.",
+   "sourceIds": [
+    "nhs-first",
+    "eaaci-2020",
+    "espghan-campana-2026"
+   ]
+  },
+  {
+   "topic": "Alimentos duros crudos (zanahoria, manzana)",
+   "text": "AEP 2018: crudos, por encima de los 3 años. AAP: los alimentos de alto riesgo, hasta los 4 años o más según su desarrollo. La app muestra los 3 años de la AEP y esta nota.",
+   "sourceIds": [
+    "aep-ac-2018",
+    "aap-choking"
+   ]
+  }
+ ],
+ "motivesCoveredByType": {
+  "note": "Cautelas de preparación que ya dice, con las mismas palabras, la preparación general de su tipo: no se repiten en la ficha.",
+  "ids": [
+   "huevo:preparacion",
+   "huevo-codorniz:preparacion",
+   "gamba:preparacion",
+   "mejillon:preparacion",
+   "almeja:preparacion",
+   "langostino:preparacion",
+   "berberecho:preparacion"
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo en la versión de depuración: otro nombre para no confundirla con la de la familia en el móvil. -->
+<resources>
+    <string name="app_name">Cuaderno dev</string>
+    <string name="title_activity_main">Cuaderno dev</string>
+    <string name="widget_sleep_label">Sueño (dev)</string>
+</resources>

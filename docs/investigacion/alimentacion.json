@@ -1,0 +1,3025 @@
+{
+  "meta": {
+    "kind": "informacion-general",
+    "disclaimer": "Información general de fuentes oficiales. No se refiere a nuestra hija ni sustituye al pediatra.",
+    "generated": "2026-10-08",
+    "strengthValues": [
+      "consenso",
+      "recomendación de X",
+      "orientativo / poca evidencia",
+      "NO VERIFICADO"
+    ]
+  },
+  "sources": [
+    {
+      "id": "aep-ac-2018",
+      "org": "AEP (Comités de Lactancia Materna y Nutrición)",
+      "title": "Recomendaciones de la AEP sobre la alimentación complementaria",
+      "url": "https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf",
+      "date": "2018-11-09",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-ac",
+      "org": "AEP – En Familia",
+      "title": "Alimentación complementaria",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alimentacion-complementaria-0",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-blw",
+      "org": "AEP – En Familia",
+      "title": "Alimentación complementaria dirigida por el bebé",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alimentacion-complementaria-dirigida-por-bebe",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-activa",
+      "org": "AEP – En Familia",
+      "title": "Alimentación complementaria: alimentación activa. Un enfoque positivo",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alimentacion-complementaria-alimentacion-activa-un-enfoque",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-faq",
+      "org": "AEP – En Familia",
+      "title": "Preguntas frecuentes sobre la alimentación",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/preguntas-frecuentes-sobre-alimentacion",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-2ano",
+      "org": "AEP – En Familia",
+      "title": "Alimentación en el segundo año de vida",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alimentacion-en-segundo-ano-vida",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-leche",
+      "org": "AEP – En Familia",
+      "title": "Leche a partir de los 6-12 meses. ¿Cuánta?",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/leche-6-12-meses",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-agua",
+      "org": "AEP – En Familia (Comité de Lactancia Materna)",
+      "title": "¿Hay que darle agua al bebé que toma el pecho?",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/dar-agua-al-bebe-que-toma-pecho",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-bebidas",
+      "org": "AEP – En Familia (PrevInfad)",
+      "title": "Bebidas sanas para los niños",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/bebidas-sanas-para-ninos",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-pescado",
+      "org": "AEP – En Familia",
+      "title": "Pescado en la dieta infantil",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/pescado-en-dieta-infantil",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-atragantamiento",
+      "org": "AEP – En Familia",
+      "title": "Atragantamiento en la infancia: prevención y tratamiento",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/atragantamiento-infancia-prevencion-tratamiento",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-csv-uvas-2025",
+      "org": "AEP – Comité de Soporte Vital",
+      "title": "Nota de prensa: uvas y caramelos, prevención de atragantamientos",
+      "url": "https://www.aeped.es/actualidad/atragantamientos-navidad",
+      "date": "2025-12-23",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-csv-atragantamiento-2024",
+      "org": "AEP – Comité de Soporte Vital",
+      "title": "Atragantamiento (documento)",
+      "url": "https://static.aeped.es/atragantamiento_csvaep_final_6bd02592cf.pdf",
+      "date": "2024",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-anafilaxia",
+      "org": "AEP – En Familia",
+      "title": "Anafilaxia",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/anafilaxia",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-decalogo-anafilaxia",
+      "org": "AEP – En Familia / SEICAP",
+      "title": "Decálogo de la anafilaxia pediátrica",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/decalogo-anafilaxia-pediatrica",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-alergia",
+      "org": "AEP – En Familia",
+      "title": "Alergia a los alimentos. ¿Qué es?",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alergia-alimentos-que-es",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-alergia-frutos-secos",
+      "org": "AEP – En Familia / SEICAP",
+      "title": "Alergia a los frutos secos",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alergia-frutos-secos",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-ef-ets",
+      "org": "AEP – En Familia",
+      "title": "Prevención de las enfermedades transmitidas por alimentos",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/prevencion-enfermedades-transmitidas-por-alimentos",
+      "date": null,
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aep-bebidas-vegetales-2016",
+      "org": "AEP (Comité de Nutrición)",
+      "title": "Las bebidas vegetales no contienen los mismos nutrientes que la leche de vaca",
+      "url": "https://www.aeped.es/actualidad/las-bebidas-vegetales-no-contienen-los-mismos-nutrientes-que-leche-vaca",
+      "date": "2016",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "espghan-2017",
+      "org": "ESPGHAN Committee on Nutrition",
+      "title": "Fewtrell M et al. Complementary Feeding: A Position Paper. JPGN 2017;64(1):119-132",
+      "url": "https://doi.org/10.1097/MPG.0000000000001454",
+      "date": "2017-01",
+      "accessed": "2026-10-08",
+      "note": "Resumen leído en https://europepmc.org/article/MED/28027215; texto completo no accesible (403)."
+    },
+    {
+      "id": "espghan-campana-2026",
+      "org": "ESPGHAN (difundida por AEP y SEGHNP)",
+      "title": "Campaña de alimentación infantil \"Mantén a tu bebé en el buen camino\" + pósteres + guía de bolsillo",
+      "url": "https://www.aeped.es/actualidad/guia-bolsillo-alimentacion-del-lactante-espghan",
+      "date": "2026-04",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "eaaci-2020",
+      "org": "EAACI",
+      "title": "Halken S et al. EAACI guideline: Preventing the development of food allergy in infants and young children (2020 update)",
+      "url": "https://doi.org/10.1111/pai.13496",
+      "date": "2021",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "who-cf-2023",
+      "org": "OMS / WHO",
+      "title": "WHO Guideline for complementary feeding of infants and young children 6-23 months of age",
+      "url": "https://www.who.int/publications/i/item/9789240081864",
+      "date": "2023-10-16",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aesan-mercurio-2019",
+      "org": "AESAN",
+      "title": "Recomendaciones de consumo de pescado por presencia de mercurio",
+      "url": "https://www.aesan.gob.es/dam/jcr:37655af5-1ba6-4a9e-a756-79a51810aac7/RECOMENDACIONES_consumo_pescado_MERCURIO_AESAN_WEB.pdf",
+      "date": "2019",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aesan-nitratos",
+      "org": "AESAN",
+      "title": "Ficha: Nitratos",
+      "url": "https://www.aesan.gob.es/dam/jcr:f82e9538-0db5-41ed-98f0-2284c3b0f056/Ficha%20de%20NITRATOS.pdf",
+      "date": "2025-10-16",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aesan-nitratos-2011",
+      "org": "AESAN / Ministerio de Consumo",
+      "title": "Recomendaciones de consumo por la presencia de nitratos en hortalizas",
+      "url": "https://consumo.gob.es/sites/default/files/consumo_masinfo/Recomendaciones_nitratos.pdf",
+      "date": "2011-04-14",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "ocu-aesan-nitratos",
+      "org": "OCU (secundaria, NO oficial)",
+      "title": "Resumen de recomendaciones AESAN 2020 sobre acelgas, espinacas y borraja",
+      "url": "https://www.ocu.org/alimentacion/seguridad-alimentaria/noticias/acelgas-espinacas-consumo-infantil",
+      "date": "2022-01-19",
+      "accessed": "2026-10-08",
+      "note": "La página original de AESAN (nitratos_hortalizas.htm) ya no está disponible; usar solo como apoyo."
+    },
+    {
+      "id": "nhs-first",
+      "org": "NHS",
+      "title": "Your baby's first solid foods",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/",
+      "date": "2026-02-19",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "nhs-avoid",
+      "org": "NHS",
+      "title": "Foods to avoid giving babies and young children",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/",
+      "date": "2026-02-18",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "nhs-allergy",
+      "org": "NHS",
+      "title": "Food allergies in babies and young children",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/food-allergies-in-babies-and-young-children/",
+      "date": "2024-10-22",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "nhs-drinks",
+      "org": "NHS",
+      "title": "Drinks and cups for babies and young children",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/drinks-and-cups-for-babies-and-young-children/",
+      "date": "2022-10-05",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "nhs-anafilaxia",
+      "org": "NHS",
+      "title": "Anaphylaxis",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "date": "2023-06-21",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "cdc-solids",
+      "org": "CDC",
+      "title": "When, What, and How to Introduce Solid Foods",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+      "date": "2026-04-14",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "aap-solids",
+      "org": "AAP – HealthyChildren.org",
+      "title": "Starting Solid Foods",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx",
+      "date": "2026-06-23",
+      "accessed": "2026-10-08"
+    },
+    {
+      "id": "ue-1169-2011",
+      "org": "Unión Europea",
+      "title": "Reglamento (UE) 1169/2011, anexo II: sustancias o productos que causan alergias o intolerancias",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02011R1169-20180101",
+      "date": "2011",
+      "accessed": "2026-10-08"
+    }
+  ],
+  "stages": [
+    {
+      "id": "0-6m",
+      "fromMonths": 0,
+      "toMonths": 6,
+      "title": "Antes de empezar: solo leche",
+      "points": [
+        {
+          "text": "Lactancia materna exclusiva hasta unos 6 meses; continuar después junto con otros alimentos todo el tiempo que madre e hija deseen.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "who-cf-2023",
+            "aap-solids",
+            "nhs-first"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "No introducir alimentos distintos de la leche antes de los 4 meses (17 semanas).",
+          "sourceIds": [
+            "aep-ac-2018",
+            "espghan-2017"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Con lactancia materna a demanda no necesita agua ni otros líquidos, ni siquiera con calor.",
+          "sourceIds": [
+            "aep-ef-agua",
+            "nhs-drinks",
+            "aap-solids"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Señales de preparación (juntas): se sienta con apoyo y sostiene la cabeza, interés por la comida, coge comida y la lleva a la boca, traga sin empujarla con la lengua.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "nhs-first",
+            "cdc-solids",
+            "espghan-campana-2026"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Morderse los puños, despertarse más o pedir más tomas no son por sí solas señales de estar lista; empezar sólidos no hace que duerma más.",
+          "sourceIds": [
+            "nhs-first"
+          ],
+          "strength": "recomendación de NHS"
+        }
+      ]
+    },
+    {
+      "id": "6-8m",
+      "fromMonths": 6,
+      "toMonths": 8,
+      "title": "Inicio de la alimentación complementaria",
+      "points": [
+        {
+          "text": "Empezar alrededor de los 6 meses; no retrasar más allá de las 26 semanas.",
+          "sourceIds": [
+            "who-cf-2023",
+            "aep-ac-2018",
+            "espghan-2017"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "La leche (materna o fórmula) sigue siendo el alimento principal hasta los 12 meses.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "nhs-first"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "No hay un orden obligatorio de alimentos; priorizar los ricos en hierro (carne, huevo, legumbres, pescado, cereales enriquecidos).",
+          "sourceIds": [
+            "aep-ac-2018",
+            "cdc-solids",
+            "espghan-2017",
+            "who-cf-2023"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Introducir los alimentos alergénicos (huevo bien cocido, cacahuete molido o en crema diluida, pescado, gluten...) sin retrasarlos, de uno en uno y en pequeñas cantidades.",
+          "sourceIds": [
+            "espghan-2017",
+            "espghan-campana-2026",
+            "nhs-allergy",
+            "eaaci-2020",
+            "aep-ac-2018"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Intervalo entre alimentos nuevos: AEP \"unos días\" (sin cifra); AAP/CDC 3-5 días; ESPGHAN y NHS no fijan días.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "aap-solids",
+            "cdc-solids",
+            "espghan-campana-2026",
+            "nhs-allergy"
+          ],
+          "strength": "orientativo / poca evidencia",
+          "note": "Introducir alérgenos de uno en uno es consenso; el número de días no."
+        },
+        {
+          "text": "Gluten entre los 4 y 11-12 meses, idealmente hacia los 6 meses, en pequeñas cantidades al inicio.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "espghan-2017"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "No añadir sal, azúcar, miel ni edulcorantes.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "espghan-2017",
+            "nhs-avoid",
+            "who-cf-2023"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Ofrecer agua a sorbos en vaso abierto con las comidas.",
+          "sourceIds": [
+            "aep-ef-agua",
+            "nhs-drinks",
+            "aap-solids"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Texturas: purés o alimentos blandos para coger con la mano (BLW); avanzar pronto a chafado y grumos.",
+          "sourceIds": [
+            "nhs-first",
+            "espghan-campana-2026",
+            "aep-ac-2018"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "BLW, purés o mixto: ningún método respetuoso es mejor que otro. BLW no recomendado si hay fallo de medro o dificultades neurológicas o motoras.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "nhs-first"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Comer siempre sentada erguida (trona o regazo) y con supervisión.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "nhs-first",
+            "cdc-solids"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Arcadas: normales al aprender. Atragantamiento: no puede toser ni respirar, es una emergencia.",
+          "sourceIds": [
+            "nhs-first",
+            "espghan-campana-2026",
+            "aep-ef-atragantamiento"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Respetar las señales de hambre y saciedad: los adultos deciden qué y cuándo; ella decide cuánto.",
+          "sourceIds": [
+            "who-cf-2023",
+            "aep-ac-2018",
+            "espghan-2017"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Como orientación, 4 o 5 tomas al día (AEP).",
+          "sourceIds": [
+            "aep-ac-2018"
+          ],
+          "strength": "orientativo / poca evidencia"
+        },
+        {
+          "text": "Puede necesitar 10-15 exposiciones para aceptar un alimento nuevo.",
+          "sourceIds": [
+            "aep-ef-activa",
+            "nhs-first"
+          ],
+          "strength": "consenso"
+        }
+      ]
+    },
+    {
+      "id": "9-11m",
+      "fromMonths": 9,
+      "toMonths": 11,
+      "title": "Más texturas y autonomía",
+      "points": [
+        {
+          "text": "Texturas grumosas como muy tarde a los 8-9 meses (AEP) / entre 8-10 meses (ESPGHAN).",
+          "sourceIds": [
+            "aep-ac-2018",
+            "espghan-campana-2026"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Alimentos para comer con la mano en cada comida; fomentar que coma sola.",
+          "sourceIds": [
+            "nhs-first",
+            "espghan-campana-2026"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Yogur natural y queso: AEP desde los 9-10 meses en pequeñas cantidades; NHS (queso pasteurizado) y CDC (yogur sin azúcar) desde antes de los 12 meses.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "nhs-avoid",
+            "cdc-solids"
+          ],
+          "strength": "orientativo / poca evidencia",
+          "note": "Edad exacta distinta según la fuente."
+        },
+        {
+          "text": "Seguir ofreciendo alimentos ricos en hierro cada día.",
+          "sourceIds": [
+            "espghan-campana-2026",
+            "who-cf-2023"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Evitar espinacas, acelgas y borraja durante el primer año (nitratos).",
+          "sourceIds": [
+            "aep-ac-2018",
+            "aep-ef-ac",
+            "aesan-nitratos"
+          ],
+          "strength": "consenso"
+        }
+      ]
+    },
+    {
+      "id": "12-23m",
+      "fromMonths": 12,
+      "toMonths": 23,
+      "title": "Comida familiar adaptada",
+      "points": [
+        {
+          "text": "A los 12 meses puede comer lo mismo que la familia, adaptado (blando, trozos seguros), salvo determinados pescados y alimentos con riesgo de atragantamiento.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "aep-ef-2ano",
+            "espghan-campana-2026"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Leche de vaca entera desde los 12 meses; unos 500 ml/día como máximo habitual (incluyendo otros lácteos, AEP recomienda 2-3 raciones).",
+          "sourceIds": [
+            "aep-ef-leche",
+            "espghan-campana-2026",
+            "nhs-drinks"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Beber principalmente de vaso hacia los 12 meses; dejar el biberón como muy tarde a los 2 años (AEP).",
+          "sourceIds": [
+            "espghan-campana-2026",
+            "aep-ef-2ano"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "No necesita \"leches de crecimiento\".",
+          "sourceIds": [
+            "aep-ef-2ano",
+            "aep-ef-leche"
+          ],
+          "strength": "recomendación de AEP"
+        },
+        {
+          "text": "Evitar azúcares añadidos y libres, zumos y bebidas azucaradas hasta al menos los 2 años.",
+          "sourceIds": [
+            "aep-ac-2018",
+            "who-cf-2023",
+            "espghan-2017"
+          ],
+          "strength": "consenso"
+        },
+        {
+          "text": "Sal: máximo orientativo 2 g/día de 1 a 3 años (AEP).",
+          "sourceIds": [
+            "aep-ac-2018"
+          ],
+          "strength": "recomendación de AEP"
+        },
+        {
+          "text": "Desde los 18 meses es habitual una inapetencia \"natural\" (crece más despacio); no forzar.",
+          "sourceIds": [
+            "aep-ef-2ano"
+          ],
+          "strength": "recomendación de AEP"
+        },
+        {
+          "text": "Pez espada/emperador, atún rojo, tiburón (cazón, marrajo...) y lucio: evitar hasta los 10 años.",
+          "sourceIds": [
+            "aesan-mercurio-2019",
+            "aep-ef-pescado"
+          ],
+          "strength": "consenso"
+        }
+      ]
+    },
+    {
+      "id": "24-60m",
+      "fromMonths": 24,
+      "toMonths": 60,
+      "title": "Preescolar (2-5 años)",
+      "points": [
+        {
+          "text": "Frutos secos enteros: no hasta los ~5 años (NHS); AEP da 4-5 años en una página y 5-6 en otra. Molidos o en crema, sí.",
+          "sourceIds": [
+            "nhs-avoid",
+            "aep-ef-atragantamiento",
+            "aep-ef-faq"
+          ],
+          "strength": "consenso",
+          "note": "Edad exacta varía según la fuente."
+        },
+        {
+          "text": "Uvas: peladas, sin semillas y cortadas en cuartos a lo largo hasta al menos los 4-5 años.",
+          "sourceIds": [
+            "aep-csv-uvas-2025"
+          ],
+          "strength": "recomendación de AEP (Comité de Soporte Vital)"
+        },
+        {
+          "text": "Caramelos: ninguno es seguro antes de los 5 años.",
+          "sourceIds": [
+            "aep-csv-uvas-2025"
+          ],
+          "strength": "recomendación de AEP (Comité de Soporte Vital)"
+        },
+        {
+          "text": "Bebidas de arroz no como sustituto de la leche antes de los 5 años (arsénico).",
+          "sourceIds": [
+            "nhs-avoid",
+            "nhs-drinks"
+          ],
+          "strength": "recomendación de NHS"
+        }
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "food": "Miel (también en cereales o galletas)",
+      "untilMonths": 12,
+      "reason": "Botulismo del lactante",
+      "sourceIds": [
+        "aep-ac-2018",
+        "nhs-avoid"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "food": "Sal añadida (y caldos en pastilla)",
+      "untilMonths": 12,
+      "reason": "Riñón inmaduro",
+      "sourceIds": [
+        "aep-ac-2018",
+        "espghan-2017",
+        "nhs-avoid"
+      ],
+      "strength": "consenso",
+      "note": "AEP: <12 meses menos de 1 g sal/día en total; 1-3 años máximo 2 g/día."
+    },
+    {
+      "food": "Azúcar añadido y alimentos azucarados",
+      "untilMonths": 24,
+      "reason": "Caries, preferencia por el dulce, riesgo de obesidad",
+      "sourceIds": [
+        "aep-ac-2018",
+        "espghan-2017",
+        "who-cf-2023",
+        "nhs-avoid"
+      ],
+      "strength": "consenso",
+      "note": "NHS lo extiende hasta los 4 años (incluye miel, siropes, zumos y batidos)."
+    },
+    {
+      "food": "Edulcorantes",
+      "untilMonths": 24,
+      "reason": "No recomendados en 6-23 meses (OMS)",
+      "sourceIds": [
+        "who-cf-2023",
+        "nhs-avoid"
+      ],
+      "strength": "consenso",
+      "note": "NHS: evitar hasta los 4 años."
+    },
+    {
+      "food": "Bebidas azucaradas / refrescos",
+      "untilMonths": 24,
+      "reason": "Azúcar líquido, caries, sobrepeso",
+      "sourceIds": [
+        "who-cf-2023",
+        "espghan-2017",
+        "espghan-campana-2026"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "food": "Zumos de fruta",
+      "untilMonths": 12,
+      "reason": "Sin beneficio frente a la fruta entera; azúcar libre",
+      "sourceIds": [
+        "aap-solids",
+        "aep-ac-2018",
+        "who-cf-2023"
+      ],
+      "strength": "consenso",
+      "note": "Después de los 12 meses, limitar (OMS); AEP recomienda siempre fruta entera."
+    },
+    {
+      "food": "Leche de vaca como bebida principal",
+      "untilMonths": 12,
+      "reason": "No cubre las necesidades (hierro) a esta edad",
+      "sourceIds": [
+        "espghan-2017",
+        "aep-ac-2018",
+        "nhs-drinks",
+        "cdc-solids"
+      ],
+      "strength": "consenso",
+      "note": "En pequeñas cantidades mezclada o cocinada sí desde ~6 meses. Discrepancia: OMS 2023 acepta leche animal entera en 6-11 meses no amamantados."
+    },
+    {
+      "food": "Bebida de arroz como sustituto de la leche",
+      "untilMonths": 60,
+      "reason": "Arsénico",
+      "sourceIds": [
+        "nhs-avoid",
+        "nhs-drinks"
+      ],
+      "strength": "recomendación de NHS"
+    },
+    {
+      "food": "Bebidas vegetales (soja, almendra, avena, arroz) como sustituto de la leche",
+      "untilMonths": null,
+      "reason": "No equivalen nutricionalmente a la leche",
+      "sourceIds": [
+        "aep-bebidas-vegetales-2016"
+      ],
+      "strength": "recomendación de AEP",
+      "note": "Sin edad límite: consultar al pediatra antes de sustituir."
+    },
+    {
+      "food": "Espinacas y acelgas",
+      "untilMonths": 12,
+      "reason": "Nitratos (metahemoglobinemia)",
+      "sourceIds": [
+        "aep-ac-2018",
+        "aep-ef-ac",
+        "aesan-nitratos"
+      ],
+      "strength": "consenso",
+      "note": "De 1 a 3 años: no más de 1 ración/día (AEP 2018); AESAN 45 g/día (NO VERIFICADO en fuente primaria). No darlas con infección gastrointestinal bacteriana."
+    },
+    {
+      "food": "Borraja",
+      "untilMonths": 12,
+      "reason": "Nitratos",
+      "sourceIds": [
+        "aep-ac-2018",
+        "aep-ef-ac"
+      ],
+      "strength": "recomendación de AEP",
+      "note": "AESAN (2020) recomendaría no antes de los 36 meses: NO VERIFICADO en fuente primaria (solo vía OCU)."
+    },
+    {
+      "food": "Pez espada/emperador, atún rojo, tiburón (cazón, marrajo, mielgas, pintarroja, tintorera) y lucio",
+      "untilMonths": 120,
+      "reason": "Mercurio",
+      "sourceIds": [
+        "aesan-mercurio-2019",
+        "aep-ef-pescado",
+        "nhs-avoid"
+      ],
+      "strength": "consenso",
+      "note": "De 10 a 14 años: máximo 120 g/mes. NHS: evitar tiburón, pez espada y marlín hasta los 16 años."
+    },
+    {
+      "food": "Frutos secos y cacahuetes enteros",
+      "untilMonths": 60,
+      "reason": "Atragantamiento",
+      "sourceIds": [
+        "nhs-avoid",
+        "aep-ef-atragantamiento",
+        "aep-ef-faq"
+      ],
+      "strength": "consenso",
+      "note": "NHS: <5 años. AEP: 4-5 años (atragantamiento) y 5-6 años (preguntas frecuentes); AEP 2018: >3 años. Molidos o en crema untada, desde el inicio de la alimentación complementaria."
+    },
+    {
+      "food": "Uvas enteras",
+      "untilMonths": 60,
+      "reason": "Atragantamiento",
+      "sourceIds": [
+        "aep-csv-uvas-2025",
+        "nhs-first",
+        "cdc-solids"
+      ],
+      "strength": "consenso",
+      "note": "Hasta al menos 4-5 años: peladas, sin semillas y cortadas en cuartos a lo largo."
+    },
+    {
+      "food": "Caramelos duros",
+      "untilMonths": 60,
+      "reason": "Atragantamiento",
+      "sourceIds": [
+        "aep-csv-uvas-2025"
+      ],
+      "strength": "recomendación de AEP (Comité de Soporte Vital)",
+      "note": "0-3 años: no; 3-5 años: riesgo alto incluso con supervisión."
+    },
+    {
+      "food": "Palomitas, gominolas, chicles, peladillas",
+      "untilMonths": 72,
+      "reason": "Atragantamiento",
+      "sourceIds": [
+        "aep-csv-atragantamiento-2024",
+        "aep-ac-2018"
+      ],
+      "strength": "recomendación de AEP (Comité de Soporte Vital)",
+      "note": "Riesgo alto \"hasta los 3-6 años\"; se usa el límite superior."
+    },
+    {
+      "food": "Manzana y zanahoria crudas (duras)",
+      "untilMonths": 36,
+      "reason": "Atragantamiento",
+      "sourceIds": [
+        "aep-ac-2018",
+        "aep-csv-atragantamiento-2024",
+        "nhs-first"
+      ],
+      "strength": "recomendación de AEP",
+      "note": "Antes, ofrecerlas cocidas, al horno o trituradas."
+    },
+    {
+      "food": "Salchichas en rodajas",
+      "untilMonths": null,
+      "reason": "Atragantamiento",
+      "sourceIds": [
+        "aep-csv-atragantamiento-2024",
+        "cdc-solids"
+      ],
+      "strength": "consenso",
+      "note": "Cortarlas a lo largo en tiras finas, nunca en rodajas."
+    },
+    {
+      "food": "Leche cruda (no pasteurizada ni esterilizada)",
+      "untilMonths": null,
+      "reason": "Infecciones",
+      "sourceIds": [
+        "aep-ef-ets",
+        "nhs-drinks"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "food": "Quesos blandos madurados con moho, azules blandos y quesos de leche cruda",
+      "untilMonths": null,
+      "reason": "Listeria",
+      "sourceIds": [
+        "nhs-avoid"
+      ],
+      "strength": "recomendación de NHS",
+      "note": "Bebés y niños pequeños; cocinados sí."
+    },
+    {
+      "food": "Marisco crudo o poco cocinado",
+      "untilMonths": null,
+      "reason": "Intoxicación alimentaria",
+      "sourceIds": [
+        "nhs-avoid"
+      ],
+      "strength": "recomendación de NHS"
+    },
+    {
+      "food": "Huevo crudo o poco cocinado",
+      "untilMonths": null,
+      "reason": "Seguridad alimentaria; el huevo se introduce bien cocido",
+      "sourceIds": [
+        "eaaci-2020",
+        "espghan-campana-2026",
+        "nhs-avoid"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "food": "Embutidos, charcutería, bollería, galletas, cacao (alimentos superfluos)",
+      "untilMonths": 12,
+      "reason": "Superfluos: cuanto más tarde y en menor cantidad, mejor",
+      "sourceIds": [
+        "aep-ac-2018"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "food": "Granizados tipo \"slush\"",
+      "untilMonths": 96,
+      "reason": "Glicerol",
+      "sourceIds": [
+        "nhs-avoid"
+      ],
+      "strength": "recomendación de NHS",
+      "note": "NHS: niños de 7 años o menos."
+    }
+  ],
+  "allergens": [
+    {
+      "id": "gluten",
+      "name": "Cereales con gluten (trigo, centeno, cebada, avena, espelta, kamut)",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "crustaceos",
+      "name": "Crustáceos",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "huevo",
+      "name": "Huevo",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "pescado",
+      "name": "Pescado",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "cacahuete",
+      "name": "Cacahuete",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "soja",
+      "name": "Soja",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "leche",
+      "name": "Leche (incluida la lactosa)",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "frutos-cascara",
+      "name": "Frutos de cáscara (almendra, avellana, nuez, anacardo, pacana, nuez de Brasil, pistacho, macadamia)",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "apio",
+      "name": "Apio",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "mostaza",
+      "name": "Mostaza",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "sesamo",
+      "name": "Sésamo",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "sulfitos",
+      "name": "Dióxido de azufre y sulfitos (>10 mg/kg o mg/l)",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "altramuces",
+      "name": "Altramuces",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "moluscos",
+      "name": "Moluscos",
+      "sourceIds": [
+        "ue-1169-2011"
+      ]
+    }
+  ],
+  "foodCatalog": [
+    {
+      "id": "calabacin",
+      "name": "Calabacín",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "calabaza",
+      "name": "Calabaza",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "zanahoria",
+      "name": "Zanahoria",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Cruda es dura: ofrecer cocida, al horno o triturada (atragantamiento; AEP 2018: cruda por encima de los 3 años).",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "aep-csv-atragantamiento-2024",
+        "nhs-first"
+      ]
+    },
+    {
+      "id": "patata",
+      "name": "Patata",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "boniato",
+      "name": "Boniato",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "brocoli",
+      "name": "Brócoli",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "coliflor",
+      "name": "Coliflor",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "judia-verde",
+      "name": "Judía verde",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "puerro",
+      "name": "Puerro",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "cebolla",
+      "name": "Cebolla",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "tomate",
+      "name": "Tomate",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "tomate-cherry",
+      "name": "Tomate cherry",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Cortar en cuartos a lo largo (atragantamiento).",
+      "cautionSourceIds": [
+        "aep-csv-atragantamiento-2024",
+        "nhs-first"
+      ]
+    },
+    {
+      "id": "pimiento",
+      "name": "Pimiento",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "berenjena",
+      "name": "Berenjena",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "pepino",
+      "name": "Pepino",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "espinacas",
+      "name": "Espinacas",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Nitratos: no en el primer año; de 1 a 3 años, como máximo 1 ración al día. No darlas con infección gastrointestinal bacteriana.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "aep-ef-ac",
+        "aesan-nitratos",
+        "aesan-nitratos-2011"
+      ]
+    },
+    {
+      "id": "acelgas",
+      "name": "Acelgas",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Nitratos: no en el primer año; de 1 a 3 años, como máximo 1 ración al día.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "aep-ef-ac",
+        "aesan-nitratos"
+      ]
+    },
+    {
+      "id": "borraja",
+      "name": "Borraja",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Nitratos: no en el primer año (AEP). AESAN 2020: no antes de los 3 años (NO VERIFICADO en fuente primaria).",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "aep-ef-ac",
+        "ocu-aesan-nitratos"
+      ]
+    },
+    {
+      "id": "lechuga",
+      "name": "Lechuga",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "apio",
+      "name": "Apio",
+      "group": "verdura",
+      "allergen": true,
+      "allergenIds": [
+        "apio"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "remolacha",
+      "name": "Remolacha",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "alcachofa",
+      "name": "Alcachofa",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "esparrago",
+      "name": "Espárrago",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "champinon",
+      "name": "Champiñón y setas",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "maiz-dulce",
+      "name": "Maíz dulce (granos)",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "platano",
+      "name": "Plátano",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "manzana",
+      "name": "Manzana",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Cruda y dura: ofrecer cocida, al horno o triturada (atragantamiento; AEP 2018: cruda por encima de los 3 años).",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "aep-csv-atragantamiento-2024",
+        "nhs-first"
+      ]
+    },
+    {
+      "id": "pera",
+      "name": "Pera",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "melocoton",
+      "name": "Melocotón",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar el hueso.",
+      "cautionSourceIds": [
+        "nhs-first",
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "albaricoque",
+      "name": "Albaricoque",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar el hueso.",
+      "cautionSourceIds": [
+        "nhs-first",
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "ciruela",
+      "name": "Ciruela",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar el hueso.",
+      "cautionSourceIds": [
+        "nhs-first",
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "aguacate",
+      "name": "Aguacate",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "naranja",
+      "name": "Naranja",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "mandarina",
+      "name": "Mandarina",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "fresa",
+      "name": "Fresa",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "kiwi",
+      "name": "Kiwi",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "uva",
+      "name": "Uva",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Hasta al menos 4-5 años: pelada, sin semillas y cortada en cuartos a lo largo.",
+      "cautionSourceIds": [
+        "aep-csv-uvas-2025",
+        "nhs-first",
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "cereza",
+      "name": "Cereza",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Sin hueso y cortada en cuartos a lo largo.",
+      "cautionSourceIds": [
+        "aep-csv-atragantamiento-2024",
+        "nhs-first",
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "arandano",
+      "name": "Arándano",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Cortar (forma alargada/cuartos) en niños pequeños.",
+      "cautionSourceIds": [
+        "aep-csv-atragantamiento-2024",
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "sandia",
+      "name": "Sandía",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar pepitas.",
+      "cautionSourceIds": [
+        "nhs-first",
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "melon",
+      "name": "Melón",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "pina",
+      "name": "Piña",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Muy fibrosa: trozos muy pequeños.",
+      "cautionSourceIds": [
+        "aep-csv-atragantamiento-2024"
+      ]
+    },
+    {
+      "id": "higo",
+      "name": "Higo",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "pasas",
+      "name": "Pasas y fruta desecada",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Puede contener sulfitos (alérgeno UE): revisar etiqueta.",
+      "cautionSourceIds": [
+        "nhs-allergy",
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "datil",
+      "name": "Dátil",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar el hueso.",
+      "cautionSourceIds": [
+        "nhs-first"
+      ]
+    },
+    {
+      "id": "arroz",
+      "name": "Arroz",
+      "group": "cereal",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Variar los cereales y no basar la dieta solo en arroz (arsénico).",
+      "cautionSourceIds": [
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "trigo",
+      "name": "Trigo / harina de trigo",
+      "group": "cereal",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": "Gluten: introducir entre 4 y 11-12 meses, en pequeñas cantidades al inicio.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "espghan-2017"
+      ]
+    },
+    {
+      "id": "pan",
+      "name": "Pan",
+      "group": "cereal",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": "Gluten: introducir entre 4 y 11-12 meses, en pequeñas cantidades al inicio.",
+      "cautionSourceIds": [
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "group": "cereal",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": "Gluten (salvo pasta sin gluten).",
+      "cautionSourceIds": [
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "avena",
+      "name": "Avena",
+      "group": "cereal",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": "Figura en la lista UE de cereales con gluten.",
+      "cautionSourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "cebada",
+      "name": "Cebada",
+      "group": "cereal",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "centeno",
+      "name": "Centeno",
+      "group": "cereal",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "espelta",
+      "name": "Espelta",
+      "group": "cereal",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "maiz",
+      "name": "Maíz (harina, tortas, polenta)",
+      "group": "cereal",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "quinoa",
+      "name": "Quinoa",
+      "group": "cereal",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "cuscus",
+      "name": "Cuscús",
+      "group": "cereal",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "cereales-infantiles",
+      "name": "Cereales infantiles en polvo",
+      "group": "cereal",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Elegir sin miel ni azúcares añadidos; pueden contener gluten (revisar etiqueta).",
+      "cautionSourceIds": [
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "tortitas-arroz",
+      "name": "Tortitas de arroz",
+      "group": "cereal",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "CDC recomienda variar los cereales y no dar solo arroz (arsénico).",
+      "cautionSourceIds": [
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "lentejas",
+      "name": "Lentejas",
+      "group": "legumbre",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Fuente de hierro. Las legumbres no están en la lista UE de 14 alérgenos, pero son causa frecuente de alergia en niños en España.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "aep-ef-alergia"
+      ]
+    },
+    {
+      "id": "garbanzos",
+      "name": "Garbanzos",
+      "group": "legumbre",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Las legumbres no están en la lista UE de 14 alérgenos, pero son causa frecuente de alergia en niños en España.",
+      "cautionSourceIds": [
+        "aep-ef-alergia"
+      ]
+    },
+    {
+      "id": "alubias",
+      "name": "Alubias",
+      "group": "legumbre",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "guisantes",
+      "name": "Guisantes",
+      "group": "legumbre",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Chafados al principio.",
+      "cautionSourceIds": [
+        "espghan-campana-2026"
+      ]
+    },
+    {
+      "id": "habas",
+      "name": "Habas",
+      "group": "legumbre",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "soja",
+      "name": "Soja (grano)",
+      "group": "legumbre",
+      "allergen": true,
+      "allergenIds": [
+        "soja"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "tofu",
+      "name": "Tofu",
+      "group": "legumbre",
+      "allergen": true,
+      "allergenIds": [
+        "soja"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "altramuces",
+      "name": "Altramuces",
+      "group": "legumbre",
+      "allergen": true,
+      "allergenIds": [
+        "altramuces"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "hummus",
+      "name": "Hummus",
+      "group": "legumbre",
+      "allergen": true,
+      "allergenIds": [
+        "sesamo"
+      ],
+      "cautionNote": "Lleva sésamo (tahini). Sin sal añadida en bebés.",
+      "cautionSourceIds": [
+        "ue-1169-2011",
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "pollo",
+      "name": "Pollo",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "pavo",
+      "name": "Pavo",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "ternera",
+      "name": "Ternera",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Carne roja: buena fuente de hierro.",
+      "cautionSourceIds": [
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "cerdo",
+      "name": "Cerdo",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "cordero",
+      "name": "Cordero",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "conejo",
+      "name": "Conejo",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "jamon-serrano",
+      "name": "Jamón serrano",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Salado y fibroso: AEP lo incluye en \"cuanto más tarde mejor, a partir de 12 meses\"; trozos muy pequeños y sin grasa.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "aep-csv-atragantamiento-2024"
+      ]
+    },
+    {
+      "id": "jamon-cocido",
+      "name": "Jamón cocido",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Embutido/procesado: a partir de los 12 meses y en poca cantidad (sal).",
+      "cautionSourceIds": [
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "salchichas",
+      "name": "Salchichas",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Atragantamiento: cortar a lo largo en tiras, nunca en rodajas. Procesado: a partir de 12 meses y poco.",
+      "cautionSourceIds": [
+        "aep-csv-atragantamiento-2024",
+        "cdc-solids",
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "embutidos",
+      "name": "Embutidos (chorizo, salchichón, fuet)",
+      "group": "carne",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Superfluos: a partir de 12 meses, cuanto más tarde y menos, mejor.",
+      "cautionSourceIds": [
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "merluza",
+      "name": "Merluza / pescadilla",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "bacalao",
+      "name": "Bacalao",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "lenguado",
+      "name": "Lenguado",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "gallo",
+      "name": "Gallo",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "dorada",
+      "name": "Dorada",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "lubina",
+      "name": "Lubina",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "salmon",
+      "name": "Salmón",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "sardina",
+      "name": "Sardina",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio; revisar espinas.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019",
+        "aep-csv-atragantamiento-2024"
+      ]
+    },
+    {
+      "id": "boqueron",
+      "name": "Boquerón / anchoa",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "caballa",
+      "name": "Caballa",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "trucha",
+      "name": "Trucha",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "atun-lata",
+      "name": "Atún en lata (no atún rojo)",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "AESAN: especies no listadas = contenido medio en mercurio. El atún rojo (Thunnus thynnus) es de alto contenido.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "atun-rojo",
+      "name": "Atún rojo",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Alto en mercurio: evitar hasta los 10 años; 10-14 años máx. 120 g/mes.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019",
+        "aep-ef-pescado"
+      ]
+    },
+    {
+      "id": "pez-espada",
+      "name": "Pez espada / emperador",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Alto en mercurio: evitar hasta los 10 años; 10-14 años máx. 120 g/mes.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019",
+        "aep-ef-pescado",
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "cazon",
+      "name": "Tiburón (cazón, marrajo, tintorera, mielga, pintarroja)",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Alto en mercurio: evitar hasta los 10 años; 10-14 años máx. 120 g/mes.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019",
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "lucio",
+      "name": "Lucio",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Alto en mercurio: evitar hasta los 10 años.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "panga",
+      "name": "Panga",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "AEP: seguro, aunque hay pescados blancos de mejor calidad nutricional.",
+      "cautionSourceIds": [
+        "aep-ef-pescado"
+      ]
+    },
+    {
+      "id": "gamba",
+      "name": "Gamba / langostino",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "crustaceos"
+      ],
+      "cautionNote": "Bajo en mercurio. Bien cocinado (no crudo).",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019",
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "mejillon",
+      "name": "Mejillón",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "moluscos"
+      ],
+      "cautionNote": "Bien cocinado (no crudo).",
+      "cautionSourceIds": [
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "almeja",
+      "name": "Almeja / chirla",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "moluscos"
+      ],
+      "cautionNote": "Bien cocinada (no cruda).",
+      "cautionSourceIds": [
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "calamar",
+      "name": "Calamar / sepia / pulpo",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "moluscos"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "huevo",
+      "name": "Huevo de gallina",
+      "group": "huevo",
+      "allergen": true,
+      "allergenIds": [
+        "huevo"
+      ],
+      "cautionNote": "Introducir sin retrasar, siempre bien cocido (yema y clara cuajadas).",
+      "cautionSourceIds": [
+        "eaaci-2020",
+        "espghan-campana-2026",
+        "nhs-allergy"
+      ]
+    },
+    {
+      "id": "huevo-codorniz",
+      "name": "Huevo de codorniz",
+      "group": "huevo",
+      "allergen": true,
+      "allergenIds": [
+        "huevo"
+      ],
+      "cautionNote": "Bien cocido (yema y clara cuajadas).",
+      "cautionSourceIds": [
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "leche-vaca",
+      "name": "Leche de vaca entera",
+      "group": "lacteo",
+      "allergen": true,
+      "allergenIds": [
+        "leche"
+      ],
+      "cautionNote": "No como bebida principal antes de 12 meses (sí en pequeñas cantidades cocinada o mezclada). Después, ~500 ml/día como máximo habitual.",
+      "cautionSourceIds": [
+        "espghan-2017",
+        "aep-ac-2018",
+        "nhs-drinks",
+        "espghan-campana-2026"
+      ]
+    },
+    {
+      "id": "leche-cabra",
+      "name": "Leche de cabra u oveja",
+      "group": "lacteo",
+      "allergen": true,
+      "allergenIds": [
+        "leche"
+      ],
+      "cautionNote": "No como bebida principal antes de 12 meses; pasteurizada.",
+      "cautionSourceIds": [
+        "nhs-drinks"
+      ]
+    },
+    {
+      "id": "yogur-natural",
+      "name": "Yogur natural sin azúcar",
+      "group": "lacteo",
+      "allergen": true,
+      "allergenIds": [
+        "leche"
+      ],
+      "cautionNote": "AEP: desde los 9-10 meses en pequeñas cantidades; CDC: antes de los 12 meses.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "cdc-solids"
+      ]
+    },
+    {
+      "id": "queso-fresco",
+      "name": "Queso fresco / tierno pasteurizado",
+      "group": "lacteo",
+      "allergen": true,
+      "allergenIds": [
+        "leche"
+      ],
+      "cautionNote": "AEP: desde los 9-10 meses; NHS: queso pasteurizado desde 6 meses.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "queso-curado",
+      "name": "Queso curado",
+      "group": "lacteo",
+      "allergen": true,
+      "allergenIds": [
+        "leche"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "queso-moho",
+      "name": "Queso blando madurado con moho / azul / de leche cruda",
+      "group": "lacteo",
+      "allergen": true,
+      "allergenIds": [
+        "leche"
+      ],
+      "cautionNote": "Listeria: evitar en bebés y niños pequeños salvo cocinado.",
+      "cautionSourceIds": [
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "requeson",
+      "name": "Requesón",
+      "group": "lacteo",
+      "allergen": true,
+      "allergenIds": [
+        "leche"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "kefir",
+      "name": "Kéfir natural",
+      "group": "lacteo",
+      "allergen": true,
+      "allergenIds": [
+        "leche"
+      ],
+      "cautionNote": "Sin azúcar añadido.",
+      "cautionSourceIds": [
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "mantequilla",
+      "name": "Mantequilla",
+      "group": "lacteo",
+      "allergen": true,
+      "allergenIds": [
+        "leche"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "cacahuete",
+      "name": "Cacahuete",
+      "group": "fruto-seco",
+      "allergen": true,
+      "allergenIds": [
+        "cacahuete"
+      ],
+      "cautionNote": "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria.",
+      "cautionSourceIds": [
+        "nhs-avoid",
+        "aep-ef-atragantamiento",
+        "aep-ef-faq",
+        "espghan-campana-2026"
+      ]
+    },
+    {
+      "id": "crema-cacahuete",
+      "name": "Crema de cacahuete 100 %",
+      "group": "fruto-seco",
+      "allergen": true,
+      "allergenIds": [
+        "cacahuete"
+      ],
+      "cautionNote": "No dar sola a cucharadas: untada fina o diluida en gachas/yogur. Sin sal ni azúcar añadidos.",
+      "cautionSourceIds": [
+        "nhs-avoid",
+        "espghan-campana-2026"
+      ]
+    },
+    {
+      "id": "almendra",
+      "name": "Almendra",
+      "group": "fruto-seco",
+      "allergen": true,
+      "allergenIds": [
+        "frutos-cascara"
+      ],
+      "cautionNote": "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria.",
+      "cautionSourceIds": [
+        "nhs-avoid",
+        "aep-ef-atragantamiento",
+        "aep-ef-faq"
+      ]
+    },
+    {
+      "id": "nuez",
+      "name": "Nuez",
+      "group": "fruto-seco",
+      "allergen": true,
+      "allergenIds": [
+        "frutos-cascara"
+      ],
+      "cautionNote": "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria.",
+      "cautionSourceIds": [
+        "nhs-avoid",
+        "aep-ef-atragantamiento",
+        "aep-ef-faq"
+      ]
+    },
+    {
+      "id": "avellana",
+      "name": "Avellana",
+      "group": "fruto-seco",
+      "allergen": true,
+      "allergenIds": [
+        "frutos-cascara"
+      ],
+      "cautionNote": "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria.",
+      "cautionSourceIds": [
+        "nhs-avoid",
+        "aep-ef-atragantamiento",
+        "aep-ef-faq"
+      ]
+    },
+    {
+      "id": "anacardo",
+      "name": "Anacardo",
+      "group": "fruto-seco",
+      "allergen": true,
+      "allergenIds": [
+        "frutos-cascara"
+      ],
+      "cautionNote": "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria.",
+      "cautionSourceIds": [
+        "nhs-avoid",
+        "aep-ef-atragantamiento",
+        "aep-ef-faq"
+      ]
+    },
+    {
+      "id": "pistacho",
+      "name": "Pistacho",
+      "group": "fruto-seco",
+      "allergen": true,
+      "allergenIds": [
+        "frutos-cascara"
+      ],
+      "cautionNote": "Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria.",
+      "cautionSourceIds": [
+        "nhs-avoid",
+        "aep-ef-atragantamiento",
+        "aep-ef-faq"
+      ]
+    },
+    {
+      "id": "pinon",
+      "name": "Piñón",
+      "group": "fruto-seco",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "No figura en la lista UE de frutos de cáscara, pero puede dar alergia (semilla). Entero no hasta ~5 años (atragantamiento); molido o en crema untada sí desde el inicio de la alimentación complementaria.",
+      "cautionSourceIds": [
+        "nhs-avoid",
+        "aep-ef-atragantamiento",
+        "aep-ef-faq",
+        "aep-ef-alergia-frutos-secos"
+      ]
+    },
+    {
+      "id": "castana",
+      "name": "Castaña",
+      "group": "fruto-seco",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "No figura en la lista UE de 14 alérgenos; SEICAP/AEP la cita entre los frutos secos que pueden dar alergia.",
+      "cautionSourceIds": [
+        "aep-ef-alergia-frutos-secos",
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "sesamo",
+      "name": "Sésamo / tahini",
+      "group": "fruto-seco",
+      "allergen": true,
+      "allergenIds": [
+        "sesamo"
+      ],
+      "cautionNote": "Semillas finamente molidas o en crema.",
+      "cautionSourceIds": [
+        "nhs-allergy"
+      ]
+    },
+    {
+      "id": "pipas-girasol",
+      "name": "Pipas de girasol / calabaza",
+      "group": "fruto-seco",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Molidas en niños pequeños (semillas: atragantamiento). Sin sal.",
+      "cautionSourceIds": [
+        "nhs-allergy",
+        "aap-solids"
+      ]
+    },
+    {
+      "id": "aceite-oliva",
+      "name": "Aceite de oliva",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "miel",
+      "name": "Miel",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "No antes de los 12 meses (botulismo). Azúcar libre.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "azucar",
+      "name": "Azúcar",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "No añadir antes de los 2 años (NHS: 4 años).",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "nhs-avoid",
+        "who-cf-2023"
+      ]
+    },
+    {
+      "id": "sal",
+      "name": "Sal",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "No añadir antes de los 12 meses; 1-3 años máx. 2 g/día.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "mostaza",
+      "name": "Mostaza",
+      "group": "otros",
+      "allergen": true,
+      "allergenIds": [
+        "mostaza"
+      ],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "cacao",
+      "name": "Cacao / chocolate",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Superfluo: a partir de 12 meses, cuanto más tarde y menos, mejor. El chocolate con leche contiene leche (alérgeno).",
+      "cautionSourceIds": [
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "galletas",
+      "name": "Galletas",
+      "group": "otros",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": "Superfluas: a partir de 12 meses; suelen llevar azúcar y gluten.",
+      "cautionSourceIds": [
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "bolleria",
+      "name": "Bollería",
+      "group": "otros",
+      "allergen": true,
+      "allergenIds": [
+        "gluten",
+        "huevo",
+        "leche"
+      ],
+      "cautionNote": "Superflua: a partir de 12 meses. Alérgenos según receta (suele llevar gluten, huevo y leche; a veces frutos secos).",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "aep-ef-alergia"
+      ]
+    },
+    {
+      "id": "zumo",
+      "name": "Zumo de fruta",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "No antes de 12 meses (AAP); después limitar. Mejor fruta entera.",
+      "cautionSourceIds": [
+        "aap-solids",
+        "aep-ac-2018",
+        "who-cf-2023"
+      ]
+    },
+    {
+      "id": "bebida-arroz",
+      "name": "Bebida de arroz",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "No como sustituto de la leche antes de los 5 años (arsénico).",
+      "cautionSourceIds": [
+        "nhs-avoid",
+        "nhs-drinks"
+      ]
+    },
+    {
+      "id": "bebida-soja",
+      "name": "Bebida de soja",
+      "group": "otros",
+      "allergen": true,
+      "allergenIds": [
+        "soja"
+      ],
+      "cautionNote": "No sustituye a la leche/fórmula sin consejo del pediatra.",
+      "cautionSourceIds": [
+        "aep-bebidas-vegetales-2016"
+      ]
+    },
+    {
+      "id": "bebida-almendra",
+      "name": "Bebida de almendra",
+      "group": "otros",
+      "allergen": true,
+      "allergenIds": [
+        "frutos-cascara"
+      ],
+      "cautionNote": "No sustituye a la leche/fórmula sin consejo del pediatra.",
+      "cautionSourceIds": [
+        "aep-bebidas-vegetales-2016"
+      ]
+    },
+    {
+      "id": "bebida-avena",
+      "name": "Bebida de avena",
+      "group": "otros",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": "No sustituye a la leche/fórmula sin consejo del pediatra. Puede contener gluten.",
+      "cautionSourceIds": [
+        "aep-bebidas-vegetales-2016"
+      ]
+    },
+    {
+      "id": "agua",
+      "name": "Agua",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Desde ~6 meses, a sorbos en vaso con las comidas. Antes, con pecho a demanda, no hace falta.",
+      "cautionSourceIds": [
+        "aep-ef-agua",
+        "nhs-drinks"
+      ]
+    },
+    {
+      "id": "palomitas",
+      "name": "Palomitas",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Alto riesgo de atragantamiento hasta los 3-6 años.",
+      "cautionSourceIds": [
+        "aep-csv-atragantamiento-2024",
+        "aep-ac-2018"
+      ]
+    },
+    {
+      "id": "caramelos",
+      "name": "Caramelos y gominolas",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Ninguno es seguro antes de los 5 años (atragantamiento); azúcar.",
+      "cautionSourceIds": [
+        "aep-csv-uvas-2025"
+      ]
+    },
+    {
+      "id": "aceitunas",
+      "name": "Aceitunas",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Sin hueso y cortadas en cuartos a lo largo; saladas.",
+      "cautionSourceIds": [
+        "aep-csv-atragantamiento-2024",
+        "aep-ef-blw"
+      ]
+    },
+    {
+      "id": "caldo-pastilla",
+      "name": "Caldo en pastilla / salsas preparadas",
+      "group": "otros",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Mucha sal: evitar en bebés.",
+      "cautionSourceIds": [
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "frambuesa",
+      "name": "Frambuesa",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "mora",
+      "name": "Mora",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "caqui",
+      "name": "Caqui",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "nectarina",
+      "name": "Nectarina",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar el hueso.",
+      "cautionSourceIds": [
+        "nhs-first"
+      ]
+    },
+    {
+      "id": "paraguaya",
+      "name": "Paraguaya",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar el hueso.",
+      "cautionSourceIds": [
+        "nhs-first"
+      ]
+    },
+    {
+      "id": "papaya",
+      "name": "Papaya",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar las pepitas.",
+      "cautionSourceIds": [
+        "nhs-first"
+      ]
+    },
+    {
+      "id": "chirimoya",
+      "name": "Chirimoya",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar las pepitas.",
+      "cautionSourceIds": [
+        "nhs-first"
+      ]
+    },
+    {
+      "id": "nispero",
+      "name": "Níspero",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "Quitar el hueso.",
+      "cautionSourceIds": [
+        "nhs-first"
+      ]
+    },
+    {
+      "id": "membrillo",
+      "name": "Membrillo",
+      "group": "fruta",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "nabo",
+      "name": "Nabo",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "chirivia",
+      "name": "Chirivía",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "col",
+      "name": "Col (repollo)",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "lombarda",
+      "name": "Lombarda",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "coles-bruselas",
+      "name": "Coles de Bruselas",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "ajo",
+      "name": "Ajo",
+      "group": "verdura",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": null,
+      "cautionSourceIds": []
+    },
+    {
+      "id": "mijo",
+      "name": "Mijo",
+      "group": "cereal",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "No figura en la lista UE de cereales con gluten.",
+      "cautionSourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "trigo-sarraceno",
+      "name": "Trigo sarraceno",
+      "group": "cereal",
+      "allergen": false,
+      "allergenIds": [],
+      "cautionNote": "No figura en la lista UE de cereales con gluten.",
+      "cautionSourceIds": [
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "bulgur",
+      "name": "Bulgur",
+      "group": "cereal",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": "Es trigo: lleva gluten. Gluten: introducir entre 4 y 11-12 meses, en pequeñas cantidades al inicio.",
+      "cautionSourceIds": [
+        "aep-ac-2018",
+        "ue-1169-2011"
+      ]
+    },
+    {
+      "id": "sepia",
+      "name": "Sepia (choco)",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "moluscos"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "pulpo",
+      "name": "Pulpo",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "moluscos"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "jurel",
+      "name": "Jurel (chicharro)",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "abadejo",
+      "name": "Abadejo",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "Bajo contenido en mercurio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "rape",
+      "name": "Rape",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "AESAN: especie no listada = contenido medio en mercurio. De 0 a 10 años, 3-4 raciones de pescado a la semana, variando especies de contenido bajo y medio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "rodaballo",
+      "name": "Rodaballo",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "AESAN: especie no listada = contenido medio en mercurio. De 0 a 10 años, 3-4 raciones de pescado a la semana, variando especies de contenido bajo y medio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "salmonete",
+      "name": "Salmonete",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "pescado"
+      ],
+      "cautionNote": "AESAN: especie no listada = contenido medio en mercurio. De 0 a 10 años, 3-4 raciones de pescado a la semana, variando especies de contenido bajo y medio.",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019"
+      ]
+    },
+    {
+      "id": "langostino",
+      "name": "Langostino",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "crustaceos"
+      ],
+      "cautionNote": "Bajo en mercurio. Bien cocinado (no crudo).",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019",
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "berberecho",
+      "name": "Berberecho",
+      "group": "pescado",
+      "allergen": true,
+      "allergenIds": [
+        "moluscos"
+      ],
+      "cautionNote": "Bajo en mercurio. Bien cocinado (no crudo).",
+      "cautionSourceIds": [
+        "aesan-mercurio-2019",
+        "nhs-avoid"
+      ]
+    },
+    {
+      "id": "salmorejo",
+      "name": "Salmorejo",
+      "group": "otros",
+      "allergen": true,
+      "allergenIds": [
+        "gluten"
+      ],
+      "cautionNote": "Lleva pan (gluten). Sin sal añadida en bebés. Si lleva jamón o huevo por encima, cuentan aparte (el jamón, a partir de 12 meses).",
+      "cautionSourceIds": [
+        "ue-1169-2011",
+        "aep-ac-2018"
+      ]
+    }
+  ],
+  "reactions": {
+    "usualOnset": {
+      "text": "Suele aparecer en minutos y hasta ~2 horas tras el alimento; en algunas alergias (p. ej. proteína de leche de vaca) hasta 3 días.",
+      "sourceIds": [
+        "nhs-allergy",
+        "aep-decalogo-anafilaxia"
+      ],
+      "strength": "consenso"
+    },
+    "mildSigns": {
+      "text": "Ronchas/habones con picor, hinchazón de labios o párpados, enrojecimiento, empeoramiento del eccema, vómitos, dolor abdominal, diarrea, estornudos, mocos, ojos llorosos.",
+      "sourceIds": [
+        "nhs-allergy",
+        "aep-ef-alergia"
+      ],
+      "strength": "consenso"
+    },
+    "whatToDo": {
+      "text": "Ante una reacción que parezca alérgica: consultar al pediatra y no volver a dar ese alimento hasta su valoración.",
+      "sourceIds": [
+        "aep-ef-alergia",
+        "nhs-allergy"
+      ],
+      "strength": "consenso"
+    },
+    "emergencyCall112": [
+      {
+        "text": "Dificultad para respirar, respiración muy rápida, pitos, tos persistente o perruna, ronquera.",
+        "sourceIds": [
+          "aep-ef-anafilaxia",
+          "nhs-anafilaxia"
+        ],
+        "strength": "consenso"
+      },
+      {
+        "text": "Hinchazón de lengua, garganta o labios; dificultad para tragar.",
+        "sourceIds": [
+          "aep-ef-alergia",
+          "nhs-anafilaxia"
+        ],
+        "strength": "consenso"
+      },
+      {
+        "text": "Palidez o color azulado/grisáceo de piel, labios o lengua.",
+        "sourceIds": [
+          "aep-ef-alergia",
+          "nhs-anafilaxia"
+        ],
+        "strength": "consenso"
+      },
+      {
+        "text": "Mareo, desmayo o pérdida de conocimiento.",
+        "sourceIds": [
+          "aep-ef-anafilaxia",
+          "nhs-anafilaxia"
+        ],
+        "strength": "consenso"
+      },
+      {
+        "text": "Bebé flojo, decaído o que no responde como siempre.",
+        "sourceIds": [
+          "nhs-anafilaxia"
+        ],
+        "strength": "recomendación de NHS"
+      }
+    ],
+    "note": "Anafilaxia = reacción rápida que afecta a más de un órgano. Tratamiento: adrenalina intramuscular y hospital. La app no debe dar dosis ni instrucciones de tratamiento; solo remitir al 112 y al pediatra."
+  }
+}

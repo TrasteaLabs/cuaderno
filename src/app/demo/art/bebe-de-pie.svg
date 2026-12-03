@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <ellipse cx="200" cy="356" rx="96" ry="11" fill="#1f332a" opacity="0.07"/>
+  <rect x="172" y="290" width="22" height="58" rx="11" fill="#84a88d"/>
+  <rect x="206" y="290" width="22" height="58" rx="11" fill="#84a88d"/>
+  <ellipse cx="180" cy="350" rx="17" ry="9" fill="#d98f74"/>
+  <ellipse cx="220" cy="350" rx="17" ry="9" fill="#d98f74"/>
+  <path d="M176 232 Q150 204 140 172" fill="none" stroke="#e9a990" stroke-width="22" stroke-linecap="round"/>
+  <path d="M224 232 Q250 204 260 172" fill="none" stroke="#e9a990" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="138" cy="164" r="12" fill="#f3d2bb"/>
+  <circle cx="262" cy="164" r="12" fill="#f3d2bb"/>
+  <path d="M170 214 L230 214 L264 304 Q200 322 136 304 Z" fill="#e9a990"/>
+  <path d="M178 216 Q200 232 222 216" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="180" cy="266" r="4" fill="#ffffff" opacity="0.7"/>
+  <circle cx="214" cy="252" r="4" fill="#ffffff" opacity="0.7"/>
+  <circle cx="232" cy="282" r="4" fill="#ffffff" opacity="0.7"/>
+  <circle cx="164" cy="292" r="4" fill="#ffffff" opacity="0.7"/>
+  <circle cx="200" cy="292" r="4" fill="#ffffff" opacity="0.7"/>
+  <circle cx="142" cy="160" r="11" fill="#e6b99c"/>
+  <circle cx="258" cy="160" r="11" fill="#e6b99c"/>
+  <circle cx="200" cy="156" r="58" fill="#f3d2bb"/>
+  <path d="M168 112 q4 -20 24 -14" fill="none" stroke="#9a6a48" stroke-width="5" stroke-linecap="round"/>
+  <path d="M190 102 q12 -16 26 -4" fill="none" stroke="#9a6a48" stroke-width="5" stroke-linecap="round"/>
+  <path d="M214 106 q16 -6 18 12" fill="none" stroke="#9a6a48" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="181" cy="156" r="6" fill="#1f332a"/>
+  <circle cx="219" cy="156" r="6" fill="#1f332a"/>
+  <circle cx="183" cy="154" r="2" fill="#ffffff"/>
+  <circle cx="221" cy="154" r="2" fill="#ffffff"/>
+  <ellipse cx="165" cy="176" rx="11" ry="8" fill="#ee9f8a" opacity="0.5"/>
+  <ellipse cx="235" cy="176" rx="11" ry="8" fill="#ee9f8a" opacity="0.5"/>
+  <path d="M186 178 Q200 196 214 178 Z" fill="#a5523a"/>
+  <rect x="196" y="179" width="8" height="5" rx="1.5" fill="#ffffff"/>
+</svg>

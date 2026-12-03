@@ -1,0 +1,12 @@
+/*
+ * Las fuentes de la interfaz, dentro de la app (sin internet, D82). Las recorta `npm run build:fonts`
+ * (scripts/build-fonts.mjs); sus licencias van al lado, en src/ui/fonts/.
+ * Las segundas letras (DM Serif Display, Newsreader y Caveat) llegan de @fontsource en main.tsx.
+ */
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('./fonts/google-sans-flex.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}

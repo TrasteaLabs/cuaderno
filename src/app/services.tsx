@@ -1,0 +1,242 @@
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { capacitorDriver } from '../store/db/capacitorDriver'
+import { createDb } from '../store/db/createDb'
+import { capacitorFileStore, type FileStore } from '../store/files'
+import { migrate } from '../store/migrate'
+import { Store } from '../store/records'
+import type { Entry, RecordType } from '../domain/types'
+import { SyncService, withRemoteFiles, type SyncStatus } from '../sync/service'
+
+/**
+ * Qué cuaderno está abierto. `real` es el de la familia; `prueba` es un cuaderno aparte, con su
+ * propia base de datos y carpeta de fotos, para probar la app sin tocar los datos reales (D13).
+ */
+export type Notebook = 'real' | 'prueba'
+
+export interface Services {
+  notebook: Notebook
+  store: Store
+  files: FileStore & { clearAll(): Promise<void> }
+  /** Sincronización con la carpeta de Drive (D39). Solo en el cuaderno real. */
+  sync: SyncService | null
+}
+
+const NOTEBOOK_KEY = 'cuaderno.notebook'
+
+/** El cuaderno que estaba abierto la última vez (si no se sabe, siempre el real). */
+export function lastNotebook(): Notebook {
+  try {
+    return localStorage.getItem(NOTEBOOK_KEY) === 'prueba' ? 'prueba' : 'real'
+  } catch {
+    return 'real'
+  }
+}
+
+export function rememberNotebook(n: Notebook) {
+  try {
+    localStorage.setItem(NOTEBOOK_KEY, n)
+  } catch {
+    // Sin almacenamiento: la próxima vez se abrirá el real, que es lo seguro.
+  }
+}
+
+const ServicesContext = createContext<Services | null>(null)
+
+/** Las herramientas de prueba (`window.__demo`, encargo 001): en desarrollo y en la compilación `perf`, nunca en la de la familia. */
+export const DEV_TOOLS = import.meta.env.DEV || import.meta.env.VITE_DEV_TOOLS === '1'
+
+/**
+ * Un estado forzado con `__demo.state(…)`, para pintar cualquier pantalla cargando, con error o sin conexión sin
+ * esperar a que pase. Solo con las herramientas: en la compilación de la familia `forceState` no hace nada.
+ */
+export type ForcedState = 'cargando' | 'error' | 'sin-conexion' | null
+let forced: ForcedState = null
+const forcedListeners = new Set<() => void>()
+export function forceState(s: ForcedState) {
+  if (!DEV_TOOLS || forced === s) return
+  forced = s
+  for (const l of forcedListeners) l()
+}
+const subscribeForced = (l: () => void) => {
+  forcedListeners.add(l)
+  return () => void forcedListeners.delete(l)
+}
+const useForced = () => useSyncExternalStore(subscribeForced, () => forced, () => null)
+const ForcingContext = createContext(false)
+/**
+ * Dentro, `useLive` obedece a `__demo.state('cargando' | 'error')`; fuera, nunca. La app la pone alrededor de las
+ * pantallas, no de la lectura de la niña: forzarla dejaría la app entera en blanco en vez de cada pantalla cargando.
+ */
+export function LiveForcing({ children }: { children: ReactNode }) {
+  return <ForcingContext.Provider value={true}>{children}</ForcingContext.Provider>
+}
+const FORCED_ERROR = new Error('Error forzado con __demo.state')
+
+/** La sincronización tal como se ve sin red: lo de este móvil aún no ha salido y la última vuelta fue hace 2 horas. */
+function offlineSync(real: SyncService | null): SyncService {
+  const status: SyncStatus = {
+    backend: 'google',
+    account: null,
+    running: false,
+    progress: null,
+    lastAt: new Date(Date.now() - 2 * 3_600_000).toISOString(),
+    error: { code: 'red', message: 'Sin conexión' },
+    last: null,
+    unsent: true,
+    checking: false,
+    peers: {},
+  }
+  return new Proxy((real ?? {}) as SyncService, {
+    get(t, k) {
+      if (k === 'getStatus') return () => status
+      if (k === 'subscribe') return () => () => undefined
+      const v: unknown = Reflect.get(t, k)
+      return typeof v === 'function' ? v.bind(t) : (v ?? (() => undefined))
+    },
+  })
+}
+
+/** Cuántas veces ha cambiado cada tipo desde que se abrió el cuaderno; `'*'`, cualquier cambio. */
+type Changes = Map<RecordType | 'file' | '*', number>
+const ChangesContext = createContext<{ store: Store; changes: Changes } | null>(null)
+
+export function ServicesProvider({ value, children }: { value: Services; children: ReactNode }) {
+  // Una sola suscripción al almacén que cuenta los cambios por tipo, también los que llegan mientras una
+  // pestaña está oculta bajo <Activity> (sus `useLive` no escuchan): al volver, cada una sabe si le toca.
+  const f = useForced()
+  // Sin conexión forzada (__demo), la sincronización dice que no hay red; el almacén es el mismo.
+  const shown = useMemo(() => (DEV_TOOLS && f === 'sin-conexion' ? { ...value, sync: offlineSync(value.sync) } : value), [value, f])
+  const [counter, setCounter] = useState(() => ({ store: value.store, changes: new Map() as Changes }))
+  if (counter.store !== value.store) setCounter({ store: value.store, changes: new Map() })
+  // De layout para que esté puesta antes de que lean los efectos pasivos de los hijos.
+  useLayoutEffect(
+    () =>
+      counter.store.subscribe((changed) => {
+        const { changes } = counter
+        for (const t of changed) changes.set(t, (changes.get(t) ?? 0) + 1)
+        changes.set('*', (changes.get('*') ?? 0) + 1)
+      }),
+    [counter],
+  )
+  return (
+    <ServicesContext.Provider value={shown}>
+      <ChangesContext.Provider value={counter}>{children}</ChangesContext.Provider>
+    </ServicesContext.Provider>
+  )
+}
+
+export function useServices(): Services {
+  const s = useContext(ServicesContext)
+  if (!s) throw new Error('Servicios no disponibles')
+  return s
+}
+
+const randomDeviceId = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 8)
+
+const booting = new Map<Notebook, Promise<Services>>()
+
+/** Arranque único por cuaderno (React en modo estricto monta los efectos dos veces en desarrollo). */
+export function bootstrap(notebook: Notebook = 'real'): Promise<Services> {
+  let p = booting.get(notebook)
+  if (!p) {
+    p = start(notebook).catch((e) => {
+      booting.delete(notebook)
+      throw e
+    })
+    booting.set(notebook, p)
+  }
+  return p
+}
+
+async function start(notebook: Notebook): Promise<Services> {
+  const db = createDb(await capacitorDriver(notebook === 'real' ? 'cuaderno' : 'cuaderno-prueba'))
+  await migrate(db)
+  const bare = new Store(db, 'pending')
+  let device = await bare.getMeta('device_id')
+  if (!device) {
+    device = randomDeviceId()
+    await bare.setMeta('device_id', device)
+  }
+  const store = new Store(db, device)
+  await store.init()
+  if (notebook === 'prueba') return { notebook, store, files: capacitorFileStore('prueba/'), sync: null }
+  const raw = capacitorFileStore('')
+  const sync = new SyncService(store, raw)
+  await sync.init()
+  // Lo que no está en este móvil (en el iPhone, los originales) se trae de Drive al abrirlo.
+  return { notebook, store, files: withRemoteFiles(raw, () => sync), sync }
+}
+
+/**
+ * Ejecuta una consulta y la repite cuando cambian registros de los tipos indicados.
+ * Mantiene el último resultado mientras recarga (sin parpadeos). En una pestaña oculta bajo <Activity> no
+ * escucha nada; al volver a mostrarse, solo repite la consulta si alguno de sus tipos cambió mientras tanto.
+ */
+export function useLive<T>(
+  fn: (s: Services) => Promise<T>,
+  deps: unknown[],
+  types: (RecordType | 'file')[] | 'all',
+): { data: T | undefined; loading: boolean; error: unknown } {
+  const services = useServices()
+  const [state, setState] = useState<{ data: T | undefined; loading: boolean; error: unknown }>({
+    data: undefined,
+    loading: true,
+    error: null,
+  })
+  const [version, setVersion] = useState(0)
+  const counter = useContext(ChangesContext)
+  // Las dependencias del último montaje del efecto, y con cuáles y con qué cuenta de cambios de sus tipos
+  // se hizo la última lectura que llegó.
+  const mounted = useRef<unknown[] | null>(null)
+  const f = useForced()
+  const forcible = useContext(ForcingContext)
+  const read = useRef<{ deps: unknown[]; seen: number[] } | null>(null)
+
+  useEffect(() => {
+    return services.store.subscribe((changed) => {
+      if (types === 'all' || types.some((t) => changed.has(t))) setVersion((v) => v + 1)
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- la suscripción depende de qué tipos se miran, no de la lista nueva de cada render
+  }, [services, types === 'all' ? 'all' : types.join(',')])
+
+  useEffect(() => {
+    const watched = types === 'all' ? (['*'] as const) : types
+    const key = [services, version, watched.join(','), ...deps]
+    const seen = watched.map((t) => (counter?.store === services.store ? counter.changes.get(t) ?? 0 : NaN))
+    // Bajo <Activity>, al volver a mostrarse el efecto se monta otra vez con las mismas dependencias: si ya
+    // se leyó con ellas y nada suyo ha cambiado desde entonces, lo que hay sigue valiendo. (Si las
+    // dependencias cambiaron y volvieron, como al cerrar y abrir una hoja, se lee de nuevo.)
+    const remount = sameDeps(mounted.current, key)
+    mounted.current = key
+    const last = read.current
+    if (remount && last && sameDeps(last.deps, key) && last.seen.every((n, i) => n === seen[i])) return
+    let cancelled = false
+    setState((s) => ({ ...s, loading: true }))
+    fn(services).then(
+      (data) => {
+        if (cancelled) return
+        read.current = { deps: key, seen }
+        setState({ data, loading: false, error: null })
+      },
+      (error) => {
+        console.error(error)
+        if (!cancelled) setState((s) => ({ ...s, loading: false, error }))
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- las dependencias las da quien llama (deps), como en useMemo; fn es nueva en cada render
+  }, [services, version, ...deps])
+
+  if (DEV_TOOLS && forcible && f === 'cargando') return { data: undefined, loading: true, error: null }
+  if (DEV_TOOLS && forcible && f === 'error') return { data: undefined, loading: false, error: FORCED_ERROR }
+  return state
+}
+
+const sameDeps = (a: unknown[] | null, b: unknown[]) => !!a && a.length === b.length && a.every((d, i) => Object.is(d, b[i]))
+
+/** Un registro concreto, en vivo. */
+export function useEntry<K extends RecordType>(id: string | null | undefined, type: K) {
+  return useLive(async ({ store }) => (id ? store.get<K>(id) : null) as Promise<Entry<K> | null>, [id], [type, 'file'])
+}

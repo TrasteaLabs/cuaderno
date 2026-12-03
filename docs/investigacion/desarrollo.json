@@ -1,0 +1,1776 @@
+{
+  "meta": {
+    "kind": "informacion-general",
+    "disclaimer": "Información general. Cada niño tiene su ritmo; estas listas no son pruebas diagnósticas ni describen a nuestra hija.",
+    "generated": "2026-10-08",
+    "areas": {
+      "social": "Social y emocional",
+      "lenguaje": "Habla y comunicación",
+      "cognitivo": "Cognitiva (aprendizaje, razonamiento, resolución de problemas)",
+      "movimiento": "Motora y desarrollo físico"
+    },
+    "translationNote": "Traducción/adaptación al español de España a partir de la versión española oficial de los CDC y de la inglesa (para resolver ambigüedades, p. ej. 9 meses).",
+    "verified": "2026-10-19",
+    "checkpointMeaning": "Cada indicador es algo que la mayoría de los niños (75 % o más) hace al llegar a esa edad (en inglés, «by 2 months»). No es una media.",
+    "verificationNote": "Verificado el 2026-10-19: indicadores CDC (12 edades, español e inglés), tabla OMS, resumen de Zubler 2022, AEP (dientes, En Familia, alimentación complementaria) y AEPap 2009. Detalle en desarrollo.md, sección «Verificación (2026-10-19)»."
+  },
+  "sources": [
+    {
+      "id": "cdc-milestones",
+      "org": "CDC – Aprenda los signos. Reaccione pronto.",
+      "title": "Indicadores del desarrollo de los CDC (versión en español; revisión 2022)",
+      "url": "https://www.cdc.gov/act-early/es/milestones/index.html",
+      "date": "2026-06-01",
+      "accessed": "2026-10-19",
+      "note": "Hitos que alcanza la mayoría (≥75 %) de los niños a cada edad. Páginas por edad: 2-months, 4-months, 6-months, 9-months, 1-year, 15-months, 18-months, 2-years, 30-months, 3-years, 4-years, 5-years (.html). Versión inglesa: https://www.cdc.gov/act-early/milestones/index.html",
+      "independence": "independiente (CDC, organismo público de EE. UU.)",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/index.html"
+    },
+    {
+      "id": "zubler-2022",
+      "org": "AAP / CDC",
+      "title": "Zubler JM et al. Evidence-Informed Milestones for Developmental Surveillance Tools. Pediatrics 2022;149(3):e2021052138",
+      "url": "https://doi.org/10.1542/peds.2021-052138",
+      "date": "2022",
+      "accessed": "2026-10-19",
+      "independence": "independiente (grupo de expertos de la AAP financiado por los CDC)"
+    },
+    {
+      "id": "who-motor-2006",
+      "org": "OMS / WHO (Multicentre Growth Reference Study)",
+      "title": "WHO Motor Development Study: windows of achievement for six gross motor development milestones. Acta Paediatr Suppl 2006;450:86-95 + tabla de percentiles",
+      "url": "https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones",
+      "date": "2006",
+      "accessed": "2026-10-19",
+      "note": "Tabla: https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/motor-development-milestones/mm_percentiles_table.pdf",
+      "independence": "independiente (OMS)"
+    },
+    {
+      "id": "aepap-psi-2009",
+      "org": "AEPap (Programa de Salud Infantil)",
+      "title": "Supervisión del desarrollo psicomotor y afectivo (incluye descripción de la tabla Haizea-Llevant y signos de alerta)",
+      "url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Supervision-del-desarrollo-psicomotor.pdf",
+      "date": "2009",
+      "accessed": "2026-10-19",
+      "independence": "independiente (AEPap, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-2-4",
+      "org": "AEP – En Familia",
+      "title": "Bebé de 2-4 meses",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-2-4-meses",
+      "date": null,
+      "accessed": "2026-10-19",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-5-7",
+      "org": "AEP – En Familia",
+      "title": "Bebé de 5-7 meses",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-5-7-meses",
+      "date": null,
+      "accessed": "2026-10-19",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-8-12",
+      "org": "AEP – En Familia",
+      "title": "Bebé de 8-12 meses",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-8-12-meses",
+      "date": null,
+      "accessed": "2026-10-19",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-audicion-lenguaje",
+      "org": "AEP – En Familia",
+      "title": "Desarrollo de la audición y el lenguaje",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/desarrollo-audicion-lenguaje",
+      "date": null,
+      "accessed": "2026-10-19",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-lenguaje",
+      "org": "AEP – En Familia",
+      "title": "Lenguaje en el niño",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/lenguaje-en-nino",
+      "date": null,
+      "accessed": "2026-10-19",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-dientes",
+      "org": "AEP – En Familia (PrevInfad)",
+      "title": "Le están saliendo los dientes a mi bebé",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+      "date": null,
+      "accessed": "2026-10-19",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-toda-la-noche",
+      "org": "AEP – En Familia",
+      "title": "¿Cuándo dormirá mi bebé toda la noche?",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/cuando-dormira-mi-bebe-toda-la-noche",
+      "date": "2026-10-05",
+      "accessed": "2026-10-19",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ac-2018",
+      "org": "AEP",
+      "title": "Recomendaciones de la AEP sobre la alimentación complementaria",
+      "url": "https://static.aeped.es/recomendaciones_aep_sobre_alimentacio_n_complementaria_nov2018_v3_final_0d83dbbd5a.pdf",
+      "date": "2018-11-09",
+      "accessed": "2026-10-19",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "who-cf-2023",
+      "org": "OMS / WHO",
+      "title": "WHO Guideline for complementary feeding of infants and young children 6-23 months of age",
+      "url": "https://www.who.int/publications/i/item/9789240081864",
+      "date": "2023",
+      "accessed": "2026-10-19",
+      "independence": "independiente (OMS)"
+    }
+  ],
+  "checkpoints": [
+    {
+      "months": 2,
+      "label": "2 meses",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m2-social-1",
+          "area": "social",
+          "text": "Se calma cuando le hablan o le cogen en brazos"
+        },
+        {
+          "id": "m2-social-2",
+          "area": "social",
+          "text": "Te mira a la cara"
+        },
+        {
+          "id": "m2-social-3",
+          "area": "social",
+          "text": "Parece contento/a cuando te acercas"
+        },
+        {
+          "id": "m2-social-4",
+          "area": "social",
+          "text": "Sonríe cuando le hablas o le sonríes"
+        },
+        {
+          "id": "m2-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Hace sonidos distintos del llanto, como «agú» o «aahh»"
+        },
+        {
+          "id": "m2-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Reacciona a los ruidos fuertes"
+        },
+        {
+          "id": "m2-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Te sigue con la mirada cuando te mueves"
+        },
+        {
+          "id": "m2-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Mira fijamente un juguete durante varios segundos"
+        },
+        {
+          "id": "m2-movimiento-1",
+          "area": "movimiento",
+          "text": "Mantiene la cabeza levantada cuando está boca abajo"
+        },
+        {
+          "id": "m2-movimiento-2",
+          "area": "movimiento",
+          "text": "Mueve los dos brazos y las dos piernas"
+        },
+        {
+          "id": "m2-movimiento-3",
+          "area": "movimiento",
+          "text": "Abre las manos brevemente"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/2-months.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/2-months.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 4,
+      "label": "4 meses",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m4-social-1",
+          "area": "social",
+          "text": "Sonríe por sí solo/a para llamar tu atención"
+        },
+        {
+          "id": "m4-social-2",
+          "area": "social",
+          "text": "Suelta una risita (aún no una carcajada) cuando intentas hacerle reír"
+        },
+        {
+          "id": "m4-social-3",
+          "area": "social",
+          "text": "Te mira, se mueve o hace sonidos para llamar o mantener tu atención"
+        },
+        {
+          "id": "m4-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Hace gorjeos («agú», «aahh»)"
+        },
+        {
+          "id": "m4-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Responde con sonidos cuando le hablas"
+        },
+        {
+          "id": "m4-lenguaje-3",
+          "area": "lenguaje",
+          "text": "Gira la cabeza hacia el sonido de tu voz"
+        },
+        {
+          "id": "m4-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Si tiene hambre, abre la boca al ver el pecho o el biberón"
+        },
+        {
+          "id": "m4-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Se mira las manos con interés"
+        },
+        {
+          "id": "m4-movimiento-1",
+          "area": "movimiento",
+          "text": "Mantiene la cabeza firme, sin apoyo, cuando le sostienes en brazos"
+        },
+        {
+          "id": "m4-movimiento-2",
+          "area": "movimiento",
+          "text": "Sujeta un juguete cuando se lo pones en la mano"
+        },
+        {
+          "id": "m4-movimiento-3",
+          "area": "movimiento",
+          "text": "Usa el brazo para dar manotazos a los juguetes"
+        },
+        {
+          "id": "m4-movimiento-4",
+          "area": "movimiento",
+          "text": "Se lleva las manos a la boca"
+        },
+        {
+          "id": "m4-movimiento-5",
+          "area": "movimiento",
+          "text": "Boca abajo, se levanta apoyándose en codos y antebrazos"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/4-months.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/4-months.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 6,
+      "label": "6 meses",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m6-social-1",
+          "area": "social",
+          "text": "Reconoce a las personas conocidas"
+        },
+        {
+          "id": "m6-social-2",
+          "area": "social",
+          "text": "Le gusta mirarse en el espejo"
+        },
+        {
+          "id": "m6-social-3",
+          "area": "social",
+          "text": "Se ríe"
+        },
+        {
+          "id": "m6-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Se turna contigo para hacer sonidos"
+        },
+        {
+          "id": "m6-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Hace pedorretas (saca la lengua y sopla)"
+        },
+        {
+          "id": "m6-lenguaje-3",
+          "area": "lenguaje",
+          "text": "Hace grititos de alegría"
+        },
+        {
+          "id": "m6-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Se mete cosas en la boca para explorarlas"
+        },
+        {
+          "id": "m6-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Estira el brazo para coger un juguete que quiere"
+        },
+        {
+          "id": "m6-cognitivo-3",
+          "area": "cognitivo",
+          "text": "Cierra los labios para indicar que no quiere más comida"
+        },
+        {
+          "id": "m6-movimiento-1",
+          "area": "movimiento",
+          "text": "Se da la vuelta de boca abajo a boca arriba"
+        },
+        {
+          "id": "m6-movimiento-2",
+          "area": "movimiento",
+          "text": "Boca abajo, se levanta con los brazos estirados"
+        },
+        {
+          "id": "m6-movimiento-3",
+          "area": "movimiento",
+          "text": "Se apoya en las manos cuando está sentado/a"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/6-months.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/6-months.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 9,
+      "label": "9 meses",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m9-social-1",
+          "area": "social",
+          "text": "Es tímido/a, se aferra a ti o tiene miedo ante extraños"
+        },
+        {
+          "id": "m9-social-2",
+          "area": "social",
+          "text": "Pone varias expresiones con la cara, como contento, triste, enfadado y sorprendido"
+        },
+        {
+          "id": "m9-social-3",
+          "area": "social",
+          "text": "Mira cuando le llamas por su nombre"
+        },
+        {
+          "id": "m9-social-4",
+          "area": "social",
+          "text": "Reacciona cuando te vas (te busca con la mirada, te echa los brazos o llora)"
+        },
+        {
+          "id": "m9-social-5",
+          "area": "social",
+          "text": "Sonríe o se ríe cuando jugáis al «cucú-tras»"
+        },
+        {
+          "id": "m9-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Hace muchos sonidos diferentes, como «mamamama» y «babababa»"
+        },
+        {
+          "id": "m9-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Levanta los brazos para que le cojas"
+        },
+        {
+          "id": "m9-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Busca objetos que se le caen fuera de la vista (cuchara, juguete)"
+        },
+        {
+          "id": "m9-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Golpea dos cosas entre sí"
+        },
+        {
+          "id": "m9-movimiento-1",
+          "area": "movimiento",
+          "text": "Llega a sentarse sin ayuda"
+        },
+        {
+          "id": "m9-movimiento-2",
+          "area": "movimiento",
+          "text": "Se pasa objetos de una mano a otra"
+        },
+        {
+          "id": "m9-movimiento-3",
+          "area": "movimiento",
+          "text": "Usa los dedos para arrastrar la comida hacia sí"
+        },
+        {
+          "id": "m9-movimiento-4",
+          "area": "movimiento",
+          "text": "Se mantiene sentado/a sin apoyo"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/9-months.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/9-months.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 12,
+      "label": "12 meses",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m12-social-1",
+          "area": "social",
+          "text": "Juega contigo a juegos como «palmas, palmitas»"
+        },
+        {
+          "id": "m12-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Dice adiós con la mano"
+        },
+        {
+          "id": "m12-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Llama a sus padres «mamá», «papá» u otro nombre especial"
+        },
+        {
+          "id": "m12-lenguaje-3",
+          "area": "lenguaje",
+          "text": "Entiende «no» (se para un momento o deja de hacerlo)"
+        },
+        {
+          "id": "m12-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Mete algo en un recipiente, como un bloque en una taza"
+        },
+        {
+          "id": "m12-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Busca cosas que ve que escondes, como un juguete bajo una manta"
+        },
+        {
+          "id": "m12-movimiento-1",
+          "area": "movimiento",
+          "text": "Se pone de pie agarrándose a algo"
+        },
+        {
+          "id": "m12-movimiento-2",
+          "area": "movimiento",
+          "text": "Camina agarrándose a los muebles"
+        },
+        {
+          "id": "m12-movimiento-3",
+          "area": "movimiento",
+          "text": "Bebe de un vaso sin tapa mientras se lo sujetas"
+        },
+        {
+          "id": "m12-movimiento-4",
+          "area": "movimiento",
+          "text": "Coge cosas entre el pulgar y el índice (pinza), como trocitos de comida"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/1-year.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/1-year.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 15,
+      "label": "15 meses",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m15-social-1",
+          "area": "social",
+          "text": "Copia a otros niños mientras juega (saca juguetes de una caja cuando otro niño lo hace)"
+        },
+        {
+          "id": "m15-social-2",
+          "area": "social",
+          "text": "Te enseña un objeto que le gusta"
+        },
+        {
+          "id": "m15-social-3",
+          "area": "social",
+          "text": "Aplaude cuando está emocionado/a"
+        },
+        {
+          "id": "m15-social-4",
+          "area": "social",
+          "text": "Abraza un muñeco o un peluche"
+        },
+        {
+          "id": "m15-social-5",
+          "area": "social",
+          "text": "Te muestra cariño (abrazos, caricias o besos)"
+        },
+        {
+          "id": "m15-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Intenta decir una o dos palabras además de «mamá» o «papá» (p. ej., «ota» por pelota)"
+        },
+        {
+          "id": "m15-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Mira un objeto conocido cuando lo nombras"
+        },
+        {
+          "id": "m15-lenguaje-3",
+          "area": "lenguaje",
+          "text": "Sigue instrucciones dadas con gesto y palabras (te da un juguete si tiendes la mano y dices «dámelo»)"
+        },
+        {
+          "id": "m15-lenguaje-4",
+          "area": "lenguaje",
+          "text": "Señala para pedir algo o pedir ayuda"
+        },
+        {
+          "id": "m15-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Intenta usar las cosas de forma correcta (teléfono, taza, libro)"
+        },
+        {
+          "id": "m15-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Apila al menos dos objetos pequeños, como bloques"
+        },
+        {
+          "id": "m15-movimiento-1",
+          "area": "movimiento",
+          "text": "Da unos pasos solo/a"
+        },
+        {
+          "id": "m15-movimiento-2",
+          "area": "movimiento",
+          "text": "Come algunos alimentos con los dedos"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/15-months.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/15-months.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 18,
+      "label": "18 meses",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m18-social-1",
+          "area": "social",
+          "text": "Se aleja de ti pero mira para asegurarse de que estás cerca"
+        },
+        {
+          "id": "m18-social-2",
+          "area": "social",
+          "text": "Señala para enseñarte algo interesante"
+        },
+        {
+          "id": "m18-social-3",
+          "area": "social",
+          "text": "Te tiende las manos para que se las laves"
+        },
+        {
+          "id": "m18-social-4",
+          "area": "social",
+          "text": "Mira algunas páginas de un libro contigo"
+        },
+        {
+          "id": "m18-social-5",
+          "area": "social",
+          "text": "Ayuda cuando le vistes (mete el brazo en la manga o levanta el pie)"
+        },
+        {
+          "id": "m18-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Intenta decir tres o más palabras además de «mamá» o «papá»"
+        },
+        {
+          "id": "m18-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Sigue instrucciones de un paso sin gestos (te da el juguete cuando dices «dámelo»)"
+        },
+        {
+          "id": "m18-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Imita tareas que haces, como barrer"
+        },
+        {
+          "id": "m18-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Juega de forma sencilla con juguetes (empuja un coche de juguete)"
+        },
+        {
+          "id": "m18-movimiento-1",
+          "area": "movimiento",
+          "text": "Camina sin agarrarse a nada ni a nadie"
+        },
+        {
+          "id": "m18-movimiento-2",
+          "area": "movimiento",
+          "text": "Hace garabatos"
+        },
+        {
+          "id": "m18-movimiento-3",
+          "area": "movimiento",
+          "text": "Bebe de un vaso sin tapa (a veces derrama)"
+        },
+        {
+          "id": "m18-movimiento-4",
+          "area": "movimiento",
+          "text": "Come solo/a con los dedos"
+        },
+        {
+          "id": "m18-movimiento-5",
+          "area": "movimiento",
+          "text": "Intenta usar la cuchara"
+        },
+        {
+          "id": "m18-movimiento-6",
+          "area": "movimiento",
+          "text": "Se sube y se baja de un sofá o una silla sin ayuda"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/18-months.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/18-months.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 24,
+      "label": "2 años",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m24-social-1",
+          "area": "social",
+          "text": "Se da cuenta cuando alguien está herido o triste (se para o pone cara triste cuando alguien llora)"
+        },
+        {
+          "id": "m24-social-2",
+          "area": "social",
+          "text": "Te mira a la cara para ver cómo reaccionar ante algo nuevo"
+        },
+        {
+          "id": "m24-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Señala cosas de un libro cuando le preguntas («¿dónde está el oso?»)"
+        },
+        {
+          "id": "m24-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Dice al menos dos palabras juntas, como «más leche»"
+        },
+        {
+          "id": "m24-lenguaje-3",
+          "area": "lenguaje",
+          "text": "Señala al menos dos partes del cuerpo cuando se lo pides"
+        },
+        {
+          "id": "m24-lenguaje-4",
+          "area": "lenguaje",
+          "text": "Usa más gestos además de decir adiós y señalar (lanzar besos, asentir)"
+        },
+        {
+          "id": "m24-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Sujeta algo con una mano mientras usa la otra (sujeta un recipiente y le quita la tapa)"
+        },
+        {
+          "id": "m24-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Intenta usar interruptores, botones o mandos de los juguetes"
+        },
+        {
+          "id": "m24-cognitivo-3",
+          "area": "cognitivo",
+          "text": "Juega con más de un juguete a la vez (pone comida de juguete en un plato de juguete)"
+        },
+        {
+          "id": "m24-movimiento-1",
+          "area": "movimiento",
+          "text": "Da patadas a una pelota"
+        },
+        {
+          "id": "m24-movimiento-2",
+          "area": "movimiento",
+          "text": "Corre"
+        },
+        {
+          "id": "m24-movimiento-3",
+          "area": "movimiento",
+          "text": "Sube algunos escalones andando (no gateando), con o sin ayuda"
+        },
+        {
+          "id": "m24-movimiento-4",
+          "area": "movimiento",
+          "text": "Come con cuchara"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/2-years.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/2-years.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 30,
+      "label": "30 meses",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m30-social-1",
+          "area": "social",
+          "text": "Juega junto a otros niños y a veces con ellos"
+        },
+        {
+          "id": "m30-social-2",
+          "area": "social",
+          "text": "Te enseña lo que sabe hacer diciendo «¡mírame!»"
+        },
+        {
+          "id": "m30-social-3",
+          "area": "social",
+          "text": "Sigue rutinas sencillas cuando se le pide (ayuda a recoger juguetes)"
+        },
+        {
+          "id": "m30-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Dice unas 50 palabras"
+        },
+        {
+          "id": "m30-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Dice dos o más palabras juntas, una de ellas una acción («perrito corre»)"
+        },
+        {
+          "id": "m30-lenguaje-3",
+          "area": "lenguaje",
+          "text": "Nombra cosas de un libro cuando las señalas y preguntas «¿qué es esto?»"
+        },
+        {
+          "id": "m30-lenguaje-4",
+          "area": "lenguaje",
+          "text": "Dice palabras como «yo», «mí» o «nosotros»"
+        },
+        {
+          "id": "m30-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Juega a imaginar (da de comer a un muñeco con un bloque como si fuera comida)"
+        },
+        {
+          "id": "m30-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Resuelve problemas sencillos (se sube a un taburete para alcanzar algo)"
+        },
+        {
+          "id": "m30-cognitivo-3",
+          "area": "cognitivo",
+          "text": "Sigue instrucciones de dos pasos («deja el juguete y cierra la puerta»)"
+        },
+        {
+          "id": "m30-cognitivo-4",
+          "area": "cognitivo",
+          "text": "Conoce al menos un color (señala la cera roja si le preguntas cuál es roja)"
+        },
+        {
+          "id": "m30-movimiento-1",
+          "area": "movimiento",
+          "text": "Usa las manos para girar cosas (pomos, tapas de rosca)"
+        },
+        {
+          "id": "m30-movimiento-2",
+          "area": "movimiento",
+          "text": "Se quita alguna ropa solo/a (pantalón suelto, chaqueta abierta)"
+        },
+        {
+          "id": "m30-movimiento-3",
+          "area": "movimiento",
+          "text": "Salta despegando los dos pies del suelo"
+        },
+        {
+          "id": "m30-movimiento-4",
+          "area": "movimiento",
+          "text": "Pasa las páginas de un libro, de una en una, cuando le lees"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/30-months.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/30-months.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 36,
+      "label": "3 años",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m36-social-1",
+          "area": "social",
+          "text": "Se calma en 10 minutos o menos después de que te vas (p. ej., al dejarle en la escuela infantil)"
+        },
+        {
+          "id": "m36-social-2",
+          "area": "social",
+          "text": "Se fija en otros niños y se une a jugar"
+        },
+        {
+          "id": "m36-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Conversa contigo con al menos dos intercambios"
+        },
+        {
+          "id": "m36-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Hace preguntas con «quién», «qué», «dónde» o «por qué»"
+        },
+        {
+          "id": "m36-lenguaje-3",
+          "area": "lenguaje",
+          "text": "Dice qué acción ocurre en un dibujo o libro («corriendo», «comiendo»)"
+        },
+        {
+          "id": "m36-lenguaje-4",
+          "area": "lenguaje",
+          "text": "Dice su nombre cuando se lo preguntan"
+        },
+        {
+          "id": "m36-lenguaje-5",
+          "area": "lenguaje",
+          "text": "Habla lo bastante bien para que otros le entiendan la mayor parte del tiempo"
+        },
+        {
+          "id": "m36-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Dibuja un círculo si le enseñas cómo"
+        },
+        {
+          "id": "m36-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Evita tocar objetos calientes, como la cocina, cuando le avisas"
+        },
+        {
+          "id": "m36-movimiento-1",
+          "area": "movimiento",
+          "text": "Ensarta objetos (cuentas grandes, macarrones)"
+        },
+        {
+          "id": "m36-movimiento-2",
+          "area": "movimiento",
+          "text": "Se pone alguna ropa solo/a (pantalón suelto, chaqueta)"
+        },
+        {
+          "id": "m36-movimiento-3",
+          "area": "movimiento",
+          "text": "Usa el tenedor"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/3-years.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/3-years.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 48,
+      "label": "4 años",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m48-social-1",
+          "area": "social",
+          "text": "Hace como que es otra persona o cosa al jugar (profesor, superhéroe, perro)"
+        },
+        {
+          "id": "m48-social-2",
+          "area": "social",
+          "text": "Pide jugar con otros niños si no hay ninguno cerca"
+        },
+        {
+          "id": "m48-social-3",
+          "area": "social",
+          "text": "Consuela a otros que están heridos o tristes"
+        },
+        {
+          "id": "m48-social-4",
+          "area": "social",
+          "text": "Evita peligros (no salta desde sitios altos en el parque)"
+        },
+        {
+          "id": "m48-social-5",
+          "area": "social",
+          "text": "Le gusta ser «ayudante»"
+        },
+        {
+          "id": "m48-social-6",
+          "area": "social",
+          "text": "Cambia su comportamiento según el lugar (lugar de culto, biblioteca, parque)"
+        },
+        {
+          "id": "m48-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Dice frases de 4 o más palabras"
+        },
+        {
+          "id": "m48-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Dice algunas palabras de una canción, cuento o rima"
+        },
+        {
+          "id": "m48-lenguaje-3",
+          "area": "lenguaje",
+          "text": "Cuenta al menos una cosa que le ha pasado durante el día"
+        },
+        {
+          "id": "m48-lenguaje-4",
+          "area": "lenguaje",
+          "text": "Responde preguntas sencillas («¿para qué sirve un abrigo?»)"
+        },
+        {
+          "id": "m48-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Nombra algunos colores de objetos"
+        },
+        {
+          "id": "m48-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Dice qué pasa después en un cuento que conoce bien"
+        },
+        {
+          "id": "m48-cognitivo-3",
+          "area": "cognitivo",
+          "text": "Dibuja una persona con 3 o más partes del cuerpo"
+        },
+        {
+          "id": "m48-movimiento-1",
+          "area": "movimiento",
+          "text": "Coge una pelota grande la mayoría de las veces"
+        },
+        {
+          "id": "m48-movimiento-2",
+          "area": "movimiento",
+          "text": "Se sirve comida o agua con supervisión"
+        },
+        {
+          "id": "m48-movimiento-3",
+          "area": "movimiento",
+          "text": "Desabrocha algunos botones"
+        },
+        {
+          "id": "m48-movimiento-4",
+          "area": "movimiento",
+          "text": "Sujeta la cera o el lápiz entre los dedos y el pulgar (no con el puño)"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/4-years.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/4-years.html",
+      "verified": "2026-10-19"
+    },
+    {
+      "months": 60,
+      "label": "5 años",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "strength": "recomendación de CDC/AAP",
+      "items": [
+        {
+          "id": "m60-social-1",
+          "area": "social",
+          "text": "Sigue normas o respeta turnos en juegos con otros niños"
+        },
+        {
+          "id": "m60-social-2",
+          "area": "social",
+          "text": "Canta, baila o actúa para ti"
+        },
+        {
+          "id": "m60-social-3",
+          "area": "social",
+          "text": "Hace tareas sencillas en casa (emparejar calcetines, recoger la mesa)"
+        },
+        {
+          "id": "m60-lenguaje-1",
+          "area": "lenguaje",
+          "text": "Cuenta una historia oída o inventada con al menos dos sucesos"
+        },
+        {
+          "id": "m60-lenguaje-2",
+          "area": "lenguaje",
+          "text": "Responde preguntas sencillas sobre un cuento después de oírlo"
+        },
+        {
+          "id": "m60-lenguaje-3",
+          "area": "lenguaje",
+          "text": "Mantiene una conversación de más de tres intercambios"
+        },
+        {
+          "id": "m60-lenguaje-4",
+          "area": "lenguaje",
+          "text": "Usa o reconoce rimas sencillas"
+        },
+        {
+          "id": "m60-cognitivo-1",
+          "area": "cognitivo",
+          "text": "Cuenta hasta 10"
+        },
+        {
+          "id": "m60-cognitivo-2",
+          "area": "cognitivo",
+          "text": "Nombra algunos números del 1 al 5 cuando los señalas"
+        },
+        {
+          "id": "m60-cognitivo-3",
+          "area": "cognitivo",
+          "text": "Usa palabras de tiempo («ayer», «mañana», «por la mañana», «por la noche»)"
+        },
+        {
+          "id": "m60-cognitivo-4",
+          "area": "cognitivo",
+          "text": "Presta atención 5-10 minutos en una actividad (cuento, manualidades; las pantallas no cuentan)"
+        },
+        {
+          "id": "m60-cognitivo-5",
+          "area": "cognitivo",
+          "text": "Escribe algunas letras de su nombre"
+        },
+        {
+          "id": "m60-cognitivo-6",
+          "area": "cognitivo",
+          "text": "Nombra algunas letras cuando las señalas"
+        },
+        {
+          "id": "m60-movimiento-1",
+          "area": "movimiento",
+          "text": "Se abrocha algunos botones"
+        },
+        {
+          "id": "m60-movimiento-2",
+          "area": "movimiento",
+          "text": "Salta a la pata coja"
+        }
+      ],
+      "url": "https://www.cdc.gov/act-early/es/milestones/5-years.html",
+      "urlEn": "https://www.cdc.gov/act-early/milestones/5-years.html",
+      "verified": "2026-10-19"
+    }
+  ],
+  "whoMotorWindows": [
+    {
+      "id": "sentado-sin-apoyo",
+      "name": "Sentado/a sin apoyo",
+      "p1": 3.8,
+      "median": 5.9,
+      "p99": 9.2,
+      "unit": "meses",
+      "sourceIds": [
+        "who-motor-2006"
+      ],
+      "strength": "recomendación de OMS (estudio descriptivo)",
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "de-pie-con-apoyo",
+      "name": "De pie con apoyo",
+      "p1": 4.8,
+      "median": 7.4,
+      "p99": 11.4,
+      "unit": "meses",
+      "sourceIds": [
+        "who-motor-2006"
+      ],
+      "strength": "recomendación de OMS (estudio descriptivo)",
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "gateo",
+      "name": "Gateo (manos y rodillas)",
+      "p1": 5.2,
+      "median": 8.3,
+      "p99": 13.5,
+      "note": "El 4,3 % de los niños sanos del estudio no gateó.",
+      "unit": "meses",
+      "sourceIds": [
+        "who-motor-2006"
+      ],
+      "strength": "recomendación de OMS (estudio descriptivo)",
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "camina-con-apoyo",
+      "name": "Camina con apoyo",
+      "p1": 5.9,
+      "median": 9,
+      "p99": 13.7,
+      "unit": "meses",
+      "sourceIds": [
+        "who-motor-2006"
+      ],
+      "strength": "recomendación de OMS (estudio descriptivo)",
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "de-pie-solo",
+      "name": "De pie solo/a",
+      "p1": 6.9,
+      "median": 10.8,
+      "p99": 16.9,
+      "unit": "meses",
+      "sourceIds": [
+        "who-motor-2006"
+      ],
+      "strength": "recomendación de OMS (estudio descriptivo)",
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "camina-solo",
+      "name": "Camina solo/a",
+      "p1": 8.2,
+      "median": 12,
+      "p99": 17.6,
+      "unit": "meses",
+      "sourceIds": [
+        "who-motor-2006"
+      ],
+      "strength": "recomendación de OMS (estudio descriptivo)",
+      "verified": "2026-10-19"
+    }
+  ],
+  "whenToConsult": {
+    "text": "Si no alcanza uno o más indicadores para su edad, si pierde habilidades que ya tenía o si hay cualquier otra preocupación, hablar con el pediatra sin esperar. Las listas no sustituyen a las pruebas de desarrollo estandarizadas.",
+    "sourceIds": [
+      "cdc-milestones"
+    ],
+    "strength": "recomendación de CDC/AAP",
+    "prematureNote": "En prematuros se usa la edad corregida (por debajo de los 18 meses, según AEPap).",
+    "prematureSourceIds": [
+      "aepap-psi-2009"
+    ],
+    "screeningNote": "La AAP recomienda evaluar el desarrollo general con herramientas estandarizadas y validadas a los 9, 18 y 30 meses, y el autismo a los 18 y 24 meses o siempre que la familia o el pediatra tengan una preocupación (lo recoge la página de los CDC).",
+    "verified": "2026-10-19"
+  },
+  "redFlags": {
+    "intro": "Signos de alerta usados por pediatras de atención primaria en España. No presuponen un problema, pero justifican consultar.",
+    "sourceIds": [
+      "aepap-psi-2009"
+    ],
+    "strength": "recomendación de AEPap",
+    "items": [
+      {
+        "months": 3,
+        "text": "No sostiene la cabeza"
+      },
+      {
+        "months": 3,
+        "text": "No tiene sonrisa social"
+      },
+      {
+        "months": 6,
+        "text": "Falta de interés por el entorno"
+      },
+      {
+        "months": 6,
+        "text": "No coge objetos voluntariamente (5-6 meses)"
+      },
+      {
+        "months": 9,
+        "text": "No se sienta sin apoyo"
+      },
+      {
+        "months": 12,
+        "text": "No hay balbuceo imitativo ni gestos"
+      },
+      {
+        "months": 16,
+        "text": "No dice ninguna palabra"
+      },
+      {
+        "months": 18,
+        "text": "No camina solo/a (16-18 meses)"
+      },
+      {
+        "months": 24,
+        "text": "No comprende órdenes sencillas sin gestos"
+      },
+      {
+        "months": 30,
+        "text": "No dice frases"
+      },
+      {
+        "months": 36,
+        "text": "Lenguaje incomprensible"
+      },
+      {
+        "months": null,
+        "text": "Pérdida de lenguaje u otras habilidades a cualquier edad"
+      },
+      {
+        "months": null,
+        "text": "No gira la cabeza al oír la voz"
+      },
+      {
+        "months": null,
+        "text": "Uso predominante de una sola mano antes de los 2 años"
+      }
+    ],
+    "verified": "2026-10-19"
+  },
+  "milestoneSuggestions": [
+    {
+      "id": "primera-sonrisa",
+      "title": "Primera sonrisa social",
+      "typicalMonths": 2,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m2-social-4"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "sostiene-cabeza",
+      "title": "Sostiene la cabeza sin apoyo",
+      "typicalMonths": 4,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m4-movimiento-1"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "agarra-juguete",
+      "title": "Agarra un juguete",
+      "typicalMonths": 4,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m4-movimiento-2"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primera-risa",
+      "title": "Primera carcajada",
+      "typicalMonths": 6,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad (a los 4 meses, risita)",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "note": "AEP: a los 4 meses ríe a carcajadas.",
+      "noteSourceIds": [
+        "aep-ef-2-4"
+      ],
+      "checkpointIds": [
+        "m6-social-3"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primer-giro",
+      "title": "Se da la vuelta por primera vez (boca abajo → boca arriba)",
+      "typicalMonths": 6,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m6-movimiento-1"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "se-mira-espejo",
+      "title": "Se mira en el espejo con interés",
+      "typicalMonths": 6,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m6-social-2"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "sentarse-sola",
+      "title": "Se sienta sola sin apoyo",
+      "typicalMonths": 5.9,
+      "basis": "OMS: mediana (la mitad lo logra antes); CDC ≥75 % a los 9 meses",
+      "sourceIds": [
+        "who-motor-2006",
+        "cdc-milestones"
+      ],
+      "rangeMonths": [
+        3.8,
+        9.2
+      ],
+      "checkpointIds": [
+        "m9-movimiento-4"
+      ],
+      "whoMotorIds": [
+        "sentado-sin-apoyo"
+      ],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primer-alimento",
+      "title": "Primer alimento sólido",
+      "typicalMonths": 6,
+      "basis": "Edad recomendada de inicio (no un hito del desarrollo)",
+      "sourceIds": [
+        "who-cf-2023",
+        "aep-ac-2018"
+      ],
+      "checkpointIds": [],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primer-diente",
+      "title": "Primer diente",
+      "typicalMonths": null,
+      "basis": "AEP: suele salir entre los 6 y los 12 meses; no hay reglas fijas",
+      "sourceIds": [
+        "aep-ef-dientes"
+      ],
+      "rangeMonths": [
+        6,
+        12
+      ],
+      "checkpointIds": [],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "de-pie-con-apoyo",
+      "title": "Se mantiene de pie con apoyo",
+      "typicalMonths": 7.4,
+      "basis": "OMS: mediana (la mitad lo logra antes)",
+      "sourceIds": [
+        "who-motor-2006"
+      ],
+      "rangeMonths": [
+        4.8,
+        11.4
+      ],
+      "checkpointIds": [],
+      "whoMotorIds": [
+        "de-pie-con-apoyo"
+      ],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "gatear",
+      "title": "Gatea por primera vez",
+      "typicalMonths": 8.3,
+      "basis": "OMS: mediana (la mitad lo logra antes). Algunos niños sanos no gatean (4,3 %)",
+      "sourceIds": [
+        "who-motor-2006"
+      ],
+      "rangeMonths": [
+        5.2,
+        13.5
+      ],
+      "checkpointIds": [],
+      "whoMotorIds": [
+        "gateo"
+      ],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primer-balbuceo",
+      "title": "Primer balbuceo («mamama», «bababa»)",
+      "typicalMonths": 9,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m9-lenguaje-1"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "camina-con-apoyo",
+      "title": "Camina agarrada a los muebles o de la mano",
+      "typicalMonths": 9,
+      "basis": "OMS: mediana (la mitad lo logra antes); CDC ≥75 % a los 12 meses",
+      "sourceIds": [
+        "who-motor-2006",
+        "cdc-milestones"
+      ],
+      "rangeMonths": [
+        5.9,
+        13.7
+      ],
+      "checkpointIds": [
+        "m12-movimiento-2"
+      ],
+      "whoMotorIds": [
+        "camina-con-apoyo"
+      ],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "de-pie-sola",
+      "title": "Se mantiene de pie sola",
+      "typicalMonths": 10.8,
+      "basis": "OMS: mediana (la mitad lo logra antes)",
+      "sourceIds": [
+        "who-motor-2006"
+      ],
+      "rangeMonths": [
+        6.9,
+        16.9
+      ],
+      "checkpointIds": [],
+      "whoMotorIds": [
+        "de-pie-solo"
+      ],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primeros-pasos",
+      "title": "Primeros pasos sola",
+      "typicalMonths": 12,
+      "basis": "OMS: mediana (la mitad lo logra antes); CDC: unos pasos sola ≥75 % a los 15 meses",
+      "sourceIds": [
+        "who-motor-2006",
+        "cdc-milestones"
+      ],
+      "rangeMonths": [
+        8.2,
+        17.6
+      ],
+      "checkpointIds": [
+        "m15-movimiento-1"
+      ],
+      "whoMotorIds": [
+        "camina-solo"
+      ],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "se-pone-de-pie",
+      "title": "Se pone de pie agarrándose a algo",
+      "typicalMonths": 12,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m12-movimiento-1"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "pinza",
+      "title": "Coge cosas con pinza (pulgar e índice)",
+      "typicalMonths": 12,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m12-movimiento-4"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "dice-adios",
+      "title": "Dice adiós con la mano",
+      "typicalMonths": 12,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m12-lenguaje-1"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primera-palabra",
+      "title": "Llama «mamá», «papá» u otro nombre especial a sus padres",
+      "typicalMonths": 12,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m12-lenguaje-2"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "aplaude",
+      "title": "Aplaude",
+      "typicalMonths": 15,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m15-social-3"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "senala",
+      "title": "Señala para pedir algo",
+      "typicalMonths": 15,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m15-lenguaje-4"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primer-garabato",
+      "title": "Primer garabato",
+      "typicalMonths": 18,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m18-movimiento-2"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "bebe-vaso",
+      "title": "Bebe sola de un vaso sin tapa",
+      "typicalMonths": 18,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m18-movimiento-3"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primera-frase",
+      "title": "Primera frase de dos palabras",
+      "typicalMonths": 24,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m24-lenguaje-2"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "corre",
+      "title": "Corre",
+      "typicalMonths": 24,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m24-movimiento-2"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "come-cuchara",
+      "title": "Come sola con cuchara",
+      "typicalMonths": 24,
+      "basis": "CDC: lo hace la mayoría (≥75 %) al llegar a esta edad",
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "checkpointIds": [
+        "m24-movimiento-4"
+      ],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primer-bano",
+      "title": "Primer baño",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "primer-paseo",
+      "title": "Primer paseo",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "primera-visita-pediatra",
+      "title": "Primera visita al pediatra",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "primera-vacuna",
+      "title": "Primera vacuna",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "conoce-familia",
+      "title": "Conoce a los abuelos / la familia",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "primera-noche-del-tiron",
+      "title": "Primera noche durmiendo del tirón",
+      "typicalMonths": null,
+      "basis": "AEP: no existe una edad concreta",
+      "sourceIds": [
+        "aep-ef-toda-la-noche"
+      ],
+      "checkpointIds": [],
+      "whoMotorIds": [],
+      "verified": "2026-10-19"
+    },
+    {
+      "id": "primer-viaje",
+      "title": "Primer viaje",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "primera-playa",
+      "title": "Primera vez en la playa o la piscina",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "primer-corte-pelo",
+      "title": "Primer corte de pelo",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "primeros-zapatos",
+      "title": "Primeros zapatos",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "primera-navidad",
+      "title": "Primera Navidad",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "primer-cumple",
+      "title": "Primer cumpleaños",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    },
+    {
+      "id": "escuela-infantil",
+      "title": "Primer día en la escuela infantil",
+      "typicalMonths": null,
+      "basis": null,
+      "sourceIds": [],
+      "checkpointIds": [],
+      "whoMotorIds": []
+    }
+  ]
+}

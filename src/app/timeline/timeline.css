@@ -1,0 +1,373 @@
+/*
+ * La línea temporal (Diario, Consultas, Buscar y los días del calendario) y lo propio del Diario.
+ * Sale de app.css (C2): se importa desde TimelineMonths y TimelineItemView.
+ */
+
+/* ── Línea temporal ───────────────────────────────────────────────────── */
+
+.tl-month {
+  margin-top: var(--s-4);
+}
+
+/*
+ * La cabecera del mes, fija arriba al desplazar. Su relleno de arriba (el alto de la barra de estado) solo hace falta
+ * pegada; en la lista lo compensa con un margen negativo, así que no deja hueco. Y solo pinta su fondo pegada
+ * (`data-stuck`, TimelineMonths.tsx): en la lista deja ver la escena y deja pasar los toques (su margen negativo se
+ * monta sobre la fila de encima); pegada, los para.
+ */
+.tl-month__head {
+  position: sticky;
+  top: calc(-1 * var(--safe-top));
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: calc(-1 * var(--safe-top)) calc(-1 * var(--gutter)) 0;
+  padding: calc(var(--safe-top) + 10px) var(--gutter) 8px;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  isolation: isolate;
+  pointer-events: none;
+  font-weight: normal;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+/* Pegada, el material de la barra superior (base.css, `.topbar`): --opaque sobre el papel en una capa que aparece con
+   un fundido de opacidad, y su raya (revisión de diseño). */
+/* En una pantalla con barra superior (Consultas, Buscar), se pega debajo de ella, no detrás (encargo 003). */
+.screen:has(.topbar) .tl-month__head {
+  top: calc(var(--topbar-h) - var(--safe-top));
+}
+
+.tl-month__head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--opaque), var(--opaque)), var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.tl-month__head[data-stuck] {
+  border-bottom-color: var(--line);
+  /* Pegada tapa lo que pasa por debajo: que un toque no lo atraviese y abra una fila que no se ve (revisión). */
+  pointer-events: auto;
+}
+
+.tl-month__head[data-stuck]::after {
+  opacity: 1;
+}
+
+.tl-month__name {
+  font-size: var(--fs-body-l);
+  font-weight: 500;
+}
+
+.tl-month__age {
+  font-size: var(--fs-body-s);
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.tl-day {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: var(--s-2);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-month .tl-day:last-child {
+  border-bottom: 0;
+}
+
+.tl-day__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.tl-day__num {
+  font-size: var(--fs-headline-s);
+  line-height: 1;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+}
+
+.tl-day__wd {
+  font-size: var(--fs-label-s);
+  color: var(--ink-3);
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+.tl-day__items {
+  min-width: 0;
+}
+
+.tl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  width: 100%;
+  padding: 10px 0;
+  text-align: left;
+  border-radius: var(--r-sm);
+}
+
+.tl-item__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: var(--r-tile);
+  background: var(--cat-soft);
+  color: var(--cat);
+}
+
+.tl-item__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tl-item--quiet {
+  align-items: center;
+  min-height: var(--tap); /* 48 para tocarla (011; antes 44): las filas van pegadas, sin hueco para un ::after */
+  padding: 4px 0;
+}
+
+.tl-item--quiet .tl-item__icon {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  background: none;
+  color: var(--ink-3);
+}
+
+.tl-item__line {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tl-item__strong {
+  font-weight: 600;
+}
+
+/* Un día con solo sueño: la fecha también más callada. */
+.tl-day--quiet {
+  padding: 2px 0;
+}
+
+.tl-day--quiet .tl-day__rail {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 13px;
+}
+
+.tl-day--quiet .tl-day__num {
+  font-size: var(--fs-body-m);
+  color: var(--ink-2);
+}
+
+.tl-day--quiet .tl-day__wd {
+  margin: 0;
+}
+
+.tl-item__title {
+  font-weight: 600;
+  font-size: var(--fs-body-m);
+  line-height: 1.35;
+}
+
+.tl-item--special .tl-item__title {
+  font-size: var(--fs-body-l);
+  font-weight: 500;
+}
+
+.tl-item__sub {
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  margin-top: 1px;
+}
+
+.tl-item__letter {
+  font-family: var(--font-letter);
+  font-style: italic;
+  color: var(--ink-2);
+  font-size: var(--fs-body-m);
+  margin-top: 2px;
+}
+
+.tl-item__time {
+  flex: none;
+  color: var(--ink-3);
+  font-size: var(--fs-label-m);
+  font-variant-numeric: tabular-nums;
+  padding-top: 4px;
+}
+
+.tl-photos {
+  display: grid;
+  gap: 4px;
+  margin-top: var(--s-2);
+}
+
+.tl-photos--1 {
+  grid-template-columns: 1fr;
+}
+
+.tl-photos--1 .tl-photos__cell {
+  aspect-ratio: 4 / 3;
+}
+
+.tl-photos--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.tl-photos--3 {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.tl-photos--3 .tl-photos__cell:first-child {
+  grid-row: span 2;
+}
+
+.tl-photos__cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-height: 0;
+}
+
+.tl-photos--3 .tl-photos__cell {
+  aspect-ratio: auto;
+}
+
+.tl-photos--3 {
+  aspect-ratio: 3 / 2;
+}
+
+.tl-photos__img {
+  width: 100%;
+  height: 100%;
+}
+
+.tl-photos__more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--photo-veil);
+  color: var(--photo-ink);
+  font-weight: 700;
+  border-radius: var(--r-mark);
+}
+
+/* ── Diario ───────────────────────────────────────────────────────────── */
+
+/* Las citas futuras, en una línea aparte de lo que ya ha pasado. */
+/* Tras la cita, el primer mes va sin margen: su cabecera ya trae su relleno, y el hueco queda como el de los filtros a
+   la cita (encargo 003; antes, el margen de la línea, el del mes y el relleno sumaban un hueco grande). */
+.diario-future {
+  margin: var(--s-4) 0 0;
+}
+
+.diario-future ~ .tl-month:first-of-type {
+  margin-top: 0;
+}
+
+/* «Sin el sueño» no es un filtro más: va aparte, tras una raya. */
+.diario__filters-sep {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: 24px;
+  background: var(--line-strong);
+}
+
+/* Mientras está «Sin el sueño», se dice arriba: el chip queda fuera de la vista a la derecha de la barra. */
+.diario__without {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--s-2);
+  margin-top: var(--s-2);
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+}
+
+/* El error, en cristal como el de Hoy (encargo 003). */
+.diario__error {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  margin: var(--s-6) 0 0;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  color: var(--ink);
+}
+
+.diario__error p {
+  margin: 0;
+}
+
+/* Mientras carga, un mes con sus días: quieto y sin texto de espera (encargo 003, como `.hoy__skeletons`). */
+.diario__skeletons {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+
+.diario__skeleton-month {
+  width: 40%;
+  height: var(--s-5);
+  margin-bottom: var(--s-1);
+}
+
+.diario__skeleton {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: var(--s-3);
+  align-items: center;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+}
+
+.diario__skeleton-rail {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+}
+
+.diario__skeleton-lines {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.diario__skeleton-lines > .skeleton {
+  height: var(--s-4);
+}
+
+.diario__skeleton-lines > .skeleton:last-child {
+  width: 60%;
+}
+
+/* Al acercarse, se carga la página siguiente. */
+.diario__sentinel {
+  height: 1px;
+}

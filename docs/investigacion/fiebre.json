@@ -1,0 +1,724 @@
+{
+  "meta": {
+    "kind": "informacion-general",
+    "disclaimer": "Información general de fuentes oficiales. No se refiere a nuestra hija ni sustituye al pediatra.",
+    "question": "Qué es fiebre en un bebé y una niña pequeña, cómo medirla, qué hacer en casa y cuándo consultar (con su pediatra o en urgencias), sin valorar; y, aparte, qué dicen las fuentes para el menor de 3 meses.",
+    "generated": "2026-10-26",
+    "strengthValues": [
+      "consenso",
+      "recomendación de X",
+      "orientativo / poca evidencia",
+      "NO VERIFICADO"
+    ],
+    "rules": "Sin dosis, sin intervalos y sin edades mínimas de cada antitérmico (D45). Las fuentes para profesionales (AEPap, SEUP, NICE) solo acompañan a lo que una fuente para familias también dice; de NICE, solo la vía de medida y signos sueltos, nunca su semáforo."
+  },
+  "sources": [
+    {
+      "id": "aep-ef-fiebre-2026",
+      "org": "AEP – En Familia",
+      "title": "Fiebre en la infancia: ¿qué es, cuándo preocuparse y cómo actuar en casa?",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/fiebre-en-la-infancia",
+      "date": "2026-04-08",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-errores-fiebre",
+      "org": "AEP – En Familia",
+      "title": "Los 10 errores más frecuentes sobre la fiebre en la infancia",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/diez-errores-frecuentes-fiebre-infancia",
+      "date": "2026-04-07",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-fiebre",
+      "org": "AEP – En Familia",
+      "title": "Fiebre. ¿Qué hay que saber?",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/la-fiebre",
+      "date": "2011-07-08",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)",
+      "note": "Publicada en 2011 y pasada a la web nueva de En Familia el 29/01/2026 sin cambiar la fecha."
+    },
+    {
+      "id": "aep-ef-antitermicos",
+      "org": "AEP – En Familia",
+      "title": "Fiebre: ¿qué hacer cuando el niño tiene fiebre?",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/que-hacer-cuando-nino-tiene-fiebre",
+      "date": "2014-01-10",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-convulsiones",
+      "org": "AEP – En Familia",
+      "title": "Convulsiones febriles",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/convulsiones-febriles",
+      "date": "2026-09-28",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)"
+    },
+    {
+      "id": "aep-ef-dientes",
+      "org": "AEP – En Familia (PrevInfad)",
+      "title": "Le están saliendo los dientes a mi bebé",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+      "date": null,
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)",
+      "note": "La misma fuente que `desarrollo.json` (primer diente); comprobada de nuevo el 26/10/2026."
+    },
+    {
+      "id": "nhs-fever",
+      "org": "NHS",
+      "title": "High temperature (fever) in children",
+      "url": "https://www.nhs.uk/conditions/fever-in-children/",
+      "date": "2024-01-03",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)",
+      "note": "Revisada el 3/1/2024; próxima revisión, 3/1/2027."
+    },
+    {
+      "id": "nhs-febrile-seizures",
+      "org": "NHS",
+      "title": "Febrile seizures",
+      "url": "https://www.nhs.uk/conditions/febrile-seizures/",
+      "date": "2023-06-21",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)",
+      "note": "Revisada el 21/6/2023; su próxima revisión (21/6/2026) ya ha pasado. Solo acompaña a la AEP, que es de septiembre de 2026."
+    },
+    {
+      "id": "nice-ng143",
+      "org": "NICE",
+      "title": "Fever in under 5s: assessment and initial management (NG143)",
+      "url": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+      "date": "2021-11-26",
+      "accessed": "2026-10-26",
+      "audience": "profesionales",
+      "independence": "independiente (organismo público)",
+      "note": "Publicada el 7/11/2019, actualizada el 26/11/2021. Para profesionales; su núcleo es un semáforo de riesgo que aquí no se usa. Solo la vía de medida (1.1) y signos sueltos que una fuente para familias también da."
+    },
+    {
+      "id": "aepap-fsf-2025",
+      "org": "AEPap",
+      "title": "Fiebre sin foco en el niño menor de 36 meses (actualización abril 2025), Guía de Algoritmos en Pediatría de Atención Primaria",
+      "url": "https://algoritmos.aepap.org/adjuntos/fiebre_sin_foco_en_menores_de_36_meses.pdf",
+      "date": "2025-04",
+      "accessed": "2026-10-26",
+      "audience": "profesionales",
+      "independence": "independiente (sociedad científica)",
+      "note": "Fernández-Cuesta Valcarce MA, Morillo Gutiérrez B. Para profesionales: solo acompaña a lo que dice la AEP para familias."
+    },
+    {
+      "id": "seup-lactante-febril",
+      "org": "SEUP – Grupo de Trabajo de Enfermedades Infecciosas",
+      "title": "Documento de consenso: manejo del lactante con fiebre sin foco",
+      "url": "https://seup.org/pdf_public/gt/GT_Inf_Doc_consenso_lactante_FSF_GT_Infec.pdf",
+      "date": "2022-05",
+      "accessed": "2026-10-26",
+      "audience": "profesionales",
+      "independence": "independiente (sociedad científica)",
+      "note": "Coordinadora: Susanna Hernández Bou. La fecha es la del PDF (mayo de 2022): el documento no la dice. Para profesionales: solo acompaña a lo que dice la AEP para familias."
+    },
+    {
+      "id": "junta-urgencias",
+      "org": "Junta de Andalucía",
+      "title": "Urgencias (Tu salud · Urgencias y primeros auxilios)",
+      "url": "https://juntadeandalucia.es/temas/salud/urgencias/urgencias.html",
+      "date": null,
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)"
+    },
+    {
+      "id": "sas-salud-responde",
+      "org": "Servicio Andaluz de Salud",
+      "title": "Salud Responde",
+      "url": "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/el-sas/servicios-y-centros/salud-responde",
+      "date": null,
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)"
+    },
+    {
+      "id": "cav-aep-menb",
+      "org": "AEP – Comité Asesor de Vacunas (CAV-AEP)",
+      "title": "Meningococo B (Vacunas una a una, para familias)",
+      "url": "https://vacunasaep.org/familias/vacunas-una-a-una/vacuna-meningococo-b",
+      "date": "2026-01",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (comité de la AEP, sociedad científica)"
+    },
+    {
+      "id": "cav-aep-manual-cap1",
+      "org": "AEP – Comité Asesor de Vacunas (CAV-AEP)",
+      "title": "Manual de inmunizaciones en línea, capítulo 1",
+      "url": "https://vacunasaep.org/documentos/manual/cap-1",
+      "date": null,
+      "accessed": "2026-10-26",
+      "audience": "profesionales",
+      "independence": "independiente (comité de la AEP, sociedad científica)",
+      "note": "Solo para razonar lo que no entra (los antitérmicos tras las vacunas); no sostiene ninguna afirmación de la guía."
+    },
+    {
+      "id": "nhs-menb",
+      "org": "NHS",
+      "title": "MenB vaccine for children",
+      "url": "https://www.nhs.uk/vaccinations/menb-vaccine-for-children/",
+      "date": "2024-03-13",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)",
+      "note": "Revisada el 13/3/2024; próxima revisión, 13/3/2027."
+    },
+    {
+      "id": "nhs-dehydration",
+      "org": "NHS",
+      "title": "Dehydration",
+      "url": "https://www.nhs.uk/conditions/dehydration/",
+      "date": "2026-05-01",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)",
+      "note": "Revisada el 1/5/2026; próxima revisión, 1/5/2029."
+    }
+  ],
+  "what": [
+    {
+      "text": "La fiebre no es una enfermedad: es una respuesta del cuerpo, la mayoría de las veces a una infección por virus, que le ayuda a defenderse.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "aep-ef-errores-fiebre",
+        "aep-ef-fiebre",
+        "aep-ef-antitermicos",
+        "nhs-fever"
+      ],
+      "strength": "consenso",
+      "note": "AEP (2026): las infecciones víricas son «la causa más frecuente»; AEP (2011): «generalmente provocada por una infección por virus o bacterias»."
+    },
+    {
+      "text": "La mayoría de las veces se pasa sola en pocos días; el NHS dice que la temperatura suele volver a la normal en 1 a 4 días.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "aep-ef-errores-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Importa más cómo está que la cifra: una fiebre más alta no siempre quiere decir una enfermedad más grave, y no es la fiebre la que hace daño, sino la enfermedad que la causa.",
+      "sourceIds": [
+        "aep-ef-errores-fiebre",
+        "aep-ef-fiebre-2026",
+        "aep-ef-fiebre"
+      ],
+      "strength": "recomendación de AEP",
+      "note": "AEP: «La altura de la fiebre no siempre indica gravedad»."
+    }
+  ],
+  "thresholds": {
+    "text": "Desde qué cifra es fiebre: AEP (2011), 37,5 °C en la axila o 38 °C en el recto; AEPap (2025), más de 38 °C en el recto, que suele corresponder a 37,5 °C en la axila; SEUP, más de 38 °C en el recto, y en la axila sale algo menos; AEP (2026), más de 38 °C, sin decir dónde se mide, aunque en casa recomienda la axila; NHS, 38 °C o más, con el termómetro en la axila.",
+    "sourceIds": [
+      "aep-ef-fiebre",
+      "aepap-fsf-2025",
+      "seup-lactante-febril",
+      "aep-ef-fiebre-2026",
+      "nhs-fever"
+    ],
+    "strength": "consenso",
+    "note": "Todas rondan los 38 °C; la cifra exacta en la axila no coincide (37,5 o 38). Va en «Las fuentes no coinciden». La equivalencia 38 en el recto ≈ 37,5 en la axila es de la AEPap; la SEUP solo dice que la axila da «valores inferiores»."
+  },
+  "measure": [
+    {
+      "text": "El termómetro digital es la mejor opción a cualquier edad, y en casa se pone en la axila; en el bebé de menos de 4 semanas, NICE pide expresamente el electrónico en la axila.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "nhs-fever",
+        "nice-ng143"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Los termómetros de infrarrojos, de frente o de oído, son rápidos pero menos precisos: si dan una cifra que hace dudar, se confirma con el digital en la axila.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026"
+      ],
+      "strength": "recomendación de AEP",
+      "note": "La AEPap (sección de la AEP, para profesionales) dice que no hay pruebas suficientes para recomendarlos; NICE acepta el de oído desde las 4 semanas. Ninguna de las dos se cita aquí."
+    },
+    {
+      "text": "Notarla caliente al tocarla, en la espalda o el pecho, es una pista; para saber la cifra, el termómetro.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Justo después de un baño o si estaba muy tapada, la temperatura puede salir más alta un rato: esperar unos minutos y volver a medir.",
+      "sourceIds": [
+        "nhs-fever"
+      ],
+      "strength": "recomendación de NHS"
+    },
+    {
+      "text": "Tomar la temperatura a cada rato aumenta la preocupación sin aportar nada útil: es más importante fijarse en cómo está.",
+      "sourceIds": [
+        "aep-ef-errores-fiebre"
+      ],
+      "strength": "recomendación de AEP"
+    }
+  ],
+  "home": [
+    {
+      "text": "No se trata la fiebre, sino el malestar: si juega, está activa y tiene buen aspecto, normalmente no hace falta ninguna medicina.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "aep-ef-errores-fiebre",
+        "aep-ef-fiebre",
+        "aep-ef-antitermicos",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Los antitérmicos bajan la temperatura alrededor de un grado y el objetivo no es llegar a la normal, sino que esté mejor.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "aep-ef-antitermicos",
+        "aep-ef-errores-fiebre"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "text": "Para el malestar se usan el paracetamol o el ibuprofeno, mejor por boca (gotas o jarabe) que en supositorio.",
+      "sourceIds": [
+        "aep-ef-antitermicos",
+        "aep-ef-fiebre",
+        "aep-ef-fiebre-2026",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Si una medicina le va a su edad y cuánta le toca (por su peso, no por su edad) lo dicen el prospecto y su pediatra o farmacéutico.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "aep-ef-errores-fiebre",
+        "aep-ef-antitermicos",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "No alternar ni dar a la vez paracetamol e ibuprofeno, salvo que lo indique su pediatra: no hay pruebas de que alivie más y facilita los errores con las dosis.",
+      "sourceIds": [
+        "aep-ef-antitermicos",
+        "aep-ef-fiebre",
+        "aep-ef-errores-fiebre",
+        "aep-ef-fiebre-2026",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Aspirina, no: está desaconsejada en niños y adolescentes por el síndrome de Reye.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Si duerme tranquila, generalmente no hace falta despertarla para darle el antitérmico: descansar también la ayuda a recuperarse.",
+      "sourceIds": [
+        "aep-ef-errores-fiebre"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "text": "Las medicinas, siempre fuera de su alcance: tomar de más es tóxico.",
+      "sourceIds": [
+        "aep-ef-antitermicos"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "text": "Ofrecerle líquidos a menudo para que no se deshidrate; si toma pecho, el pecho como siempre.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "aep-ef-fiebre-2026",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Ni abrigarla de más ni desnudarla: ropa ligera y un ambiente templado, según esté más a gusto.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "aep-ef-fiebre-2026",
+        "aep-ef-errores-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Nada de friegas con alcohol, agua fría ni paños para bajarla; si le apetece un baño, con agua templada.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "aep-ef-errores-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Echarle un vistazo cada cierto tiempo, también por la noche, y que se quede en casa mientras tenga fiebre.",
+      "sourceIds": [
+        "nhs-fever"
+      ],
+      "strength": "recomendación de NHS"
+    }
+  ],
+  "under3": [
+    {
+      "text": "Con menos de 3 meses, si tiene fiebre, tiene que valorarla un médico de forma urgente, en cualquier caso: también si parece estar bien. El NHS lo dice desde 38 °C, o si creéis que la tiene.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "aep-ef-fiebre",
+        "nhs-fever",
+        "nice-ng143",
+        "aepap-fsf-2025",
+        "seup-lactante-febril"
+      ],
+      "strength": "consenso",
+      "note": "AEP (2026): «valoración médica urgente si el bebé tiene menos de 3 meses y presenta fiebre». AEP (2011): «en cualquier caso, debe ser valorado por un profesional sanitario». NHS: «Urgent advice» (llamar al 111) desde 38 °C. NICE: grupo de riesgo alto. AEPap: el menor de 3 meses con fiebre sin foco se deriva al hospital; SEUP: en el menor de 90 días, más riesgo de una infección grave «con una clínica más larvada» (las dos, para profesionales; acompañan)."
+    },
+    {
+      "text": "Con menos de 3 meses, ninguna medicina para la fiebre por vuestra cuenta, sin que la haya visto un médico; la excepción es el paracetamol que recomiendan tras la vacuna del meningococo B.",
+      "sourceIds": [
+        "aep-ef-antitermicos",
+        "nhs-fever",
+        "cav-aep-menb",
+        "nhs-menb"
+      ],
+      "strength": "consenso",
+      "note": "AEP: «No dar paracetamol a un niño menor de 3 meses sin que lo haya revisado el médico». NHS: ni paracetamol antes de los 2 meses ni ibuprofeno antes de los 3, salvo el paracetamol tras la vacuna del MenB. No da la edad mínima de cada medicina (D45): dice que nada por vuestra cuenta (D71)."
+    },
+    {
+      "text": "Tras la vacuna del meningococo B la fiebre es frecuente y suele durar poco, unas 24 horas; el CAV-AEP y el NHS recomiendan paracetamol para ella.",
+      "sourceIds": [
+        "cav-aep-menb",
+        "nhs-menb"
+      ],
+      "strength": "consenso",
+      "note": "CAV-AEP: «En caso de presentarse fiebre, que suele ser de corta duración (24 h), administrar paracetamol»; también podría darse antes de vacunar. NHS: paracetamol tras la vacuna de las 8 y las 12 semanas. La pauta (cuánto y cada cuánto) no entra (D45): la del prospecto y la de su pediatra o enfermera."
+    },
+    {
+      "text": "También tras la vacuna, con menos de 3 meses el NHS mantiene la consulta urgente desde 38 °C, y pide consultar si sigue con fiebre más de 48 horas después de vacunarla.",
+      "sourceIds": [
+        "nhs-menb"
+      ],
+      "strength": "recomendación de NHS"
+    }
+  ],
+  "consult": [
+    {
+      "text": "Consultar con su pediatra si la fiebre dura más de 48 a 72 horas.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "aep-ef-errores-fiebre",
+        "aep-ef-fiebre-2026"
+      ],
+      "strength": "recomendación de AEP",
+      "note": "El NHS y NICE hablan de 5 días o más. Se sigue a la AEP (D71)."
+    },
+    {
+      "text": "Consultar si tiene de 3 a 6 meses y su temperatura pasa de 39 °C.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Consultar si llega a 40 °C, tenga la edad que tenga.",
+      "sourceIds": [
+        "aep-ef-fiebre"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "text": "Consultar si le sale una erupción o manchas en la piel.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Consultar si tiene mal aspecto, no quiere comer o no la notáis como siempre y os preocupa.",
+      "sourceIds": [
+        "aep-ef-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Ante cualquier duda, o si la medicina no la alivia, consultar con su pediatra.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "aep-ef-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    }
+  ],
+  "emergency": [
+    {
+      "text": "Urgente si tiene manchas rojas o moradas en la piel que no se borran al apretarlas; se ve bien apretando un vaso de cristal encima.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "aep-ef-convulsiones",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Urgente si le cuesta respirar: respira muy deprisa, se queja al respirar o se le hunde la tripa bajo las costillas.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "aep-ef-fiebre",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Urgente si está muy decaída o adormilada y cuesta despertarla, no responde como siempre o no tiene interés por comer, o está muy irritable y no deja de llorar.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "nhs-fever"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Urgente si vomita una y otra vez o tiene signos de deshidratación: moja menos pañales, tiene la fontanela o los ojos hundidos, o llora sin lágrimas.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026",
+        "nhs-fever",
+        "nhs-dehydration"
+      ],
+      "strength": "consenso",
+      "note": "Los signos son del NHS (fiebre y deshidratación)."
+    },
+    {
+      "text": "Urgente si tiene el cuello rígido.",
+      "sourceIds": [
+        "nhs-fever"
+      ],
+      "strength": "recomendación de NHS",
+      "note": "La AEP lo da solo tras una convulsión (apartado de convulsiones)."
+    },
+    {
+      "text": "Urgente si le molesta mucho la luz.",
+      "sourceIds": [
+        "nhs-fever"
+      ],
+      "strength": "recomendación de NHS"
+    },
+    {
+      "text": "Urgente si la piel o los labios se le ven azulados, grises, más pálidos de lo normal o con manchas, o tiene las manos y los pies muy fríos.",
+      "sourceIds": [
+        "nhs-fever"
+      ],
+      "strength": "recomendación de NHS"
+    }
+  ],
+  "call": [
+    {
+      "text": "En Andalucía, una emergencia sanitaria (cuando peligra la vida; por ejemplo, si pierde el conocimiento) es para el 061 o para ir de inmediato a urgencias; el 112 atiende cualquier emergencia.",
+      "sourceIds": [
+        "junta-urgencias"
+      ],
+      "strength": "recomendación de Junta de Andalucía"
+    },
+    {
+      "text": "Una fiebre que necesita atención cuanto antes, sin peligro para la vida, es una urgencia: centro de salud con urgencias o urgencias del hospital.",
+      "sourceIds": [
+        "junta-urgencias"
+      ],
+      "strength": "recomendación de Junta de Andalucía"
+    },
+    {
+      "text": "Salud Responde (955 54 50 60) atiende las 24 horas, todos los días, con información y consejos de salud además de las citas.",
+      "sourceIds": [
+        "sas-salud-responde",
+        "junta-urgencias"
+      ],
+      "strength": "recomendación de Junta de Andalucía"
+    }
+  ],
+  "seizure": [
+    {
+      "text": "Las convulsiones febriles son crisis con la fiebre en niños pequeños: suelen aparecer entre los 6 meses y los 5 años, sobre todo entre los 12 y los 18 meses, en la mayoría de los casos son benignas y no son epilepsia.",
+      "sourceIds": [
+        "aep-ef-convulsiones",
+        "nhs-febrile-seizures"
+      ],
+      "strength": "consenso",
+      "note": "Las edades son de la AEP; el NHS dice de los 6 meses a los 6 años."
+    },
+    {
+      "text": "Durante la convulsión pierde el conocimiento, se pone rígida o con sacudidas, o se queda muy floja, a veces con los labios morados y la mirada perdida; suele durar menos de 5 minutos, se pasa sola y después se queda adormilada un rato.",
+      "sourceIds": [
+        "aep-ef-convulsiones"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "text": "En una convulsión: mirar cuánto dura y apartar lo que pueda golpearla, protegiéndole la cabeza; no sujetarla ni meterle nada en la boca.",
+      "sourceIds": [
+        "aep-ef-convulsiones",
+        "nhs-febrile-seizures"
+      ],
+      "strength": "consenso",
+      "note": "Proteger la cabeza es del NHS."
+    },
+    {
+      "text": "Dónde ponerla durante la convulsión: la AEP aconseja mantener la calma, ponerla en el suelo o en un sitio seguro, de lado, y aflojarle la ropa del cuello; el NHS, no moverla mientras dura y ponerla de lado cuando termine.",
+      "sourceIds": [
+        "aep-ef-convulsiones",
+        "nhs-febrile-seizures"
+      ],
+      "strength": "orientativo",
+      "note": "Las fuentes no coinciden: va en un bloque «Las fuentes no coinciden»."
+    },
+    {
+      "text": "Atención urgente tras una convulsión si es la primera, si dura más de 5 minutos, si se repite en el mismo episodio de fiebre, si después le cuesta respirar, si no se recupera poco a poco (no mueve una parte del cuerpo, sigue muy adormilada o irritable), si tiene menos de 6 meses, o si tiene el cuello rígido, manchas que no se borran o muy mal estado.",
+      "sourceIds": [
+        "aep-ef-convulsiones",
+        "nhs-febrile-seizures"
+      ],
+      "strength": "consenso",
+      "note": "AEP: «dura más de cinco-diez minutos»; NHS: más de 5. Se da la cifra menor, en la que coinciden. «Menos de 6 meses», el cuello rígido, las manchas y el mal estado son solo de la AEP."
+    },
+    {
+      "text": "Si sigue convulsionando o no responde, llamar a emergencias en vez de llevarla en coche.",
+      "sourceIds": [
+        "nhs-febrile-seizures"
+      ],
+      "strength": "recomendación de NHS",
+      "note": "En Andalucía, el 061 o el 112 (junta-urgencias, en «call»)."
+    },
+    {
+      "text": "Los antitérmicos la alivian, pero no evitan las convulsiones febriles: ninguna medida ha demostrado prevenirlas.",
+      "sourceIds": [
+        "aep-ef-convulsiones",
+        "nhs-febrile-seizures"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "text": "Una de cada 3 niñas o niños vuelve a tener otra, y más del 95 % nunca tendrá epilepsia; casi nunca dejan daño en el cerebro.",
+      "sourceIds": [
+        "aep-ef-convulsiones"
+      ],
+      "strength": "recomendación de AEP",
+      "note": "AEP: «En la mayoría de las ocasiones… no ocasionan problemas neurológicos posteriores, ni daño cerebral»; NHS: «unlikely to harm your child»."
+    },
+    {
+      "text": "Después de una convulsión febril, las vacunas siguen su calendario.",
+      "sourceIds": [
+        "aep-ef-convulsiones"
+      ],
+      "strength": "recomendación de AEP"
+    }
+  ],
+  "teeth": [
+    {
+      "text": "La fiebre no se debe a los dientes: si tiene fiebre o se la nota enferma o decaída, hay que consultar con su pediatra.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "aep-ef-fiebre"
+      ],
+      "strength": "recomendación de AEP"
+    }
+  ],
+  "excluded": [
+    {
+      "text": "Cada cuántas horas se puede dar paracetamol o ibuprofeno.",
+      "sourceIds": [
+        "aep-ef-antitermicos"
+      ],
+      "reason": "Es pauta de dosis (D45): la dice el prospecto o su pediatra."
+    },
+    {
+      "text": "Desde qué edad se puede dar ibuprofeno (AEP 2014: 3 o 4 meses; AEP 2026: 6 meses) y las contraindicaciones de cada medicina (NHS: paracetamol antes de los 2 meses; ibuprofeno antes de los 3 meses, con menos de 5 kg, varicela, deshidratación o asma).",
+      "sourceIds": [
+        "aep-ef-antitermicos",
+        "aep-ef-fiebre-2026",
+        "nhs-fever"
+      ],
+      "reason": "Edades mínimas de cada antitérmico (D45). Además, las dos páginas de la AEP no coinciden entre sí."
+    },
+    {
+      "text": "Alternar los antitérmicos solo si el malestar es intenso y vuelve antes de la dosis siguiente.",
+      "sourceIds": [
+        "aep-ef-antitermicos",
+        "nice-ng143"
+      ],
+      "reason": "La excepción para alternar es una pauta: solo entra que no se alternen, salvo que lo indique su pediatra."
+    },
+    {
+      "text": "No dar antitérmicos para prevenir la fiebre de las vacunas.",
+      "sourceIds": [
+        "aep-ef-antitermicos",
+        "cav-aep-manual-cap1"
+      ],
+      "reason": "El CAV-AEP lo dice en general, pero con una excepción: «el empleo de paracetamol para prevenir la fiebre en el contexto de la administración de la vacuna 4CMenB» (meningococo B, vacuna de los 2 meses en Andalucía). Lo que sí entra es lo que dicen para las familias el CAV-AEP y el NHS (paracetamol si hay fiebre tras el MenB), sin pauta."
+    },
+    {
+      "text": "Mantener la habitación entre 20 y 22 °C.",
+      "sourceIds": [
+        "aep-ef-fiebre-2026"
+      ],
+      "reason": "Una cifra más para la habitación que no coincide con la de «Dormir seguro» (NHS 16–20 °C, AAP 20–22 °C): queda «un ambiente templado»."
+    },
+    {
+      "text": "La medicación de rescate que indique el neuropediatra si una convulsión dura más de 5 minutos.",
+      "sourceIds": [
+        "aep-ef-convulsiones"
+      ],
+      "reason": "Es una pauta individual de medicación, no información general."
+    },
+    {
+      "text": "Los factores que hacen más probable que se repita una convulsión febril.",
+      "sourceIds": [
+        "aep-ef-convulsiones"
+      ],
+      "reason": "No ayuda a decidir nada en casa; se queda en la investigación."
+    }
+  ],
+  "unverified": [
+    {
+      "text": "Una pauta distinta para el bebé de menos de 4 semanas (o de 21 días).",
+      "strength": "NO VERIFICADO",
+      "reason": "Solo la dan fuentes para profesionales (AEPap, SEUP: más riesgo y otro manejo en el hospital); ninguna para familias la separa del menor de 3 meses. De NICE solo entra cómo medirla en ese tramo."
+    },
+    {
+      "text": "Una página del Ministerio de Sanidad para familias sobre la fiebre infantil.",
+      "strength": "NO VERIFICADO",
+      "reason": "No se ha encontrado; no se busca a la fuerza."
+    }
+  ]
+}

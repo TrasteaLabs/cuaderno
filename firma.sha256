@@ -1,0 +1,4 @@
+# Huella SHA-256 del certificado con el que se firman las versiones publicadas de Cuaderno (D107). Es pública.
+# Sale de `apksigner verify --print-certs` sobre una APK firmada. beta.yml no publica un APK que no la lleve, y la
+# app no instala una actualización firmada con otra.
+52b2c9bafd8628c3dc2ec446180d1473ea4ae9ec14484175c9ee69a01c9fd69f

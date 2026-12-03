@@ -1,0 +1,113 @@
+/*
+ * «Proponer un pie» y «Redactar el mes» (007 P1, diseño A · Debajo del campo): el botón tonal bajo su campo y, al pedirlo,
+ * un bloque con la tortuga apoyada. Vive dentro del pliegue, que es una superficie opaca (`--surface`): el bloque va con
+ * el relleno tonal de los controles y su borde, no con cristal. Todo sale de los tokens; en la letra al 200 % la fila de
+ * botones envuelve (decidido: dos filas, no uno por línea).
+ */
+.mem-draft {
+  display: grid;
+  gap: var(--s-2);
+  grid-column: 1 / -1;
+}
+
+.mem-draft__ask {
+  justify-self: start;
+}
+
+.mem-draft__hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s-1);
+  margin: 0;
+}
+
+.mem-draft__chips {
+  color: var(--ink-2);
+}
+
+.mem-draft__focus {
+  outline: none;
+}
+
+.mem-draft__block {
+  background: var(--ctl-fill);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+}
+
+.mem-draft__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+  font-weight: var(--fw-title-m);
+}
+
+.mem-draft__status {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.mem-draft__text {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  user-select: text;
+  white-space: pre-wrap;
+}
+
+.mem-draft__block .ai-mark {
+  justify-self: start;
+}
+
+.mem-draft__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* Con el pliegue, el bloque mide 288 px a 360: «Usar», «Otra vez» y «Descartar» solo caben en una fila con este hueco. */
+  gap: var(--s-1);
+}
+
+.mem-draft__skeleton {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.mem-draft__line {
+  display: block;
+  height: 14px; /* token-ok: una línea de cuerpo sin su interlineado */
+  border-radius: var(--r-sm);
+}
+
+.mem-draft__line--0 {
+  width: 96%;
+}
+
+.mem-draft__line--1 {
+  width: 70%;
+}
+
+.mem-draft__line--2 {
+  width: 92%;
+}
+
+.mem-draft__line--3 {
+  width: 55%;
+}
+
+/* Una foto con su pie, su marca y su «Proponer un pie» debajo, a todo el ancho de la fila. */
+.captions__item {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.captions__item > .ai-mark {
+  justify-self: start;
+}

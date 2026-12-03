@@ -1,0 +1,636 @@
+{
+ "reviewedAt": "2026-10-08",
+ "sources": [
+  {
+   "id": "aasm-2016",
+   "org": "AASM",
+   "title": "Paruthi S et al. Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the AASM. J Clin Sleep Med 2016;12(6):785-786",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308/",
+   "date": "2016-06"
+  },
+  {
+   "id": "aasm-2016-metodologia",
+   "org": "AASM",
+   "title": "Paruthi S et al. Consensus Statement of the AASM on the Recommended Amount of Sleep for Healthy Children: Methodology and Discussion. JCSM 2016",
+   "url": "https://doi.org/10.5664/jcsm.6288",
+   "date": "2016-11"
+  },
+  {
+   "id": "nsf-2015",
+   "org": "National Sleep Foundation (EE. UU.)",
+   "title": "Hirshkowitz M et al. National Sleep Foundation's updated sleep duration recommendations: final report. Sleep Health 2015",
+   "url": "https://doi.org/10.1016/j.sleh.2015.10.004",
+   "date": "2015"
+  },
+  {
+   "id": "who-2019",
+   "org": "OMS / WHO",
+   "title": "Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age",
+   "url": "https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more",
+   "date": "2019-04-24"
+  },
+  {
+   "id": "aap-hours",
+   "org": "AAP – HealthyChildren.org",
+   "title": "Healthy Sleep Habits: How Many Hours Does Your Child Need?",
+   "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/healthy-sleep-habits-how-many-hours-does-your-child-need.aspx",
+   "date": null
+  },
+  {
+   "id": "aap-safe-sleep",
+   "org": "AAP – HealthyChildren.org",
+   "title": "How to Keep Your Sleeping Baby Safe: AAP Policy Explained (basada en Moon RY et al. Pediatrics 2022;150(1):e2022057990)",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx",
+   "date": "2026-09-11"
+  },
+  {
+   "id": "nhs-sids",
+   "org": "NHS",
+   "title": "Sudden infant death syndrome (SIDS)",
+   "url": "https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/",
+   "date": null
+  },
+  {
+   "id": "nhs-baby-sleep",
+   "org": "NHS",
+   "title": "Helping your baby to sleep",
+   "url": "https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/",
+   "date": null
+  },
+  {
+   "id": "nhs-first",
+   "org": "NHS",
+   "title": "Your baby's first solid foods",
+   "url": "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/",
+   "date": "2026-02-19"
+  },
+  {
+   "id": "aep-ef-toda-la-noche",
+   "org": "AEP – En Familia",
+   "title": "¿Cuándo dormirá mi bebé toda la noche?",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/cuando-dormira-mi-bebe-toda-la-noche",
+   "date": "2026-10-05"
+  },
+  {
+   "id": "aep-ef-expectativas",
+   "org": "AEP – En Familia",
+   "title": "Sueño infantil: expectativas vs realidad",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/sueno-infantil-expectativas-vs-realidad",
+   "date": null
+  },
+  {
+   "id": "aep-ef-sueno-normal",
+   "org": "AEP – En Familia",
+   "title": "Sueño normal",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/sueno-normal",
+   "date": null
+  },
+  {
+   "id": "aep-ef-recomendaciones-lactantes",
+   "org": "AEP – En Familia (Grupo de Trabajo del Sueño)",
+   "title": "Recomendaciones de sueño en lactantes",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/recomendaciones-de-sueno-en-lactantes",
+   "date": null
+  },
+  {
+   "id": "aep-ef-rn",
+   "org": "AEP – En Familia",
+   "title": "El sueño en el recién nacido",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/el-sueno-en-el-recien-nacido",
+   "date": null
+  },
+  {
+   "id": "aep-ef-sueno-bebes",
+   "org": "AEP – En Familia",
+   "title": "Sueño en los bebés",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/sueno-en-bebes",
+   "date": null
+  },
+  {
+   "id": "aep-ef-siestas",
+   "org": "AEP – En Familia",
+   "title": "Siestas",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/siestas",
+   "date": null
+  },
+  {
+   "id": "aep-ef-fases",
+   "org": "AEP – En Familia",
+   "title": "Fases del sueño",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/fases-sueno",
+   "date": null
+  },
+  {
+   "id": "aep-ef-1-ano",
+   "org": "AEP – En Familia",
+   "title": "Sueño en los niños a partir del año",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/sueno-en-ninos-partir-ano",
+   "date": null
+  },
+  {
+   "id": "aep-ef-2-5",
+   "org": "AEP – En Familia",
+   "title": "Sueño entre los 2 y los 5 años",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/sueno-entre-2-5-anos",
+   "date": null
+  },
+  {
+   "id": "aep-ef-8-12",
+   "org": "AEP – En Familia",
+   "title": "Bebé de 8-12 meses",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-8-12-meses",
+   "date": null
+  },
+  {
+   "id": "aep-ef-msl",
+   "org": "AEP – En Familia",
+   "title": "Síndrome de muerte súbita del lactante",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/sindrome-muerte-subita-lactante",
+   "date": null
+  },
+  {
+   "id": "aep-ef-consejos-msi",
+   "org": "AEP – GT Muerte Súbita Infantil",
+   "title": "Consejos para reducir el riesgo de muerte súbita infantil",
+   "url": "https://www.aeped.es/enfamilia/salud-en-familia/consejos-para-reducir-riesgo-muerte-subita-infantil",
+   "date": null
+  },
+  {
+   "id": "aep-colecho-2014",
+   "org": "AEP – Comité de Lactancia Materna y GT Muerte Súbita",
+   "title": "Colecho, síndrome de muerte súbita del lactante y lactancia materna. Recomendaciones actuales de consenso",
+   "url": "https://www.aeped.es/publicaciones/protocolos/colecho-sindrome-muerte-subita-lactante-y",
+   "date": "2014"
+  },
+  {
+   "id": "aep-2025-msil",
+   "org": "AEP",
+   "title": "Nota de prensa 71.º Congreso: recomendaciones para un sueño seguro en lactantes",
+   "url": "https://www.aeped.es/actualidad/lactancia-y-uso-chupete-reducen-riesgo-muerte-subita-lactante-y-exposicion-al-tabaco-alcohol-y",
+   "date": "2025-06-07"
+  }
+ ],
+ "byAge": [
+  {
+   "fromMonths": 0,
+   "toMonths": 3,
+   "label": "0-3 meses",
+   "totalHours": {
+    "min": 14,
+    "max": 17,
+    "sources": [
+     "who-2019",
+     "nsf-2015"
+    ],
+    "strength": "consenso",
+    "note": "La AASM no da rango para <4 meses (variabilidad normal amplia, evidencia insuficiente). AEP describe 16-18 h; NHS \"alrededor de 18 h\"."
+   },
+   "naps": {
+    "text": "Sin patrón regular: sueño repartido día y noche; despierta cada 1-3 horas para comer. No distingue día y noche.",
+    "sources": [
+     "aep-ef-rn",
+     "aep-ef-sueno-bebes",
+     "aep-ef-fases"
+    ],
+    "strength": "orientativo"
+   },
+   "nightWakings": {
+    "text": "Despertares frecuentes y normales (alimentación).",
+    "sources": [
+     "aep-ef-rn",
+     "aep-ef-toda-la-noche"
+    ],
+    "strength": "consenso"
+   },
+   "notes": [
+    {
+     "text": "No despertar al bebé para comer salvo indicación del pediatra.",
+     "sources": [
+      "aep-ef-sueno-bebes"
+     ],
+     "strength": "recomendacion",
+     "by": "AEP"
+    },
+    {
+     "text": "Luz de día y oscuridad de noche ayudan a diferenciar día y noche.",
+     "sources": [
+      "aep-ef-rn",
+      "nhs-baby-sleep"
+     ],
+     "strength": "consenso"
+    }
+   ]
+  },
+  {
+   "fromMonths": 4,
+   "toMonths": 12,
+   "label": "4-12 meses",
+   "totalHours": {
+    "min": 12,
+    "max": 16,
+    "sources": [
+     "aasm-2016",
+     "who-2019",
+     "aap-hours"
+    ],
+    "strength": "consenso",
+    "note": "NSF: 12-15 h (4-11 m). AEP: desde los 3 meses 10-14 h; hacia 6-7 meses ~14 h (promedios descriptivos)."
+   },
+   "naps": {
+    "text": "Desde los 3 meses suelen hacer 2-3 siestas de 30 min a 2 h; hacia los 6-7 meses, una por la mañana y otra tras el mediodía.",
+    "sources": [
+     "aep-ef-recomendaciones-lactantes"
+    ],
+    "strength": "orientativo"
+   },
+   "nightWakings": {
+    "text": "Despertarse por la noche es normal durante el primer año. Hacia los 6 meses muchos duermen hasta ~5 h seguidas (NHS: algunos 5-8 h entre 3-6 meses, no todos). Hacia 8-12 meses la angustia de separación puede aumentar los despertares.",
+    "sources": [
+     "aep-ef-toda-la-noche",
+     "aep-ef-sueno-normal",
+     "nhs-baby-sleep",
+     "aep-ef-8-12"
+    ],
+    "strength": "consenso"
+   },
+   "notes": [
+    {
+     "text": "Rutina relajante que termine en la cuna; acostar al bebé somnoliento pero despierto cuando sea posible.",
+     "sources": [
+      "aep-ef-recomendaciones-lactantes",
+      "aep-ef-toda-la-noche"
+     ],
+     "strength": "recomendacion",
+     "by": "AEP"
+    },
+    {
+     "text": "Empezar los sólidos (o adelantarlos) no hace que duerma más por la noche.",
+     "sources": [
+      "nhs-first",
+      "aap-hours"
+     ],
+     "strength": "consenso"
+    }
+   ]
+  },
+  {
+   "fromMonths": 12,
+   "toMonths": 36,
+   "label": "1-2 años",
+   "totalHours": {
+    "min": 11,
+    "max": 14,
+    "sources": [
+     "aasm-2016",
+     "who-2019",
+     "nsf-2015"
+    ],
+    "strength": "consenso",
+    "note": "AEP: a los 2 años ~13 h de media; otra página AEP da 14-15 h a los 12-24 meses. NHS: 12-15 h tras el primer año; 12-14 h a los 2 años."
+   },
+   "naps": {
+    "text": "Hasta los 18 meses, siesta de mañana y de tarde; después lo habitual es una siesta tras la comida.",
+    "sources": [
+     "aep-ef-sueno-normal",
+     "aep-ef-siestas",
+     "aep-ef-fases"
+    ],
+    "strength": "orientativo"
+   },
+   "nightWakings": {
+    "text": "Siguen siendo frecuentes: 20-40 % de los menores de 3 años se despiertan por la noche. Desde el año algunos duermen 6-8 h seguidas.",
+    "sources": [
+     "aep-ef-sueno-normal",
+     "aep-ef-1-ano"
+    ],
+    "strength": "orientativo"
+   },
+   "notes": [
+    {
+     "text": "Horarios de acostarse y levantarse parecidos cada día; rutina tranquila (baño, cuento).",
+     "sources": [
+      "aep-ef-1-ano",
+      "aep-ef-2-5",
+      "aap-hours"
+     ],
+     "strength": "consenso"
+    },
+    {
+     "text": "Sin pantallas en menores de 2 años (AEP); OMS: ningún tiempo de pantalla sedentario a 1 año; a 2 años, máximo 1 h.",
+     "sources": [
+      "aep-ef-toda-la-noche",
+      "who-2019"
+     ],
+     "strength": "consenso"
+    }
+   ]
+  },
+  {
+   "fromMonths": 36,
+   "toMonths": 60,
+   "label": "3-5 años",
+   "totalHours": {
+    "min": 10,
+    "max": 13,
+    "sources": [
+     "aasm-2016",
+     "who-2019",
+     "nsf-2015"
+    ],
+    "strength": "consenso",
+    "note": "AEP: 10-12 h de media entre 3 y 5 años."
+   },
+   "naps": {
+    "text": "Siesta normal hasta los 3-4 años; muchos la dejan de forma natural a los 4-5 años (sustituir por descanso tranquilo).",
+    "sources": [
+     "aep-ef-sueno-normal",
+     "aep-ef-siestas",
+     "aep-ef-2-5"
+    ],
+    "strength": "orientativo"
+   },
+   "nightWakings": {
+    "text": "15 % a los 3 años y 2 % a los 5 años se despiertan por la noche.",
+    "sources": [
+     "aep-ef-sueno-normal"
+    ],
+    "strength": "orientativo"
+   },
+   "notes": [
+    {
+     "text": "Consultar si sigue necesitando dormir de día de forma habitual más allá de los 5-6 años.",
+     "sources": [
+      "aep-ef-siestas"
+     ],
+     "strength": "recomendacion",
+     "by": "AEP"
+    }
+   ]
+  }
+ ],
+ "wakeWindowsNote": "Las «ventanas de sueño» (cuánto tiempo está despierto el bebé entre siestas) no aparecen en las guías de la AEP, la AAP, la AASM, la OMS, el NHS ni los CDC. Por eso la app no da cifras: muestra solo las del bebé.",
+ "safeSleep": [
+  {
+   "text": "Boca arriba siempre, en siestas y por la noche (de lado tampoco es seguro).",
+   "sources": [
+    "aep-ef-msl",
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Cuna en la habitación de los padres (compartir habitación, no cama) al menos los primeros 6 meses.",
+   "sources": [
+    "aep-ef-msl",
+    "aep-colecho-2014",
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Colchón firme y plano con sábana ajustable; nada blando en la cuna (almohadas, edredones, mantas sueltas, protectores, peluches, nidos o posicionadores).",
+   "sources": [
+    "aep-ef-msl",
+    "aep-2025-msil",
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Nunca dormir con el bebé en sofá o sillón.",
+   "sources": [
+    "aep-colecho-2014",
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "No hacer colecho si: menor de 3 meses, prematuro o bajo peso, adultos que fuman o han tomado alcohol, drogas o sedantes, cansancio extremo, superficie blanda, o cama compartida con otros niños, varias personas o mascotas.",
+   "sources": [
+    "aep-colecho-2014",
+    "aep-ef-toda-la-noche",
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Sin humo de tabaco (embarazo y después), sin alcohol ni drogas.",
+   "sources": [
+    "aep-ef-msl",
+    "aep-2025-msil",
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Lactancia materna si es posible: reduce el riesgo.",
+   "sources": [
+    "aep-ef-msl",
+    "aep-2025-msil",
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Chupete para dormir reduce el riesgo (si toma pecho, cuando la lactancia esté establecida; si se cae, no hace falta volver a ponerlo).",
+   "sources": [
+    "aep-2025-msil",
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Evitar el sobrecalentamiento: no abrigar en exceso, sin gorro en casa. Habitación 16-20 °C (NHS) o 20-22 °C (AAP).",
+   "sources": [
+    "aep-ef-msl",
+    "aap-safe-sleep",
+    "aap-hours",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Vacunas al día.",
+   "sources": [
+    "aep-2025-msil",
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Tiempo boca abajo cada día, con el bebé despierto y vigilado.",
+   "sources": [
+    "aep-ef-msl",
+    "aep-ef-consejos-msi",
+    "aap-safe-sleep"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Si se duerme en silla de coche, carrito, hamaca o portabebés, pasar al bebé a superficie plana y firme en cuanto se pueda.",
+   "sources": [
+    "aap-safe-sleep",
+    "nhs-sids"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "No usar monitorización domiciliaria de forma rutinaria.",
+   "sources": [
+    "aep-2025-msil"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  },
+  {
+   "text": "Envolver no reduce el riesgo; dejar de envolver cuando intente darse la vuelta (suele ser hacia 3-4 meses). Nada con peso.",
+   "sources": [
+    "aap-safe-sleep"
+   ],
+   "strength": "recomendacion",
+   "by": "AAP"
+  },
+  {
+   "text": "Prematuros: seguir estas pautas hasta un año después de la fecha prevista de parto.",
+   "sources": [
+    "nhs-sids"
+   ],
+   "strength": "recomendacion",
+   "by": "NHS"
+  },
+  {
+   "text": "Compartir estas pautas con todas las personas que cuiden al bebé.",
+   "sources": [
+    "aep-ef-msl",
+    "aep-ef-consejos-msi"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  }
+ ],
+ "routines": [
+  {
+   "text": "Rutina relajante y predecible antes de dormir (baño, masaje, cuento, canción) que termine en el dormitorio.",
+   "sources": [
+    "aep-ef-toda-la-noche",
+    "aep-ef-sueno-bebes",
+    "aap-hours",
+    "nhs-baby-sleep"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Horarios relativamente regulares.",
+   "sources": [
+    "aep-ef-toda-la-noche",
+    "aep-ef-1-ano",
+    "aap-hours"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Luz natural de día; de noche ambiente tranquilo, luz tenue, voz baja, sin juegos.",
+   "sources": [
+    "aep-ef-toda-la-noche",
+    "aep-ef-rn",
+    "nhs-baby-sleep"
+   ],
+   "strength": "consenso"
+  },
+  {
+   "text": "Acostar al bebé con sueño pero aún despierto, siempre que sea posible.",
+   "sources": [
+    "aep-ef-toda-la-noche",
+    "aep-ef-recomendaciones-lactantes"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  },
+  {
+   "text": "Responder al llanto con calma comprobando qué necesita (hambre, temperatura, pañal, consuelo).",
+   "sources": [
+    "aep-ef-toda-la-noche"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  },
+  {
+   "text": "No existe un método único que funcione para todos los bebés.",
+   "sources": [
+    "aep-ef-toda-la-noche",
+    "aep-ef-expectativas"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  },
+  {
+   "text": "No acostar al bebé con biberón de leche o zumo (caries).",
+   "sources": [
+    "aap-hours"
+   ],
+   "strength": "recomendacion",
+   "by": "AAP"
+  }
+ ],
+ "whenToConsult": [
+  {
+   "text": "Ronca mucho de forma habitual, hace pausas respiratorias o respira con ruido.",
+   "sources": [
+    "aep-ef-toda-la-noche",
+    "aep-ef-expectativas"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  },
+  {
+   "text": "Mucha dificultad para dormir con mal estado general.",
+   "sources": [
+    "aep-ef-toda-la-noche"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  },
+  {
+   "text": "El sueño empeora de forma llamativa tras haber dormido bien.",
+   "sources": [
+    "aep-ef-toda-la-noche"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  },
+  {
+   "text": "Mucho cansancio durante el día.",
+   "sources": [
+    "aep-ef-expectativas",
+    "aep-ef-siestas"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  },
+  {
+   "text": "Siestas muy largas o frecuentes para su edad.",
+   "sources": [
+    "aep-ef-siestas"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  },
+  {
+   "text": "Preocupación importante por el descanso del bebé o de la familia.",
+   "sources": [
+    "aep-ef-toda-la-noche"
+   ],
+   "strength": "recomendacion",
+   "by": "AEP"
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+import { describe, expect, it } from 'vitest'
+import { memoryStore, manualClock } from '../test/memoryStore'
+import { memoryFileStore, mediaPath, thumbPath } from '../store/files'
+import { decryptBytes, encryptBytes } from '../store/backup/crypto'
+import { ENTRY_MANIFEST, writePackEnd, writePackEntry, writePackStart } from '../store/backup/pack'
+import { encryptedSize, fetchRemoteFile, packageName, pushInBackground, syncOnce, SyncError, type FolderInfo } from './engine'
+import { memoryRemote, RemoteError } from './remote'
+import type { Store } from '../store/records'
+import { base64ToBytes } from '../store/files'
+
+const ITER = 1000
+const PASS = 'frase de la familia'
+
+async function device(id: string, mirrorOriginals: boolean, clock = manualClock()) {
+  const store = await memoryStore(id, clock.now)
+  const files = memoryFileStore()
+  return { store, files, clock, mirrorOriginals }
+}
+
+type Dev = Awaited<ReturnType<typeof device>>
+
+const sync = (d: Dev, remote: ReturnType<typeof memoryRemote>, passphrase = PASS) =>
+  syncOnce({ store: d.store, files: d.files, remote, passphrase, keepOriginal: d.mirrorOriginals, iterations: ITER })
+
+async function addPhoto(d: Dev, bytes = new Uint8Array([1, 2, 3, 4])) {
+  const id = crypto.randomUUID()
+  await d.files.write(mediaPath(id, 'jpg'), bytes)
+  await d.files.write(thumbPath(id), new Uint8Array([9, 9]))
+  return d.store.addFile({ id, mime: 'image/jpeg', name: 'foto.jpg', ext: 'jpg', size: bytes.length, width: 10, height: 10, hasThumb: true, takenAt: null })
+}
+
+/** Solo sube lo que usa algún registro (D36). */
+const inNote = (d: Dev, ...ids: string[]) => d.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Fotos', files: ids } })
+
+async function notes(s: Store) {
+  return (await s.list({ types: ['note'] })).map((e) => (e.data as { text: string }).text).sort()
+}
+
+describe('sincronización por la carpeta de Drive (D39)', { timeout: 30_000 }, () => {
+  it('lo de un móvil llega al otro, en los dos sentidos, con sus fotos', async () => {
+    const remote = memoryRemote()
+    const android = await device('andr', true)
+    const iphone = await device('ipho', false)
+
+    const photo = await addPhoto(android)
+    await android.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Primer baño', files: [photo.id] } })
+    const r1 = await sync(android, remote)
+    expect(r1.sent).toBe(1)
+    expect(r1.uploaded).toBe(2)
+    expect(remote.dirs.get('cambios')!.has(packageName('andr', 1))).toBe(true)
+    // En la nube todo va cifrado: los bytes de la foto no aparecen tal cual.
+    const up = remote.dirs.get('archivos')!.get(`${photo.id}.jpg`)!
+    expect(await decryptBytes(up, PASS)).toEqual(new Uint8Array([1, 2, 3, 4]))
+
+    const r2 = await sync(iphone, remote)
+    expect(r2.received).toBeGreaterThanOrEqual(1)
+    expect(await notes(iphone.store)).toEqual(['Primer baño'])
+    // El iPhone baja la miniatura, no el original…
+    expect(await iphone.files.exists(thumbPath(photo.id))).toBe(true)
+    expect(await iphone.files.exists(mediaPath(photo.id, 'jpg'))).toBe(false)
+    // …hasta que se abre.
+    expect(await fetchRemoteFile(remote, PASS, iphone.files, photo)).toBe(true)
+    expect(await iphone.files.readBytes(mediaPath(photo.id, 'jpg'))).toEqual(new Uint8Array([1, 2, 3, 4]))
+    // Lo que acaba de llegar no se devuelve.
+    expect(r2.sent).toBe(0)
+    expect([...remote.dirs.get('cambios')!.keys()]).toEqual([packageName('andr', 1)])
+
+    // Lo que sube el iPhone llega a Android con el original, para sus copias.
+    const hers = await addPhoto(iphone, new Uint8Array([7, 7, 7]))
+    await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Paseo', files: [hers.id] } })
+    await sync(iphone, remote)
+    const r3 = await sync(android, remote)
+    expect(r3.received).toBe(1)
+    expect(await notes(android.store)).toEqual(['Paseo', 'Primer baño'])
+    expect(await android.files.readBytes(mediaPath(hers.id, 'jpg'))).toEqual(new Uint8Array([7, 7, 7]))
+  })
+
+  it('sin cambios no sube nada, y repetir no duplica', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const b = await device('bbbb', true)
+    await a.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Uno', files: [] } })
+    await sync(a, remote)
+    await sync(b, remote)
+    const before = remote.dirs.get('cambios')!.size
+    expect((await sync(a, remote)).sent).toBe(0)
+    expect((await sync(b, remote)).received).toBe(0)
+    expect(remote.dirs.get('cambios')!.size).toBe(before)
+    expect(await notes(b.store)).toEqual(['Uno'])
+  })
+
+  it('si los dos editan lo mismo, se queda la última edición', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const a = await device('aaaa', true, clock)
+    const b = await device('bbbb', false, clock)
+    const e = await a.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Original', files: [] } })
+    await sync(a, remote)
+    await sync(b, remote)
+    clock.advance(1000)
+    await a.store.update(e.id, { data: { text: 'De Papá', files: [] } })
+    clock.advance(1000)
+    await b.store.update(e.id, { data: { text: 'De Mamá', files: [] } })
+    await sync(a, remote)
+    await sync(b, remote)
+    await sync(a, remote)
+    expect(await notes(a.store)).toEqual(['De Mamá'])
+    expect(await notes(b.store)).toEqual(['De Mamá'])
+  })
+
+  it('lo borrado viaja como lápida y sus bytes se quitan en los dos sitios', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const b = await device('bbbb', true)
+    const photo = await addPhoto(a)
+    const e = await a.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Foto', files: [photo.id] } })
+    await sync(a, remote)
+    await sync(b, remote)
+    expect(await b.files.exists(mediaPath(photo.id, 'jpg'))).toBe(true)
+
+    await b.store.remove(e.id)
+    await b.store.removeFile(photo.id)
+    await b.files.remove(mediaPath(photo.id, 'jpg'))
+    await b.files.remove(thumbPath(photo.id))
+    await sync(b, remote)
+    expect(remote.dirs.get('archivos')!.size).toBe(0)
+    await sync(a, remote)
+    expect(await notes(a.store)).toEqual([])
+    expect(await a.files.exists(mediaPath(photo.id, 'jpg'))).toBe(false)
+    expect(await a.store.list({ types: ['note'], includeDeleted: true })).toHaveLength(1)
+  })
+
+  it('con otra frase de paso no lee ni sube nada', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const b = await device('bbbb', true)
+    await a.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Uno', files: [] } })
+    await sync(a, remote)
+    await b.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Dos', files: [] } })
+    await expect(sync(b, remote, 'otra frase distinta')).rejects.toMatchObject({ code: 'clave' })
+    expect(remote.dirs.get('cambios')!.size).toBe(1)
+  })
+
+  it('un paquete de una versión más nueva se queda sin aplicar hasta actualizar', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    await sync(a, remote)
+    const info = JSON.parse(new TextDecoder().decode(remote.dirs.get('raiz')!.get('cuaderno.json')!)) as FolderInfo
+    const parts: Uint8Array[] = []
+    const out = { write: async (b: Uint8Array) => void parts.push(b) }
+    await writePackStart(out)
+    await writePackEntry(out, ENTRY_MANIFEST, 'manifest.json', new TextEncoder().encode(JSON.stringify({ format: 1, kind: 'cambios', schema: 999, device: 'zzzz', seq: 1, records: [], files: [] })))
+    await writePackEnd(out)
+    const plain = new Uint8Array(parts.reduce((s, p) => s + p.length, 0))
+    let off = 0
+    for (const p of parts) {
+      plain.set(p, off)
+      off += p.length
+    }
+    remote.dirs.get('cambios')!.set(packageName('zzzz', 1), await encryptBytes(plain, PASS, base64ToBytes(info.salt), ITER))
+    await expect(sync(a, remote)).rejects.toBeInstanceOf(SyncError)
+    expect(JSON.parse((await a.store.getMeta('sync_applied')) ?? '{}').zzzz).toBeUndefined()
+  })
+
+  it('el primer móvil sube todo lo que ya tenía', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const photo = await addPhoto(a)
+    for (let i = 0; i < 5; i++) await a.store.create({ type: 'note', date: '2026-10-20', data: { text: `Nota ${i}`, files: i ? [] : [photo.id] } })
+    const r = await sync(a, remote)
+    expect(r.sent).toBe(5)
+    expect(r.uploaded).toBe(2)
+    const b = await device('bbbb', false)
+    await sync(b, remote)
+    expect(await notes(b.store)).toHaveLength(5)
+    expect(await b.store.listFiles()).toHaveLength(1)
+  })
+
+  it('libera espacio: lo antiguo queda solo en la carpeta, con su miniatura aquí (D40)', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock('2026-10-17T10:00:00.000Z')
+    const a = await device('aaaa', true, clock)
+    const old = await addPhoto(a, new Uint8Array(3000).fill(1))
+    clock.advance(90 * 86_400_000)
+    const recent = await addPhoto(a, new Uint8Array(2000).fill(2))
+    await inNote(a, old.id, recent.id)
+    const cutoff = new Date(clock.now().getTime() - 30 * 86_400_000).toISOString()
+    const keepOriginal = (f: { createdAt: string; takenAt: string | null }) => (f.takenAt ?? f.createdAt) >= cutoff
+    const run = () => syncOnce({ store: a.store, files: a.files, remote, passphrase: PASS, keepOriginal, freeSpace: true, iterations: ITER })
+
+    // La misma vuelta sube y, comprobado que está entero, libera.
+    const r = await run()
+    expect(r.freed).toBe(3000)
+    expect(await a.files.exists(mediaPath(old.id, 'jpg'))).toBe(false)
+    expect(await a.files.exists(thumbPath(old.id))).toBe(true)
+    expect(await a.files.exists(mediaPath(recent.id, 'jpg'))).toBe(true)
+    // No se vuelve a bajar en la siguiente vuelta…
+    const r2 = await run()
+    expect(r2.downloaded).toBe(0)
+    expect(await a.files.exists(mediaPath(old.id, 'jpg'))).toBe(false)
+    // …y se trae al abrirlo.
+    expect(await fetchRemoteFile(remote, PASS, a.files, old)).toBe(true)
+    expect((await a.files.readBytes(mediaPath(old.id, 'jpg'))).length).toBe(3000)
+  })
+
+  it('no libera lo que no está entero en la carpeta', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const photo = await addPhoto(a, new Uint8Array(5000).fill(3))
+    await inNote(a, photo.id)
+    await sync(a, remote)
+    // Una subida a medias: el archivo de la carpeta no tiene el tamaño que le toca.
+    const name = `${photo.id}.jpg`
+    remote.dirs.get('archivos')!.set(name, remote.dirs.get('archivos')!.get(name)!.slice(0, 100))
+    const r = await syncOnce({ store: a.store, files: a.files, remote, passphrase: PASS, keepOriginal: false, freeSpace: true, iterations: ITER })
+    expect(r.freed).toBe(0)
+    expect(await a.files.exists(mediaPath(photo.id, 'jpg'))).toBe(true)
+  })
+
+  it('lo elegido en un formulario que no se ha guardado no se sube', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const photo = await addPhoto(a)
+    const r = await sync(a, remote)
+    expect(r.uploaded).toBe(0)
+    expect(remote.dirs.get('archivos')?.has(`${photo.id}.jpg`) ?? false).toBe(false)
+    // Al guardarse en un recuerdo, sube en la vuelta siguiente.
+    await inNote(a, photo.id)
+    expect((await sync(a, remote)).uploaded).toBe(2)
+  })
+
+  it('el tamaño cifrado cuadra con el cifrado real', async () => {
+    for (const n of [0, 1, 1024 * 1024, 1024 * 1024 + 1, 3 * 1024 * 1024]) {
+      const enc = await encryptBytes(new Uint8Array(n), PASS, new Uint8Array(16), ITER)
+      expect(enc.length).toBe(encryptedSize(n))
+    }
+  })
+
+  it('la consulta ligera dice qué ha subido el otro móvil (D41)', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const b = await device('bbbb', true)
+    await sync(a, remote)
+    const start = await remote.peek(null)
+    expect(start.names).toEqual([])
+    await addPhoto(b)
+    await b.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Hola', files: [] } })
+    const r = await sync(b, remote)
+    const seen = await remote.peek(start.cursor)
+    // Lo que ve A es justo lo que ha creado B (paquete, foto y miniatura).
+    expect(seen.names.sort()).toEqual([...r.created].sort())
+    expect(r.created.some((n) => n.startsWith('bbbb-'))).toBe(true)
+    expect((await remote.peek(seen.cursor)).names).toEqual([])
+  })
+
+  it('los archivos grandes suben y bajan por trozos, iguales byte a byte (D42)', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const b = await device('bbbb', true)
+    // 2,5 bloques de cifrado, con contenido distinto en cada byte.
+    const big = new Uint8Array(2.5 * 1024 * 1024).map((_, i) => (i * 7 + (i >> 9)) & 255)
+    const video = await addPhoto(a, big)
+    await a.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Vídeo', files: [video.id] } })
+    const opts = { iterations: ITER, streamMin: 1024 * 1024 }
+    await syncOnce({ store: a.store, files: a.files, remote, passphrase: PASS, keepOriginal: true, ...opts })
+    expect(remote.calls).toContain(`stream archivos/${video.id}.jpg`)
+    expect(remote.dirs.get('archivos')!.get(`${video.id}.jpg`)!.length).toBe(encryptedSize(big.length))
+
+    await syncOnce({ store: b.store, files: b.files, remote, passphrase: PASS, keepOriginal: true, ...opts })
+    expect(remote.calls.some((c) => c.startsWith(`range archivos/${video.id}.jpg`))).toBe(true)
+    expect(await b.files.readBytes(mediaPath(video.id, 'jpg'))).toEqual(big)
+    // Nada se queda en tmp/: la descarga se movió a su sitio al terminar.
+    expect([...b.files.files.keys()].some((k) => k.startsWith('tmp/'))).toBe(false)
+  })
+
+  it('una descarga que falla a medias no deja un archivo que parezca completo', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const photo = await addPhoto(a, new Uint8Array(10 * 1024 * 1024).fill(5))
+    await inNote(a, photo.id)
+    await sync(a, remote)
+    const b = await device('bbbb', true)
+    // La nube se corta después del primer trozo.
+    let reads = 0
+    const flaky = { ...remote, getRange: async (...args: Parameters<typeof remote.getRange>) => (++reads > 1 ? Promise.reject(new Error('corte')) : remote.getRange(...args)) }
+    const r = await syncOnce({ store: b.store, files: b.files, remote: flaky, passphrase: PASS, keepOriginal: true, iterations: ITER, streamMin: 1024 * 1024 })
+    expect(r.pending).toBeGreaterThan(0)
+    expect(await b.files.exists(mediaPath(photo.id, 'jpg'))).toBe(false)
+    // La siguiente vuelta lo trae entero.
+    await syncOnce({ store: b.store, files: b.files, remote, passphrase: PASS, keepOriginal: true, iterations: ITER, streamMin: 1024 * 1024 })
+    expect((await b.files.readBytes(mediaPath(photo.id, 'jpg'))).length).toBe(10 * 1024 * 1024)
+  })
+
+  it('un móvil nuevo empieza por la foto del cuaderno y solo baja lo posterior (D42)', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const a = await device('aaaa', true, clock)
+    const b = await device('bbbb', true, clock)
+    const run = (d: Dev) => syncOnce({ store: d.store, files: d.files, remote, passphrase: PASS, keepOriginal: true, iterations: ITER, snapshotEvery: 5 })
+    for (let i = 0; i < 6; i++) {
+      clock.advance(1000)
+      await a.store.create({ type: 'note', date: '2026-10-20', data: { text: `A${i}`, files: [] } })
+      await run(a)
+      clock.advance(1000)
+      await b.store.create({ type: 'note', date: '2026-10-20', data: { text: `B${i}`, files: [] } })
+      await run(b)
+    }
+    await run(a)
+    const names = [...remote.dirs.get('cambios')!.keys()]
+    const snaps = names.filter((x) => x.startsWith('snap-'))
+    expect(snaps.length).toBeGreaterThan(0)
+    // Los paquetes se quedan: son la historia.
+    expect(names.filter((x) => !x.startsWith('snap-')).length).toBe(12)
+
+    // Un último cambio de B, posterior a la última foto.
+    await b.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Último', files: [] } })
+    await run(b)
+
+    const c = await device('cccc', false, clock)
+    remote.calls.length = 0
+    const r = await run(c)
+    const gets = remote.calls.filter((x) => x.startsWith('get cambios/'))
+    expect(gets.some((x) => x.includes('snap-'))).toBe(true)
+    expect(gets.length).toBeLessThan(5)
+    expect((await notes(c.store)).length).toBe(13)
+    // Lo que trajo la foto no se devuelve a la carpeta.
+    expect(r.sent).toBe(0)
+  })
+
+  it('lo que se juntó en el otro móvil llega de una vez, con la última versión de cada registro (D65)', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const android = await device('andr', true, clock)
+    const iphone = await device('ipho', false, clock)
+    // El sueño de la tarde: se apunta al dormirse y se corrige dos veces, cada vez con su paquete.
+    const sleep = await android.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Siesta 1', files: [] } })
+    await syncOnce({ store: android.store, files: android.files, remote, passphrase: PASS, keepOriginal: true, iterations: ITER, author: 'Papá' })
+    for (const text of ['Siesta 2', 'Siesta 3']) {
+      clock.advance(60_000)
+      await android.store.update(sleep.id, { data: { text, files: [] } })
+      await syncOnce({ store: android.store, files: android.files, remote, passphrase: PASS, keepOriginal: true, iterations: ITER, author: 'Papá' })
+    }
+    expect([...remote.dirs.get('cambios')!.keys()].filter((x) => x.startsWith('andr-')).length).toBe(3)
+
+    const seen: string[][] = []
+    iphone.store.subscribe(() => void notes(iphone.store).then((n) => seen.push(n)))
+    const r = await sync(iphone, remote)
+    // Un solo aviso a la pantalla, ya con lo último: nunca se ven las versiones intermedias.
+    await new Promise((ok) => setTimeout(ok, 0))
+    expect(seen).toEqual([['Siesta 3']])
+    expect(r.received).toBe(1)
+    expect(r.peers.andr?.author).toBe('Papá')
+    expect(await notes(iphone.store)).toEqual(['Siesta 3'])
+  })
+
+  it('si falla un paquete, se aplican los anteriores y el resto se pide la próxima vez (D65)', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const android = await device('andr', true, clock)
+    const iphone = await device('ipho', false, clock)
+    for (const text of ['A', 'B', 'C']) {
+      clock.advance(1000)
+      await android.store.create({ type: 'note', date: '2026-10-20', data: { text, files: [] } })
+      await sync(android, remote)
+    }
+    const get = remote.get.bind(remote)
+    remote.get = async (dir, file) => {
+      if (file.name === packageName('andr', 2)) throw new RemoteError('red', 'Sin conexión')
+      return get(dir, file)
+    }
+    await expect(sync(iphone, remote)).rejects.toThrow('Sin conexión')
+    expect(await notes(iphone.store)).toEqual(['A'])
+    remote.get = get
+    await sync(iphone, remote)
+    expect(await notes(iphone.store)).toEqual(['A', 'B', 'C'])
+  })
+
+  it('con la ficha de la carpeta de la vuelta anterior no la vuelve a pedir (D65)', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    const first = await sync(a, remote)
+    remote.calls.length = 0
+    await a.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Otra', files: [] } })
+    await syncOnce({ store: a.store, files: a.files, remote, passphrase: PASS, keepOriginal: true, iterations: ITER, folder: first.folder })
+    expect(remote.calls.some((c) => c.includes('raiz'))).toBe(false)
+    expect(remote.calls.some((c) => c.startsWith('put cambios/'))).toBe(true)
+  })
+
+  it('con la app cerrada, Android sube lo nuevo en su serie aparte y llega al otro móvil (D67)', async () => {
+    const remote = memoryRemote()
+    const android = await device('andr0001', true)
+    const iphone = await device('ipho0001', false)
+    await android.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Antes', files: [] } })
+    await sync(android, remote)
+    await sync(iphone, remote)
+
+    // Sin nada nuevo, no sube nada.
+    expect(await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })).toEqual({ sent: 0 })
+    await android.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Desde el widget', files: [] } })
+    const r = await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })
+    expect(r).toEqual({ sent: 1, name: packageName('andr0001w', 1) })
+    // Lo ya subido no se repite.
+    expect((await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })).sent).toBe(0)
+
+    const r2 = await sync(iphone, remote)
+    expect(r2.received).toBe(1)
+    expect(await notes(iphone.store)).toEqual(['Antes', 'Desde el widget'])
+
+    // Al abrir la app, Android no se baja su propio paquete y vuelve a enviar el registro en su serie.
+    const r3 = await sync(android, remote)
+    expect(r3.received).toBe(0)
+    expect(r3.peers).toEqual({})
+    expect(r3.sent).toBe(1)
+    // Al otro le llega repetido y lo deja igual.
+    const r4 = await sync(iphone, remote)
+    expect(r4.received).toBe(0)
+    expect(await notes(iphone.store)).toEqual(['Antes', 'Desde el widget'])
+  })
+
+  it('con fotos nuevas, la app cerrada no sube nada: se queda para la app (D67)', async () => {
+    const remote = memoryRemote()
+    const android = await device('andr0002', true)
+    await sync(android, remote)
+    const photo = await addPhoto(android)
+    await inNote(android, photo.id)
+    expect(await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })).toEqual({ sent: 0, waiting: 'archivos' })
+    expect([...remote.dirs.get('cambios')!.keys()].some((n) => n.startsWith('andr0002w-'))).toBe(false)
+  })
+
+  it('con la app cerrada no crea la carpeta si no existe (D67)', async () => {
+    const remote = memoryRemote()
+    const android = await device('andr0003', true)
+    await android.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Nota', files: [] } })
+    await expect(pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })).rejects.toBeInstanceOf(RemoteError)
+    expect(remote.dirs.get('raiz')?.size ?? 0).toBe(0)
+  })
+})

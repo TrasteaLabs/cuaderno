@@ -1,0 +1,320 @@
+// @vitest-environment jsdom
+/**
+ * La sincronización de la web sin secreto (020, D106) y los fallos a la vista: el permiso corto caduca y se
+ * pide otro sin preguntar; si no se puede, «hay que volver a conectar» sin tocar nada del móvil y lo
+ * pendiente sube después; y cada fallo de la nube da su código, sin borrar ni reescribir lo local.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { memoryStore } from '../test/memoryStore'
+import { memoryFileStore } from '../store/files'
+import { META_PASSPHRASE } from '../store/backup/backup'
+import { memoryRemote, RemoteError, type Remote } from './remote'
+import { canLeavePage, pageIsQuiet, META_SYNC_BACKEND, META_SYNC_ERROR, META_SYNC_REFRESH, SyncService } from './service'
+import { captureWebLogin, completeWebLogin, savedWebToken, WEB_TOKEN_KEY, webLoginUrl } from './auth'
+
+const PASS = 'frase de la familia'
+
+/** Una nube que pide permiso: con un token que no es el bueno contesta como Drive, «hay que volver a conectar». */
+function guarded(remote: ReturnType<typeof memoryRemote>, valid: () => string | null) {
+  return (token: (force?: boolean) => Promise<string>): Remote => {
+    const check = async () => {
+      const t = await token()
+      if (t !== valid()) throw new RemoteError('auth', 'Google pide volver a conectar la cuenta')
+    }
+    const wrap = <A extends unknown[], R>(fn: (...a: A) => Promise<R>) => async (...a: A) => {
+      await check()
+      return fn.apply(remote, a)
+    }
+    return { ...remote, list: wrap(remote.list), find: wrap(remote.find), get: wrap(remote.get), put: wrap(remote.put), remove: wrap(remote.remove), peek: wrap(remote.peek), getRange: wrap(remote.getRange), putStream: wrap(remote.putStream), rootState: wrap(remote.rootState) }
+  }
+}
+
+async function phone(make: (token: (force?: boolean) => Promise<string>) => Remote) {
+  const store = await memoryStore('webx')
+  // Un móvil con su cuaderno (un niño): el que conecta primero y puede empezar la carpeta.
+  await store.create({ type: 'child', date: '2026-07-01', data: { name: 'Prueba', birthDate: '2026-07-01' } as never })
+  await store.setMeta(META_PASSPHRASE, PASS)
+  await store.setMeta(META_SYNC_BACKEND, 'dev')
+  const sync = new SyncService(store, memoryFileStore(), false, make)
+  return { store, sync }
+}
+
+const note = (store: Awaited<ReturnType<typeof memoryStore>>, text: string) => store.create({ type: 'note', date: '2026-11-30', data: { text, files: [] } })
+const notes = async (store: Awaited<ReturnType<typeof memoryStore>>) => (await store.list({ types: ['note'] })).map((e) => (e.data as { text: string }).text).sort()
+
+/** Como si Google devolviera la página con el permiso en el fragmento. */
+function backFromGoogle(fragment: Record<string, string>, pending: { state: string; silent?: boolean; hash?: string }) {
+  sessionStorage.setItem('cuaderno.oauth', JSON.stringify({ hash: '#/ajustes/sincronizar', ...pending }))
+  const hash = `#${new URLSearchParams(fragment)}`
+  const replaced: string[] = []
+  const ok = captureWebLogin({ hash, pathname: '/', search: '' } as Location, { replaceState: (_s: unknown, _t: string, url?: string | URL | null) => void replaced.push(String(url)) })
+  return { ok, replaced }
+}
+
+const DRIVE = 'https://www.googleapis.com/auth/drive.file'
+
+beforeEach(() => {
+  localStorage.clear()
+  sessionStorage.clear()
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-11-30T10:00:00Z'))
+})
+afterEach(() => vi.useRealTimers())
+
+describe('el permiso de la web, sin secreto (020)', { timeout: 30_000 }, () => {
+  it('la ida a Google pide un permiso corto, sin secreto ni código para cambiar; sin preguntar cuando es renovar', () => {
+    const url = new URL(webLoginUrl({ state: 'e1', silent: true, loginHint: 'familia@example.com', redirectUri: 'https://x.test/' }), 'https://x.test')
+    expect(url.searchParams.get('response_type')).toBe('token')
+    expect(url.searchParams.get('prompt')).toBe('none')
+    expect(url.searchParams.get('login_hint')).toBe('familia@example.com')
+    expect(url.searchParams.get('scope')).toBe(DRIVE)
+    expect(url.toString()).not.toMatch(/secret|access_type=offline|response_type=code/i)
+    const first = new URL(webLoginUrl({ state: 'e2', silent: false, redirectUri: 'https://x.test/' }), 'https://x.test')
+    expect(first.searchParams.get('prompt')).toBe('select_account')
+  })
+
+  it('el permiso guardado deja de valer cuando caduca', () => {
+    localStorage.setItem(WEB_TOKEN_KEY, JSON.stringify({ accessToken: 'a', expiresAt: Date.now() + 1000 }))
+    expect(savedWebToken()?.accessToken).toBe('a')
+    vi.setSystemTime(Date.now() + 2000)
+    expect(savedWebToken()).toBeNull()
+  })
+
+  it('al volver de Google guarda solo el permiso corto, con su caducidad, y deja la dirección como estaba', () => {
+    const { ok, replaced } = backFromGoogle({ access_token: 'ya29.corto', token_type: 'Bearer', expires_in: '3600', scope: DRIVE, state: 's1' }, { state: 's1' })
+    expect(ok).toBe(true)
+    expect(replaced).toEqual(['/#/ajustes/sincronizar'])
+    const r = completeWebLogin()
+    expect(r?.tokens.accessToken).toBe('ya29.corto')
+    expect(r?.tokens.expiresAt).toBe(Date.now() + 3600_000 - 60_000)
+    expect(JSON.parse(localStorage.getItem(WEB_TOKEN_KEY)!)).toEqual(r?.tokens)
+    // Ningún token de renovación ni secreto en el navegador.
+    expect(JSON.stringify({ ...localStorage })).not.toMatch(/refresh|secret/i)
+  })
+
+  it('una respuesta que no es de esta conexión, o sin el permiso de Drive, no se acepta', () => {
+    backFromGoogle({ access_token: 'x', expires_in: '3600', scope: DRIVE, state: 'otro' }, { state: 's1' })
+    expect(() => completeWebLogin()).toThrow(/no corresponde/)
+    backFromGoogle({ access_token: 'x', expires_in: '3600', scope: 'openid', state: 's2' }, { state: 's2' })
+    expect(() => completeWebLogin()).toThrow(/Falta el permiso de Drive/)
+    expect(localStorage.getItem(WEB_TOKEN_KEY)).toBeNull()
+  })
+
+  it('renovar sin preguntar que Google no da: «caducado», no un fallo raro', () => {
+    backFromGoogle({ error: 'interaction_required', state: 's3' }, { state: 's3', silent: true })
+    try {
+      completeWebLogin()
+      expect.unreachable()
+    } catch (e) {
+      expect((e as RemoteError).code).toBe('caducado')
+    }
+  })
+
+  it('el token de renovación de antes se olvida al arrancar', async () => {
+    const remote = memoryRemote()
+    const { store, sync } = await phone(() => remote)
+    await store.setMeta(META_SYNC_REFRESH, '1//viejo')
+    await sync.init()
+    expect(await store.getMeta(META_SYNC_REFRESH)).toBeNull()
+  })
+
+  it('con el permiso caducado: «caducado», lo local intacto, y lo pendiente sube al volver a tener permiso', async () => {
+    const remote = memoryRemote()
+    let good: string | null = 'uno'
+    localStorage.setItem(WEB_TOKEN_KEY, JSON.stringify({ accessToken: 'uno', expiresAt: Date.now() + 3600_000 }))
+    const { store, sync } = await phone(guarded(remote, () => good))
+    await sync.init()
+    await note(store, 'antes')
+    expect((await sync.sync())?.sent).toBeGreaterThan(0)
+
+    // Pasa la hora: el permiso caduca con la app abierta.
+    vi.setSystemTime(new Date('2026-11-30T11:30:00Z'))
+    good = null
+    await note(store, 'durante')
+    expect(await sync.sync()).toBeNull()
+    expect(sync.getStatus().error?.code).toBe('caducado')
+    expect(sync.getStatus().unsent).toBe(true)
+    expect(await notes(store)).toEqual(['antes', 'durante'])
+    const before = [...remote.dirs.get('cambios')!.keys()]
+
+    // Google da otro (al volver a la app o con «Volver a conectar»): lo apuntado mientras tanto sube, una vez.
+    good = 'dos'
+    backFromGoogle({ access_token: 'dos', expires_in: '3600', scope: DRIVE, state: 's4' }, { state: 's4', silent: true })
+    await sync.init()
+    expect(sync.getStatus().error).toBeNull()
+    expect(await store.getMeta(META_SYNC_ERROR)).toBeNull()
+    await sync.sync()
+    expect(sync.getStatus().error).toBeNull()
+    expect(remote.dirs.get('cambios')!.size).toBe(before.length + 1)
+    expect(sync.getStatus().unsent).toBe(false)
+  })
+
+  it('un permiso que aún valía y Drive rechaza: lo han retirado («auth»), y se olvida', async () => {
+    const remote = memoryRemote()
+    localStorage.setItem(WEB_TOKEN_KEY, JSON.stringify({ accessToken: 'retirado', expiresAt: Date.now() + 3600_000 }))
+    const { store, sync } = await phone(guarded(remote, () => 'otro'))
+    await sync.init()
+    await note(store, 'hola')
+    expect(await sync.sync()).toBeNull()
+    expect(sync.getStatus().error?.code).toBe('auth')
+    // Sin permiso ya, la vuelta siguiente sigue diciendo «retirado», no «caducado».
+    await sync.sync()
+    expect(sync.getStatus().error?.code).toBe('auth')
+    expect(await notes(store)).toEqual(['hola'])
+  })
+})
+
+describe('los fallos de la nube, a la vista y sin tocar lo local (020)', { timeout: 30_000 }, () => {
+  async function synced() {
+    const remote = memoryRemote()
+    const { store, sync } = await phone(() => remote)
+    await sync.init()
+    await note(store, 'uno')
+    await sync.sync()
+    expect(sync.getStatus().lastAt).not.toBeNull()
+    return { remote, store, sync }
+  }
+
+  it('la carpeta en la papelera de Drive: «papelera», sin subir nada ni crear otra', async () => {
+    const { remote, store, sync } = await synced()
+    remote.root = 'papelera'
+    const calls = remote.calls.length
+    await note(store, 'dos')
+    await sync.sync()
+    expect(sync.getStatus().error?.code).toBe('papelera')
+    expect(remote.calls.slice(calls).filter((c) => c.startsWith('put') || c.startsWith('stream'))).toEqual([])
+    expect(await notes(store)).toEqual(['dos', 'uno'])
+  })
+
+  it('otra cuenta, o la carpeta borrada: «carpeta»; empezar una nueva sube todo lo de este móvil', async () => {
+    const { remote, store, sync } = await synced()
+    // Otra cuenta de Google: un Drive sin la carpeta.
+    for (const d of remote.dirs.values()) d.clear()
+    await note(store, 'dos')
+    await sync.sync()
+    expect(sync.getStatus().error?.code).toBe('carpeta')
+    expect(remote.dirs.get('cambios')!.size).toBe(0)
+    expect(await notes(store)).toEqual(['dos', 'uno'])
+
+    await sync.recreateFolder()
+    await vi.waitFor(() => expect(sync.getStatus().lastAt).not.toBeNull(), { timeout: 10_000 })
+    expect(sync.getStatus().error).toBeNull()
+    // En la carpeta nueva está todo: otro móvil que entre la recibe entera.
+    const other = await memoryStore('otro')
+    const { syncOnce } = await import('./engine')
+    await syncOnce({ store: other, files: memoryFileStore(), remote, passphrase: PASS, keepOriginal: false })
+    expect(await notes(other)).toEqual(['dos', 'uno'])
+  })
+
+  it('la carpeta creada de nuevo desde el otro móvil: este vuelve a subir lo suyo y nadie pierde nada', async () => {
+    const remote = memoryRemote()
+    const a = await phone(() => remote)
+    await a.sync.init()
+    await note(a.store, 'de A')
+    await a.sync.sync()
+    const bStore = await memoryStore('movilb')
+    await bStore.create({ type: 'child', date: '2026-07-01', data: { name: 'Prueba', birthDate: '2026-07-01' } as never })
+    await bStore.setMeta(META_PASSPHRASE, PASS)
+    await bStore.setMeta(META_SYNC_BACKEND, 'dev')
+    let b = new SyncService(bStore, memoryFileStore(), false, () => remote)
+    await b.init()
+    await b.sync()
+    // B apunta y lo sube; A no llega a bajarlo antes de que la carpeta desaparezca.
+    await note(bStore, 'de B, sin bajar en A')
+    await b.sync()
+    for (const d of remote.dirs.values()) d.clear()
+    await a.sync.sync()
+    expect(a.sync.getStatus().error?.code).toBe('carpeta')
+    await a.sync.recreateFolder()
+    await vi.waitFor(() => expect(a.sync.getStatus().lastAt).not.toBeNull(), { timeout: 10_000 })
+
+    // B se abre otra vez: ve una carpeta distinta y vuelve a subir todo lo suyo.
+    b = new SyncService(bStore, memoryFileStore(), false, () => remote)
+    await b.init()
+    await b.sync()
+    await vi.waitFor(async () => {
+      if (b.getStatus().unsent && !b.getStatus().running) await b.sync()
+      expect(b.getStatus().unsent).toBe(false)
+    }, { timeout: 10_000 })
+    expect(b.getStatus().error).toBeNull()
+    await a.sync.sync()
+    expect(await notes(a.store)).toEqual(['de A', 'de B, sin bajar en A'])
+    expect(await notes(bStore)).toEqual(['de A', 'de B, sin bajar en A'])
+  })
+
+  it('un móvil que ya sincronizaba y vuelve a conectar con la cuenta equivocada no empieza otra carpeta', async () => {
+    const { store, sync } = await synced()
+    await sync.disconnect()
+    // «Conectar con otra cuenta», y eligen una cuenta sin la carpeta.
+    const other = memoryRemote()
+    await store.setMeta(META_SYNC_BACKEND, 'dev')
+    const again = new SyncService(store, memoryFileStore(), false, () => other)
+    await again.init()
+    await again.sync()
+    expect(again.getStatus().error?.code).toBe('carpeta')
+    expect([...other.dirs.values()].every((d) => d.size === 0)).toBe(true)
+    expect(await notes(store)).toEqual(['uno'])
+  })
+
+  it('un móvil nuevo que viene a traer el cuaderno con otra cuenta: «carpeta», sin crear nada en ese Drive', async () => {
+    const remote = memoryRemote()
+    const store = await memoryStore('nuevo')
+    await store.setMeta(META_PASSPHRASE, PASS)
+    await store.setMeta(META_SYNC_BACKEND, 'dev')
+    const sync = new SyncService(store, memoryFileStore(), false, () => remote)
+    await sync.init()
+    await sync.sync()
+    expect(sync.getStatus().error?.code).toBe('carpeta')
+    expect(remote.calls.filter((c) => c.startsWith('put') || c.startsWith('stream'))).toEqual([])
+    expect([...remote.dirs.values()].every((d) => d.size === 0)).toBe(true)
+  })
+
+  it('Drive lleno y sin conexión: su código, lo local intacto; sin conexión no se recuerda como fallo', async () => {
+    const { remote, store, sync } = await synced()
+    const put = remote.put
+    remote.put = async () => {
+      throw new RemoteError('lleno', 'Drive está lleno')
+    }
+    await note(store, 'dos')
+    await sync.sync()
+    expect(sync.getStatus().error?.code).toBe('lleno')
+    expect(JSON.parse((await store.getMeta(META_SYNC_ERROR))!).code).toBe('lleno')
+
+    remote.put = async () => {
+      throw new RemoteError('red', 'Sin conexión con Google Drive')
+    }
+    await store.setMeta(META_SYNC_ERROR, null)
+    await sync.sync()
+    expect(sync.getStatus().error?.code).toBe('red')
+    expect(await store.getMeta(META_SYNC_ERROR)).toBeNull()
+    expect(await notes(store)).toEqual(['dos', 'uno'])
+    remote.put = put
+  })
+})
+
+describe('salir a Google solo donde no se pierde nada (020)', () => {
+  it('desde Hoy, Ajustes o una pantalla de consulta sí; desde un formulario o la cámara, no', () => {
+    expect(canLeavePage('#/')).toBe(true)
+    expect(canLeavePage('')).toBe(true)
+    expect(canLeavePage('#/ajustes/sincronizar')).toBe(true)
+    expect(canLeavePage('#/vacunas')).toBe(true)
+    expect(canLeavePage('#/nuevo/note')).toBe(false)
+    expect(canLeavePage('#/editar/abc')).toBe(false)
+  })
+
+  it('ni con algo abierto encima, la hoja de apuntar en la dirección o el cursor en un campo', () => {
+    expect(pageIsQuiet('#/ajustes')).toBe(true)
+    expect(pageIsQuiet('#/recuerdos/palabras?nueva=1')).toBe(false)
+    const sheet = document.createElement('div')
+    sheet.setAttribute('role', 'dialog')
+    document.body.append(sheet)
+    expect(pageIsQuiet('#/medicacion')).toBe(false)
+    sheet.remove()
+    const field = document.createElement('textarea')
+    document.body.append(field)
+    field.focus()
+    expect(pageIsQuiet('#/')).toBe(false)
+    field.remove()
+    expect(pageIsQuiet('#/')).toBe(true)
+  })
+})

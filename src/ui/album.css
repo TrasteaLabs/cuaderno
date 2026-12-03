@@ -1,0 +1,753 @@
+/*
+ * Álbumes (D34): páginas cuadradas de 21 cm. Todo se mide en % de la página y en cqw (1cqw = 1 % del
+ * ancho de la página), así la misma página sirve para la vista previa y para el PDF.
+ * Los colores salen de los tokens --album-* (papel impreso: no cambian en oscuro).
+ */
+
+.ap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  container-type: size;
+  background: var(--album-paper);
+  color: var(--album-ink);
+  font-family: var(--font-ui);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.ap--sage {
+  background: var(--album-sage);
+}
+.ap--peach {
+  background: var(--album-peach);
+}
+.ap--sand {
+  background: var(--album-sand);
+}
+
+.ap button.ap-edit {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ap .ap-edit:focus-visible {
+  outline: 0.5cqw solid var(--accent);
+  outline-offset: 0.5cqw;
+}
+
+/* ── Fotos ─────────────────────────────────────────────────────────────── */
+
+.ap-slot {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.ap-slot--polaroid {
+  background: var(--album-frame);
+  padding: 1.3cqw;
+  box-shadow: var(--album-shadow);
+}
+
+.ap-slot--captioned {
+  padding-bottom: 0;
+}
+
+.ap-slot--plain {
+  border-radius: 0 0.8cqw 0.8cqw 0;
+  overflow: hidden;
+}
+
+.ap-slot__photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: block;
+  overflow: hidden;
+  background: var(--album-sand);
+}
+
+.ap-slot__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ap-slot__caption {
+  flex: none;
+  height: 4.8cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1cqw;
+  font-family: var(--font-hand);
+  font-size: 3.1cqw;
+  line-height: 1;
+  color: var(--album-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ap-tape {
+  position: absolute;
+  top: -1.7cqw;
+  left: 50%;
+  width: 12cqw;
+  height: 3.4cqw;
+  margin-left: -6cqw;
+  background: var(--album-tape);
+  transform: rotate(-3deg);
+}
+
+.ap-strip {
+  position: absolute;
+  background: var(--album-frame);
+  box-shadow: var(--album-shadow);
+}
+
+.ap-lowres {
+  position: absolute;
+  left: 1cqw;
+  bottom: 1cqw;
+  padding: 0.6cqw 1.2cqw;
+  border-radius: 1cqw;
+  background: rgb(31 51 42 / 0.78);
+  color: #fff;
+  font-size: 2cqw;
+  font-weight: 700;
+}
+
+/* ── Títulos y textos ──────────────────────────────────────────────────── */
+
+.ap-title {
+  position: absolute;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6cqw;
+}
+
+.ap-title--center {
+  align-items: center;
+  text-align: center;
+}
+
+.ap-title__h {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 9.8cqw;
+  line-height: 0.95;
+}
+
+.ap-title__text {
+  font-family: var(--font-hand);
+  font-size: 4.3cqw;
+  line-height: 1.15;
+  color: var(--album-accent);
+  text-wrap: pretty;
+}
+
+.ap-heart {
+  width: 2.1cqw;
+  height: 2.1cqw;
+  margin-top: 0.6cqw;
+  fill: var(--album-heart);
+}
+
+/* Medidas del mes: una etiqueta escrita a mano, pegada con cinta. */
+.ap-tag {
+  position: relative;
+  margin-top: 1.2cqw;
+  padding: 1cqw 2.2cqw 0.8cqw;
+  background: var(--album-frame);
+  box-shadow: var(--album-shadow);
+  font-family: var(--font-hand);
+  font-size: 3.4cqw;
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+
+.ap-tag::before {
+  content: '';
+  position: absolute;
+  top: -1.2cqw;
+  left: 30%;
+  width: 6cqw;
+  height: 2.4cqw;
+  background: var(--album-tape);
+  transform: rotate(4deg);
+}
+
+/* Nota pegada sobre una foto a sangre (su contraste no depende de la foto). */
+.ap-note {
+  position: absolute;
+  text-align: left;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  padding: 2.6cqw 2.8cqw 2.2cqw;
+  background: var(--album-frame);
+  box-shadow: var(--album-shadow);
+  transform: rotate(3deg);
+}
+
+.ap-note .ap-title__h {
+  font-size: 7.4cqw;
+}
+
+.ap-note__text {
+  font-family: var(--font-hand);
+  font-size: 5.2cqw;
+  line-height: 1.1;
+}
+
+.ap-note__tag {
+  font-family: var(--font-hand);
+  font-size: 3.2cqw;
+  color: var(--album-ink-2);
+}
+
+.ap-tape--note {
+  left: 40%;
+  top: -1.8cqw;
+}
+
+/* ── Dibujitos ─────────────────────────────────────────────────────────── */
+
+.ap-doodle {
+  position: absolute;
+  pointer-events: none;
+}
+.ap-doodle--sage {
+  color: var(--album-doodle-sage);
+}
+.ap-doodle--gold {
+  color: var(--album-doodle-gold);
+}
+.ap-doodle--peach {
+  color: var(--album-doodle-peach);
+}
+
+/* ── Portada y contraportada ───────────────────────────────────────────── */
+
+.ap--cover .ap-slot,
+.ap--back .ap-slot {
+  inset: 0;
+}
+
+.ap-cover__art {
+  position: absolute;
+  inset: 0 0 30% 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--album-sage);
+}
+
+.ap-cover__bunny {
+  width: 46%;
+}
+
+.ap-cover__ramita {
+  width: 18%;
+  margin-left: -4%;
+}
+
+.ap-cover__ramita--l {
+  transform: scaleX(-1);
+  margin: 0 -4% 0 0;
+}
+
+.ap-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 38%;
+  fill: var(--album-paper);
+}
+
+.ap-cover__text {
+  position: absolute;
+  text-align: left;
+  left: 8%;
+  bottom: 7%;
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+}
+
+.ap-cover__name {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 16cqw;
+  line-height: 0.85;
+}
+
+.ap-cover__sub {
+  font-size: 2.2cqw;
+  font-weight: 700;
+  color: var(--album-accent);
+}
+
+.ap-cover__corner {
+  position: absolute;
+  right: 5%;
+  bottom: 4.5%;
+  width: 17%;
+}
+
+.ap-note--back {
+  top: 11%;
+  right: 9%;
+  width: 30%;
+  transform: rotate(-2.5deg);
+}
+
+.ap-back__ramita {
+  position: absolute;
+  left: 41%;
+  top: 30%;
+  width: 18%;
+}
+
+.ap-back__text {
+  position: absolute;
+  inset: 52% 10% auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1cqw;
+  text-align: center;
+}
+
+.ap-back__text .ap-tape {
+  display: none;
+}
+
+.ap-back__text .ap-note__text {
+  font-size: 9cqw;
+}
+
+/* ── Apertura y cierre ─────────────────────────────────────────────────── */
+
+.ap-opening,
+.ap-closing {
+  position: absolute;
+  inset: 22% 18% auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqw;
+  text-align: center;
+}
+
+.ap-opening__text,
+.ap-closing__text {
+  font-family: var(--font-hand);
+  font-size: 5.8cqw;
+  line-height: 1.2;
+}
+
+.ap-opening__sun {
+  width: 7cqw;
+  height: 7cqw;
+  margin-top: 2cqw;
+  color: var(--album-doodle-gold);
+}
+
+.ap-opening__sub {
+  font-size: 1.9cqw;
+  color: var(--album-ink-2);
+}
+
+.ap-closing {
+  inset: 30% 18% auto;
+}
+
+.ap-closing__ramita {
+  width: 16cqw;
+}
+
+.ap-hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 29%;
+}
+
+.ap-hills__back {
+  fill: var(--album-doodle-sage);
+  opacity: 0.32;
+}
+
+.ap-hills__front {
+  fill: var(--album-doodle-sage);
+  opacity: 0.45;
+}
+
+/* ── Sus primeras veces ────────────────────────────────────────────────── */
+
+.ap-firsts {
+  position: absolute;
+  left: 53%;
+  top: 31%;
+  width: 41%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+}
+
+.ap--firsts .ap-title__h {
+  font-size: 7.4cqw;
+}
+
+.ap-firsts li {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.ap-firsts__icon {
+  flex: none;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--album-paper);
+  color: var(--album-accent);
+}
+
+.ap-firsts__icon .icon {
+  --icon-size: 3cqw;
+}
+
+.ap-firsts__main {
+  display: flex;
+  flex-direction: column;
+}
+
+.ap-firsts__name {
+  font-size: 2.1cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ap-firsts__age {
+  font-size: 1.75cqw;
+  color: var(--album-ink-2);
+}
+
+/* ── Carta ─────────────────────────────────────────────────────────────── */
+
+.ap-letter {
+  position: absolute;
+  left: 13%;
+  top: 10%;
+  width: 62%;
+  height: 76%;
+  box-sizing: border-box;
+  padding: 6cqw 6cqw 4cqw;
+  display: flex;
+  flex-direction: column;
+  background: var(--album-frame);
+  box-shadow: var(--album-shadow);
+  transform: rotate(-1.5deg);
+  overflow: hidden;
+}
+
+.ap-letter__date {
+  font-size: 1.75cqw;
+  color: var(--album-ink-2);
+}
+
+.ap-letter__title {
+  margin-top: 2.4cqw;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 6cqw;
+  line-height: 1;
+}
+
+.ap-letter__text {
+  margin-top: 3cqw;
+  font-family: var(--font-serif);
+  font-size: 2.6cqw;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.ap-letter--s .ap-letter__text {
+  font-size: 2.1cqw;
+}
+
+.ap-letter--xs .ap-letter__text {
+  font-size: 1.75cqw;
+}
+
+.ap-letter__sign {
+  margin-top: auto;
+  align-self: flex-end;
+  font-family: var(--font-hand);
+  font-size: 5.6cqw;
+}
+
+/* ── Vista previa ──────────────────────────────────────────────────────── */
+
+/* Esqueleto mientras lee (014): el título, su línea y la primera página. */
+.album-skel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.album-skel__title {
+  width: 70%;
+  height: 32px;
+}
+
+.album-skel__sub {
+  width: 50%;
+  height: 16px;
+}
+
+.album-skel__page {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-top: var(--s-5);
+}
+
+.album-pages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  margin-top: var(--s-5);
+}
+
+.album-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.album-page .ap {
+  border-radius: 4px;
+  box-shadow: var(--shadow-2);
+}
+
+.album-page__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+}
+
+.album-page__label {
+  flex: 1;
+  font-size: 0.8125rem; /* papel impreso (D34): no sigue la escala de la app */
+  color: var(--ink-2);
+}
+
+.album-actions {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.album-actions .btn {
+  flex: 1 1 140px;
+}
+
+.album-hidden {
+  margin-top: var(--s-8);
+}
+
+.album-sticky {
+  position: sticky;
+  bottom: calc(var(--s-3) + var(--safe-bottom));
+  margin-top: var(--s-8);
+  z-index: 2;
+}
+
+/* Selector de fotos */
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 3px;
+  margin: var(--s-2) 0 var(--s-5);
+}
+
+.pick-grid__item {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: var(--paper-sunk);
+  overflow: hidden;
+}
+
+.pick-grid__item .photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.pick-grid__item.is-on::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+
+.pick-grid__check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  background: rgb(31 51 42 / 0.35);
+  color: #fff;
+}
+
+.pick-grid__item.is-on .pick-grid__check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.pick-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.pick-head__title {
+  font-weight: 700;
+}
+
+.pick-head__count {
+  font-size: 0.8125rem; /* papel impreso (D34): no sigue la escala de la app */
+  color: var(--ink-2);
+}
+
+/* Recolocar una foto: se arrastra dentro del marco. */
+.reframe {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  touch-action: none;
+  border-radius: var(--r-sm);
+  background: var(--paper-sunk);
+  cursor: grab;
+}
+
+.reframe img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reframe__hint {
+  margin-top: var(--s-2);
+  text-align: center;
+  font-size: 0.8125rem; /* papel impreso (D34): no sigue la escala de la app */
+  color: var(--ink-2);
+}
+
+/* ── Impresión: solo el álbum, en páginas de 21 × 21 cm ────────────────── */
+
+.album-print {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 210mm 210mm;
+    margin: 0;
+  }
+
+  body > *:not(.album-print) {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+  }
+
+  .album-print {
+    display: block;
+  }
+
+  .album-print .ap {
+    width: 210mm;
+    height: 210mm;
+    aspect-ratio: auto;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .album-print .ap:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+
+/* Un nombre largo («María del Carmen») no tapa la foto de portada. */
+.ap-cover__name--long {
+  font-size: 11cqw;
+}
+
+/* Un título largo («Sus primeras Navidades», «10 de agosto») baja de tamaño para no pisar las fotos. */
+.ap-title__h--long {
+  font-size: 7.6cqw;
+}
+
+/* Su primer mes, día a día (P-04): fotos cuadradas con el número del día. */
+.ap--daily .ap-slot {
+  border-radius: 1cqw;
+  overflow: hidden;
+  box-shadow: var(--album-shadow);
+}
+
+.ap-daynum {
+  position: absolute;
+  z-index: 2;
+  min-width: 3.4cqw;
+  padding: 0.3cqw 0.8cqw;
+  border-radius: 1.2cqw;
+  background: rgb(31 51 42 / 0.72);
+  color: #fff;
+  font-family: var(--font-hand);
+  font-size: 2.6cqw;
+  line-height: 1;
+  text-align: center;
+}

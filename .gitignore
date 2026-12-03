@@ -1,0 +1,34 @@
+node_modules
+# Nube falsa de `npm run dev` (D39)
+.fakedrive
+.fakegithub
+dist
+dist-web
+*.local
+.DS_Store
+android/app/build
+android/build
+android/.gradle
+android/local.properties
+android/app/release
+*.jks
+*.keystore
+docs/investigacion/raw-*
+
+# Capturas y material de terceros que pasa la familia: solo para consulta, fuera de git
+*.zip
+docs/referencias/
+# Caché de Firebase CLI
+.firebase
+
+# Capturas sueltas y APK de cada entrega (fuera de git; al repo solo las hojas de contactos)
+entregas/
+
+# Lo de casa de quien mantiene la app (CLAUDE.md lo explica)
+CLAUDE.local.md
+# El proyecto de Firebase de quien publica la web (cada cual el suyo)
+.firebaserc
+# Estado local de wrangler (la web en Cloudflare, 022)
+.wrangler/
+# Configuración de Google de cada cual (no hace falta para entrar con Google: basta el paquete y la huella)
+android/app/google-services.json

@@ -1,0 +1,1034 @@
+{
+ "meta": {
+  "question": "¿Qué juegos y actividades recomiendan las guías oficiales para cada edad de 0 a 36 meses?",
+  "generated": "2026-11-15",
+  "verified": "2026-11-15",
+  "bands": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    15,
+    18
+   ],
+   [
+    18,
+    24
+   ],
+   [
+    24,
+    30
+   ],
+   [
+    30,
+    36
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "id": "cdc-2m",
+   "org": "CDC",
+   "title": "Indicadores del desarrollo a los 2 meses",
+   "url": "https://www.cdc.gov/act-early/es/milestones/2-months.html",
+   "date": "2026-02-17",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "cdc-4m",
+   "org": "CDC",
+   "title": "Indicadores del desarrollo a los 4 meses",
+   "url": "https://www.cdc.gov/act-early/es/milestones/4-months.html",
+   "date": "2026-02-17",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "cdc-6m",
+   "org": "CDC",
+   "title": "Indicadores del desarrollo a los 6 meses",
+   "url": "https://www.cdc.gov/act-early/es/milestones/6-months.html",
+   "date": "2026-02-17",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "cdc-9m",
+   "org": "CDC",
+   "title": "Indicadores del desarrollo a los 9 meses",
+   "url": "https://www.cdc.gov/act-early/es/milestones/9-months.html",
+   "date": "2026-02-17",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "cdc-1a",
+   "org": "CDC",
+   "title": "Indicadores del desarrollo a 1 año de edad",
+   "url": "https://www.cdc.gov/act-early/es/milestones/1-year.html",
+   "date": "2026-02-17",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "cdc-15m",
+   "org": "CDC",
+   "title": "Indicadores del desarrollo a los 15 meses",
+   "url": "https://www.cdc.gov/act-early/es/milestones/15-months.html",
+   "date": "2026-02-17",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "cdc-18m",
+   "org": "CDC",
+   "title": "Indicadores del desarrollo a los 18 meses",
+   "url": "https://www.cdc.gov/act-early/es/milestones/18-months.html",
+   "date": "2026-02-17",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "cdc-2a",
+   "org": "CDC",
+   "title": "Indicadores del desarrollo a los 2 años",
+   "url": "https://www.cdc.gov/act-early/es/milestones/2-years.html",
+   "date": "2026-02-17",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "cdc-30m",
+   "org": "CDC",
+   "title": "Indicadores del desarrollo a los 30 meses",
+   "url": "https://www.cdc.gov/act-early/es/milestones/30-months.html",
+   "date": "2026-02-17",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "nhs-juegos",
+   "org": "NHS",
+   "title": "Baby and toddler play ideas",
+   "url": "https://www.nhs.uk/baby/babys-development/play-and-learning/baby-and-toddler-play-ideas/",
+   "date": "2024-08-27",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "nhs-hablar-0-6",
+   "org": "NHS",
+   "title": "First sounds: 0 to 6 months (Best Start in Life)",
+   "url": "https://www.nhs.uk/start-for-life/baby/learning-to-talk/learning-to-talk-0-to-6-months/",
+   "date": null,
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "nhs-hablar-6-12",
+   "org": "NHS",
+   "title": "Listening and learning: 6 to 12 months (Best Start in Life)",
+   "url": "https://www.nhs.uk/best-start-in-life/baby/learning-to-talk/listening-and-learning-6-to-12-months/",
+   "date": null,
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "nhs-hablar-1-2",
+   "org": "NHS",
+   "title": "First words and little sentences: 1 to 2 years (Best Start in Life)",
+   "url": "https://www.nhs.uk/start-for-life/toddler/learning-to-talk/learning-to-talk-1-to-2-years/",
+   "date": null,
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "aap-formas-sencillas",
+   "org": "AAP (HealthyChildren.org)",
+   "title": "Formas sencillas de entretener a su bebé y fomentar su desarrollo en casa",
+   "url": "https://www.healthychildren.org/Spanish/family-life/power-of-play/Paginas/simple-ways-to-entertain-and-boost-your-babys-development-at-home.aspx",
+   "date": "2022-08-29",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "aap-boca-abajo",
+   "org": "AAP (HealthyChildren.org)",
+   "title": "3 actividades para que su bebé pase tiempo supervizado boca abajo",
+   "url": "https://www.healthychildren.org/Spanish/ages-stages/baby/sleep/Paginas/the-importance-of-tummy-time.aspx",
+   "date": "2023-05-09",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  },
+  {
+   "id": "aap-poder-del-juego",
+   "org": "AAP (HealthyChildren.org)",
+   "title": "El poder del juego: cómo la diversión y los juegos ayudan a los niños a prosperar",
+   "url": "https://www.healthychildren.org/Spanish/family-life/power-of-play/Paginas/The-Power-of-Play-How-Fun-and-Games-Help-Children-Thrive.aspx",
+   "date": "2019-11-26",
+   "accessed": "2026-11-15",
+   "primary": true,
+   "independent": true
+  }
+ ],
+ "bands": [
+  {
+   "from": 0,
+   "to": 2,
+   "ideas": [
+    {
+     "id": "juego-0-2-turnos-de-sonidos",
+     "text": "Responder con sonrisas y palabras a los sonidos que hace, esperando un momento entre uno y otro, como en una conversación.",
+     "sourceIds": [
+      "cdc-2m",
+      "nhs-hablar-0-6"
+     ],
+     "strength": "consenso",
+     "where": "CDC 2 meses › «Lo que usted puede hacer» (turnarse en una «conversación»); NHS 0 a 6 meses › «Out and about» (respond to your baby's sounds and faces)"
+    },
+    {
+     "id": "juego-0-2-cantar-cara-a-cara",
+     "text": "Cantarle muy cerca y de frente, con la boca a la vista, y repetir las mismas canciones.",
+     "sourceIds": [
+      "cdc-2m",
+      "nhs-hablar-0-6"
+     ],
+     "strength": "consenso",
+     "where": "CDC 2 meses › «Lo que usted puede hacer» (hable, lea y cante); NHS 0 a 6 meses › «Singing songs with your baby» y «Feeding time»"
+    },
+    {
+     "id": "juego-0-2-boca-abajo-pecho",
+     "text": "Un ratito boca abajo, en un momento de vigilia y con alguien siempre a su lado: panza con panza sobre el pecho de la persona adulta, o en su regazo con la cabeza alineada con el cuerpo.",
+     "sourceIds": [
+      "aap-boca-abajo"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP › actividades 1 («panza con panza») y 2 («tiempo en el regazo») y avisos de vigilancia"
+    },
+    {
+     "id": "juego-0-2-hablar-en-los-cuidados",
+     "text": "Hablarle y cantarle mientras come, en el cambio de pañal o en el baño, contándole lo que hacéis; en el baño, sin soltar al bebé en ningún momento.",
+     "sourceIds": [
+      "cdc-2m",
+      "nhs-hablar-0-6",
+      "nhs-juegos"
+     ],
+     "strength": "consenso",
+     "where": "CDC 2 meses › «Más consejos» (hable y juegue durante la alimentación, el cambio de ropa o el baño); NHS 0 a 6 meses › «Nappy changing»; NHS juegos › «Playing with water» (nunca solo en el baño)"
+    },
+    {
+     "id": "juego-0-2-caras-y-lengua",
+     "text": "Ponerse frente al bebé y sacar la lengua, parpadear o hacer muecas, y dejar que responda a su manera.",
+     "sourceIds": [
+      "nhs-hablar-0-6",
+      "aap-formas-sencillas"
+     ],
+     "strength": "consenso",
+     "where": "NHS 0 a 6 meses › «Little tips for everyday play» (stick out your tongue or blink); AAP › «Desde el nacimiento hasta los 3 meses» («Sin ti no puedo sonreír»)"
+    },
+    {
+     "id": "juego-0-2-baile-en-el-hombro",
+     "text": "Bailar despacio con el bebé en brazos, sujetándole bien la cabeza contra el hombro, al ritmo de una canción suave.",
+     "sourceIds": [
+      "aap-formas-sencillas"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP › «Desde el nacimiento hasta los 3 meses» («Baile libre»)"
+    },
+    {
+     "id": "juego-0-2-palmadas-con-rima",
+     "text": "Coger sus manitas y juntarlas en palmadas suaves mientras cantáis una rima.",
+     "sourceIds": [
+      "aap-formas-sencillas"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP › «Desde el nacimiento hasta los 3 meses» («Palmaditas»)"
+    },
+    {
+     "id": "juego-0-2-libros-de-tela",
+     "text": "Mirar juntos libros de tela con texturas o láminas de colores vivos y caras, y hablarle de lo que se ve.",
+     "sourceIds": [
+      "nhs-hablar-0-6",
+      "cdc-2m"
+     ],
+     "strength": "consenso",
+     "where": "NHS 0 a 6 meses › «Activities using music, sounds and touch» (fabric books); CDC 2 meses › «Más consejos» (imágenes de colores brillantes o caras)"
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "ideas": [
+    {
+     "id": "juego-2-4-sonajero-al-lado",
+     "text": "Agitar un sonajero cerca de un lado de su cabeza y dejar que se vuelva hacia el sonido.",
+     "sourceIds": [
+      "cdc-2m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 2 meses › «Más consejos» (sostenga un sonajero a un lado de su cabeza)"
+    },
+    {
+     "id": "juego-2-4-espejo-para-bebes",
+     "text": "Poner cerca del bebé un espejo seguro, hecho para bebés, y dejar que se mire.",
+     "sourceIds": [
+      "cdc-2m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 2 meses › «Más consejos» (espejo seguro para bebés)"
+    },
+    {
+     "id": "juego-2-4-repetir-sus-sonidos",
+     "text": "Repetir los sonidos que hace y ver cuántas idas y venidas aguantáis, como una charla.",
+     "sourceIds": [
+      "cdc-2m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 2 meses › «Más consejos» (imite sus sonidos y vea cuántos turnos)"
+    },
+    {
+     "id": "juego-2-4-canciones-con-gestos",
+     "text": "Cantar canciones y rimas con gestos, repitiéndolas muchas veces.",
+     "sourceIds": [
+      "nhs-hablar-0-6"
+     ],
+     "strength": "recomendacion",
+     "where": "NHS 0 a 6 meses › «Activities using music, sounds and touch»"
+    },
+    {
+     "id": "juego-2-4-boca-abajo-con-juguetes",
+     "text": "Un rato boca abajo, en un momento de vigilia, con juguetes a la altura de sus ojos y alguien siempre a su lado.",
+     "sourceIds": [
+      "cdc-2m",
+      "aap-boca-abajo"
+     ],
+     "strength": "consenso",
+     "where": "CDC 2 meses › «Más consejos» (boca abajo con juguetes a la altura de sus ojos); AAP › avisos de vigilancia"
+    },
+    {
+     "id": "juego-2-4-titere-de-calcetin",
+     "text": "Mover delante del bebé un títere hecho con un calcetín, mientras cantáis una canción tonta.",
+     "sourceIds": [
+      "aap-formas-sencillas"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP › «Desde el nacimiento hasta los 3 meses» («Juego con títeres»)"
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "ideas": [
+    {
+     "id": "juego-4-6-juguetes-al-alcance",
+     "text": "Dejar juguetes seguros al alcance de sus manos y dejar que los agarre y los explore.",
+     "sourceIds": [
+      "cdc-4m",
+      "nhs-juegos"
+     ],
+     "strength": "consenso",
+     "where": "CDC 4 meses › «Lo que usted puede hacer»; NHS juegos › «Play ideas from 4 months» (place toys within reach)"
+    },
+    {
+     "id": "juego-4-6-llevarse-a-la-boca",
+     "text": "Dejar que se lleve a la boca cosas seguras y las explore: nada punzante, ni caliente, ni tan pequeño que atragante.",
+     "sourceIds": [
+      "cdc-4m",
+      "aap-poder-del-juego"
+     ],
+     "strength": "consenso",
+     "where": "CDC 4 meses › «Lo que usted puede hacer»; AAP poder del juego › «Del nacimiento a los 6 meses»"
+    },
+    {
+     "id": "juego-4-6-cu-cu",
+     "text": "Jugar al cu-cú, tapándose y destapándose la cara, y dejar que se ría.",
+     "sourceIds": [
+      "cdc-4m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 4 meses › «Más consejos» (escondidas / peek-a-boo)"
+    },
+    {
+     "id": "juego-4-6-seguir-un-juguete",
+     "text": "Con el bebé boca arriba, mover despacio un juguete de colores vivos de un lado a otro y de arriba abajo.",
+     "sourceIds": [
+      "cdc-4m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 4 meses › «Más consejos» (juguete de colores brillantes)"
+    },
+    {
+     "id": "juego-4-6-mover-brazos-y-piernas",
+     "text": "Mover con suavidad sus brazos y sus piernas mientras le habláis o le cantáis.",
+     "sourceIds": [
+      "cdc-4m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 4 meses › «Más consejos» («hacer ejercicio»)"
+    },
+    {
+     "id": "juego-4-6-rebotar-en-las-rodillas",
+     "text": "Sostener al bebé con firmeza, bajo los brazos, sobre vuestras rodillas, y rebotar suavemente.",
+     "sourceIds": [
+      "cdc-4m",
+      "aap-formas-sencillas"
+     ],
+     "strength": "consenso",
+     "where": "CDC 4 meses › «Más consejos» (rebotarlo); AAP › «De 4 a 6 meses» («El jinete»)"
+    },
+    {
+     "id": "juego-4-6-juguetes-faciles-de-agarrar",
+     "text": "Ofrecerle sonajeros o libros de tela fáciles de sostener.",
+     "sourceIds": [
+      "cdc-4m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 4 meses › «Más consejos» (juguetes seguros y fáciles de sostener)"
+    },
+    {
+     "id": "juego-4-6-rima-de-los-dedos-del-pie",
+     "text": "Mover cada dedito del pie con una rima y acabar con cosquillas.",
+     "sourceIds": [
+      "aap-formas-sencillas"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP › «De 4 a 6 meses» («Juego de dedos»)"
+    }
+   ]
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "ideas": [
+    {
+     "id": "juego-6-9-soltar-y-devolver",
+     "text": "Cuando tire un juguete al suelo, recogerlo y devolvérselo, una y otra vez, como un juego.",
+     "sourceIds": [
+      "cdc-6m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 6 meses › «Más consejos» (cuando el bebé deje caer un juguete)"
+    },
+    {
+     "id": "juego-6-9-juguetes-un-poco-lejos",
+     "text": "Sobre una manta en el suelo, dejar juguetes un poco lejos de su mano y dejar que vaya a por ellos.",
+     "sourceIds": [
+      "cdc-6m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 6 meses › «Más consejos» (juguetes apenas fuera de su alcance)"
+    },
+    {
+     "id": "juego-6-9-cu-cu-y-escondites",
+     "text": "Esconder la cara y volver a aparecer, jugando al cu-cú.",
+     "sourceIds": [
+      "nhs-hablar-6-12",
+      "aap-poder-del-juego"
+     ],
+     "strength": "consenso",
+     "where": "NHS 6 a 12 meses › «Make daily routines fun» (play peekaboo); AAP poder del juego › «De los 7 a los 12 meses» («Cu-cú»)"
+    },
+    {
+     "id": "juego-6-9-mirarse-en-el-espejo",
+     "text": "Dejar que se mire en un espejo y vea sus propios gestos.",
+     "sourceIds": [
+      "aap-poder-del-juego"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP poder del juego › «De los 7 a los 12 meses» («Espejo»)"
+    },
+    {
+     "id": "juego-6-9-sonidos-y-voces-distintos",
+     "text": "Susurrar, dar palmadas o hacer ruidos graciosos, con voces y sonidos distintos.",
+     "sourceIds": [
+      "cdc-6m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 6 meses › «Más consejos» (presénteles diferentes sonidos y voces)"
+    },
+    {
+     "id": "juego-6-9-senalar-y-nombrar",
+     "text": "Señalar lo que mira y decirle cómo se llama, o contarle lo que se ve por la calle.",
+     "sourceIds": [
+      "cdc-6m",
+      "nhs-hablar-6-12"
+     ],
+     "strength": "consenso",
+     "where": "CDC 6 meses › «Lo que usted puede hacer» y «Más consejos»; NHS 6 a 12 meses › «Out and about»"
+    },
+    {
+     "id": "juego-6-9-chapoteo-en-el-bano",
+     "text": "En el baño, chapotear y hacer ruidos de agua, parar un momento y dejar que haga lo mismo; siempre con alguien a su lado.",
+     "sourceIds": [
+      "nhs-hablar-6-12",
+      "nhs-juegos"
+     ],
+     "strength": "recomendacion",
+     "where": "NHS 6 a 12 meses › «Bath time»; NHS juegos › «Playing with water» (nunca solo)"
+    },
+    {
+     "id": "juego-6-9-subir-y-bajar-en-el-aire",
+     "text": "Levantar al bebé despacio sobre vuestra cabeza y volver a bajar al ritmo de una canción; si se asusta, ir más despacio y hablarle con calma.",
+     "sourceIds": [
+      "aap-formas-sencillas"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP › «De 7 a 9 meses» («Vuela la luna»)"
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "to": 12,
+   "ideas": [
+    {
+     "id": "juego-9-12-esconder-bajo-una-manta",
+     "text": "Esconder un juguete a su vista, por ejemplo bajo una manta, y preguntarle dónde está.",
+     "sourceIds": [
+      "cdc-9m",
+      "aap-formas-sencillas"
+     ],
+     "strength": "consenso",
+     "where": "CDC 9 meses › «Más consejos» (esconder cosas); AAP › «De 7 a 9 meses» («Hasta la vista, cocodrilo»)"
+    },
+    {
+     "id": "juego-9-12-bloques-y-recipiente",
+     "text": "Sacar bloques grandes de un recipiente y volver a meterlos, bloques que no quepan en su boca.",
+     "sourceIds": [
+      "cdc-9m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 9 meses › «Más consejos» (bloques de un recipiente)"
+    },
+    {
+     "id": "juego-9-12-pasar-el-juguete",
+     "text": "Darle un juguete y que os lo devuelva, una y otra vez, por turnos.",
+     "sourceIds": [
+      "cdc-9m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 9 meses › «Más consejos» (pasarle un juguete)"
+    },
+    {
+     "id": "juego-9-12-rodar-la-pelota",
+     "text": "Sentándoos frente a frente con las piernas abiertas, rodar una pelota grande y blanda de uno a otro.",
+     "sourceIds": [
+      "aap-formas-sencillas"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP › «De 10 a 12 meses» («Golpe golpea nena»)"
+    },
+    {
+     "id": "juego-9-12-tambor-de-carton",
+     "text": "Tamborilear con las manos o con una cuchara en una caja de cartón, como la de la avena, y dejar que haga lo mismo.",
+     "sourceIds": [
+      "aap-formas-sencillas"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP › «De 10 a 12 meses» («Juguete casero, tambores para el bebé»)"
+    },
+    {
+     "id": "juego-9-12-decir-adios-con-la-mano",
+     "text": "Despedirse con la mano y repetirlo como juego; también mover la cabeza para decir que no.",
+     "sourceIds": [
+      "cdc-9m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 9 meses › «Lo que usted puede hacer»"
+    },
+    {
+     "id": "juego-9-12-describir-lo-que-mira",
+     "text": "Decir con palabras sencillas lo que mira, como «pelota roja y redonda».",
+     "sourceIds": [
+      "cdc-9m",
+      "nhs-hablar-6-12"
+     ],
+     "strength": "consenso",
+     "where": "CDC 9 meses › «Más consejos» (describa lo que mira); NHS 6 a 12 meses › «Make daily routines fun»"
+    },
+    {
+     "id": "juego-9-12-bolsa-de-objetos",
+     "text": "Meter en una bolsa de tela objetos de casa grandes e inofensivos y dejar que los vaya sacando mientras los nombráis.",
+     "sourceIds": [
+      "nhs-hablar-6-12"
+     ],
+     "strength": "recomendacion",
+     "where": "NHS 6 a 12 meses › «Make daily routines fun» (everyday items in a bag)"
+    }
+   ]
+  },
+  {
+   "from": 12,
+   "to": 15,
+   "ideas": [
+    {
+     "id": "juego-12-15-ollas-y-tambores",
+     "text": "Darle ollas, cacerolas o un tambor pequeño y dejar que haga ruido.",
+     "sourceIds": [
+      "cdc-1a",
+      "nhs-hablar-1-2"
+     ],
+     "strength": "consenso",
+     "where": "CDC 1 año › «Más consejos» (ollas, cacerolas o instrumento pequeño); NHS 1 a 2 años › «Get creative» (music with pots and pans)"
+    },
+    {
+     "id": "juego-12-15-empujar-cajas-y-andar",
+     "text": "Dejar que empuje cajas vacías o un juguete de empuje por la casa, y que ande sujetándose a vuestras manos o a un mueble firme.",
+     "sourceIds": [
+      "cdc-1a"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 1 año › «Más consejos» (empujar objetos, practicar a caminar)"
+    },
+    {
+     "id": "juego-12-15-libros-con-texturas",
+     "text": "Mirar libros juntos, aunque solo habléis de los dibujos; también valen los de texturas o con solapas que se levantan.",
+     "sourceIds": [
+      "cdc-1a",
+      "nhs-hablar-6-12"
+     ],
+     "strength": "consenso",
+     "where": "CDC 1 año › «Más consejos» (libros con texturas o solapas); NHS 6 a 12 meses › «Activities using music, sounds and touch»"
+    },
+    {
+     "id": "juego-12-15-construir-con-bloques",
+     "text": "Construir con bloques grandes y otros juguetes que pidan usar las manos.",
+     "sourceIds": [
+      "cdc-1a",
+      "aap-poder-del-juego"
+     ],
+     "strength": "consenso",
+     "where": "CDC 1 año › «Más consejos»; AAP poder del juego › «De 1 a 3 años» («Juguetes simples»)"
+    },
+    {
+     "id": "juego-12-15-esponjas-en-el-bano",
+     "text": "En el baño, jugar con esponjas: mojarlas, ver cómo se llenan y exprimirlas; sin dejar nunca solo al bebé con agua.",
+     "sourceIds": [
+      "aap-formas-sencillas",
+      "nhs-juegos"
+     ],
+     "strength": "consenso",
+     "where": "AAP › «De 12 a 24 meses» («El gran apretón»); NHS juegos › «Playing with water» (sponges, nunca solo)"
+    },
+    {
+     "id": "juego-12-15-contar-lo-que-hacemos",
+     "text": "Contarle en voz alta, o cantarle, lo que estáis haciendo, como lavarse las manos o vestirse.",
+     "sourceIds": [
+      "cdc-1a",
+      "nhs-hablar-1-2"
+     ],
+     "strength": "consenso",
+     "where": "CDC 1 año › «Lo que usted puede hacer»; NHS 1 a 2 años › «Getting dressed»"
+    },
+    {
+     "id": "juego-12-15-senalar-vehiculos-y-animales",
+     "text": "Señalarle camiones, autobuses o animales cuando salís y comentarlos juntos.",
+     "sourceIds": [
+      "cdc-1a"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 1 año › «Más consejos» (señale cosas interesantes)"
+    },
+    {
+     "id": "juego-12-15-bolsa-de-ropa",
+     "text": "Meter la ropa del día en una bolsa de tela y sacar las prendas por turnos.",
+     "sourceIds": [
+      "nhs-hablar-1-2"
+     ],
+     "strength": "recomendacion",
+     "where": "NHS 1 a 2 años › «Getting dressed» (make it a game)"
+    }
+   ]
+  },
+  {
+   "from": 15,
+   "to": 18,
+   "ideas": [
+    {
+     "id": "juego-15-18-canciones-con-gestos-y-autobus",
+     "text": "Cantar canciones con gestos, como «Las ruedas del autobús».",
+     "sourceIds": [
+      "cdc-15m",
+      "nhs-hablar-1-2"
+     ],
+     "strength": "consenso",
+     "where": "CDC 15 meses › «Más consejos» (canciones con gestos); NHS 1 a 2 años › «Get creative» (Wheels on the bus)"
+    },
+    {
+     "id": "juego-15-18-apilar-y-derribar",
+     "text": "Apilar bloques grandes y dejar que los derribe.",
+     "sourceIds": [
+      "cdc-15m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 15 meses › «Más consejos» (bloques)"
+    },
+    {
+     "id": "juego-15-18-burbujas-que-revienta",
+     "text": "Soplar burbujas y dejar que las reviente.",
+     "sourceIds": [
+      "cdc-15m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 15 meses › «Más consejos» (burbujas)"
+    },
+    {
+     "id": "juego-15-18-libro-de-fotos-de-la-familia",
+     "text": "Hacer un libro con fotos de las personas y las mascotas de su vida y mirarlo juntos.",
+     "sourceIds": [
+      "cdc-15m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 15 meses › «Más consejos» (haga un «libro» con fotos)"
+    },
+    {
+     "id": "juego-15-18-escondidas-sencillas",
+     "text": "Jugar a juegos sencillos, como las escondidas.",
+     "sourceIds": [
+      "cdc-15m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 15 meses › «Más consejos» (juegos sencillos, como a las escondidas)"
+    },
+    {
+     "id": "juego-15-18-cancion-de-recoger",
+     "text": "Inventar una canción sencilla de recoger y cantarla mientras guardáis los juguetes juntos.",
+     "sourceIds": [
+      "cdc-15m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 15 meses › «Más consejos» («canción de limpieza»)"
+    },
+    {
+     "id": "juego-15-18-peluche-que-habla",
+     "text": "Jugar a las cosas de mentira con un peluche: hablar con el peluche, hacerle un picnic.",
+     "sourceIds": [
+      "cdc-15m",
+      "nhs-hablar-1-2"
+     ],
+     "strength": "consenso",
+     "where": "CDC 15 meses › «Más consejos» («finja hablar» con un peluche); NHS 1 a 2 años › «Play pretend games»"
+    },
+    {
+     "id": "juego-15-18-objetos-distintos",
+     "text": "Enseñarle objetos distintos, como un sombrero, y dejar que los explore.",
+     "sourceIds": [
+      "cdc-15m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 15 meses › «Más consejos» (muéstrele diferentes cosas, como un sombrero)"
+    }
+   ]
+  },
+  {
+   "from": 18,
+   "to": 24,
+   "ideas": [
+    {
+     "id": "juego-18-24-cuidar-un-peluche",
+     "text": "Jugar a cuidar a un peluche o a una muñeca: darle de comer con una cuchara, bañarlo, por turnos.",
+     "sourceIds": [
+      "cdc-18m",
+      "nhs-hablar-1-2"
+     ],
+     "strength": "consenso",
+     "where": "CDC 18 meses › «Lo que usted puede hacer» (dar de comer a un peluche con una cuchara, por turnos); NHS 1 a 2 años › «Play pretend games» (bathe a doll)"
+    },
+    {
+     "id": "juego-18-24-rodar-la-pelota-de-ida-y-vuelta",
+     "text": "Rodar una pelota grande de ida y vuelta.",
+     "sourceIds": [
+      "cdc-18m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 18 meses › «Más consejos»"
+    },
+    {
+     "id": "juego-18-24-meter-y-sacar-bloques",
+     "text": "Meter y sacar bloques grandes de un recipiente, o empujar carritos.",
+     "sourceIds": [
+      "cdc-18m",
+      "aap-poder-del-juego"
+     ],
+     "strength": "consenso",
+     "where": "CDC 18 meses › «Más consejos»; AAP poder del juego › «De 1 a 3 años» (bloques, envases vacíos)"
+    },
+    {
+     "id": "juego-18-24-burbujas-con-ruidos",
+     "text": "Reventar burbujas haciendo sonidos graciosos.",
+     "sourceIds": [
+      "cdc-18m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 18 meses › «Más consejos»"
+    },
+    {
+     "id": "juego-18-24-dibujar-con-ceras",
+     "text": "Dibujar con ceras o rotuladores, con una persona adulta al lado y mostrándole cómo cogerlos; sirve el reverso de una caja de cereales como papel.",
+     "sourceIds": [
+      "nhs-juegos"
+     ],
+     "strength": "recomendacion",
+     "where": "NHS juegos › «Play ideas from 18 months» (drawing and painting)"
+    },
+    {
+     "id": "juego-18-24-titeres-de-calcetin",
+     "text": "Hacer títeres con calcetines y dejar que hablen entre ellos o con quien juega.",
+     "sourceIds": [
+      "nhs-juegos"
+     ],
+     "strength": "recomendacion",
+     "where": "NHS juegos › «Play ideas from 18 months» (sock puppets)"
+    },
+    {
+     "id": "juego-18-24-partes-del-cuerpo",
+     "text": "Señalar las partes del cuerpo en el propio cuerpo y en el vuestro, nombrándolas.",
+     "sourceIds": [
+      "cdc-18m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 18 meses › «Más consejos»"
+    },
+    {
+     "id": "juego-18-24-leer-y-comentar-dibujos",
+     "text": "Leer libros y comentar los dibujos con palabras sencillas.",
+     "sourceIds": [
+      "cdc-18m",
+      "nhs-juegos",
+      "aap-poder-del-juego"
+     ],
+     "strength": "consenso",
+     "where": "CDC 18 meses › «Más consejos»; NHS juegos › «Reading to your baby»; AAP poder del juego › «De 1 a 3 años» («Lectura e imitación»)"
+    }
+   ]
+  },
+  {
+   "from": 24,
+   "to": 30,
+   "ideas": [
+    {
+     "id": "juego-24-30-pelotas-para-patear",
+     "text": "Dar pelotas grandes para patear, lanzar o rodar.",
+     "sourceIds": [
+      "cdc-2a"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 2 años › «Más consejos»"
+    },
+    {
+     "id": "juego-24-30-disfrazarse",
+     "text": "Disfrazarse con ropa de persona adulta, como zapatos, sombreros o camisas, sin cordones ni cintas sueltas que puedan enredarse en el cuello.",
+     "sourceIds": [
+      "cdc-2a",
+      "nhs-juegos"
+     ],
+     "strength": "consenso",
+     "where": "CDC 2 años › «Más consejos» (disfrazarse); NHS juegos › «Play ideas from 24 months» (dressing up, aviso de cordones)"
+    },
+    {
+     "id": "juego-24-30-rompecabezas-sencillos",
+     "text": "Armar rompecabezas sencillos de piezas grandes, de formas, colores o animales, nombrando cada pieza al ponerla.",
+     "sourceIds": [
+      "cdc-2a",
+      "aap-poder-del-juego"
+     ],
+     "strength": "consenso",
+     "where": "CDC 2 años › «Más consejos»; AAP poder del juego › «De 1 a 3 años» (rompecabezas)"
+    },
+    {
+     "id": "juego-24-30-pintar-y-colgar",
+     "text": "Pintar con ceras o con los dedos, con una persona adulta al lado, y colgar la obra en la pared o en la nevera.",
+     "sourceIds": [
+      "cdc-2a",
+      "nhs-juegos"
+     ],
+     "strength": "consenso",
+     "where": "CDC 2 años › «Más consejos» (proyectos de arte); NHS juegos › «Play ideas from 18 months» (drawing and painting)"
+    },
+    {
+     "id": "juego-24-30-arena-y-agua",
+     "text": "Jugar en la bañera o en un arenero con recipientes, cucharas o un embudo de plástico, con una persona adulta siempre al lado.",
+     "sourceIds": [
+      "cdc-2a",
+      "nhs-juegos"
+     ],
+     "strength": "consenso",
+     "where": "CDC 2 años › «Más consejos»; NHS juegos › «Playing with water» (nunca solo)"
+    },
+    {
+     "id": "juego-24-30-torres-por-turnos",
+     "text": "Construir torres con bloques por turnos y derribarlas.",
+     "sourceIds": [
+      "cdc-2a"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 2 años › «Más consejos»"
+    },
+    {
+     "id": "juego-24-30-en-sus-marcas-en-el-columpio",
+     "text": "En el columpio, con una persona adulta siempre al lado, decir «en sus marcas, listos…», hacer una pausa y empujar al decir «ya».",
+     "sourceIds": [
+      "cdc-2a"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 2 años › «Más consejos»"
+    },
+    {
+     "id": "juego-24-30-canciones-del-cuerpo",
+     "text": "Cantar canciones de las partes del cuerpo y, tras repetirlas, tocarse una y esperar a ver si dice algo.",
+     "sourceIds": [
+      "cdc-2a"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 2 años › «Más consejos»"
+    }
+   ]
+  },
+  {
+   "from": 30,
+   "to": 36,
+   "ideas": [
+    {
+     "id": "juego-30-36-juego-libre",
+     "text": "Dejar que juegue a su aire, siguiendo sus intereses y usando los objetos a su manera.",
+     "sourceIds": [
+      "cdc-30m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 30 meses › «Lo que usted puede hacer» (juego libre)"
+    },
+    {
+     "id": "juego-30-36-cajas-de-carton",
+     "text": "Jugar con cajas grandes de cartón como si fueran un coche, un tren o una casa, y pintarlas o decorarlas.",
+     "sourceIds": [
+      "cdc-30m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 30 meses › «Más consejos» (cajas grandes de cartón)"
+    },
+    {
+     "id": "juego-30-36-sigamos-al-lider",
+     "text": "Jugar a «Sigamos al líder»: caminar en línea recta, girar, ir hacia atrás o de puntillas, y dejar que dirija.",
+     "sourceIds": [
+      "cdc-30m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 30 meses › «Más consejos»"
+    },
+    {
+     "id": "juego-30-36-simon-dice",
+     "text": "Jugar a «Simón dice» o a imitar movimientos.",
+     "sourceIds": [
+      "aap-poder-del-juego"
+     ],
+     "strength": "recomendacion",
+     "where": "AAP poder del juego › «De 1 a 3 años» («Ritmo y canto»)"
+    },
+    {
+     "id": "juego-30-36-pasarse-la-pelota",
+     "text": "Pasarse la pelota de uno a otro.",
+     "sourceIds": [
+      "cdc-30m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 30 meses › «Más consejos»"
+    },
+    {
+     "id": "juego-30-36-dibujar-con-ceras-o-tiza",
+     "text": "Dibujar con ceras o tiza, con una persona adulta al lado.",
+     "sourceIds": [
+      "cdc-30m",
+      "nhs-juegos"
+     ],
+     "strength": "consenso",
+     "where": "CDC 30 meses › «Más consejos»; NHS juegos › «Play ideas from 18 months» (drawing)"
+    },
+    {
+     "id": "juego-30-36-cocinar-de-mentira",
+     "text": "Jugar a cocinar con utensilios de cocina que no hagan daño.",
+     "sourceIds": [
+      "cdc-30m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 30 meses › «Más consejos» (juegos de imaginación)"
+    },
+    {
+     "id": "juego-30-36-leer-y-preguntar",
+     "text": "Leer cuentos y preguntarle «¿quién?», «¿qué?» y «¿dónde?».",
+     "sourceIds": [
+      "cdc-30m"
+     ],
+     "strength": "recomendacion",
+     "where": "CDC 30 meses › «Más consejos»"
+    }
+   ]
+  }
+ ],
+ "unverified": [
+  {
+   "band": null,
+   "text": "Las páginas de En Familia (AEP) sobre cada edad y sobre el juego y los juguetes.",
+   "reason": "NO VERIFICADO: el servidor de la AEP (aeped.es y enfamilia.aeped.es) devuelve 403 a WebFetch y al navegador integrado el 15/11/2026; no se pudo leer ninguna y no se usa ninguna idea que dependa de ellas."
+  },
+  {
+   "band": null,
+   "text": "El Programa de Salud Infantil y Adolescente de Andalucía (guías anticipatorias y consejos, 2014).",
+   "reason": "NO VERIFICADO: el PDF no se pudo leer en texto (imágenes) y la búsqueda no encontró una guía de juego de la Junta de Andalucía; queda pendiente de la revisión anual."
+  },
+  {
+   "band": [
+    12,
+    15
+   ],
+   "text": "Pandereta casera con dos platos de papel sellados y cereal seco por dentro.",
+   "reason": "NO VERIFICADO: la fuente (AAP) la propone, pero si el plato se rompe el cereal queda suelto y es un riesgo de atragantamiento; la advertencia no cabe en la propia idea, así que se deja fuera."
+  },
+  {
+   "band": [
+    9,
+    12
+   ],
+   "text": "Mover una linterna por la pared para que la siga con la vista.",
+   "reason": "NO VERIFICADO: la AAP la propone, pero no dice nada sobre la luz y los ojos y la idea necesitaría esa advertencia; se deja fuera."
+  }
+ ]
+}

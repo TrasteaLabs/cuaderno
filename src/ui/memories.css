@@ -1,0 +1,1948 @@
+/*
+ * Recuerdos (D32): su libro, ordenado por su edad. Todo sale de los tokens (tokens.css).
+ * Melocotón (--c-memory) solo como acento puntual: favoritos, «Tal día como hoy», cartas.
+ * Las fotos mandan; el texto va siempre debajo de la foto, nunca encima.
+ */
+
+/* ── Variantes de la fila con miniatura (la fila, `.grow`, está en rows.css) ── */
+
+.grow--letter {
+  align-items: flex-start;
+}
+
+.grow--static {
+  cursor: default;
+}
+
+.grow--check.is-out .grow__title,
+.grow--check.is-out .grow__thumb {
+  opacity: 0.55;
+}
+
+/* ── Pestaña Recuerdos ────────────────────────────────────────────────── */
+
+.rec-hl {
+  margin-top: var(--s-4);
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.rec-hl--empty,
+.rec-hl--monthly {
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.rec-hl--monthly {
+  background: var(--c-memory-soft);
+}
+
+.rec-hl--empty .btn-row,
+.rec-hl--monthly .btn-row {
+  margin-top: var(--s-3);
+}
+
+.rec-hl__open {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.rec-hl__photo.photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.rec-hl__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s-4) var(--s-5) var(--s-5);
+}
+
+.rec-hl__kicker {
+  margin: 0;
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--c-memory);
+}
+
+.rec-hl__title {
+  margin: 0;
+  font-size: var(--fs-headline-m);
+  line-height: 1.15;
+}
+
+.rec-hl__sub {
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.rec-hl__more {
+  margin: calc(-1 * var(--s-3)) var(--s-5) var(--s-3);
+}
+
+/* ── Mosaico de recuerdos (dos columnas; la foto manda) ───────────────── */
+
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  align-items: start;
+}
+
+.mosaic__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  min-width: 0;
+}
+
+.tile__media {
+  position: relative;
+  display: block;
+}
+
+.tile__photo.photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+}
+
+.tile__photo--tall.photo {
+  aspect-ratio: 4 / 5;
+}
+
+.tile__title {
+  font-weight: 700;
+  font-size: var(--fs-body-m);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.tile__sub {
+  font-size: var(--fs-label-m);
+  color: var(--ink-2);
+}
+
+.tile__text {
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.tile--text,
+.tile--letter,
+.tile--audio {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: var(--s-4);
+  gap: 6px;
+}
+
+.tile__star {
+  color: var(--c-memory);
+}
+
+.tile__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+  color: var(--c-memory);
+}
+
+.tile__quote {
+  font-family: var(--font-letter);
+  font-size: var(--fs-body-m);
+  line-height: 1.45;
+}
+
+/* Se ve de 32 px y se toca en 48 (zona táctil de 48). */
+.tile__link::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+
+.tile__link {
+  position: relative;
+  text-align: left;
+  min-height: 32px;
+}
+
+.tile__badge {
+  position: absolute;
+  top: 8px;
+}
+
+.tile__badge--star {
+  left: 8px;
+  color: var(--c-memory);
+  filter: var(--photo-glint);
+}
+
+/* Etiqueta sobre una foto: tinta al 72 % y blanco (≥ 5,5:1 incluso sobre una foto blanca). */
+.media-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  background: var(--photo-veil);
+  color: var(--photo-ink);
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+  font-family: var(--font-ui);
+}
+
+.media-badge--left {
+  right: auto;
+  left: 8px;
+}
+
+.doc-glyph {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  height: 100%;
+  gap: 4px;
+  padding: 6px;
+  color: var(--ink-2);
+  text-align: center;
+  font-size: var(--fs-label-s);
+  line-height: 1.2;
+}
+
+.doc-glyph__name {
+  word-break: break-all;
+  max-height: 24px;
+  overflow: hidden;
+}
+
+/* ── Botones de pastilla (favorito, foto del mes, compartir) ──────────── */
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-full);
+  background: var(--surface-raised);
+  box-shadow: var(--ring-edge);
+  font-weight: 600;
+  font-size: var(--fs-body-m);
+  color: var(--ink);
+}
+
+.pill-btn--memory {
+  background: var(--c-memory-soft);
+  color: var(--c-memory);
+  box-shadow: none;
+}
+
+.pill-btn:disabled {
+  opacity: 0.5;
+}
+
+/* ── Audio y grabadora ────────────────────────────────────────────────── */
+
+.audio {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap);
+}
+
+.audio__play {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c-memory-soft);
+  color: var(--c-memory);
+}
+
+.audio__wave {
+  position: relative;
+  flex: 1;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.audio__tick {
+  flex: 1;
+  min-width: 2px;
+  border-radius: var(--r-full);
+  background: var(--ink-3);
+  opacity: 0.35;
+}
+
+.audio__tick.is-played {
+  background: var(--c-memory);
+  opacity: 1;
+}
+
+.audio__wave.is-flat .audio__tick {
+  height: 4px !important;
+}
+
+.audio__head {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.audio__wave:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--r-mark);
+}
+
+.audio__time {
+  flex: none;
+  min-width: 3ch;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.recorder {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-memory-soft);
+  color: var(--ink);
+}
+
+.recorder__main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-full);
+  background: var(--c-memory);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+.recorder__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-memory);
+  animation: rec-pulse var(--dur-blink) var(--ease-house) infinite;
+}
+
+.recorder__time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  margin-right: auto;
+}
+
+@keyframes rec-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recorder__dot {
+    animation: none;
+  }
+}
+
+.attach-audio {
+  margin-top: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+/* ── Mes a mes ────────────────────────────────────────────────────────── */
+
+.months-chapters {
+  margin-bottom: var(--s-5);
+}
+
+/* Tres columnas en un móvil; con la letra del sistema muy grande (rem mayor), dos: nada se corta. */
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: var(--s-4) var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.month-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  min-width: 0;
+}
+
+.month-cell__media {
+  position: relative;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.month-cell__photo.photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-sm);
+}
+
+.month-cell--wide .month-cell__photo.photo {
+  aspect-ratio: 2 / 1;
+  border-radius: var(--r-md);
+}
+
+.month-cell__add {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.month-cell__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 6px;
+  border-radius: var(--r-sm);
+  border: 1.5px dashed var(--line-strong);
+  color: var(--ink-2);
+  font-size: var(--fs-label-m);
+  text-align: center;
+  padding: 4px;
+}
+
+.month-cell--wide .month-cell__empty {
+  aspect-ratio: 2 / 1;
+}
+
+.month-cell__label {
+  font-size: var(--fs-body-l);
+  line-height: 1.15;
+}
+
+.month-cell--wide .month-cell__label {
+  font-size: var(--fs-title-l);
+}
+
+.month-cell__date {
+  font-size: var(--fs-label-m);
+  color: var(--ink-2);
+}
+
+/* ── Página de un mes ─────────────────────────────────────────────────── */
+
+.month-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.month-top__photo {
+  display: block;
+  width: 100%;
+}
+
+.month-top__photo .photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-lg);
+}
+
+.month-top__missing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  border: 1.5px dashed var(--line-strong);
+}
+
+.month-top__fallback.photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+}
+
+.month-top__ask {
+  margin: 0;
+  font-weight: 700;
+}
+
+.month-top__title {
+  margin: 0;
+  font-size: var(--fs-headline-l);
+  line-height: 1;
+}
+
+.month-top__range {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+}
+
+.read-text {
+  margin: 0;
+  font-size: var(--fs-body-l);
+  line-height: 1.62;
+  white-space: pre-wrap;
+}
+
+.month-sign {
+  margin: 4px 0 0;
+  font-size: var(--fs-body-s);
+}
+
+.measure-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  margin-top: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  min-height: 60px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  text-align: left;
+}
+
+.measure-line__value {
+  display: block;
+  font-weight: 700;
+}
+
+.measure-line__date {
+  display: block;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.quiet-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-4) 0;
+}
+
+.quiet-note {
+  margin: var(--s-3) 0 0;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* Se ve de 40 px y se toca en 48 (zona táctil de 48). */
+.link-plain::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.link-plain {
+  position: relative;
+  text-align: left;
+  min-height: 40px;
+}
+
+.more-btn {
+  margin-top: var(--s-6);
+}
+
+/* Así ha cambiado */
+.compare__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.compare__img.photo,
+.compare__after {
+  position: absolute;
+  inset: 0;
+}
+
+.compare__img.photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.compare__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--photo-ink);
+  box-shadow: var(--photo-lift);
+}
+
+.compare__tag {
+  bottom: 10px;
+}
+
+.compare__tag--right {
+  right: 10px;
+}
+
+.compare__control {
+  display: block;
+  margin-top: var(--s-3);
+}
+
+.compare__control input {
+  width: 100%;
+  min-height: var(--tap);
+  accent-color: var(--accent);
+}
+
+/* Se ve de 44 px y se toca en 48 (zona táctil de 48). */
+.compare__buttons .btn::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
+.compare__buttons .btn {
+  position: relative;
+  min-height: 44px;
+}
+
+.compare-with {
+  margin-top: var(--s-3);
+}
+
+/* ── Cartas, voz y entrevistas ────────────────────────────────────────── */
+
+.birthday-letter {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  margin-top: var(--s-4);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--c-memory-soft);
+  text-align: left;
+}
+
+.birthday-letter__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+  color: var(--c-memory);
+  font-weight: 700;
+  font-size: var(--fs-body-s);
+}
+
+.birthday-letter__day {
+  font-size: var(--fs-headline-m);
+  line-height: 1;
+}
+
+.birthday-letter__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.birthday-letter__title {
+  font-weight: 700;
+}
+
+.birthday-letter__sub {
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.birthday-letter__go {
+  font-weight: 700;
+  color: var(--c-memory);
+}
+
+/* En Su voz, la fila de Sus palabras (2.2.0), separada de las grabaciones. */
+.voice-words {
+  margin-bottom: var(--s-5);
+}
+
+.voice-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.voice-row:last-child {
+  border-bottom: 0;
+}
+
+/* Se ve de 40 px y se toca en 48 (zona táctil de 48). */
+.voice-row__title::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.voice-row__title {
+  position: relative;
+  text-align: left;
+  font-weight: 700;
+  font-size: var(--fs-body-l);
+  min-height: 40px;
+}
+
+.voice-row__sub {
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.interview-q {
+  margin: var(--s-4) 0 var(--s-3);
+  font-weight: 700;
+}
+
+.answer-row {
+  display: flex;
+  gap: var(--s-4);
+  align-items: baseline;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.answer-row:last-child {
+  border-bottom: 0;
+}
+
+.answer-row__age {
+  flex: none;
+  width: 4.5rem;
+  font-size: var(--fs-body-l);
+  color: var(--accent-text);
+}
+
+.answer-row__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.answer-row__text {
+  font-size: var(--fs-body-l);
+}
+
+.interview-field {
+  margin-bottom: var(--s-4);
+}
+
+.interview-field .field {
+  margin-bottom: var(--s-1);
+}
+
+.interview-field__audio {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.interview-field__audio .audio {
+  flex: 1;
+}
+
+/* ── Detalle de un recuerdo ───────────────────────────────────────────── */
+
+.memory__media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  margin: 0 calc(-1 * var(--gutter)) var(--s-5);
+}
+
+.memory__figure {
+  margin: 0;
+}
+
+.memory__photo {
+  display: block;
+  width: 100%;
+}
+
+.memory__photo .photo {
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: 4 / 5;
+}
+
+.memory__figure figcaption {
+  padding: var(--s-2) var(--gutter) 0;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.memory__head {
+  margin-bottom: var(--s-4);
+}
+
+.kicker-memory {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 6px;
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--c-memory);
+}
+
+.memory__title {
+  margin: 0;
+  font-size: var(--fs-headline-m);
+  line-height: 1.12;
+}
+
+/* El título de una carta, en su letra (Newsreader, D82) */
+.memory__title--letter {
+  font-family: var(--font-letter);
+  font-weight: 400;
+}
+
+.memory__text {
+  font-size: var(--fs-body-l);
+  line-height: 1.62;
+  white-space: pre-wrap;
+}
+
+.memory__letter {
+  font-family: var(--font-letter);
+  font-size: var(--fs-body-l);
+  line-height: 1.75;
+  white-space: pre-wrap;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+}
+
+.memory__sign {
+  margin: var(--s-3) var(--s-2) 0 0;
+  text-align: right;
+  font-family: var(--font-letter);
+  font-size: var(--fs-title-l);
+}
+
+.memory__audio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
+}
+
+.memory__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-5);
+}
+
+/* Cada enlace en su línea («Pasar a Momentos» y «Ver todo lo de…» salían pegados). */
+.memory__month {
+  display: block;
+  margin-top: var(--s-3);
+}
+
+.memory__switches {
+  margin-top: var(--s-6);
+  margin-bottom: var(--s-8);
+}
+
+.qa {
+  margin: 0;
+}
+
+.qa__row {
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.qa__row dt {
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.qa__row dd {
+  margin: 2px 0 var(--s-1);
+  font-size: var(--fs-title-l);
+  line-height: 1.3;
+}
+
+/* Sus respuestas: su voz, en Newsreader (D82) */
+.memory__answer {
+  font-family: var(--font-letter);
+}
+
+.sealed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  padding: var(--s-8) var(--s-5);
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+}
+
+.sealed__env rect {
+  fill: var(--c-memory-soft);
+  stroke: var(--c-memory);
+  stroke-width: 2;
+}
+
+.sealed__env path {
+  fill: none;
+  stroke: var(--c-memory);
+  stroke-width: 2;
+}
+
+.sealed__env circle {
+  fill: var(--c-memory);
+}
+
+.sealed .kicker-memory {
+  justify-content: center;
+}
+
+.viewer__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: var(--s-4) var(--gutter) calc(var(--s-5) + var(--safe-bottom));
+  color: var(--photo-ink);
+  background: var(--photo-veil);
+  font-size: var(--fs-body-m);
+  line-height: 1.45;
+  animation: fade-in var(--dur) var(--ease-enter);
+  transition: opacity var(--dur-fast) var(--ease-enter);
+}
+
+.viewer__slide video {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* ── Formularios ──────────────────────────────────────────────────────── */
+
+/* Ideas de hitos: un enlace bajo el título que abre la hoja (D49). */
+.ideas-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  margin: calc(-1 * var(--s-3)) 0 var(--s-2);
+}
+
+.chip--sm {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: var(--fs-body-s);
+  font-weight: 500;
+  color: var(--ink-2);
+  box-shadow: var(--ring-hair);
+}
+
+.folds {
+  margin: var(--s-2) 0 var(--s-4);
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 0 var(--s-4);
+}
+
+.fold {
+  border-bottom: 1px solid var(--line);
+}
+
+.fold:last-child {
+  border-bottom: 0;
+}
+
+.fold__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 56px;
+  font-weight: 700;
+  font-size: var(--fs-body-m);
+}
+
+.fold__summary {
+  font-weight: 400;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60%;
+}
+
+.fold__body {
+  padding-bottom: var(--s-4);
+}
+
+.author-pick__other {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.author-pick__other .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.captions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.captions__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-3);
+}
+
+.captions__row .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.captions__thumb.photo {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-sm);
+}
+
+.monthly-camera {
+  margin-bottom: var(--s-4);
+}
+
+.cover-pick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.cover-pick--row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cover-pick__item {
+  display: block;
+  border-radius: var(--r-sm);
+  padding: 3px;
+}
+
+.cover-pick__item .photo {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: var(--r-mark);
+}
+
+.cover-pick__item.is-on {
+  box-shadow: var(--ring-chosen);
+}
+
+/* ── Mirar juntas ─────────────────────────────────────────────────────── */
+
+.together {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  /* De noche (diseño, H7): el cielo del sueño y su tinta, como la cámara. */
+  background: var(--night);
+  color: var(--ink);
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+.together__close {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--s-3));
+  right: var(--s-3);
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.together__empty {
+  margin: auto var(--gutter);
+  font-size: var(--fs-headline-m);
+  text-align: center;
+}
+
+.together__track {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.together__track::-webkit-scrollbar {
+  display: none;
+}
+
+.together__slide {
+  flex: none;
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: calc(var(--s-8) + 40px) var(--gutter) var(--s-4);
+  overflow-y: auto;
+}
+
+.together__media {
+  flex: none;
+  height: 55vh;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--paper-sunk);
+}
+
+.together__media img,
+.together__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.together__age {
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-headline-l);
+  line-height: 1.05;
+}
+
+.together__title {
+  margin: 0;
+  font-size: var(--fs-headline-s);
+  font-weight: 700;
+}
+
+.together__text {
+  margin: 0;
+  font-size: var(--fs-headline-s);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.together__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-3) var(--gutter) var(--s-5);
+}
+
+.together__btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.together__btn--next {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.together__btn:disabled {
+  opacity: 0.35;
+}
+
+.together__count {
+  font-size: var(--fs-body-m);
+  color: var(--ink-2);
+}
+
+.together__end {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.together__more {
+  margin-top: var(--s-4);
+  min-height: 64px;
+  padding: 0 var(--s-6);
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--fs-headline-s);
+  font-weight: 700;
+}
+
+.together__exit {
+  font-size: var(--fs-body-m);
+}
+
+/* ── Cámara de la foto del mes ────────────────────────────────────────── */
+
+.camera {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  background: var(--night);
+  color: var(--night-ink);
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+.camera__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-2);
+}
+
+.camera__icon {
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  color: var(--night-ink);
+}
+
+.camera__title {
+  font-weight: 700;
+}
+
+.camera__frame {
+  position: relative;
+  margin: 0 var(--gutter);
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--photo-black);
+}
+
+.camera__media,
+.camera__guide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera__media.is-mirror {
+  transform: scaleX(-1);
+}
+
+.camera__guide {
+  pointer-events: none;
+}
+
+.camera__error {
+  position: absolute;
+  inset: auto var(--s-4) var(--s-4);
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--night-2);
+  color: var(--night-ink);
+}
+
+.camera__slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin: var(--s-4) var(--gutter) 0;
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+.camera__slider input {
+  width: 100%;
+  /* El control se ve igual (la pista va centrada y mide lo mismo): 48 de alto con 4 px de margen negativo arriba y
+     abajo ocupan en la columna los mismos 40 de antes (zona táctil de 48; un input no admite ::after). */
+  min-height: var(--tap);
+  margin: -4px 0;
+  accent-color: var(--night-seg-nap);
+}
+
+.camera__actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--gutter) var(--s-6);
+}
+
+.camera__shutter {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--night-ink);
+  box-shadow: var(--night-shutter);
+}
+
+.camera__secondary {
+  background: var(--night-2);
+  color: var(--night-ink);
+}
+
+/* ── Su archivo ───────────────────────────────────────────────────────── */
+
+/* ── Recortar una foto (U2-06) ─────────────────────────────────────────── */
+
+.crop {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  background: var(--night);
+  color: var(--night-ink);
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+.crop__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-2);
+}
+
+.crop__icon {
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  color: var(--night-ink);
+}
+
+.crop__title {
+  font-weight: 700;
+}
+
+/* A un toque del borde: las asas de la izquierda y la derecha quedaban en la zona del gesto «atrás» de Android, que
+   cerraba el recorte al arrastrarlas (003 P4, visto en el móvil de pruebas). */
+.crop__stage {
+  flex: 1;
+  min-height: 0;
+  margin: var(--s-3) var(--tap);
+  display: grid;
+  place-items: center;
+}
+
+.crop__error {
+  color: var(--night-ink-2);
+}
+
+.crop__frame {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.crop__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.crop__rect {
+  position: absolute;
+  border: 2px solid var(--night-ink);
+  box-shadow: var(--photo-crop-veil);
+  cursor: move;
+}
+
+.crop__grip {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -18px;
+}
+
+.crop__grip::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--night-ink);
+  box-shadow: var(--photo-lift);
+}
+
+.crop__grip.is-nw { left: 0; top: 0; }
+.crop__grip.is-ne { right: 0; top: 0; }
+.crop__grip.is-sw { left: 0; bottom: 0; }
+.crop__grip.is-se { right: 0; bottom: 0; }
+
+.crop__aspects {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--gutter);
+}
+
+/* Se ve de 44 px y se toca en 48 (zona táctil de 48). */
+.crop__aspect::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
+.crop__aspect {
+  position: relative;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-full);
+  background: var(--night-2);
+  color: var(--night-ink);
+  font-weight: 600;
+}
+
+.crop__aspect[aria-pressed='true'] {
+  background: var(--night-ink);
+  color: var(--night);
+}
+
+.crop__actions {
+  padding: var(--s-3) var(--gutter) var(--s-4);
+}
+
+.crop__done {
+  width: 100%;
+  min-height: 52px;
+  border-radius: var(--r-full);
+  background: var(--night-seg-nap);
+  color: var(--night-ink-on-seg);
+  font-weight: 700;
+}
+
+.crop__done:disabled {
+  opacity: 0.45;
+}
+
+.attach-grid__edit {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--photo-veil);
+  color: var(--photo-ink);
+}
+
+/* Se ven de 28 px y se tocan en 48 (zona táctil de 48; ya son position: absolute). */
+.attach-grid__edit::after,
+.attach-grid__remove::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+/* ── Elegir el fragmento de un vídeo (U2-07) ───────────────────────────── */
+
+.trim {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  background: var(--night);
+  color: var(--night-ink);
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+/* Una fila y una columna que no crecen con el vídeo: con la fila en `auto`, el `max-height: 100%` del vídeo no tenía
+   contra qué medirse y uno vertical tapaba la hora del fragmento y medio «Guardar» (003 P4, visto en el móvil de pruebas). */
+.trim__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: var(--s-2) var(--gutter);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.trim__stage video {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--r-md);
+  background: var(--photo-black);
+}
+
+.trim__play {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--photo-veil);
+  color: var(--photo-ink);
+}
+
+/* Las asas, a un toque del borde, fuera de la zona del gesto «atrás» (como `.crop__stage`). */
+.trim__controls {
+  padding: var(--s-2) var(--tap) 0;
+}
+
+.trim__time {
+  margin: 0 0 var(--s-2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.trim__strip {
+  position: relative;
+  height: 56px;
+  border-radius: var(--r-tile);
+  background: var(--night-2);
+  touch-action: none;
+  user-select: none;
+}
+
+.trim__frames {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--r-tile);
+}
+
+.trim__frames img {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trim__shade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--photo-veil);
+}
+
+.trim__window {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border: 3px solid var(--night-seg-nap);
+  border-radius: var(--r-tile);
+  cursor: grab;
+}
+
+.trim__grip {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 44px;
+}
+
+.trim__grip::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 14px;
+  border-radius: var(--r-mark);
+  background: var(--night-seg-nap);
+}
+
+.trim__grip.is-start {
+  left: -22px;
+}
+
+.trim__grip.is-start::after {
+  left: 15px;
+}
+
+.trim__grip.is-end {
+  right: -22px;
+}
+
+.trim__grip.is-end::after {
+  right: 15px;
+}
+
+.trim__head {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: var(--r-xs);
+  background: var(--night-ink);
+  pointer-events: none;
+}
+
+.trim__note {
+  margin: var(--s-3) 0 0;
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+  text-align: center;
+}
+
+.attach-grid__progress {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* ── Su primer mes, día a día (U3-05) ──────────────────────────────────── */
+
+.daily__play {
+  margin-top: var(--s-3);
+}
+
+.daily-grid .month-cell:disabled {
+  opacity: 0.4;
+}
+
+.daily-grid .month-cell.is-today .month-cell__empty {
+  border-color: var(--c-memory);
+  color: var(--c-memory);
+  background: var(--c-memory-soft);
+}
+
+.daily-player {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  padding: calc(var(--safe-top) + var(--s-8) + 40px) var(--gutter) calc(var(--safe-bottom) + var(--s-5));
+  background: var(--paper);
+}
+
+.daily-player__media {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* Un marco fijo de 3:4: todas las fotos del mismo tamaño, para comparar su cara de un día a otro. */
+.daily-player__media canvas {
+  display: block;
+  width: min(100%, calc((100dvh - var(--safe-top) - var(--safe-bottom) - 330px) * 3 / 4));
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--r-card);
+  background: var(--paper-sunk);
+}
+
+.daily-player__day {
+  margin: 0;
+  font-size: var(--fs-headline-l);
+}
+
+.daily-player__bar {
+  width: 100%;
+  accent-color: var(--c-memory);
+}
+
+/* «Dónde» con el botón de ubicación (U4-01). */
+.place-field {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.place-field .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.place-field__here {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.place-field__saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.place-field__recent {
+  margin-top: var(--s-3);
+}
+
+.place-field__recent .field__hint {
+  margin: 0 0 var(--s-2);
+}
+
+/* Añadir a alguien, debajo de la lista de «Con quién». */
+.picker__add {
+  margin: var(--s-4) 0 0;
+}
+
+.spin {
+  animation: spin var(--dur-spin) var(--ease-linear) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+/* Objetivos de la cámara (R-19): uno por cámara trasera, arriba del recuadro. */
+.camera__lenses {
+  position: absolute;
+  left: 50%;
+  top: var(--s-3);
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--r-full);
+  background: var(--photo-veil);
+  transform: translateX(-50%);
+}
+
+/* Zoom de la cámara de la app (R-19): 0,6× y 1×, como en la cámara del móvil. */
+.camera__zoom {
+  position: absolute;
+  left: 50%;
+  bottom: var(--s-3);
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--r-full);
+  background: var(--photo-veil);
+  transform: translateX(-50%);
+}
+
+.camera__lenses button,
+.camera__zoom button {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: 50%;
+  color: var(--photo-ink);
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+}
+
+/* Sobre algo negro, el círculo oscuro no se distingue de la pastilla: el aro de su color dice cuál es el elegido sin
+   depender solo del color de la cifra (003 P4, visto en el móvil de pruebas). */
+.camera__lenses button.is-on,
+.camera__zoom button.is-on {
+  background: var(--camera-zoom-on-bg);
+  color: var(--camera-zoom-on-ink);
+  box-shadow: var(--ring-camera-on);
+}
+
+/* Datos de la cámara al mantener pulsado el recuadro. */
+.camera__info {
+  position: absolute;
+  inset: auto var(--s-2) var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--photo-veil-strong);
+  color: var(--photo-ink);
+  font-size: var(--fs-label-m);
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* ── Su desarrollo (D56) ──────────────────────────────────────────────── */
+
+.dev-empty,
+.dev-hint {
+  margin: 0;
+}
+
+.dev-hint {
+  margin-top: var(--s-3);
+}
+
+.dev-ages {
+  margin-bottom: var(--s-3);
+}
+
+.dev-meaning {
+  margin: 0 0 var(--s-4);
+}
+
+.dev-area + .dev-area {
+  margin-top: var(--s-5);
+}
+
+.dev-area__title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.dev-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-3) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.group > li:last-child > .dev-item {
+  border-bottom: 0;
+}
+
+.dev-item__text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.dev-item__add {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.dev-item__done {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.dev-item.is-done .dev-item__text {
+  font-weight: 600;
+}
+
+.dev-guide {
+  margin: 0 0 var(--s-2);
+}
+
+.dev-play {
+  margin: var(--s-2) 0 var(--s-3);
+  padding-left: var(--s-4);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.milestone-moment {
+  margin-top: var(--s-4);
+}
+
+.milestone-moment .field__hint {
+  margin: 0;
+}
+
+.interview-list {
+  margin-top: var(--s-4);
+}

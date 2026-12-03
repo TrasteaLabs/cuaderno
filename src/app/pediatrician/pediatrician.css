@@ -1,0 +1,325 @@
+/*
+ * «Para el pediatra» (006 P6, diseno.md › A · Cuadro): una pantalla de trabajo que se lee como un cuadro de mandos.
+ * Cada apartado con su título, filas en cristal (la lista agrupada de la casa, `.list.group`) y las tres cifras del
+ * sueño en losetas. Todo sale de tokens.css.
+ */
+
+.ped-sub {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* El periodo: un chip con su fecha, que abre su hoja. */
+.ped-period {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 100%;
+  min-height: var(--tap);
+  margin-top: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--ctl-fill);
+  border: 1px solid var(--ctl-edge);
+  color: var(--ink);
+  font-size: var(--fs-label-l);
+  line-height: var(--lh-label-l);
+  font-weight: var(--fw-label-l);
+  text-align: start;
+}
+
+.ped-period__text {
+  overflow-wrap: anywhere;
+}
+
+.ped-line {
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+}
+
+.ped-section {
+  margin-top: var(--s-6);
+}
+
+.ped-section--sub {
+  margin-top: var(--s-4);
+}
+
+.ped-section__title {
+  margin: 0 0 var(--s-2);
+  color: var(--ink);
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+  font-weight: var(--fw-title-m);
+}
+
+.ped-section__aside {
+  color: var(--ink-2);
+  font-weight: var(--fw-body-m);
+}
+
+.ped-section__subtitle {
+  margin: 0 0 var(--s-2);
+  color: var(--ink-2);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  font-weight: var(--fw-body-m);
+}
+
+.ped-group .row__title,
+.ped-group .row__sub {
+  overflow-wrap: anywhere;
+}
+
+/* La referencia de cada apartado (la fuente), debajo. */
+.ped-source {
+  margin: var(--s-2) var(--s-1) 0;
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+}
+
+/* Lo que no hay, dicho en una caja en cristal. */
+.ped-empty {
+  margin: 0;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  color: var(--ink-2);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.ped-empty--all {
+  margin-top: var(--s-4);
+  color: var(--ink);
+}
+
+/* El error, en cristal como el de Dudas. */
+.ped-error {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  margin: var(--s-6) 0 0;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  color: var(--ink);
+}
+
+.ped-error p {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+}
+
+/* Mientras se lee: un título y un bloque por apartado, de su tamaño, quietos. */
+.ped-skeleton {
+  margin-top: var(--s-4);
+}
+
+.ped-skeleton__draft {
+  display: block;
+  height: 176px; /* token-ok: el bloque de redactar sin redactar (título, dos líneas y el botón), para que no salte al llegar */
+  margin-bottom: var(--s-6);
+  border-radius: var(--r-lg);
+}
+
+.ped-skeleton__part + .ped-skeleton__part {
+  margin-top: var(--s-6);
+}
+
+.ped-skeleton__title {
+  display: block;
+  width: 30%;
+  height: 18px; /* la altura de un título de apartado (title-m) sin su interlineado */
+  margin-bottom: var(--s-2);
+  border-radius: var(--r-sm);
+}
+
+.ped-skeleton__block {
+  display: block;
+  height: 136px; /* tres filas de dos líneas de Medidas: el esqueleto ocupa lo mismo y no salta al llegar */
+  border-radius: var(--r-lg);
+}
+
+.ped-skeleton__block--1,
+.ped-skeleton__block--2 {
+  height: 88px; /* una fila de vacunas o las losetas del sueño */
+}
+
+/* La hoja del periodo: la lista de radios y, con «Desde otra fecha», su campo. */
+.ped-period__list {
+  margin-top: var(--s-2);
+}
+
+.ped-period__date {
+  margin-top: var(--s-4);
+}
+
+/*
+ * «Redactar con la tortuga» (006 P7, diseño §18): el primer bloque con superficie, en cristal, donde se apoya la
+ * tortuga. Redactado, el párrafo en un campo de la casa con la marca de IA de borde discontinuo.
+ */
+.ped-draft {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+}
+
+.ped-draft__title {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+  font-weight: var(--fw-title-m);
+}
+
+.ped-draft__text-intro,
+.ped-draft__status {
+  margin: 0;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.ped-draft__status {
+  color: var(--ink-2);
+}
+
+.ped-draft__text {
+  min-height: 168px; /* token-ok: unas siete líneas, el párrafo entero a la vista sin desplazar dentro del campo (maqueta) */
+  resize: vertical;
+}
+
+.ped-draft__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.ped-draft__skeleton {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.ped-draft__line {
+  display: block;
+  height: 14px; /* token-ok: una línea de cuerpo sin su interlineado */
+  border-radius: var(--r-sm);
+}
+
+.ped-draft__line--0 {
+  width: 96%;
+}
+
+.ped-draft__line--1 {
+  width: 88%;
+}
+
+.ped-draft__line--2 {
+  width: 92%;
+}
+
+.ped-draft__line--3 {
+  width: 60%;
+}
+
+/*
+ * «Enseñar» y «Compartir»: fijos abajo, opacos y a mano del pulgar (diseño › A · Cuadro). La pantalla apilada guarda
+ * abajo su hueco (`.screen[data-root='false']`, base.css): la barra se mete en él para quedar pegada al borde, también
+ * al acabar de desplazar.
+ */
+.ped-actions {
+  --ped-actions-tail: calc(var(--safe-bottom) + var(--s-10));
+  position: sticky;
+  bottom: calc(-1 * var(--ped-actions-tail));
+  z-index: 2;
+  display: flex;
+  gap: var(--s-2);
+  margin: var(--s-6) calc(-1 * var(--gutter)) calc(-1 * var(--ped-actions-tail));
+  padding: var(--s-3) var(--gutter) calc(var(--s-4) + var(--safe-bottom));
+  background: linear-gradient(var(--opaque), var(--opaque)), var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.ped-actions > .btn {
+  flex: 1;
+}
+
+:root[data-text='xl'] .ped-actions {
+  flex-direction: column;
+}
+
+/* «Enseñar» (diseño §19): una cubierta opaca, con la letra un paso más grande y las cifras en 600. */
+.ped-show {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  background: linear-gradient(var(--opaque), var(--opaque)), var(--paper);
+  color: var(--ink);
+}
+
+.ped-show__top {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: var(--s-2);
+}
+
+.ped-show__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--gutter) var(--s-8);
+}
+
+.ped-show__name {
+  margin: 0;
+  font-size: var(--fs-headline-m);
+  line-height: var(--lh-headline-m);
+  font-weight: var(--fw-headline-m);
+}
+
+.ped-show h3 {
+  margin: var(--s-6) 0 0;
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+  font-weight: var(--fw-title-m);
+}
+
+.ped-show p {
+  margin: 0;
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+  overflow-wrap: anywhere;
+}
+
+.ped-show p b {
+  font-weight: var(--fw-title-m); /* las cifras en 600 (diseño §19) */
+}
+
+.ped-show .ped-show__note {
+  color: var(--ink-2);
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+}
+
+.ped-show__draft {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.ped-show p.ped-show__sign {
+  margin-top: var(--s-6);
+}

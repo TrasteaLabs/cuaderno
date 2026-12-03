@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Cuaderno · Privacidad</title>
+    <style>
+      :root { color-scheme: light dark; --paper: #f3f5f4; --ink: #1f332a; --ink-2: #4c5c54; }
+      @media (prefers-color-scheme: dark) { :root { --paper: #131917; --ink: #e6ece8; --ink-2: #b6c2bb; } }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+      main { max-width: 640px; margin: 0 auto; padding: 32px 20px 48px; }
+      h1 { font-family: Georgia, serif; font-weight: 400; font-size: 32px; margin: 0 0 8px; }
+      h2 { font-size: 18px; margin: 28px 0 6px; }
+      p, li { color: var(--ink-2); }
+      a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Cuaderno · Privacidad</h1>
+
+      <p>Última actualización: 30 de noviembre de 2026.</p>
+
+      <p>Cuaderno es una app para guardar el día a día, la salud y los recuerdos de vuestro bebé. La hace Trastea Labs, sin anuncios ni nada que pagar.</p>
+
+      <p><strong>Trastea Labs no recoge nada.</strong> Cuaderno no tiene cuentas, ni analíticas, ni anuncios, ni rastreo. El estudio no tiene ningún servidor al que la app envíe datos vuestros.</p>
+
+      <h2>Qué se guarda y dónde</h2>
+
+      <p>Todo lo que apuntáis (registros, medidas, fotos, documentos, recuerdos y ajustes) se guarda en vuestro móvil, en una base de datos del propio móvil (en la versión web, en el almacenamiento de ese navegador). Android no hace copia de la app en la nube por su cuenta. La copia la decidís vosotros.</p>
+
+      <h2>Qué sale del móvil, cuándo y a dónde</h2>
+
+      <ul>
+        <li><strong>Sincronización con Google Drive (opcional):</strong> si la conectáis, la app usa una carpeta propia, «Cuaderno», en vuestro Google Drive para que los móviles de la familia estén al día. Los dos móviles usan la misma cuenta de Google. En la carpeta hay tres cosas, siempre cifradas: lo que apuntáis, las fotos y los documentos, y una ficha pequeña que sirve para comprobar la frase de paso. El cifrado (AES-256-GCM) se hace en el móvil con una frase de paso que solo sabéis vosotros: ni Google ni nadie más puede leerlo. Los nombres de los archivos no dicen nada de su contenido. Google ve que existe esa carpeta y su tamaño, como con cualquier otro archivo cifrado.</li>
+        <li><strong>Copia de seguridad (cuando la hacéis):</strong> un archivo cifrado que guardáis donde queráis. Restaurarla fusiona, nunca reemplaza lo que ya hay.</li>
+        <li><strong>Asistente de inteligencia artificial (apagado hasta que lo activáis):</strong> la app no lo usa ni se conecta a ningún proveedor mientras no lo encendáis en Ajustes › Asistente con vuestra propia clave de Claude (Anthropic), ChatGPT (OpenAI) o Gemini (Google). La app os avisa de qué sale y a quién antes de encenderlo, y se puede apagar cuando queráis. Cada consulta envía a ese proveedor solo lo que esa pregunta necesita para responderse, y la pregunta tal como la escribís. Nunca salen las fotos ni los números de la ficha (tarjeta sanitaria, DNI, Seguridad Social, póliza). El trato que el proveedor da a esos datos depende de sus condiciones, que son cosa vuestra con él. La conversación no se guarda.</li>
+        <li><strong>Versiones nuevas (encendido por defecto, solo en Android):</strong> una vez al día, al abrir la app, pide a la API pública de GitHub la lista de versiones. No envía nada del cuaderno. GitHub ve la dirección IP de la conexión, como cualquier web, y que se pide ese listado. Se apaga en Ajustes › Actualizaciones. También hay conexión con GitHub cuando vosotros pedís instalar una versión y se baja el fichero. La versión web se actualiza sola desde su propia dirección.</li>
+        <li><strong>Compartir el resumen para el pediatra:</strong> solo si pulsáis «Compartir». Sale como texto, sin cifrar, a la aplicación que elijáis. La app os avisa antes.</li>
+      </ul>
+
+      <p>El dictado por voz y la lectura en voz alta usan el reconocimiento y el motor de voz del propio móvil, sin que la app se conecte a ningún servidor. El nombre de un lugar, si guardáis dónde ocurre un recuerdo, lo resuelve el servicio de direcciones de Android. La app no abre ninguna conexión por su cuenta para eso, pero según el móvil el sistema puede consultar a su proveedor.</p>
+
+      <p>Fuera de lo anterior, la app no se conecta a nada.</p>
+
+      <h2>El permiso de Google</h2>
+
+      <ul>
+        <li>Con el permiso <code>drive.file</code>, la app solo puede ver y cambiar los archivos que crea ella. Nunca ve el resto del Drive.</li>
+        <li>En Android, el permiso lo gestiona el sistema, con los servicios de Google del móvil.</li>
+        <li>En la versión web, el permiso dura una hora y se guarda solo en ese navegador. La app no guarda ninguna clave de larga duración ni usa ningún secreto. Al abrir la web, si el permiso ha caducado, la app pide otro a Google sin preguntaros, siempre que la sesión de Google del navegador siga abierta. Si no, os pide volver a conectar.</li>
+        <li>La app no comparte estos datos con nadie y no los usa para ningún otro fin. El uso que hace Cuaderno de la información recibida de las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</li>
+        <li>Se puede retirar en cualquier momento desde la cuenta de Google: myaccount.google.com/permissions. Desde ese momento la app deja de sincronizar y os pide volver a conectar, pero no borra nada de vuestro móvil. Si borráis la carpeta «Cuaderno» de Google Drive, lo que hay en el móvil sigue igual.</li>
+      </ul>
+
+      <h2>Permisos de Android</h2>
+
+      <ul>
+        <li><strong>Internet:</strong> la sincronización con Drive, el asistente si lo activáis y la búsqueda de versiones nuevas.</li>
+        <li><strong>Cámara:</strong> la foto del mes y las fotos de los recuerdos.</li>
+        <li><strong>Micrófono:</strong> grabar su voz en los recuerdos y dictar al asistente.</li>
+        <li><strong>Ubicación aproximada y precisa:</strong> guardar dónde se hizo un recuerdo, solo si encendéis «Guardar dónde» en Ajustes. Se pide la primera vez que se usa.</li>
+        <li><strong>Alarmas exactas (<code>USE_EXACT_ALARM</code>):</strong> que el aviso de cada toma de una medicina llegue a su hora.</li>
+        <li><strong>Recibir el aviso de arranque del móvil:</strong> volver a dibujar el widget y la notificación del sueño tras reiniciar.</li>
+        <li><strong>Vibración:</strong> un toque corto al apuntar desde el widget o la notificación.</li>
+        <li><strong>Instalar paquetes:</strong> instalar la versión nueva de Cuaderno cuando vosotros lo pedís. Android pide además permitir «instalar apps desconocidas» para Cuaderno.</li>
+      </ul>
+
+      <h2>Cómo borrarlo</h2>
+
+      <p>Ajustes de Android › Apps › Cuaderno › Almacenamiento › Borrar datos, o desinstalar la app. En la versión web, borrar los datos de esa dirección en el navegador. Si habéis conectado Drive, borrad también la carpeta «Cuaderno» de vuestro Google Drive y quitad el acceso en myaccount.google.com/permissions. De lo que hayáis mandado a un proveedor de inteligencia artificial, solo puede borrar ese proveedor.</p>
+
+      <h2>Contacto</h2>
+
+      <p>Preguntas o dudas sobre privacidad: abrid un issue en https://github.com/TrasteaLabs/cuaderno/issues o escribid a hola@trastealabs.com. Para un fallo de seguridad, mirad <a href="https://github.com/TrasteaLabs/cuaderno/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+    </main>
+  </body>
+</html>

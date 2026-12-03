@@ -1,0 +1,4 @@
+{
+  "check": "npm run check",
+  "version": "1.0.2"
+}

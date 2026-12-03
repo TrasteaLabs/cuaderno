@@ -1,0 +1,367 @@
+/*
+ * Una sola fila y una sola cabecera de pestaña (N5): rows.tsx y TabHeader.tsx. Se importa justo antes de
+ * memories.css, después de app.css, para que estas reglas conserven su sitio en la cascada.
+ * La fila de lista (`.row`, `.row__icon`, `.row__main`…) sigue en base.css; aquí, lo que la cambia.
+ */
+
+/* ── Cabecera de pestaña ──────────────────────────────────────────────── */
+
+.tab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-4) var(--s-2) var(--s-2) var(--gutter);
+}
+
+/* Los títulos ocupan lo que sobra: las acciones y la foto, juntas a la derecha. */
+.tab-header__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.tab-header__kicker {
+  margin: 0;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+  font-weight: var(--fw-label-m);
+}
+
+.tab-header__title {
+  margin: 0;
+}
+
+.tab-header__sub {
+  margin: 2px 0 0;
+  font-weight: var(--fw-title-m);
+  color: var(--link);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-header__aside {
+  flex: none;
+  display: flex;
+}
+
+.tab-header__actions {
+  display: flex;
+  gap: var(--s-1);
+}
+
+/* Hoy y el expediente: el nombre en serif grande, con su fecha encima y su edad debajo. */
+.tab-header--hero {
+  gap: var(--s-4);
+  padding: var(--s-6) var(--gutter) var(--s-4);
+}
+
+.tab-header--hero .tab-header__title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--fs-name);
+  line-height: var(--lh-name);
+  /* Con la letra grande, un nombre largo se parte con guion donde el sistema sabe (Android) y, si no, donde haga falta. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Con la letra muy grande, el nombre baja un escalón (sigue creciendo con ella): a 80 px, «María de los Ángeles» ocupaba
+   cinco líneas a media palabra. Por el tramo de la letra (textScale.ts), que en Android no ve ninguna consulta. */
+:root[data-text='xl'] .tab-header--hero .tab-header__title {
+  font-size: var(--fs-headline-l);
+}
+
+.tab-header--hero .tab-header__sub {
+  margin-top: var(--s-1);
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+}
+
+/* Su foto (Hoy y el expediente), con un anillo salvia; toca para cambiarla en el perfil. */
+.tab-header__photo {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  padding: 3px;
+  border: 2px solid var(--accent);
+  border-radius: var(--r-full);
+  background: none;
+}
+
+.tab-header__photo img,
+.tab-header__photo span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--fs-headline-m);
+}
+
+/* Su inicial, sin foto: es su nombre, en su letra (D82) */
+.tab-header__initial {
+  font-family: var(--font-serif);
+}
+
+/* ── Fila de lista (la base, `.row`, en base.css) ──────────────────────── */
+
+.row__chevron {
+  flex: none;
+  color: var(--ink-3);
+}
+
+/* La cara de un niño en una fila (la hoja de hermanos, 017): su foto o su inicial, en redondo como en la cabecera. */
+.row__face {
+  overflow: hidden;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-serif);
+  font-size: var(--fs-title-m);
+}
+
+.row__face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* El abierto, con la marca de hecho a la derecha. */
+.siblings-sheet__current {
+  flex: none;
+  color: var(--accent-text);
+}
+
+/* Deshabilitada (Sincronización y Copia en el cuaderno de prueba): sin flecha ni mano; su estado dice por qué. */
+button.row:disabled {
+  cursor: default;
+}
+
+.row--danger .row__title,
+.row--danger .row__icon {
+  color: var(--danger);
+}
+
+/* ── Índice (expediente) ────────────────────────────────────────────────── */
+
+.hub {
+  display: flex;
+  flex-direction: column;
+}
+
+.hub__row {
+  min-height: 68px;
+}
+
+.hub__row .row__sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Lista agrupada con miniatura (índice de Recuerdos y listas) ───────── */
+
+/* El material (cristal, sin desenfoque) se lo pone glass.css; aquí, la forma. */
+.group {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-card);
+}
+
+.grow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--s-3) 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.group > li:last-child > .grow,
+.group > .grow:last-child,
+.group > li:last-child.grow {
+  border-bottom: 0;
+}
+
+/* Lo mismo con filas (`.row`, el interruptor y la agenda) en una lista agrupada sin `.list`: la raya va entre filas, no bajo la última. */
+.group > li:last-child > .row,
+.group > .row:last-child,
+.group > li:last-child > .switch-row,
+.group > li:last-child > .agenda-row,
+.group > li:last-child > .swipe-row .agenda-row {
+  border-bottom: 0;
+}
+
+.grow__thumb.photo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-sm);
+  box-shadow: none;
+}
+
+/* En una miniatura de lista, el vídeo se reconoce sin la etiqueta de duración (no cabe). */
+.grow__thumb .media-badge {
+  display: none;
+}
+
+.grow__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-sm);
+  background: var(--c-memory-soft);
+  color: var(--c-memory);
+}
+
+.grow__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.grow__title {
+  font-weight: var(--fw-label-m);
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+}
+
+.grow__sub {
+  font-size: var(--fs-body-m);
+  color: var(--ink-2);
+  line-height: var(--lh-body-m);
+}
+
+.grow__quote {
+  font-size: var(--fs-body-m);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+/* ── La casilla de M3 (006 P3, `Checkbox.tsx`) ───────────────────────────
+ * 18 px de dibujo en una diana de 48. Vacía, borde --ink-2; marcada, rellena de --action con su `check` en
+ * --on-action (lo elegido va en tinta). La capa de estado al pulsar la pone state-layer.css, como en todo lo que se toca.
+ */
+.checkbox {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-full);
+  color: var(--ink-2);
+}
+
+.checkbox__box {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-xs);
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.checkbox__box .icon {
+  --icon-wght: 600;
+  color: transparent;
+}
+
+.checkbox[aria-checked='true'] .checkbox__box {
+  background: var(--action);
+  border-color: var(--action);
+}
+
+.checkbox[aria-checked='true'] .checkbox__box .icon {
+  color: var(--on-action);
+}
+
+/* Esqueleto de una pantalla de filas (014, `RowsSkeleton`): mide lo que una fila de dos líneas, así no salta al llegar. */
+.rows-skeleton__group + .rows-skeleton__group {
+  margin-top: var(--s-6);
+}
+
+.rows-skeleton__kicker {
+  display: block;
+  width: 30%;
+  height: 16px;
+  margin: var(--s-4) 0 var(--s-2);
+}
+
+.rows-skeleton__row {
+  display: grid;
+  gap: var(--s-2);
+  min-height: 72px;
+  align-content: center;
+  padding: var(--s-3) var(--s-4);
+}
+
+.rows-skeleton__title,
+.rows-skeleton__sub {
+  display: block;
+  height: 16px;
+  width: 70%;
+}
+
+.rows-skeleton__sub {
+  height: 12px;
+  width: 45%;
+}
+
+/* ── Ficha de datos (`FactList`, `Fact`; 015) ────────────────────────── */
+
+.facts {
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  gap: var(--s-1);
+  min-height: calc(var(--tap) + var(--s-4));
+  padding: var(--s-3) 0;
+  align-content: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.fact:last-child {
+  border-bottom: 0;
+}
+
+.fact__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+}
+
+.fact__value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin: 0;
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  font-weight: var(--fw-label-m);
+}
+
+/* Un número que se copia (NUHSA, póliza): más grande y que parta por donde pueda. */
+.fact__number {
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-title-l);
+  overflow-wrap: anywhere;
+}

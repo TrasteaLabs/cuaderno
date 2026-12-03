@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luna (`bedtime`): dormida, en la barra de estado, la notificación y el widget. Glifo de Material Symbols Rounded (relleno, 400, 24), como los iconos de la app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group android:translateY="24">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M12.1 -2Q10 -2 8.16 -2.8Q6.33 -3.6 4.96 -4.96Q3.6 -6.33 2.8 -8.16Q2 -10 2 -12.1Q2 -15.3 3.8 -17.9Q5.6 -20.5 8.62 -21.55Q9.18 -21.75 9.65 -21.41Q10.12 -21.08 10.1 -20.5Q10.03 -18.38 10.78 -16.45Q11.53 -14.53 13.03 -13.03Q14.53 -11.53 16.45 -10.78Q18.38 -10.03 20.5 -10.1Q21.15 -10.12 21.46 -9.66Q21.78 -9.2 21.58 -8.62Q20.48 -5.62 17.89 -3.81Q15.3 -2 12.1 -2ZM12.1 -4Q14.3 -4 16.18 -5.1Q18.05 -6.2 19.12 -8.12Q16.98 -8.33 15.05 -9.21Q13.12 -10.1 11.6 -11.62Q10.08 -13.15 9.18 -15.07Q8.28 -17 8.1 -19.15Q6.18 -18.07 5.09 -16.19Q4 -14.3 4 -12.1Q4 -8.72 6.36 -6.36Q8.72 -4 12.1 -4ZM12.1 -4Q8.72 -4 6.36 -6.36Q4 -8.72 4 -12.1Q4 -14.3 5.09 -16.19Q6.18 -18.07 8.1 -19.15Q8.28 -17 9.18 -15.07Q10.08 -13.15 11.6 -11.62Q13.12 -10.1 15.05 -9.21Q16.98 -8.33 19.12 -8.12Q18.05 -6.2 16.18 -5.1Q14.3 -4 12.1 -4Z" />
+    </group>
+</vector>

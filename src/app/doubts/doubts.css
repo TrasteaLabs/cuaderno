@@ -1,0 +1,281 @@
+/*
+ * Dudas (005 P7), y la duda abierta en su hoja de registro (el interruptor del pediatra). Todo sale de tokens.css; la
+ * lista es la agrupada de la casa (`.list.group`), en cristal sin desenfoque sobre la escena de trabajo.
+ */
+
+.doubts__search {
+  margin: var(--s-3) 0 var(--s-3);
+}
+
+.doubts__list {
+  margin-top: var(--s-4);
+}
+
+/* Con el filtro «Para el pediatra», la fila que lleva al resumen (006 P6), encima de la lista. */
+.doubts__pediatrician {
+  margin-top: var(--s-4);
+}
+
+/* La pregunta, en dos líneas como mucho (diseno.md › «Dudas»): entera, en su hoja. */
+.doubts__list .row__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.doubts__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--s-2);
+}
+
+/* La marca del pediatra: con su icono y su texto, no solo con color. */
+.doubts__ped {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--link);
+  font-weight: var(--fw-medium);
+}
+
+/* Mientras carga: cuatro filas del tamaño de una duda, quietas. */
+.doubts__skeleton > li {
+  display: grid;
+  gap: var(--s-2);
+  min-height: 72px; /* lo que mide una duda de dos líneas: el esqueleto ocupa lo mismo y la lista no salta al llegar */
+  align-content: center;
+  padding: var(--s-3) 0;
+}
+
+.doubts__skeleton-title {
+  display: block;
+  height: 18px;
+  width: 82%;
+  border-radius: var(--r-sm);
+}
+
+.doubts__skeleton-sub {
+  display: block;
+  height: 14px;
+  width: 48%;
+  border-radius: var(--r-sm);
+}
+
+.doubts__ask {
+  margin-top: var(--s-5);
+}
+
+.doubts__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-6) 0;
+}
+
+.doubts__empty p {
+  margin: 0;
+}
+
+.doubts__empty-title {
+  color: var(--ink);
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+}
+
+/* El error, en cristal como el de Hoy y el Diario. */
+.doubts__error {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  margin: var(--s-6) 0 0;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  color: var(--ink);
+}
+
+.doubts__error p {
+  margin: 0;
+}
+
+/* En la hoja de la duda: el interruptor «Para preguntar al pediatra», en su grupo con borde (la hoja ya es opaca). */
+.doubt-switch {
+  margin: var(--s-4) 0 0;
+  border: 1px solid var(--line);
+}
+
+/*
+ * Ajustes › Asistente y el aviso previo (005 P7). Viven aquí y no en settings.css porque P7 solo abre este fichero
+ * nuevo para estilos (decidido por la coordinación: las piezas de la casa hacen casi todo).
+ */
+
+/* Apagado: la tortuga como dibujo, a su tamaño y sin banda (no es `TurtlePerch`), y lo que es. */
+.assistant-off {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.assistant-off p {
+  margin: 0;
+}
+
+.assistant-off .btn {
+  margin-top: var(--s-2);
+}
+
+.assistant-key {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-3) 0 var(--s-4);
+}
+
+/* La nota del asistente de prueba. El grupo ya pone el relleno de los lados (`.group`, rows.css): aquí, solo arriba y abajo. */
+p.assistant-key--note {
+  margin: 0;
+  padding: var(--s-3) 0 var(--s-4);
+}
+
+.assistant-key .field {
+  margin: 0;
+}
+
+.assistant-key .btn-row .btn {
+  gap: var(--s-1);
+}
+
+.assistant-facts__lead {
+  margin: 0 0 var(--s-3);
+}
+
+.assistant-facts__none {
+  margin: 0;
+  padding: var(--s-4) 0;
+  color: var(--ink-2);
+}
+
+.assistant-facts__skeleton {
+  display: flex;
+  align-items: center;
+  min-height: 56px; /* lo que mide una fila de una línea */
+}
+
+.assistant-facts__skeleton .skeleton {
+  display: block;
+  height: 16px;
+  width: 70%;
+  border-radius: var(--r-sm);
+}
+
+.assistant-facts__remove {
+  display: flex;
+  margin: var(--s-2) auto 0;
+}
+
+.assistant-what {
+  margin-top: var(--s-6);
+}
+
+.assistant-pick-note {
+  margin: var(--s-3) 0 0;
+}
+
+.assistant-error {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  margin: var(--s-4) 0 0;
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+  color: var(--ink);
+}
+
+.assistant-error p {
+  margin: 0;
+}
+
+/* El aviso: texto largo sobre opaco (la pantalla de trabajo ya lo es); cada parte con su encabezado. */
+.notice-screen__head {
+  margin: var(--s-6) 0 var(--s-2);
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+  font-weight: var(--fw-title-m);
+  color: var(--ink);
+}
+
+.notice-screen p {
+  margin: 0;
+}
+
+.notice-screen .picker__list {
+  margin-top: var(--s-2);
+}
+
+/* «No recomendado», como la marca «IA sin revisar»: borde discontinuo e `info`. */
+.notice-screen .notice-screen__warn {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin-top: var(--s-3);
+  padding: var(--s-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+}
+
+/* Abajo, fijo y opaco, el botón que es la aceptación (como el campo de la conversación): la pantalla no deja su
+   hueco de abajo, que si no el botón se queda pegado encima de él con texto pasando por debajo. */
+.screen:has(.notice-screen) {
+  padding-bottom: 0;
+}
+
+/* Abajo, fijo y opaco, el botón que es la aceptación (como el campo de la conversación). */
+.notice-screen__foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: var(--s-6) calc(-1 * var(--gutter)) 0;
+  padding: var(--s-3) var(--gutter) calc(var(--s-3) + var(--safe-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+/* El menú de la conversación (M3): bajo su botón, a la derecha, opaco. */
+.chat-menu {
+  position: relative;
+}
+
+.chat-menu__list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  display: grid;
+  min-width: 224px; /* el ancho mínimo de un menú de M3 (de 112 a 280) para que «Ajustes del asistente» quepa en una línea */
+  padding: var(--s-2) 0;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+}
+
+.chat-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap);
+  padding: 0 var(--s-4);
+  color: var(--ink);
+  font-size: var(--fs-body-l);
+  text-align: start;
+}
+
+.chat-menu__item[aria-disabled='true'] {
+  color: var(--ink-3);
+  cursor: default;
+}

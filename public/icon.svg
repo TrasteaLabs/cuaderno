@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5A3D"/><stop offset="1" stop-color="#3F6B4C"/></linearGradient>
+<radialGradient id="light" cx="54" cy="118" r="74" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FBC9B" stop-opacity="0.55"/><stop offset="1" stop-color="#8FBC9B" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#tile)"/>
+<rect width="108" height="108" rx="24" fill="url(#light)"/>
+<g transform="translate(54 54) scale(1.35) translate(-54 -54)"><path d="M33,31A5,5 0,0 1,38 26V82A5,5 0,0 1,33 77Z" fill="#F3F5F4"/><path d="M40,26H55.5V54.6L60,50.9L64.5,54.6V26H70A5,5 0,0 1,75 31V77A5,5 0,0 1,70 82H40Z" fill="#F3F5F4"/><path d="M57,22H63V52L60,49L57,52Z" fill="#E39A78"/></g>
+</svg>

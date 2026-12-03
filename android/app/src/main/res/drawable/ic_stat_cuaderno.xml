@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  El cuaderno de la barra de estado para los avisos (H10; 016): el mismo dibujo que el icono temático
+  (ic_launcher_monochrome), en una sola tinta. Android lo tiñe con el iconColor de cada aviso.
+  Su caja (x 33–75; y 22–82 en el lienzo de 108) se centra y se amplía para llenar los 24 dp.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="1.6"
+        android:scaleY="1.6"
+        android:translateY="3.2">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M33,31A5,5 0,0 1,38 26V82A5,5 0,0 1,33 77Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M40,26H55.5V54.6L60,50.9L64.5,54.6V26H70A5,5 0,0 1,75 31V77A5,5 0,0 1,70 82H40Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M57,22H63V52L60,49L57,52Z" />
+    </group>
+</vector>

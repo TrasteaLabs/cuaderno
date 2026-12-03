@@ -1,0 +1,628 @@
+{
+ "health 2026-11-20 10:15": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Preparar lo del pediatra",
+   "Enlazar uno",
+   "Anterior"
+  ],
+  "texto": "Cita · SaludRevisión de los 15 mesesviernes, 20 de noviembre de 2026 · 10:15 · 15 meses y 13 días Preparar lo del pediatraDóndeCentro de saludDocumentosEnlazar unoEl informe, la receta o lo que os dieron.Anterior"
+ },
+ "health 2026-11-16 10:15": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Preparar lo del pediatra",
+   "Enlazar uno",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Cita · SaludRevisión de los dienteslunes, 16 de noviembre de 2026 · 10:15 · 15 meses y 9 días Preparar lo del pediatraDóndeLaura Méndez · Centro de salud de ejemploDocumentosEnlazar unoEl informe, la receta o lo que os dieron.AnteriorSiguiente"
+ },
+ "cita pasada": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Apuntar lo que os dijeron",
+   "Enlazar uno",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Revisión · SaludRevisión de los dienteslunes, 9 de noviembre de 2026 · 09:30 · 15 meses y 2 días Apuntar lo que os dijeronDocumentosEnlazar unoEl informe, la receta o lo que os dieron.AnteriorSiguiente"
+ },
+ "sleep 2026-11-09 21:00": {
+  "clase": "entry cat-sleep",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Anterior"
+  ],
+  "texto": "Sueño · SueñoNoche · 10 h 30 minlunes, 9 de noviembre de 2026 · 21:00 · 15 meses y 2 díasSe durmió9 nov 2026, 20:00Se despertó10 nov 2026, 6:30Duración10 h 30 minDespertares2Cómo se durmióen brazosQué talRegular00:00 · sin dormir 20 minha tomadoLe salen los dientesAnterior"
+ },
+ "sleep 2026-11-09 20:36": {
+  "clase": "entry cat-sleep",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Sueño · SueñoNoche · 11 h 10 minlunes, 9 de noviembre de 2026 · 20:36 · 15 meses y 2 díasSe durmió9 nov 2026, 20:36Se despertó10 nov 2026, 7:46Duración11 h 10 minDespertares223:41 · sin dormir 15 mintoma03:35 · sin dormir 18 minAnteriorSiguiente"
+ },
+ "sleep 2026-11-09 12:18": {
+  "clase": "entry cat-sleep",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Sueño · SueñoSiesta · 2 h 6 minlunes, 9 de noviembre de 2026 · 12:18 · 15 meses y 2 díasSe durmió9 nov 2026, 12:18Se despertó9 nov 2026, 14:24Duración2 h 6 minAnteriorSiguiente"
+ },
+ "futuro": {
+  "clase": "entry cat-other",
+  "botones": [
+   "Volver"
+  ],
+  "texto": "Registro · OtrosRegistrolunes, 9 de noviembre de 2026 · 12:00 · 15 meses y 2 días9 de noviembre de 2026"
+ },
+ "measurement 2025-08-07 09:15": {
+  "clase": "entry cat-growth",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Medida · Crecimiento3,25 kg · 49,5 cm · PC 34 cmjueves, 7 de agosto de 2025 · 09:15 · primeros díasPesop52Longitud / tallap58Perímetro cranealp54IMCp48Referencia de población (OMS), no una valoración: la interpreta vuestro pediatra.Al nacer"
+ },
+ "measurement 2026-11-08 10:15": {
+  "clase": "entry cat-growth",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Medida · Crecimiento9,6 kg · 77,5 cm · PC 45,9 cmdomingo, 8 de noviembre de 2026 · 10:15 · 15 meses y 1 díaPesop50Longitud / tallap49Perímetro cranealp57IMCp50Referencia de población (OMS), no una valoración: la interpreta vuestro pediatra."
+ },
+ "measurement 2026-08-11 10:15": {
+  "clase": "entry cat-growth",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Medida · Crecimiento8,9 kg · 74 cm · PC 45,1 cmmartes, 11 de agosto de 2026 · 10:15 · 12 meses y 4 díasPesop47Longitud / tallap47Perímetro cranealp55IMCp48Referencia de población (OMS), no una valoración: la interpreta vuestro pediatra."
+ },
+ "vaccine 2025-08-08 12:00": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Vacuna · SaludAnticuerpo frente al VRSviernes, 8 de agosto de 2025 · 12:00 · 1 díaDóndeHospital Materno Infantil"
+ },
+ "vaccine 2026-11-08 10:15": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Vacuna · SaludMeningococo Bdomingo, 8 de noviembre de 2026 · 10:15 · 15 meses y 1 día"
+ },
+ "vaccine 2026-11-08 10:15 #2": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Vacuna · SaludVariceladomingo, 8 de noviembre de 2026 · 10:15 · 15 meses y 1 día"
+ },
+ "note 2026-11-05 11:00": {
+  "clase": "memory memory--note",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Ver todo lo de sus 14 meses",
+   "Mostrar en «Tal día como hoy»",
+   "Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»",
+   "Anterior"
+  ],
+  "texto": "Momento · jueves, 5 de noviembre de 2026Su vozEdad14 meses y 29 díasCon quiénAbuelaVer todo lo de sus 14 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»Anterior"
+ },
+ "note 2026-10-25 17:30": {
+  "clase": "memory memory--note",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Ver todo lo de sus 14 meses",
+   "Mostrar en «Tal día como hoy»",
+   "Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Momento · domingo, 25 de octubre de 2026En casa de la abuelaEdad14 meses y 18 díasCon quiénAbuela CarmenLo apuntóPapáVer todo lo de sus 14 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»AnteriorSiguiente"
+ },
+ "note 2026-10-11 18:30": {
+  "clase": "memory memory--note",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Ver todo lo de sus 14 meses",
+   "Mostrar en «Tal día como hoy»",
+   "Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Momento · domingo, 11 de octubre de 2026El columpioYa pide «más, más».Edad14 meses y 4 díasLo apuntóMamáVer todo lo de sus 14 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»AnteriorSiguiente"
+ },
+ "word 2026-10-26 -": {
+  "clase": "entry cat-memory",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Ver sus palabras"
+  ],
+  "texto": "Palabra · RecuerdosPalabra nueva: máslunes, 26 de octubre de 2026 · 14 meses y 19 díasVer sus palabras"
+ },
+ "word 2026-10-11 -": {
+  "clase": "entry cat-memory",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Ver sus palabras"
+  ],
+  "texto": "Palabra · RecuerdosPalabra nueva: pandomingo, 11 de octubre de 2026 · 14 meses y 4 díasVer sus palabras"
+ },
+ "word 2026-10-11 - #2": {
+  "clase": "entry cat-memory",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Ver sus palabras"
+  ],
+  "texto": "Palabra · RecuerdosPalabra nueva: perrodomingo, 11 de octubre de 2026 · 14 meses y 4 díasla dice «guau» · Al ver al perro de la vecinaVer sus palabras"
+ },
+ "dose 2026-10-21 20:10": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Toma · SaludTomamiércoles, 21 de octubre de 2026 · 20:10 · 14 meses y 14 días"
+ },
+ "dose 2026-10-01 09:05": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Toma · SaludTomajueves, 1 de octubre de 2026 · 09:05 · 13 meses y 24 díasMamá"
+ },
+ "medication 2026-10-11 -": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Paracetamol · 3 mlNinguna toma apuntada",
+   "Apuntar una toma de Paracetamol",
+   "Dejar de darla"
+  ],
+  "texto": "Medicación · SaludParacetamoldomingo, 11 de octubre de 2026 · 14 meses y 4 díasCuánto3 mlPautasi hace faltaDesde11 de octubre de 2026Entre tomasal menos 6 h, según la pautaSolo si hay fiebreAhoraParacetamol · 3 mlNinguna toma apuntadaDadaTomas apuntadasNinguna toma todavía.Dejar de darla"
+ },
+ "medication 2026-10-01 09:00": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Quitar esta toma"
+  ],
+  "texto": "Medicación · SaludAmoxicilinajueves, 1 de octubre de 2026 · 09:00 · 13 meses y 24 díasCuánto2,5 mlPautacada 8 h · 7 díasPrimera toma1 de octubre de 2026 · 09:00Último día8 de octubre de 2026Tomas apuntadas (1)jueves 1 oct · 09:05Mamá · la de las 09:00"
+ },
+ "medication 2026-06-01 -": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Quitar esta toma",
+   "Quitar esta toma"
+  ],
+  "texto": "Medicación · SaludParacetamollunes, 1 de junio de 2026 · 9 meses y 25 díasPautasi hace falta · hasta el 6 junDesde1 de junio de 2026Último día6 de junio de 2026Lo que dijo la pediatraTomas apuntadas (2)lunes 1 jun · 21:40Papálunes 1 jun · 13:10Mamá"
+ },
+ "medication 2026-10-21 20:00": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Quitar esta toma",
+   "OtitisEnfermedad · 21 oct · Otitis media"
+  ],
+  "texto": "Medicación · SaludIbuprofenomiércoles, 21 de octubre de 2026 · 20:00 · 14 meses y 14 díasCuánto2 mlPautacada 8 h · hasta el 25 octPrimera toma21 de octubre de 2026 · 20:00Último día25 de octubre de 2026Tomas apuntadas (1)miércoles 21 oct · 21:10fuera de pautaLa mandaron enOtitisEnfermedad · 21 oct · Otitis media"
+ },
+ "milestone 2026-09-26 18:00": {
+  "clase": "memory memory--milestone",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Pasar a Momentos",
+   "Ver todo lo de sus 13 meses",
+   "Mostrar en «Tal día como hoy»",
+   "Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Hito · sábado, 26 de septiembre de 2026Dice «papá»Edad13 meses y 19 díasLo apuntóMamáPasar a MomentosVer todo lo de sus 13 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»AnteriorSiguiente"
+ },
+ "milestone 2026-09-09 18:00": {
+  "clase": "memory memory--milestone",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Fuentes · revisado el 19 oct 2026",
+   "Pasar a Momentos",
+   "Ver todo lo de sus 13 meses",
+   "Mostrar en «Tal día como hoy»",
+   "Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Hito · miércoles, 9 de septiembre de 2026Primeros pasosTres pasos seguidos hasta papá.Edad13 meses y 2 díasLo apuntóPapá Guía generalEn el estudio de la OMS, los bebés sanos lo hicieron entre los 8,2 y los 17,6 meses; la mitad, antes de los 12.Fuentes · revisado el 19 oct 2026Pasar a MomentosVer todo lo de sus 13 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»AnteriorSiguiente"
+ },
+ "milestone 2026-08-07 18:00": {
+  "clase": "memory memory--milestone",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Pasar a Momentos",
+   "Ver todo lo de sus 12 meses",
+   "Mostrar en «Tal día como hoy»",
+   "Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Hito · viernes, 7 de agosto de 2026Primer cumpleañosCon los abuelos en casa.Edad12 mesesLo apuntóMamáPasar a MomentosVer todo lo de sus 12 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»AnteriorSiguiente"
+ },
+ "family_fact 2026-09-23 -": {
+  "clase": "entry cat-other",
+  "botones": [
+   "Volver",
+   "Eliminar"
+  ],
+  "texto": "Lo que sabe de vosotros · OtrosVa a la guardería por las mañanasAñadido el 23 de septiembre de 2026Lo apuntóPapá"
+ },
+ "question 2026-09-21 21:40": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Para preguntar al pediatraQueda marcada en Dudas"
+  ],
+  "texto": "Duda · Salud¿Puede tomar huevo entero?lunes, 21 de septiembre de 2026 · 21:40 · 13 meses y 14 díasSí, bien cocido y poco a poco.De dónde saleEmpezar a comer · AEP: Alimentación complementaria · revisada el 19 de octubre de 2026Del cuadernoPara preguntar al pediatraQueda marcada en DudasPreguntóMamá"
+ },
+ "reminder 2026-09-11 -": {
+  "clase": "entry cat-other",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Recordatorio · OtrosPedir cita para la revisiónviernes, 11 de septiembre de 2026 · 13 meses y 4 días"
+ },
+ "interview 2026-08-07 -": {
+  "clase": "memory memory--interview",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Ver todo lo de sus 12 meses",
+   "Mostrar en «Tal día como hoy»",
+   "Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Entrevista de cumpleaños · viernes, 7 de agosto de 2026Su entrevista de los 1 años¿Qué es lo que más te gusta hacer?El aguaEdad12 mesesLo apuntóPapáVer todo lo de sus 12 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»AnteriorSiguiente"
+ },
+ "album 2026-08-07 -": {
+  "clase": "entry cat-memory",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Libro · RecuerdosSu primer añoviernes, 7 de agosto de 2026 · 12 meses"
+ },
+ "food_try 2026-07-08 13:30": {
+  "clase": "entry cat-food",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Cómo ofrecérselo y prepararlo, en su ficha",
+   "Anterior"
+  ],
+  "texto": "Alimento · AlimentaciónHuevo de gallinamiércoles, 8 de julio de 2026 · 13:30 · 11 meses y 1 díaCómo le sentóSin reacción¿Le gustó?SíCómo lo tomóTrocitosCómo ofrecérselo y prepararlo, en su fichaAnterior"
+ },
+ "food_try 2026-06-22 13:30": {
+  "clase": "entry cat-food",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Cómo ofrecérselo y prepararlo, en su ficha",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Alimento · AlimentaciónHuevo de gallinalunes, 22 de junio de 2026 · 13:30 · 10 meses y 15 díasCómo le sentóSin reacción¿Le gustó?SíCómo lo tomóTrocitosCómo ofrecérselo y prepararlo, en su fichaAnteriorSiguiente"
+ },
+ "food_try 2026-06-18 13:00": {
+  "clase": "entry cat-food",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Cómo ofrecérselo y prepararlo, en su ficha",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Alimento · AlimentaciónPerajueves, 18 de junio de 2026 · 13:00 · 10 meses y 11 díasCómo le sentóSin reacción¿Le gustó?SíCómo lo tomóTrocitosEsta vez sin manchitas.Cómo ofrecérselo y prepararlo, en su fichaAnteriorSiguiente"
+ },
+ "food 2026-03-05 -": {
+  "clase": "entry cat-food",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Alimento · AlimentaciónChirimoyajueves, 5 de marzo de 2026 · 6 meses y 26 días"
+ },
+ "health_fact 2026-02-23 -": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Alergia o condición · SaludProteína de leche de vacalunes, 23 de febrero de 2026 · 6 meses y 16 díasEstadoVigenteReacciónRonchasLa diagnosticó la pediatra"
+ },
+ "health_fact 2026-01-04 -": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Alergia o condición · SaludLactosadomingo, 4 de enero de 2026 · 4 meses y 28 díasEstadoYa no (desde 3 de junio de 2026)"
+ },
+ "monthly 2025-11-07 -": {
+  "clase": "memory memory--monthly",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Ver todo lo de sus 3 meses",
+   "Mostrar en «Tal día como hoy»",
+   "Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Foto del mes · viernes, 7 de noviembre de 20253 mesesYa se ríe a carcajadasEdad3 mesesLo apuntóMamáVer todo lo de sus 3 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»AnteriorSiguiente"
+ },
+ "contact 2025-10-06 -": {
+  "clase": "entry cat-papers",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Apuntar una cita"
+  ],
+  "texto": "Médico o centro · PapelesHospital Reina SofíaAñadido el 6 de octubre de 2025Qué esHospital · Sanidad públicaTeléfono957 01 00 00DirecciónAv. Menéndez PidalUrgencias de pediatríaCitasApuntar una citaNinguna cita apuntada con Hospital Reina Sofía."
+ },
+ "contact - -": {
+  "clase": "entry cat-papers",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Centro de salud de ejemplo",
+   "Apuntar una cita",
+   "16nov16 de noviembre,Revisión de los dientesEn 6 días, a las 10:15",
+   "Revisión de los 15 mesesRevisión · 8 nov",
+   "Revisión de los 12 mesesRevisión · 11 ago",
+   "Revisión de los 11 mesesRevisión · 10 jul",
+   "Revisión de los 9 mesesRevisión · 10 may",
+   "Revisión de los 6 mesesRevisión · 8 feb",
+   "Revisión de los 4 mesesRevisión · 9 dic 2025",
+   "Revisión de los 2 mesesRevisión · 9 oct 2025",
+   "Revisión del mesRevisión · 8 sep 2025",
+   "Revisión de los 15 díasRevisión · 22 ago 2025",
+   "Revisión de los 3-5 díasRevisión · 11 ago 2025"
+  ],
+  "texto": "Médico o centro · PapelesLaura MéndezQué esPediatra · Sanidad públicaDónde atiendeCentro de salud de ejemploTeléfono999 000 001CitasApuntar una cita16nov16 de noviembre,Revisión de los dientesEn 6 días, a las 10:15Consultas (10)Revisión de los 15 mesesRevisión · 8 novRevisión de los 12 mesesRevisión · 11 agoRevisión de los 11 mesesRevisión · 10 julRevisión de los 9 mesesRevisión · 10 mayRevisión de los 6 mesesRevisión · 8 febRevisión de los 4 mesesRevisión · 9 dic 2025Revisión de los 2 mesesRevisión · 9 oct 2025Revisión del mesRevisión · 8 sep 2025Revisión de los 15 díasRevisión · 22 ago 2025Revisión de los 3-5 díasRevisión · 11 ago 2025"
+ },
+ "contact - - #2": {
+  "clase": "entry cat-papers",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Laura MéndezPediatra",
+   "Marta GilMatrona",
+   "Apuntar una cita"
+  ],
+  "texto": "Médico o centro · PapelesCentro de salud de ejemploQué esCentro de salud · Sanidad públicaTeléfono999 000 000Quién atiende aquíLaura MéndezPediatraMarta GilMatronaCitasApuntar una citaNinguna cita apuntada con Centro de salud de ejemplo."
+ },
+ "document 2025-09-06 -": {
+  "clase": "entry cat-papers",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Documento · PapelesTarjeta sanitariaAñadido el 6 de septiembre de 2025NúmeroAN0123456789Expedido1 de septiembre de 2025Caduca31 de agosto de 2030La del SAS"
+ },
+ "daily 2025-08-11 -": {
+  "clase": "entry cat-memory",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar"
+  ],
+  "texto": "Foto del día · RecuerdosDía 5lunes, 11 de agosto de 2025 · 4 días"
+ },
+ "child 2025-08-07 09:15": {
+  "clase": "entry cat-other",
+  "botones": [
+   "Volver",
+   "Eliminar"
+  ],
+  "texto": "Perfil · OtrosLucíajueves, 7 de agosto de 2025 · 09:15 · primeros días"
+ },
+ "procedure 2025-08-07 -": {
+  "clase": "entry cat-papers",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Enlazar uno",
+   "Pendiente",
+   "En curso",
+   "Hecho",
+   "No aplica",
+   "Fuentes · revisado el 30 nov 2026"
+  ],
+  "texto": "Trámite · PapelesInscripción en el Registro CivilAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que pedían o los que salieron de este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoNormalmente la hace el hospital y la envía en las 72 h siguientes al nacimiento. Si no, los progenitores tienen 10 días para declararlo en la oficina del Registro Civil.DóndeEn el propio hospital (envío telemático) o en la Oficina del Registro Civil.Qué llevarParte acreditativo del nacimiento que da el hospitalFormulario de declaración firmado (nombre y orden de los apellidos)Acreditación del matrimonio, si procedeDNI/NIE de los progenitores (solo si os oponéis a la consulta de oficio)Conviene saberEs el primer trámite: casi todos los demás dependen de él. Desde 2021 ya no se expide libro de familia: el padrón y la Seguridad Social admiten en su lugar el certificado de nacimiento.Web oficial Fuentes · revisado el 30 nov 2026"
+ },
+ "procedure 2025-08-07 - #2": {
+  "clase": "entry cat-papers",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Enlazar uno",
+   "Pendiente",
+   "En curso",
+   "Hecho",
+   "No aplica",
+   "Fuentes · revisado el 30 nov 2026"
+  ],
+  "texto": "Trámite · PapelesPrueba del talón y cribado auditivoAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que pedían o los que salieron de este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoLa prueba del talón, entre las 36 y las 48 horas de vida, en el hospital; si no ha dado tiempo, en el centro de salud (días laborables) o en urgencias (festivos), sin cita, y aunque sea tarde. Se repite solo si la muestra no vale o el resultado es dudoso, y a los 15 días en prematuros, bebés de menos de 2.500 g y gemelos. La de audición, antes del alta.DóndeEn la maternidad; si no da tiempo, en vuestro centro de salud o en urgencias.Qué llevarInforme de alta del bebéConviene saberGuardad el resguardo. Si todo es normal, el resultado llega por carta a los 30 días; si no llega, Salud Responde, 955 54 50 60.Web oficial Fuentes · revisado el 30 nov 2026"
+ },
+ "procedure 2025-08-07 - #3": {
+  "clase": "entry cat-papers",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Enlazar uno",
+   "Pendiente",
+   "En curso",
+   "Hecho",
+   "No aplica",
+   "Fuentes · revisado el 30 nov 2026"
+  ],
+  "texto": "Trámite · PapelesVisita puerperal (madre y bebé)Añadido el 7 de agosto de 2025DocumentosEnlazar unoLos que pedían o los que salieron de este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoEn los primeros días: el proceso asistencial andaluz da dos fechas, el 3.º o 4.º día de vida y entre los 7 y los 10 días. La cita la gestiona el hospital al dar el alta: comprobad que os la han dado y, si no, pedidla al centro de salud.DóndeCentro de salud (matrona o enfermera).Qué llevarInformes de alta de la madre y del bebéConviene saberHay otra visita puerperal a las 6 semanas. La primera revisión con pediatra es entre los 15 y los 30 días.Web oficial Fuentes · revisado el 30 nov 2026"
+ },
+ "note 2026-08-07 -": {
+  "clase": "memory memory--note memory--letter",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Ver todo lo de sus 12 meses",
+   "Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»"
+  ],
+  "texto": "Carta · viernes, 7 de agosto de 2026Tu primer añoUn año contigo. Todo ha cambiado y todo es mejor.MamáEdad12 mesesVer todo lo de sus 12 mesesSolo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»"
+ },
+ "health 2026-11-08 10:15": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Enlazar uno",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Revisión · SaludRevisión de los 15 mesesdomingo, 8 de noviembre de 2026 · 10:15 · 15 meses y 1 díaDóndeLaura Méndez · Centro de salud de ejemploDocumentosEnlazar unoEl informe, la receta o lo que os dieron.Medidas9,6 kg · 77,5 cm · PC 45,9 cmPesop50Longitud / tallap49Perímetro cranealp57IMCp50Referencia de población (OMS), no una valoración: la interpreta vuestro pediatra.Vacunas puestasMeningococo BVaricelaAnteriorSiguiente"
+ },
+ "health 2026-10-21 17:30": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Enlazar uno",
+   "Ibuprofeno2 ml cada 8 h · hasta el 25 oct",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Enfermedad · SaludOtitismiércoles, 21 de octubre de 2026 · 17:30 · 14 meses y 14 díasHasta28 de octubre de 2026DiagnósticoOtitis mediaVolver si sigue con fiebreDocumentosEnlazar unoEl informe, la receta o lo que os dieron.MedicaciónIbuprofeno2 ml cada 8 h · hasta el 25 octAnteriorSiguiente"
+ },
+ "health 2025-12-05 -": {
+  "clase": "entry cat-health",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Enlazar uno",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Medicación · SaludVitamina Dviernes, 5 de diciembre de 2025 · 3 meses y 28 díasDosis y pauta1 gota al díaDocumentosEnlazar unoEl informe, la receta o lo que os dieron.AnteriorSiguiente"
+ },
+ "procedure 2025-08-07 - #7": {
+  "clase": "entry cat-papers",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Enlazar uno",
+   "Por pedir",
+   "Pedida",
+   "Ya está",
+   "No nos toca",
+   "Ver la guía completa",
+   "Fuentes · revisado el 30 nov 2026"
+  ],
+  "texto": "Ayuda · PapelesPrestación por nacimiento de la madreAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que pedían o los que salieron de este trámite.Por pedirPedidaYa estáNo nos toca Guía generalSu sueldo, 19 semanasDesde el día siguiente al nacimiento. Hay 5 años para pedirla, pero solo se pagan 3 meses hacia atrás desde la solicitud.Ir a la sede de la Seguridad Social Ver la guía completa Fuentes · revisado el 30 nov 2026"
+ },
+ "food_try 2026-02-13 -": {
+  "clase": "entry cat-food",
+  "botones": [
+   "Volver",
+   "Eliminar",
+   "Editar",
+   "Cómo ofrecérselo y prepararlo, en su ficha",
+   "Anterior",
+   "Siguiente"
+  ],
+  "texto": "Alimento · AlimentaciónHuevoviernes, 13 de febrero de 2026 · 6 meses y 6 díasCómo le sentóReacción leve¿Le gustó?SíCómo lo tomóTortillaCómo ofrecérselo y prepararlo, en su fichaAnteriorSiguiente"
+ }
+}

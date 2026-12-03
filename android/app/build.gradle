@@ -1,0 +1,116 @@
+apply plugin: 'com.android.application'
+
+import groovy.json.JsonSlurper
+
+// La versión sale de package.json: 0.1.0 → versionName 0.1.0, versionCode 100.
+def pkg = new JsonSlurper().parse(file('../../package.json'))
+def (major, minor, patch) = pkg.version.tokenize('.').collect { it.toInteger() }
+// Las betas de GitHub (021): `-PcuadernoBeta=3` da la compilación «X.Y.Z-beta.3», con el mismo versionCode que las
+// demás betas de su versión. El actualizador las ordena por ese nombre (src/update/releases.ts).
+def beta = project.findProperty('cuadernoBeta')
+// La huella del certificado de firma de las versiones publicadas (firma.sha256, pública): el actualizador no instala
+// un APK firmado con otra. Vacía si falta el fichero (quien compile la suya con otra clave).
+def certFile = rootProject.file('../firma.sha256')
+def updateCert = certFile.exists() ? certFile.readLines('UTF-8').findAll { !it.startsWith('#') }.join('').replaceAll(/\s/, '').toLowerCase() : ''
+
+android {
+    namespace = "com.trastealabs.cuaderno"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.trastealabs.cuaderno"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode major * 10000 + minor * 100 + patch
+        versionName beta ? "${pkg.version}-beta.${beta}" : pkg.version
+        buildConfigField "String", "UPDATE_CERT_SHA256", "\"${updateCert}\""
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // La clave de firma vive fuera del repositorio (~/.gradle/gradle.properties y ~/.cuaderno/).
+    signingConfigs {
+        release {
+            if (project.hasProperty('CUADERNO_STORE_FILE')) {
+                storeFile file(CUADERNO_STORE_FILE)
+                storePassword CUADERNO_STORE_PASSWORD
+                keyAlias CUADERNO_KEY_ALIAS
+                keyPassword CUADERNO_KEY_PASSWORD
+            }
+        }
+    }
+    buildTypes {
+        // La de depuración se instala al lado de la de la familia (com.trastealabs.cuaderno.dev, con sus
+        // datos aparte): en el móvil de pruebas nunca hay que desinstalar la real para probar (D81).
+        debug {
+            applicationIdSuffix ".dev"
+            versionNameSuffix "-dev"
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        // Para medir (encargo 001, H8): «Cuaderno dev» compilada como la de la familia (release, no depurable)
+        // pero con la clave de depuración, encima de la dev y nunca de la real. MainActivity abre su WebView a
+        // CDP para `scripts/fotogramas.mjs` y `scripts/capturas.mjs`. Web: `npm run build:perf`.
+        perf {
+            initWith release
+            applicationIdSuffix ".dev"
+            versionNameSuffix "-perf"
+            signingConfig signingConfigs.debug
+            debuggable false
+            matchingFallbacks = ['release']
+        }
+    }
+    // La de medir usa los recursos de «Cuaderno dev» (nombre, widget y accesos directos a com.trastealabs.cuaderno.dev).
+    sourceSets {
+        perf {
+            res.srcDirs += 'src/debug/res'
+            manifest.srcFile 'src/debug/AndroidManifest.xml'
+        }
+    }
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    // Vídeos a 1080p y su fragmento (U2-04, U2-07).
+    implementation "androidx.media3:media3-transformer:1.8.0"
+    implementation "androidx.media3:media3-effect:1.8.0"
+    implementation "androidx.media3:media3-common:1.8.0"
+    // Cuenta de Google para la carpeta de Drive (D39).
+    implementation "com.google.android.gms:play-services-auth:21.2.0"
+    // La base de datos con la app cerrada (D67): la misma biblioteca y versión que el plugin de SQLite.
+    implementation "net.zetetic:sqlcipher-android:4.17.0@aar"
+    implementation "androidx.sqlite:sqlite:2.4.0"
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

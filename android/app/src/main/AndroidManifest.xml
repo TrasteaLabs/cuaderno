@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Accesos directos del icono (sueño): res/xml/shortcuts.xml -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+
+        </activity>
+
+        <!--
+          El sueño a la vista (D51): el widget de la pantalla de inicio y la notificación fija. Sus
+          botones solo guardan el toque en una cola de este móvil; la app lo pasa al cuaderno al abrirse.
+        -->
+        <receiver
+            android:name=".SleepWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_sleep_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/sleep_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".SleepWidgetReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+          Con la app cerrada (D67): tras tocar el widget o la notificación del sueño, y cuando ya no se
+          puede deshacer, la propia app sin pantalla pasa el toque al cuaderno y lo sube cifrado a Drive.
+        -->
+        <service
+            android:name=".SleepSyncJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- El actualizador (021): el instalador de Android avisa aquí de cómo ha ido. -->
+        <receiver
+            android:name=".UpdateInstallReceiver"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"></meta-data>
+        </provider>
+    </application>
+
+    <!--
+      Recuerdos (D32): micrófono para grabar su voz y cámara para la foto del mes con el encuadre del
+      mes anterior. Android los pide la primera vez que se usan. «Cámara» en un formulario sigue
+      abriendo la cámara del sistema (Capacitor pide el permiso antes, porque está declarado).
+    -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!--
+      Dónde se hacen los recuerdos (D35, revisada en U3-04): ubicación precisa al guardar un recuerdo
+      del día, para el mapa de recuerdos y los álbumes de viajes. Se pide la primera vez, si está
+      activado «Guardar dónde» en Ajustes. Android obliga a declarar también la aproximada.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+
+    <!-- Para abrir la cámara del sistema desde «Cámara». -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.VIDEO_CAPTURE" />
+        </intent>
+        <!-- El dictado (006 P5): ver el servicio de reconocimiento de voz del sistema (lo pide Android 11 o más). -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <!-- Leer en voz alta (006 P8): ver el motor de voz del sistema (lo pide Android 11 o más). -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <!--
+      Avisos de sueño sin alarmas exactas: Android los entrega con unos minutos de margen y no hay
+      que pedir el permiso «Alarmas y recordatorios» (que obliga a ir a Ajustes del sistema).
+    -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+
+    <!--
+      Las tomas de una medicina (D45) sí van a su hora: USE_EXACT_ALARM se concede al instalar
+      (Android 13 o posterior), sin pasar por Ajustes. Solo lo usan los avisos de tomas; el resto
+      siguen con margen. Sin Play Store, no le afecta su política para este permiso.
+    -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <!--
+      Internet para la sincronización con vuestra carpeta de Google Drive (D39), cifrada con la frase de
+      paso de la familia, y para mirar en GitHub si hay una versión nueva (021, D107: la lista pública
+      de versiones, sin nada del cuaderno; se apaga en Ajustes › Actualizaciones). El asistente, solo si
+      lo activáis con vuestra clave (D86).
+      Sin copia automática de Android en la nube (allowBackup=false): la copia la decidís vosotros.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      Instalar la versión nueva que se ha bajado (021): Android pide además permitir «instalar apps
+      desconocidas» para Cuaderno la primera vez, y la app lo explica antes.
+    -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!--
+      El widget y la notificación del sueño (D51): volver a dibujarlos al encender el móvil (el reloj
+      que cuenta Android empieza de cero) y un toque corto de vibración al apuntar desde ellos.
+    -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+</manifest>

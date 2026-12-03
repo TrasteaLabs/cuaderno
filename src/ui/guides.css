@@ -1,0 +1,887 @@
+/* ── Guías como artículos (S8, D29) ───────────────────────────────────
+   Texto seguido con jerarquía de documento: título en serif, entradilla, índice, apartados con
+   encabezados reales, ilustraciones sobre --surface y las fuentes numeradas al final. Un solo bloque
+   destacado (Lo esencial). Todo sale de los tokens. */
+
+.art {
+  padding-bottom: var(--s-10);
+}
+
+.art__kicker {
+  margin: var(--s-3) 0 var(--s-2);
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.art__title {
+  margin: 0 0 var(--s-3);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--fs-headline-l);
+  line-height: 1.05;
+}
+
+.art__deck {
+  margin: 0 0 var(--s-4);
+  font-size: var(--fs-title-m);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.art__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--s-3);
+  margin: 0;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.art__general {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Se ve de 36 px y se toca en 48 (zona táctil de 48). */
+.art__meta-link::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.art__meta-link {
+  position: relative;
+  min-height: 36px;
+  font-weight: 700;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.art__old {
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-body-s);
+  color: var(--c-memory);
+}
+
+.art__h2 {
+  margin: var(--s-10) 0 var(--s-3);
+  font-size: var(--fs-title-l);
+  line-height: 1.25;
+  font-weight: 700;
+  scroll-margin-top: 64px;
+}
+
+.art__h3 {
+  margin: var(--s-6) 0 var(--s-2);
+  font-size: var(--fs-body-l);
+  font-weight: 700;
+}
+
+.art-p {
+  margin: 0 0 var(--s-4);
+  line-height: 1.62;
+}
+
+.art-p--muted {
+  color: var(--ink-2);
+}
+
+/* La marca numerada: pequeña a la vista, con la zona de toque ampliada. */
+.art-ref {
+  display: inline;
+  margin: -10px -5px -10px -3px;
+  padding: 10px 6px;
+  vertical-align: baseline;
+  color: var(--accent-text);
+  font: inherit;
+}
+
+.art-ref sup {
+  font-size: var(--fs-label-s);
+  font-weight: 700;
+  line-height: 0;
+}
+
+.art-orient {
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.art-toc {
+  margin-top: var(--s-5);
+}
+
+.art-toc__title {
+  margin: 0 0 var(--s-1);
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.art-toc ul,
+.art-essentials ul,
+.art-checks,
+.art-list,
+.art-options,
+.art-options__list,
+.art-legend,
+.art-tiles,
+.art-chips,
+.art-forms,
+.art-sources__list,
+.art-avoid__list,
+.stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.art-toc li + li {
+  border-top: 1px solid var(--line);
+}
+
+.art-toc button {
+  display: flex;
+  width: 100%;
+  min-height: var(--tap);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+}
+
+.art-toc button .icon {
+  flex: none;
+  color: var(--ink-3);
+  transform: rotate(90deg);
+}
+
+/* Lo esencial: el único bloque destacado de la guía. */
+.art-essentials {
+  margin-top: var(--s-6);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--guide-bg);
+}
+
+.art-essentials__title {
+  margin: 0 0 var(--s-3);
+  font-size: var(--fs-title-l);
+  font-weight: 700;
+}
+
+.art-essentials li {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.art-essentials li + li {
+  margin-top: var(--s-3);
+}
+
+.art-essentials .icon,
+.art-checks .icon {
+  flex: none;
+  color: var(--accent);
+}
+
+.art-checks {
+  margin-bottom: var(--s-4);
+}
+
+.art-checks li {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.art-checks li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.art-list {
+  margin-bottom: var(--s-4);
+}
+
+.art-list li {
+  position: relative;
+  padding: var(--s-3) 0 var(--s-3) var(--s-5);
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.art-list li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1.3em;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--accent);
+}
+
+/* Opciones comparadas: recomendado, con condiciones, nunca (icono y texto, no solo color). */
+.art-options {
+  margin: var(--s-4) 0;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.art-options > li {
+  display: flex;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+}
+
+.art-options > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.art-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-full);
+}
+
+.art-mark--si {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.art-mark--cuidado {
+  background: var(--c-food-soft);
+  color: var(--c-food);
+}
+
+.art-mark--no {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.art-options__title {
+  margin: 0 0 2px;
+  font-size: var(--fs-body-l);
+  font-weight: 700;
+}
+
+.art-options__text {
+  margin: 0;
+  font-size: var(--fs-body-m);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.art-options__list {
+  margin-top: var(--s-2);
+  font-size: var(--fs-body-m);
+  line-height: 1.45;
+}
+
+.art-options__list li {
+  position: relative;
+  padding: 3px 0 3px var(--s-4);
+}
+
+.art-options__list li::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0.8em;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: var(--ink-2);
+}
+
+/* Las fuentes no coinciden: recuadro discreto, de línea discontinua. */
+.art-disagree {
+  margin: var(--s-4) 0;
+  padding: var(--s-4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--paper-sunk);
+  color: var(--guide-ink);
+  font-size: var(--fs-body-m);
+}
+
+.art-disagree__title {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.art-disagree__title .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+.art-disagree__sub {
+  margin: 2px 0 0 26px;
+  font-size: var(--fs-body-s);
+}
+
+.art-disagree dl {
+  margin: var(--s-3) 0 0;
+}
+
+.art-disagree dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.art-disagree dt {
+  font-weight: 700;
+}
+
+.art-disagree dd {
+  margin: 0;
+  text-align: right;
+}
+
+.art-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: var(--s-2) 0 var(--s-4);
+}
+
+.art-pair__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.art-pair__item.is-danger {
+  background: var(--danger-soft);
+}
+
+.art-pair__item.is-danger .art-pair__title {
+  color: var(--danger);
+}
+
+.art-pair__item.is-accent {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.art-pair__label {
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.art-pair__item.is-accent .art-pair__label {
+  color: var(--accent-text);
+}
+
+.art-pair__big {
+  font-size: var(--fs-headline-s);
+  line-height: 1.15;
+}
+
+.art-pair__title {
+  font-weight: 700;
+}
+
+.art-pair__text {
+  font-size: var(--fs-body-m);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.art-pair__item.is-danger .art-pair__text {
+  color: var(--ink);
+}
+
+.art-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
+}
+
+.art-tiles li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--fs-body-m);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.art-tiles--small {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.art-tiles--small li {
+  align-items: center;
+  padding: var(--s-3) 2px;
+  font-size: var(--fs-body-s);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.art-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+
+.art-chips li {
+  padding: 6px 12px;
+  border-radius: var(--r-full);
+  background: var(--c-food-soft);
+  color: var(--c-food);
+  font-size: var(--fs-body-m);
+  font-weight: 700;
+}
+
+.art-figure {
+  margin: var(--s-4) 0;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.art-figure__caption {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-body-m);
+  font-weight: 700;
+}
+
+.gfig__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Su letra, a 12 de verdad aunque el dibujo se estire con la pantalla (--svg-k, `svgScale.ts`; Cristal 1.4 §4, 011). */
+.gfig__svg text {
+  font-size: calc(var(--fs-label-m) * var(--svg-k, 1));
+}
+
+.art-figure__note {
+  margin: var(--s-3) 0 0;
+  font-size: var(--fs-body-m);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.art-legend {
+  margin-top: var(--s-2);
+}
+
+.art-legend li {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-body-m);
+  line-height: 1.5;
+}
+
+.art-legend__n {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+}
+
+.gfig__dots-row {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.gfig__dots-row span {
+  aspect-ratio: 1;
+  border-radius: var(--r-full);
+  background: var(--paper-sunk);
+}
+
+.gfig__dots-row span.is-on {
+  background: var(--accent);
+}
+
+.gfig__dots-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.gfig__dots-scale .is-on {
+  color: var(--accent-text);
+}
+
+.art-forms {
+  margin: var(--s-4) 0;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.art-forms li {
+  display: flex;
+  gap: var(--s-4);
+  align-items: flex-start;
+  padding: var(--s-4) 0;
+}
+
+.art-forms li + li {
+  border-top: 1px solid var(--line);
+}
+
+.art-forms .food-picto {
+  flex: none;
+}
+
+.art-forms__title {
+  display: block;
+  font-weight: 700;
+}
+
+.art-forms__text {
+  font-size: var(--fs-body-m);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.art-link,
+.art-next,
+.art-her {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 64px;
+  margin: var(--s-2) 0 var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  text-align: left;
+  color: var(--ink);
+}
+
+.art-link .icon,
+.art-next .icon,
+.art-her .icon {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.art-link__label {
+  display: block;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.art-link__detail {
+  display: block;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.art-next {
+  margin-top: var(--s-8);
+}
+
+.art-next__kicker {
+  display: block;
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.art-next__title {
+  display: block;
+  font-weight: 700;
+}
+
+/* Sus datos junto a la guía: con su nombre y el anillo de su foto, no con el fondo de guía. */
+.art-her {
+  justify-content: flex-start;
+  margin-top: var(--s-4);
+}
+
+.art-her__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  box-shadow: var(--halo-chosen);
+  font-family: var(--font-serif);
+  font-size: var(--fs-title-l);
+  color: var(--accent-text);
+}
+
+.art-her__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.art-her__title {
+  display: block;
+  font-weight: 700;
+}
+
+.art-her__sub {
+  display: block;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.art-sources {
+  margin-top: var(--s-10);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line-strong);
+  scroll-margin-top: 64px;
+}
+
+.art-sources .art__h2 {
+  margin-top: var(--s-4);
+}
+
+.art-sources__intro {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-body-s);
+  color: var(--ink-3);
+}
+
+.art-sources__list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.art-src {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  min-height: 56px;
+  padding: var(--s-2) 0;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: var(--fs-body-m);
+  line-height: 1.4;
+}
+
+.art-src__n {
+  flex: none;
+  width: 22px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.art-src__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.art-src__org {
+  display: block;
+  font-weight: 700;
+}
+
+.art-src__date {
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.art-src__title {
+  display: block;
+  color: var(--ink-2);
+}
+
+.art-src__out {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.art-avoid__list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.art-avoid__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s-2) 0;
+  text-align: left;
+  color: var(--ink);
+}
+
+.art-avoid__food {
+  font-weight: 700;
+}
+
+.art-avoid__reason,
+.art-avoid__note {
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.art-avoid__note {
+  margin-top: 4px;
+}
+
+/* Listas de guías: miniatura con el icono sobre el color suave del módulo. */
+.guide-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-sm);
+}
+
+.guide-thumb--sleep {
+  background: var(--c-sleep-soft);
+  color: var(--c-sleep);
+}
+
+.guide-thumb--food {
+  background: var(--c-food-soft);
+  color: var(--c-food);
+}
+
+/* Etapas de la guía de alimentación: una línea de tiempo con la suya destacada. */
+.stages__item {
+  display: flex;
+  gap: var(--s-3);
+}
+
+.stages__rail {
+  position: relative;
+  flex: none;
+  width: 20px;
+}
+
+.stages__rail::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 26px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.stages__item:last-child .stages__rail::after {
+  display: none;
+}
+
+.stages__dot {
+  position: absolute;
+  left: 4px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-full);
+  background: var(--paper);
+  box-shadow: var(--ring-mark);
+}
+
+.stages__item.is-now .stages__dot {
+  left: 2px;
+  top: 16px;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  box-shadow: var(--halo-now);
+}
+
+.stages__btn {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  min-height: 60px;
+  padding: var(--s-2) 0 var(--s-3);
+  text-align: left;
+  color: var(--ink);
+}
+
+.stages__item.is-now .stages__btn {
+  margin-bottom: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.stages__age {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.stages__item.is-now .stages__age {
+  color: var(--accent-text);
+}
+
+.stages__title {
+  font-weight: 700;
+}
+
+.stages__item.is-now .stages__title {
+  margin: 2px 0 4px;
+  font-weight: 400;
+  font-size: var(--fs-title-l);
+  line-height: 1.15;
+}
+
+.stages__sub {
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}

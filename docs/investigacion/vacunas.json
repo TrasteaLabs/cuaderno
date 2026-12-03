@@ -1,0 +1,66 @@
+{
+  "sources": [
+    {"title": "Calendario común de vacunación e inmunización a lo largo de toda la vida. Calendario recomendado año 2026 (CISNS, aprobado 12/12/2025) - página Ministerio de Sanidad", "url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/home.htm", "consultedAt": "2026-10-08"},
+    {"title": "PDF del calendario común CISNS 2026 (copia publicada por la Junta de Castilla y León; el PDF de sanidad.gob.es no se pudo descargar)", "url": "https://www.saludcastillayleon.es/profesionales/en/vacunaciones/calendario-comun-vacunacion-inmunizacion-largo-toda-vida-re.files/3203327-CalendarioVacunacion_Todalavida%20CISNS%202026.pdf", "consultedAt": "2026-10-08"},
+    {"title": "Recomendaciones de vacunación frente a la gripe. Temporada 2026-2027 (Comisión de Salud Pública, 14/05/2026)", "url": "https://www.sanidad.gob.es/fr/areas/promocionPrevencion/vacunaciones/gripe_covid19/docs/recomendacionesVacunacionGripe_2026_2027.pdf", "consultedAt": "2026-10-08"},
+    {"title": "Índice de calendarios de vacunación de las CCAA (Ministerio de Sanidad)", "url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/calendario/Calendario_CCAA.htm", "consultedAt": "2026-10-08"},
+    {"title": "Calendario de vacunaciones e inmunizaciones de la AEP: recomendaciones 2026. An Pediatr 2026;104:504051", "url": "https://www.analesdepediatria.org/es-calendario-vacunaciones-e-inmunizaciones-asociacion-articulo-S1695403325002875", "consultedAt": "2026-10-08"},
+    {"title": "Calendario Sistemático de Vacunaciones e Inmunizaciones Andalucía 2026 (cartel, enero 2026)", "url": "https://www.andavac.es/wp-content/uploads/calendario/Calendario-Vacunaciones-2026-Andalucia-leyenda.pdf", "consultedAt": "2026-10-08"},
+    {"title": "Novedades principales Calendario de Vacunaciones Andalucía 2026 (01/02/2026)", "url": "https://www.andavac.es/wp-content/uploads/infografias/Novedades_Calendario_Vacunaciones_Andalucia_2026.pdf", "consultedAt": "2026-10-08"},
+    {"title": "Andavac - Calendario de vacunaciones (página con instrucción DGSPyOF-1/2026)", "url": "https://www.andavac.es/calendario-vacunaciones/", "consultedAt": "2026-10-08"},
+    {"title": "Andavac - Arranca la campaña de prevención de la bronquiolitis por VRS 2026 (16/09/2026)", "url": "https://www.andavac.es/arranca-la-campana-de-prevencion-de-la-bronquiolitis-por-vrs-2026/", "consultedAt": "2026-10-08"},
+    {"title": "Andavac - #StopBronquiolitis 2026-2027 (incluye gripe infantil 2026-27)", "url": "https://www.andavac.es/stop-bronquiolitis/", "consultedAt": "2026-10-08"}
+  ],
+  "calendar": "CISNS 2026",
+  "doses": [
+    {"id": "vrs-1", "ageMonths": 0, "antigens": ["virus respiratorio sincitial"], "name": "Anticuerpo monoclonal frente a VRS (nirsevimab)", "doseNumber": 1, "notes": "Dosis única para nacidos entre el 1 de abril y el 31 de marzo del año siguiente, menores de 6 meses en temporada. Los nacidos de octubre a marzo la reciben preferiblemente en las primeras 24-48 h. Los nacidos de abril a septiembre, antes del inicio de la temporada. En Andalucía 2026-27: nacidos entre 01/04 y 30/09/2026, en el centro de salud desde el 21/09/2026; nacidos entre 01/10/2026 y 31/03/2027, en la maternidad. El CISNS dice 'anticuerpo monoclonal' sin nombrarlo; Andalucía usa nirsevimab (Beyfortus).", "verified": true},
+    {"id": "hb-rn", "ageMonths": 0, "antigens": ["hepatitis B"], "name": "Hepatitis B neonatal (solo situaciones específicas)", "doseNumber": 0, "notes": "Solo para hijos de madre AgHBs positiva o no vacunada sin cribado, en las primeras 24 h junto con inmunoglobulina anti-HB. Después sigue la pauta 2-4-11 meses. En Andalucía también si el AgHBs materno se desconoce y no hay resultado en 24 h. No forma parte de la pauta habitual.", "verified": true},
+    {"id": "hexa-1", "ageMonths": 2, "antigens": ["difteria", "tétanos", "tos ferina", "polio", "Hib", "hepatitis B"], "name": "Hexavalente (DTPa-VPI-Hib-HB)", "doseNumber": 1, "notes": "El calendario insiste en ponerla en tiempo a los 2 meses.", "verified": true},
+    {"id": "vnc-1", "ageMonths": 2, "antigens": ["neumococo"], "name": "Neumococo conjugada (VNC)", "doseNumber": 1, "notes": "Pauta según la ficha técnica de la vacuna. En Andalucía es VNC20 (Prevenar 20) con pauta 3+1.", "verified": true},
+    {"id": "menb-1", "ageMonths": 2, "antigens": ["meningococo B"], "name": "Meningococo B (MenB)", "doseNumber": 1, "notes": "En Andalucía se usa Bexsero.", "verified": true},
+    {"id": "rv-1", "ageMonths": 2, "antigens": ["rotavirus"], "name": "Rotavirus (oral)", "doseNumber": 1, "notes": "Desde las 6 semanas de vida, con la pauta de la ficha técnica (2 dosis con la monovalente, 3 con la pentavalente). En Andalucía, Rotarix a los 2 y 4 meses para nacidos desde el 01/10/2025.", "verified": true},
+    {"id": "hexa-2", "ageMonths": 4, "antigens": ["difteria", "tétanos", "tos ferina", "polio", "Hib", "hepatitis B"], "name": "Hexavalente (DTPa-VPI-Hib-HB)", "doseNumber": 2, "notes": "", "verified": true},
+    {"id": "vnc-2", "ageMonths": 4, "antigens": ["neumococo"], "name": "Neumococo conjugada (VNC)", "doseNumber": 2, "notes": "", "verified": true},
+    {"id": "menb-2", "ageMonths": 4, "antigens": ["meningococo B"], "name": "Meningococo B (MenB)", "doseNumber": 2, "notes": "", "verified": true},
+    {"id": "menc-1", "ageMonths": 4, "antigens": ["meningococo C"], "name": "Meningococo C (MenC)", "doseNumber": 1, "notes": "En Andalucía (y en otras CCAA) se pone MenACWY (Nimenrix) en su lugar. La AEP también recomienda MenACWY.", "verified": true},
+    {"id": "rv-2", "ageMonths": 4, "antigens": ["rotavirus"], "name": "Rotavirus (oral)", "doseNumber": 2, "notes": "Última dosis si la vacuna es monovalente (Rotarix, la de Andalucía).", "verified": true},
+    {"id": "rv-3", "ageMonths": 6, "antigens": ["rotavirus"], "name": "Rotavirus (oral) - solo vacuna pentavalente", "doseNumber": 3, "notes": "Solo si la comunidad usa la vacuna pentavalente (3 dosis). No aplica en Andalucía (Rotarix, 2 dosis). El CISNS no fija edades concretas, solo 'según ficha técnica'.", "verified": true},
+    {"id": "gripe-anual", "ageMonths": 6, "antigens": ["gripe"], "name": "Gripe estacional infantil (6-59 meses)", "doseNumber": 1, "notes": "1 dosis en cada temporada entre los 6 y los 59 meses. En Andalucía 2026-27 empieza el 01/10/2026: inyectable de 6 a 23 meses, intranasal (Fluenz) de 24 a 59 meses. 2 dosis la primera vez solo con patología de base o en prematuros de menos de 32 semanas de 6 a 24 meses. La AEP la recomienda hasta los 17 años.", "verified": true},
+    {"id": "hexa-3", "ageMonths": 11, "antigens": ["difteria", "tétanos", "tos ferina", "polio", "Hib", "hepatitis B"], "name": "Hexavalente (DTPa-VPI-Hib-HB)", "doseNumber": 3, "notes": "", "verified": true},
+    {"id": "vnc-3", "ageMonths": 11, "antigens": ["neumococo"], "name": "Neumococo conjugada (VNC)", "doseNumber": 3, "notes": "En Andalucía es la 4ª dosis, porque hay otra VNC20 a los 6 meses.", "verified": true},
+    {"id": "tv-1", "ageMonths": 12, "antigens": ["sarampión", "rubeola", "parotiditis"], "name": "Triple vírica (SRP)", "doseNumber": 1, "notes": "", "verified": true},
+    {"id": "menb-3", "ageMonths": 12, "antigens": ["meningococo B"], "name": "Meningococo B (MenB) - refuerzo", "doseNumber": 3, "notes": "En Andalucía 2026 el refuerzo se pone a los 15 meses.", "verified": true},
+    {"id": "menc-2", "ageMonths": 12, "antigens": ["meningococo C"], "name": "Meningococo C (MenC)", "doseNumber": 2, "notes": "En Andalucía se pone MenACWY (MenQuadfi) en su lugar.", "verified": true},
+    {"id": "vvz-1", "ageMonths": 15, "antigens": ["varicela"], "name": "Varicela (VVZ)", "doseNumber": 1, "notes": "", "verified": true},
+    {"id": "tv-2", "ageMonths": 36, "antigens": ["sarampión", "rubeola", "parotiditis"], "name": "Triple vírica (SRP)", "doseNumber": 2, "notes": "El CISNS la pone a los 3-4 años. Andalucía 2026 la adelanta a los 2 años (24 meses) y la AEP también la recomienda a los 24 meses.", "verified": true},
+    {"id": "vvz-2", "ageMonths": 36, "antigens": ["varicela"], "name": "Varicela (VVZ)", "doseNumber": 2, "notes": "El CISNS la pone a los 3-4 años. Andalucía 2026 y la AEP, a los 2 años (24 meses).", "verified": true},
+    {"id": "dtpa-vpi-6a", "ageMonths": 72, "antigens": ["difteria", "tétanos", "tos ferina", "polio"], "name": "DTPa-VPI (refuerzo a los 6 años)", "doseNumber": 4, "notes": "Para quienes recibieron la pauta 2-4-11 meses. En Andalucía se usa Tetraxim.", "verified": true},
+    {"id": "vph-1", "ageMonths": 144, "antigens": ["virus del papiloma humano"], "name": "VPH", "doseNumber": 1, "notes": "Dosis única a los 12 años, a chicos y chicas. Rescate hasta los 18 años (CISNS) o los 21 (Andalucía 2026).", "verified": true},
+    {"id": "menacwy-12a", "ageMonths": 144, "antigens": ["meningococo A", "meningococo C", "meningococo W", "meningococo Y"], "name": "Meningococo ACWY (MenACWY)", "doseNumber": 1, "notes": "1 dosis a los 12 años si no se recibió MenACWY a partir de los 10 años. Rescate hasta los 18. En Andalucía es la 3ª dosis de MenACWY de la serie (4 m, 12 m, 12 a).", "verified": true},
+    {"id": "td-14a", "ageMonths": 168, "antigens": ["tétanos", "difteria"], "name": "Td (tétanos-difteria tipo adulto)", "doseNumber": 5, "notes": "En Andalucía 2026 se pone Tdpa (Boostrix, con tosferina) a los 14 años. La AEP recomienda Tdpa a los 10-12 años.", "verified": true}
+  ],
+  "ccaaNotes": [
+    {"ccaa": "Todas", "url": "https://www.sanidad.gob.es/areas/promocionPrevencion/vacunaciones/calendario/calendario/Calendario_CCAA.htm", "notes": "Cada comunidad aprueba y financia su propio calendario, que puede ampliar o adelantar dosis respecto al CISNS. Manda el calendario de la comunidad de residencia. El índice del Ministerio enlaza las 17 CCAA más Ceuta y Melilla; algunos enlaces (por ejemplo, Asturias) apuntan todavía a 2025.", "verified": true},
+    {"ccaa": "Andalucía", "url": "https://www.andavac.es/calendario-vacunaciones/", "notes": "Calendario 2026 (instrucción DGSPyOF-1/2026, enero 2026).", "differences": [
+      "VNC20 (Prevenar 20) con pauta 3+1: 2, 4, 6 y 11 meses (dosis extra a los 6 meses).",
+      "MenACWY a los 4 meses (Nimenrix) y a los 12 meses (MenQuadfi) en lugar de MenC.",
+      "MenB (Bexsero) a los 2, 4 y 15 meses (refuerzo a los 15 meses, no a los 12).",
+      "2ª dosis de triple vírica y de varicela a los 2 años (en 2026 también se vacuna a los de 3 años).",
+      "Rotavirus (Rotarix) a los 2 y 4 meses para nacidos desde el 01/10/2025 (novedad de 2026).",
+      "Tdpa (Boostrix) a los 14 años en lugar de Td.",
+      "Rescate de VPH hasta los 21 años.",
+      "Hepatitis B neonatal también si el AgHBs materno se desconoce en 24 h.",
+      "Sin hepatitis A sistemática."
+    ], "verified": true},
+    {"ccaa": "Andalucía - campaña 2026-27", "url": "https://www.andavac.es/stop-bronquiolitis/", "notes": "Nirsevimab del 21/09/2026 al 31/03/2027: nacidos entre abril y septiembre de 2026, en el centro de salud con cita; nacidos desde octubre, en la maternidad; nacidos en clínica privada, en el centro de salud en acto único. Gripe infantil desde el 01/10/2026, de 6 a 59 meses: inyectable de 6 a 23 meses, intranasal de 24 a 59 meses (de 36 a 59 meses sobre todo en el colegio).", "verified": true},
+    {"ccaa": "AEP (no es una CCAA)", "url": "https://www.analesdepediatria.org/es-calendario-vacunaciones-e-inmunizaciones-asociacion-articulo-S1695403325002875", "notes": "Recomendaciones de la sociedad científica, no financiadas por sí mismas.", "differences": [
+      "Hepatitis A en dosis única a los 12-15 meses (novedad de 2026).",
+      "MenACWY a los 4 y 12 meses.",
+      "MenB a los 12 años (vacunación o refuerzo).",
+      "2ª dosis de triple vírica y varicela a los 24 meses.",
+      "Gripe de 6 meses a 17 años.",
+      "Tdpa a los 10-12 años.",
+      "VNC15 o VNC20; con VNC20, pauta 3+1."
+    ], "verified": true}
+  ]
+}

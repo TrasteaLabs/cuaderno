@@ -1,0 +1,39 @@
+/*
+ * Sus palabras (2.2.0): la cuenta en serif (lo único destacado de la pantalla), la lista por meses y, junto a cada mes,
+ * su voz de ese mes en un botón redondo de 48 px.
+ */
+
+.words-count {
+  margin: 0 0 var(--s-5);
+  font-size: var(--fs-title-l);
+  line-height: 1.2;
+  color: var(--c-memory);
+}
+
+.words-month .section__head--kicker {
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+/* El botón de la voz no ensancha la cabecera del mes: se come su propio aire. */
+.words-voice {
+  margin-block: calc(-1 * var(--s-2));
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--r-full);
+  background: var(--c-memory-soft);
+  color: var(--c-memory);
+}
+
+.words-remove {
+  display: flex;
+  margin: var(--s-2) auto 0;
+}
+
+.words-repeated {
+  margin: calc(-1 * var(--s-2)) 0 var(--s-2);
+}

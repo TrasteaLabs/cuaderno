@@ -1,0 +1,122 @@
+{
+  "app": "2.12.0",
+  "passphrase": "frase de ejemplo",
+  "made": {
+    "records": 828,
+    "files": 4
+  },
+  "records": 828,
+  "byType": {
+    "health": {
+      "live": 10,
+      "deleted": 0
+    },
+    "food_try": {
+      "live": 6,
+      "deleted": 0
+    },
+    "sleep": {
+      "live": 741,
+      "deleted": 0
+    },
+    "reminder": {
+      "live": 1,
+      "deleted": 0
+    },
+    "food": {
+      "live": 1,
+      "deleted": 0
+    },
+    "album": {
+      "live": 1,
+      "deleted": 0
+    },
+    "question": {
+      "live": 1,
+      "deleted": 0
+    },
+    "family_fact": {
+      "live": 1,
+      "deleted": 0
+    },
+    "note": {
+      "live": 23,
+      "deleted": 1
+    },
+    "monthly": {
+      "live": 1,
+      "deleted": 0
+    },
+    "milestone": {
+      "live": 6,
+      "deleted": 0
+    },
+    "vaccine": {
+      "live": 11,
+      "deleted": 0
+    },
+    "measurement": {
+      "live": 7,
+      "deleted": 0
+    },
+    "document": {
+      "live": 1,
+      "deleted": 0
+    },
+    "procedure": {
+      "live": 10,
+      "deleted": 0
+    },
+    "daily": {
+      "live": 1,
+      "deleted": 0
+    },
+    "child": {
+      "live": 1,
+      "deleted": 0
+    },
+    "contact": {
+      "live": 4,
+      "deleted": 0
+    }
+  },
+  "files": [
+    {
+      "path": "media/07654528-d5b2-4e83-ae6e-bfc53dba6cef.jpg",
+      "sha256": "a62536f4d787eae99ff078ca9c7399cbc9610e3f47c8c667d9c84ca464e3050c",
+      "size": 2528
+    },
+    {
+      "path": "thumbs/07654528-d5b2-4e83-ae6e-bfc53dba6cef.jpg",
+      "sha256": "8d44bd5d16de7e999b57be8076682fcd55ac6eb926aa833f3b5d3f036c1a24ec",
+      "size": 1168
+    },
+    {
+      "path": "media/267e837c-8058-4212-8c94-ca984f2f2a23.jpg",
+      "sha256": "aa0661e5fb8418ed03a96940e0a4a2ce27c11068ed1f4fb4213c4e0d3694858c",
+      "size": 2670
+    },
+    {
+      "path": "thumbs/267e837c-8058-4212-8c94-ca984f2f2a23.jpg",
+      "sha256": "8d44bd5d16de7e999b57be8076682fcd55ac6eb926aa833f3b5d3f036c1a24ec",
+      "size": 1168
+    },
+    {
+      "path": "media/848356b3-4b03-4bdd-8f33-cffe75b5534a.mp4",
+      "sha256": "a3d552a66cd26adc9f5add933d17070af933d90bfb80fbf8df7a4eb0750c5d50",
+      "size": 12386
+    },
+    {
+      "path": "media/c3b25c91-e94d-4798-85ce-8f6588da1f93.pdf",
+      "sha256": "b2cce5f59bee437568dc0ab5720bdd8b67ee4994525354bdae6d22fbe451ad91",
+      "size": 404
+    },
+    {
+      "path": "media/a8b5d5a8-9b40-46b4-89eb-2ef5c8d7d75a.jpg",
+      "sha256": "aa0661e5fb8418ed03a96940e0a4a2ce27c11068ed1f4fb4213c4e0d3694858c",
+      "size": 2670
+    }
+  ],
+  "removedFile": "a8b5d5a8-9b40-46b4-89eb-2ef5c8d7d75a",
+  "childId": "e92b2bc8-b198-4bed-8900-f10dde6998ab"
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  El widget y la notificación del sueño (D51), con los tonos noche de src/ui/tokens.css: los mismos
+  del bloque de sueño de Hoy, de día y de noche, para no deslumbrar de madrugada.
+  night, night-ink, night-ink-2, night-line, night-seg-night, night-seg-nap, night-ink-on-seg, night-glow,
+  night-star y accent. Las transparencias (resplandor, borde de luz, cristal del panel) se precalculan aquí:
+  el widget no desenfoca (Cristal, H9).
+-->
+<resources>
+    <color name="widget_bg">#1B2140</color>
+    <color name="widget_ink">#EEF0FA</color>
+    <color name="widget_ink_2">#B4BADB</color>
+    <color name="widget_line">#2F3762</color>
+    <color name="widget_seg_night">#A4B0F5</color>
+    <color name="widget_seg_nap">#E9C79F</color>
+    <color name="widget_ink_on_seg">#1B2140</color>
+    <color name="widget_bg_deep">#11152B</color>
+    <color name="widget_glow">#8F9BFF</color>
+    <color name="widget_panel">#262D52</color>
+    <color name="widget_accent">#5E6AD2</color>
+    <color name="widget_star">#DFE3FF</color>
+    <!-- Precalculados: el resplandor de arriba, el borde de luz y el cristal del panel. -->
+    <color name="widget_glow_soft">#338F9BFF</color>
+    <color name="widget_glow_none">#008F9BFF</color>
+    <color name="widget_edge">#478F9BFF</color>
+    <color name="widget_panel_glass">#B3262D52</color>
+    <color name="widget_panel_edge">#2E8F9BFF</color>
+</resources>

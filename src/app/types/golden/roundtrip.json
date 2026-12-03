@@ -1,0 +1,30 @@
+{
+ "checked": 952,
+ "created": 0,
+ "changed": {
+  "sleep 2026-11-09 21:00": [
+   "e.time: \"21:00\" → \"20:00\""
+  ],
+  "note 2026-11-05 11:00": [
+   "e.data.text: \"\" → undefined"
+  ],
+  "interview 2026-08-07 -": [
+   "e.data.answers: [{\"questionId\":\"gusta-hacer\",\"text\":\"El agua\"},{\"questionId\":\"amigo\",\"text\":\"\"}] → [{\"questionId\":\"gusta-hacer\",\"text\":\"El agua\"},{\"questionId\":\"amigo\"}]"
+  ],
+  "daily 2025-08-11 -": [
+   "e.data.text: \"\" → undefined"
+  ],
+  "contact - -": [
+   "e.date: null → \"2026-11-10\""
+  ],
+  "contact - - #2": [
+   "e.date: null → \"2026-11-10\""
+  ],
+  "contact - - #3": [
+   "e.date: null → \"2026-11-10\""
+  ],
+  "contact - - #4": [
+   "e.date: null → \"2026-11-10\""
+  ]
+ }
+}

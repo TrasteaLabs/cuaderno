@@ -1,0 +1,31 @@
+/*
+ * Las superficies de Cristal (D82; plan «Superficies»). Se cargan después de base.css, app.css y rows.css
+ * (las importa Shell), así que mandan sobre su fondo.
+ *
+ * .glass: tarjetas y listas sobre la escena. Relleno de --glass-1 a --glass-2, borde de luz (más claro
+ *   arriba) y sombra, sin desenfoque: lo que se desplaza no se redesenfoca en cada fotograma. La lista
+ *   agrupada (`.group`, también la agenda) se viste aquí.
+ * .glass--blur: además, el desenfoque. Solo en lo quieto con contenido detrás: la barra de pestañas y la
+ *   del sueño. Con «Reducir transparencia» o sin soporte, --glass-blur es none (tokens.css).
+ * .glass--opaque: hojas, diálogos, avisos, el visor y el texto largo.
+ * Nunca un cristal dentro de otro (lo vigila glass.test.ts).
+ */
+
+.glass,
+.group {
+  background: linear-gradient(180deg, var(--glass-1), var(--glass-2));
+  border: 1px solid var(--glass-edge);
+  border-top-color: var(--glass-shine);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass--blur {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.glass--opaque {
+  background: var(--opaque);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

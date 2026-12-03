@@ -1,0 +1,19 @@
+# Encargo 009: LF obligatorio solo donde vive el código. El resto del repo, como está (ESTADO.md va con CRLF).
+src/** text eol=lf
+scripts/** text eol=lf
+.claude/hooks/** text eol=lf
+src/**/*.woff2 binary
+src/**/*.woff binary
+src/**/*.ttf binary
+src/**/*.otf binary
+src/**/*.png binary
+src/**/*.jpg binary
+src/**/*.jpeg binary
+src/**/*.webp binary
+src/**/*.gif binary
+src/**/*.ico binary
+src/**/*.mp4 binary
+src/**/*.webm binary
+src/**/*.pdf binary
+src/**/*.wasm binary
+src/**/*.cuaderno binary

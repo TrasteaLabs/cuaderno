@@ -1,0 +1,4184 @@
+/*
+ * Estilos de pantallas y piezas concretas de la app (los tokens y la base están en tokens.css y base.css;
+ * las filas y la cabecera de pestaña, en rows.css).
+ */
+
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Barra de navegación inferior ─────────────────────────────────────── */
+
+.nav {
+  /* Píldora de cristal flotante (D82): el material y el desenfoque, de .glass y .glass--blur (glass.css). */
+  position: absolute;
+  left: var(--s-2);
+  right: var(--s-2);
+  bottom: calc(var(--safe-bottom) + var(--s-2));
+  z-index: 8;
+  display: grid;
+  /* A 360 dp, cada pestaña tiene 70 px: «Recuerdos» cabe entero. */
+  grid-template-columns: 1fr 1fr 64px 1fr 1fr;
+  align-items: center;
+  height: var(--nav-h);
+  border-radius: var(--r-full);
+}
+
+/* La píldora de M3 detrás del icono de la pestaña elegida (encargo 002, C1): se ensancha desde la mitad con muelle y se
+   funde; el icono no crece con ella. */
+.nav__pill {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--r-full);
+}
+
+/* Con teclado, el anillo rodea la pastilla, como la capa al pulsar (state-layer.css), no toda la columna. */
+.nav__item:focus-visible {
+  outline: none;
+}
+
+.nav__item:focus-visible .nav__pill {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.nav__pill > * {
+  position: relative;
+}
+
+.nav__pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-full);
+  background: var(--nav-pill);
+  opacity: 0;
+  transform: scaleX(0.5);
+  transition:
+    transform var(--dur-spring-normal) var(--ease-spring-normal),
+    opacity var(--dur-fast) var(--ease-standard);
+}
+
+.nav__item[aria-current='page'] .nav__pill::before {
+  opacity: 1;
+  transform: none;
+}
+
+.nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  color: var(--ink-3);
+  font-size: var(--fs-label-m);
+  line-height: var(--lh-label-m);
+  font-weight: var(--fw-label-m);
+  min-width: 0;
+}
+
+.nav__item[aria-current='page'] {
+  color: var(--ink);
+}
+
+.nav__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Sin relleno: a 12 (M3, L12) «Recuerdos» mide 64 px y cabe en los 70 de cada pestaña a 360 dp. */
+  padding: 0;
+}
+
+/*
+ * Con la letra muy grande (encargo 002): como la barra de M3 que solo rotula la elegida, las demás se quedan con su
+ * icono (su nombre sigue en el botón, `aria-label`) y la elegida sale entera, con la línea a la medida de su letra
+ * (el WebView crece la letra pero no la línea escrita en rem).
+ */
+:root[data-text='xl'] {
+  /* La barra crece para que la etiqueta elegida quepa debajo de su píldora; el contenido le deja el mismo sitio. */
+  --nav-h: 96px;
+}
+
+:root[data-text='xl'] .nav__item:not([aria-current='page']) .nav__label {
+  display: none;
+}
+
+:root[data-text='xl'] .nav__item[aria-current='page'] .nav__label {
+  max-width: none;
+  overflow: visible;
+  line-height: normal;
+}
+
+/* Con «menos animaciones», la píldora se funde (sin ensancharse). */
+:root[data-motion='reduced'] .nav__pill::before {
+  transform: none;
+  transition: opacity var(--dur-reduced) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__pill::before {
+    transform: none;
+    transition: opacity var(--dur-reduced) var(--ease-standard);
+  }
+}
+
+.nav__capture {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  /* El «+» en tinta (D82, decisión 6): tinta en claro, blanco en oscuro. */
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--glass-shadow);
+}
+
+/* La pestaña elegida no crece (encargo 001, P5: fuera `nav-pop` de Salvia): la marca su píldora (encargo 002), y la pantalla llega con el fade through. */
+
+.nav__avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper-sunk);
+  color: var(--ink-2);
+  font-family: var(--font-serif);
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  box-shadow: var(--halo-edge);
+}
+
+.nav__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Filas que se deslizan (SU-09): «Hecho» a la derecha y «Mañana» a la izquierda, debajo de la fila. */
+/* La agenda que se desliza (`.group--swipe`): sin margen propio, para que la acción de debajo llegue a los bordes. */
+.group--swipe {
+  overflow: hidden;
+  padding: 0;
+}
+
+.group--swipe .agenda-row {
+  padding-inline: var(--s-4);
+}
+
+.swipe-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.swipe-row__body {
+  position: relative;
+  touch-action: pan-y;
+}
+
+/* Quieta, la fila deja ver el cristal de su lista (en oscuro, un fondo propio se veía como un recuadro dentro de la
+   tarjeta, 015); solo al deslizarla tapa la acción de debajo. */
+.swipe-row:is([data-side='left'], [data-side='right']) .swipe-row__body {
+  background: var(--surface);
+}
+
+.swipe-row__action {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0 var(--s-5);
+  font-weight: 600;
+  transition: background var(--dur) var(--ease-enter);
+}
+
+.swipe-row__action--left {
+  justify-content: flex-end;
+}
+
+.swipe-row[data-side='right'] .swipe-row__action--right,
+.swipe-row[data-side='left'] .swipe-row__action--left {
+  display: flex;
+}
+
+.swipe-row__action.is-done {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.swipe-row__action.is-later {
+  background: var(--c-memory-soft);
+  color: var(--c-memory);
+}
+
+/* Pasado el umbral, al soltar se hace: el color se llena. */
+.swipe-row[data-armed] .swipe-row__action.is-done {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.swipe-row[data-armed] .swipe-row__action.is-later {
+  background: var(--c-memory);
+  color: var(--surface);
+}
+
+/* ── Formularios ──────────────────────────────────────────────────────── */
+
+/* Hueco final (encargo 003): con el formulario desplazado hasta abajo, «Guardar» no queda pegado al borde. Se suma al
+   de la pantalla, que ya cuenta la barra de gestos. */
+.editor {
+  padding-top: var(--s-2);
+  padding-bottom: var(--s-6);
+}
+
+/* Mientras se arma el borrador (014): la forma de una etiqueta y su campo. */
+.editor__skel-label {
+  display: block;
+  width: 35%;
+  height: 14px;
+  margin-bottom: var(--s-2);
+}
+
+.editor__skel-input {
+  display: block;
+  height: 52px;
+  border-radius: var(--r-md);
+}
+
+.editor__error {
+  margin-top: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-sm);
+  background: var(--danger-soft);
+}
+
+/* La acción de la barra superior. En otras pantallas («Apuntar» en Sus palabras, «Nuevo» en Desarrollo, «Guardar» en
+   el perfil) va rellena: es su única acción. */
+.topbar__save {
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  margin-right: var(--s-2);
+}
+
+/* En texto (el «Hoy» del calendario): sin relleno, se toca en 48 px. */
+.topbar__save.btn--ghost {
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  margin-right: var(--s-1);
+}
+
+.attach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: var(--s-2);
+}
+
+.attach-grid__item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--r-tile);
+}
+
+.attach-grid__remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--photo-veil);
+  color: var(--photo-ink);
+}
+
+.attach-grid + .attach-actions {
+  margin-top: var(--s-2);
+}
+
+.attach-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+}
+
+.attach-grid__add {
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: var(--r-sm);
+  border: 1.5px dashed var(--line-strong);
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+}
+
+.suggest-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin: calc(-1 * var(--s-2)) 0 var(--s-4);
+  padding: 4px 4px 4px 14px;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  font-size: var(--fs-body-s);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap);
+  font-size: var(--fs-body-m);
+}
+
+.check-row input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.check-row--boxed {
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.check-row--boxed > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.check-list {
+  margin-bottom: var(--s-2);
+}
+
+.stepper-field {
+  margin-bottom: var(--s-5);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  box-shadow: var(--ring-edge);
+  padding: 4px;
+}
+
+.stepper__value {
+  font-size: var(--fs-title-l);
+  font-weight: 500;
+}
+
+/* El valor también es un botón: abre la cuadrícula para saltar (D49). */
+button.stepper__value {
+  flex: 1;
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--r-sm);
+}
+
+button.stepper__value .icon {
+  color: var(--ink-3);
+}
+
+/* La celda crece con la letra del sistema: al 200 %, «may» no cabe en 52 px. */
+.jump {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(52px, 2.75rem), 1fr));
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.jump__cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  font-size: var(--fs-body-l);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.jump__cell:disabled {
+  background: transparent;
+  box-shadow: var(--ring-hair);
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+/* El mes (o el día) de ahora, como «hoy»: un anillo melocotón. Antes que `.is-on`, que gana si es también el elegido. */
+.jump__cell.is-now {
+  box-shadow: var(--ring-today);
+  color: var(--c-memory);
+}
+
+.jump__cell.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+
+.jump__dot {
+  position: absolute;
+  bottom: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-memory);
+}
+
+.jump__cell.is-on .jump__dot {
+  background: var(--accent-ink);
+}
+
+/* Una cuadrícula por grupo, con su rótulo (los meses del Diario, por año). */
+.jump-group + .jump-group {
+  margin-top: var(--s-4);
+}
+
+.jump-group__label {
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-body-m);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* Una línea de ayuda bajo un grupo de campos (en una cita: qué pasará con ella). */
+.form-hint {
+  margin: calc(-1 * var(--s-2)) 0 var(--s-4);
+}
+
+.input--letter {
+  font-family: var(--font-letter);
+  font-size: var(--fs-body-l);
+  line-height: 1.7;
+  background: var(--surface);
+  margin-top: var(--s-3);
+}
+
+.picker-btn {
+  text-align: left;
+  min-height: 56px;
+}
+
+.food-caution {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin: var(--s-2) 0 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--guide-bg);
+  color: var(--guide-ink);
+  font-size: var(--fs-body-s);
+}
+
+.food-caution .icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-full);
+  background: var(--paper-sunk);
+  margin-bottom: var(--s-2);
+}
+
+.search-field:has(.search-field__input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.search-field--bar {
+  margin: 0;
+  background: var(--surface-raised);
+  box-shadow: var(--ring-hair);
+}
+
+.search-field__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  /* El aro va en la píldora entera, abajo (011). */
+  outline: none;
+  font-size: var(--fs-body-l);
+  /* La píldora mide 48 (--tap) y el campo la llena entera, para que se toque en 48 sin cambiar lo que se ve (zona
+     táctil de 48; un input no admite ::after). */
+  height: var(--tap);
+}
+
+.search-hint {
+  margin-top: var(--s-6);
+}
+
+/* ── Detalle ──────────────────────────────────────────────────────────── */
+
+.entry__kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 var(--s-3);
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+}
+
+.entry__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-tile);
+}
+
+/* Mientras se lee el registro (014): su tipo, el título y la fecha, a la altura de cada uno. */
+.entry--skeleton {
+  display: grid;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+}
+
+.entry__skel-kicker {
+  width: 40%;
+  height: 16px;
+}
+
+.entry__skel-title {
+  width: 75%;
+  height: 32px;
+}
+
+.entry__skel-when {
+  width: 55%;
+  height: 16px;
+}
+
+.entry__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: var(--fs-headline-m);
+  line-height: 1.15;
+}
+
+.entry__when {
+  margin: var(--s-2) 0 0;
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+}
+
+.entry__followup {
+  margin-top: var(--s-4);
+}
+
+.entry__when::first-letter {
+}
+
+.entry__age {
+  color: var(--accent-text);
+}
+
+.entry__photos {
+  display: grid;
+  gap: 4px;
+  margin: var(--s-5) calc(-1 * var(--gutter)) 0;
+}
+
+.entry__photos--1 .photo {
+  border-radius: 0;
+  max-height: 70vh;
+}
+
+.entry__photos--1 .photo img {
+  object-fit: contain;
+  background: var(--paper-sunk);
+}
+
+.entry__photos--2,
+.entry__photos--3 {
+  grid-template-columns: 1fr 1fr;
+  padding: 0 var(--gutter);
+}
+
+.entry__photos--3 .entry__photo:first-child {
+  grid-column: span 2;
+}
+
+.entry__photo {
+  display: block;
+  width: 100%;
+}
+
+.entry__photos--2 .photo,
+.entry__photos--3 .photo {
+  aspect-ratio: 1;
+}
+
+.entry__photos--3 .entry__photo:first-child .photo {
+  aspect-ratio: 3 / 2;
+}
+
+.entry__text {
+  margin-top: var(--s-5);
+  font-size: var(--fs-body-l);
+  line-height: 1.6;
+}
+
+.entry__text p {
+  margin: 0 0 var(--s-3);
+}
+
+.entry__title--letter {
+  font-style: italic;
+}
+
+.entry__block {
+  margin-top: var(--s-6);
+}
+
+.entry__label {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* Rótulo de un bloque con su acción a la derecha (las citas de un médico). */
+.entry__block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.entry__block-head .entry__label {
+  margin: 0;
+}
+
+.entry__big {
+  margin: 0;
+  font-size: var(--fs-body-l);
+  font-weight: 600;
+}
+
+.facts {
+  margin: var(--s-5) 0 0;
+}
+
+.facts__row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: var(--s-3);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts__row dt {
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  padding-top: 1px;
+}
+
+.facts__row dd {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.facts__row a {
+  color: var(--accent-text);
+}
+
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.history li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Percentiles */
+.pctl {
+  margin-top: var(--s-3);
+}
+
+.pctl__row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 3rem;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 6px 0;
+  font-size: var(--fs-body-s);
+}
+
+.pctl__label {
+  color: var(--ink-2);
+}
+
+.pctl__bar {
+  position: relative;
+  height: 6px;
+  border-radius: var(--r-xs);
+  background: linear-gradient(90deg, var(--line) 0 3%, var(--c-growth-soft) 3% 97%, var(--line) 97%);
+}
+
+.pctl__dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-growth);
+  transform: translate(-50%, -50%);
+  box-shadow: var(--halo-paper);
+}
+
+.pctl__value {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pctl__note {
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-label-m);
+  color: var(--ink-3);
+}
+
+/* Visor */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+}
+
+/* El fondo va aparte: se oscurece mientras la foto sale de su miniatura y se aclara al arrastrarla (D64). */
+.viewer__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--photo-viewer);
+}
+
+.viewer__track {
+  position: relative;
+  display: flex;
+  height: 100%;
+  /* En vertical, el dedo es del visor: arrastrar para cerrar. */
+  touch-action: pan-x;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.viewer__slide {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+}
+
+.viewer__slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Zoom: sin ampliar, el dedo en horizontal pasa de foto y el pellizco llega a la foto. */
+.viewer__zoom {
+  touch-action: pan-x;
+  transform-origin: center;
+  will-change: transform;
+  user-select: none;
+}
+
+.viewer__zoom--on {
+  touch-action: none;
+  cursor: grab;
+}
+
+.viewer__track--locked {
+  overflow-x: hidden;
+}
+
+.viewer__slide {
+  overflow: hidden;
+  touch-action: pan-x;
+}
+
+.viewer__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--safe-top) + 4px) var(--s-2) 0 var(--gutter);
+  color: var(--photo-ink);
+  background: var(--photo-fade-top);
+  animation: fade-in var(--dur) var(--ease-enter);
+  transition: opacity var(--dur-fast) var(--ease-enter);
+}
+
+/* Mientras la foto se arrastra o vuelve a su miniatura, sin barra ni pie. */
+.viewer--dragging .viewer__bar,
+.viewer--dragging .viewer__caption {
+  opacity: 0;
+}
+
+.viewer__close {
+  color: var(--photo-ink);
+}
+
+.viewer__count {
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+}
+
+/* ── Vacunas ──────────────────────────────────────────────────────────── */
+
+.vax__group {
+  position: relative;
+  padding-left: 22px;
+  border-left: 2px solid var(--line);
+  margin-left: 6px;
+  padding-bottom: var(--s-4);
+}
+
+.vax__group::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: var(--ring-mark);
+}
+
+.vax__group.is-done::before {
+  background: var(--c-health);
+  box-shadow: none;
+}
+
+.vax__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.vax__age {
+  margin: 0;
+  font-size: var(--fs-body-l);
+  font-weight: 500;
+}
+
+.vax__date {
+  font-size: var(--fs-body-s);
+  color: var(--ink-3);
+}
+
+/* Lo ya puesto, dentro de su pliegue (P-02). */
+.vax--folded {
+  padding: var(--s-2) 0 var(--s-1);
+}
+
+.vax__row {
+  min-height: 52px;
+  gap: var(--s-3);
+}
+
+.vax__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: var(--ring-edge);
+  color: var(--paper);
+}
+
+.vax__mark.is-done {
+  background: var(--c-health);
+  box-shadow: none;
+}
+
+.vax__check {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La dosis recién apuntada (D64): el círculo se llena, la marca se traza y, si completa su edad, se
+   llena también el punto de la edad. Sin rebotes. */
+.vax__mark.is-fresh {
+  animation: dot-in var(--dur) var(--ease-enter) var(--dur) backwards;
+}
+
+.vax__mark.is-fresh .draw-in {
+  animation-duration: var(--dur);
+  animation-delay: calc(var(--dur) * 2);
+}
+
+.vax__group.is-done.is-fresh::before {
+  animation: dot-in var(--dur) var(--ease-enter) calc(var(--dur) * 3) backwards;
+}
+
+.vax__row.is-pendiente .row__sub {
+  color: var(--accent-text);
+}
+
+.vax__row.is-futura .row__title {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* ── Recuerdos ────────────────────────────────────────────────────────── */
+
+.empty-inline {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  border: 1.5px dashed var(--line-strong);
+  text-align: left;
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+}
+
+.empty-inline strong {
+  color: var(--ink);
+  font-size: var(--fs-body-m);
+}
+
+.empty-inline .icon {
+  flex: none;
+  color: var(--accent);
+}
+
+/* ── Medicación (D45) ─────────────────────────────────────────────────── */
+
+/* Una fila por medicina en curso: se abre su ficha y, a la derecha, «Dada». Lista agrupada, como la agenda. */
+.med-now {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 0 var(--s-4);
+}
+
+.med-now__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.med-now__item:last-child {
+  border-bottom: 0;
+}
+
+.med-now__open {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+}
+
+.med-now__due {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.med-now__give {
+  flex: none;
+  min-width: 88px;
+  padding: 0 var(--s-4);
+}
+
+/* «A otra hora…» en la hoja de una toma lejos de su hora (D55). */
+.dose-other {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+}
+
+/* En un formulario: cada medicina en su recuadro. */
+.med-edit {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s-4) var(--s-4) var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.fold .med-edit {
+  background: var(--paper);
+  padding: var(--s-3) var(--s-3) var(--s-1);
+}
+
+/* La fecha necesita más sitio que la hora. */
+.med-edit .field-row {
+  grid-template-columns: 3fr 2fr;
+}
+
+.med-list__add {
+  width: 100%;
+}
+
+.med-list .field__hint {
+  display: block;
+  margin-top: var(--s-2);
+}
+
+.dose-list__row {
+  min-height: 56px;
+}
+
+.med-stop {
+  margin-top: var(--s-6);
+}
+
+/* ── Primer arranque ──────────────────────────────────────────────────── */
+
+.onboarding {
+  padding-top: calc(var(--safe-top) + var(--s-10));
+}
+
+.onboarding__kicker {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.onboarding__title {
+  margin: 0 0 var(--s-3);
+  font-weight: 400;
+  font-size: var(--fs-headline-l);
+  line-height: 1.08;
+}
+
+.onboarding__switch {
+  display: block;
+  margin: var(--s-4) auto 0;
+  text-align: center;
+}
+
+.onboarding__gap {
+  height: var(--s-6);
+}
+
+.onboarding__error {
+  color: var(--danger);
+}
+
+.onboarding__birth {
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.guide__title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-body-l);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ── Papeles ──────────────────────────────────────────────────────────── */
+
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  /* Cada opción, al menos lo que ocupa su texto: así no se sale con letra grande (S11). */
+  grid-auto-columns: minmax(max-content, 1fr);
+  padding: 4px;
+  border-radius: var(--r-full);
+  background: var(--paper-sunk);
+  margin: var(--s-3) 0 var(--s-2);
+}
+
+/* Cada opción se ve de 40 px y se toca en 48: el hueco es el relleno de 4 px de la píldora (zona táctil de 48). */
+.segmented > button::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.segmented > button {
+  position: relative;
+  min-height: 40px;
+  padding: 0 var(--s-3);
+  white-space: nowrap;
+  font-size: var(--fs-body-m);
+  border-radius: var(--r-full);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.segmented > button[aria-selected='true'] {
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.starter {
+  margin-top: var(--s-5);
+  padding: var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--c-papers-soft);
+}
+
+.starter__title {
+  margin: 0 0 var(--s-1);
+  font-size: var(--fs-title-l);
+  font-weight: 500;
+}
+
+.starter .muted {
+  margin: 0 0 var(--s-4);
+}
+
+.proc-row {
+  gap: var(--s-3);
+}
+
+.proc-row__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: var(--ring-edge);
+  color: var(--ink-3);
+}
+
+.proc-row.is-en_curso .proc-row__mark {
+  box-shadow: var(--ring-papers-on);
+}
+
+.proc-row.is-hecho .proc-row__mark {
+  background: var(--c-health);
+  color: var(--paper);
+  box-shadow: none;
+}
+
+.proc-row.is-hecho .row__title,
+.proc-row.is-no_aplica .row__title {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.guide-facts {
+  margin: 0;
+}
+
+.guide-facts dt {
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+  color: var(--ink-3);
+  margin-top: var(--s-3);
+}
+
+.guide-facts dt:first-child {
+  margin-top: 0;
+}
+
+.guide-facts dd {
+  margin: 2px 0 0;
+}
+
+/* Se ve de 32 px y se toca en 48 (zona táctil de 48). */
+.guide__link::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+
+.guide__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--s-3);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: var(--fs-body-s);
+  min-height: 32px;
+}
+
+/* ── Ficha (sus datos, con FactList desde el 015) ────────────────────────── */
+
+/* Un número que sale de un trámite (D57): a la derecha de su etiqueta, el enlace a ese trámite. Se ve de 44 px y se
+   toca en 48; ya es position: relative por .link-btn (zona táctil de 48). */
+.ficha__from::after {
+  content: '';
+  position: absolute;
+  /* Y a lo ancho, como .link-btn: este ::after sustituye al suyo. */
+  inset: -2px min(0px, calc((100% - var(--tap)) / 2));
+}
+
+.ficha__from {
+  min-height: 44px;
+  margin: -12px 0;
+  padding: 0;
+}
+
+/* Sus alergias y condiciones: la que tiene ahora, con la marca en rojo; las que ya no, en gris. Debajo, en su propia
+   tarjeta, el grupo sanguíneo. */
+.row__icon:has(> .ficha-facts__active) {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.ficha-facts + .facts {
+  margin-top: var(--s-3);
+}
+
+.id-edit {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin-bottom: var(--s-4);
+}
+
+.id-edit__label {
+  font-size: var(--fs-body-s);
+  /* Un campo se toca entero: 48 como los demás (011; antes 40). */
+  min-height: var(--tap);
+  margin-bottom: 6px;
+  background: var(--paper-sunk);
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-row .row {
+  border-bottom: 0;
+}
+
+.contact-row:last-child {
+  border-bottom: 0;
+}
+
+.contact-row__call {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+/* ── Gráfica de crecimiento ───────────────────────────────────────────── */
+
+.growth-chart {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.growth-chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.gc-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.gc-tick {
+  fill: var(--ink-3);
+  font-size: var(--fs-label-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.gc-tick--data {
+  font-size: var(--fs-label-m);
+}
+
+.gc-axis {
+  fill: var(--ink-3);
+  font-size: var(--fs-label-s);
+}
+
+.gc-band-outer {
+  fill: var(--c-growth-soft);
+  opacity: 0.55;
+}
+
+.gc-band-inner {
+  fill: var(--c-growth-soft);
+}
+
+.gc-median {
+  fill: none;
+  stroke: var(--c-growth);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+.gc-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.gc-dot {
+  fill: var(--accent);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+/* El punto recién apuntado aparece cuando llega su línea (D64), sin rebote. */
+.gc-dot--fresh {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-in var(--dur) var(--ease-enter) calc(var(--dur) + var(--dur-wide) * 0.7) backwards;
+}
+
+@keyframes dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+.gc-cross {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+.gc-tip {
+  position: absolute;
+  top: 6px;
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-body-s);
+  text-align: left;
+  box-shadow: var(--shadow-2);
+}
+
+.gc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-label-m);
+  color: var(--ink-2);
+}
+
+.gc-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.gc-legend__band {
+  width: 14px;
+  height: 10px;
+  border-radius: var(--r-xs);
+  background: var(--c-growth-soft);
+  box-shadow: var(--ring-edge);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body-m);
+}
+
+.data-table th {
+  text-align: left;
+  font-size: var(--fs-label-m);
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.data-table td {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table tbody tr {
+  cursor: pointer;
+}
+
+/* Una tabla, en su tarjeta como las listas (015); si no cabe a lo ancho, se desplaza dentro. */
+.group.table-card {
+  padding: var(--s-2) var(--s-4);
+  overflow-x: auto;
+}
+
+.table-card tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.gc-legend {
+  gap: 4px 16px;
+}
+
+.gc-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Sueño ────────────────────────────────────────────────────────────── */
+
+.disclosure {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: var(--tap);
+  font-weight: 600;
+  margin-bottom: var(--s-2);
+}
+
+/* ── Sincronización (D39) ─────────────────────────────────────────────── */
+
+/* Junto a la fecha de Hoy (D65): una palabra tranquila; solo llama la atención si hay que revisar. */
+.sync-badge {
+  position: relative;
+  display: inline;
+  margin-left: var(--s-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.sync-badge .icon {
+  margin-right: var(--s-1);
+  vertical-align: -0.125em;
+}
+
+/* Zona de toque de 44 px sin mover la línea. */
+.sync-badge::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
+}
+
+.sync-badge--ok {
+  color: var(--accent-text);
+}
+
+.sync-badge--warn {
+  color: var(--c-memory);
+}
+
+.sync-bar {
+  margin: calc(-1 * var(--s-2)) 0 var(--s-4);
+}
+
+.sync-facts {
+  margin: 0;
+  padding-left: var(--s-5);
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.sync-facts li + li {
+  margin-top: var(--s-2);
+}
+
+.link-btn--danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  color: var(--danger);
+}
+
+/* Almacenamiento → Qué se guarda en el móvil (D40) */
+.drive-space {
+  margin: var(--s-4) 0 var(--s-6);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.drive-space__now {
+  margin: 0 0 var(--s-2);
+}
+
+.drive-space__off {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin: 0;
+}
+
+/* ── Alimentación ─────────────────────────────────────────────────────── */
+
+.food-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 0 4px;
+}
+
+.food-dot.is-tolerado {
+  background: var(--c-health);
+}
+
+.food-dot.is-en_observacion {
+  background: transparent;
+  box-shadow: var(--ring-food);
+}
+
+/* «Notasteis algo» en melocotón: llama la atención sin alarmar; el rojo es solo para urgencias */
+.food-dot.is-reaccion {
+  background: var(--c-memory);
+}
+
+.food-dot.is-diagnosticada {
+  background: var(--danger);
+}
+
+/* ── Cuaderno de prueba (D13) ───────────────────────────────────────────── */
+/* Toda la app se desplaza hacia abajo lo que ocupa la franja: se suma a la zona segura superior. */
+:root[data-demo] {
+  --safe-top: calc(env(safe-area-inset-top, 0px) + var(--demo-h));
+}
+.demo-banner {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  height: calc(env(safe-area-inset-top, 0px) + var(--demo-h));
+  padding: env(safe-area-inset-top, 0px) var(--gutter) 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  background: var(--demo-bg);
+  color: var(--demo-ink);
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+}
+.demo-banner__text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.demo-banner__exit {
+  white-space: nowrap;
+  min-height: var(--demo-h);
+  padding: 0 var(--s-2);
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Acceso a un documento oficial (se abre fuera de la app, en el navegador) */
+.official-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--tap);
+  margin: var(--s-2) 0 var(--s-6);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-health);
+  border-radius: var(--r-md);
+  background: var(--c-health-soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+.official-card__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+.official-card__title {
+  font-weight: 600;
+}
+.official-card__sub {
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+}
+/* La campaña de la temporada (018), entre lo siguiente y lo puesto. */
+.vax-campaign {
+  margin: var(--s-6) 0;
+}
+
+.official-card .icon {
+  flex: none;
+  color: var(--c-health);
+}
+
+/* Ficha: médicos y centros agrupados por sanidad pública / privada */
+.ficha-group + .ficha-group {
+  margin-top: var(--s-4);
+}
+.ficha-group__title {
+  margin: 0 0 var(--s-2);
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+}
+
+/* Alimentación por etapas (MEJ-06/07) */
+.food-search {
+  margin: var(--s-3) 0 var(--s-2);
+}
+
+.food-search__list {
+  margin-top: var(--s-2);
+}
+
+.food-search__list .food-map__badge {
+  margin-right: var(--s-1);
+}
+
+.food-search__empty {
+  margin-top: var(--s-3);
+}
+
+/* Señal de disponibilidad: verde (puede), contorno (con cuidado), mitad (moderación), gris (todavía no) */
+.food-map__badge {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.food-map__badge.is-puede {
+  background: var(--c-health);
+}
+
+.food-map__badge.is-cuidado {
+  box-shadow: var(--ring-food-strong);
+}
+
+.food-map__badge.is-moderacion {
+  background: linear-gradient(90deg, var(--c-food) 50%, transparent 50%);
+  box-shadow: var(--ring-food-soft);
+}
+
+.food-map__badge.is-todavia {
+  background: var(--line-strong);
+}
+
+.tried-group + .tried-group {
+  margin-top: var(--s-3);
+}
+
+/* Ficha de un alimento (D24): cómo ofrecérselo primero, en grande; el resto, tranquilo */
+/* Su foto (A7): la del último intento con foto, encima del nombre. */
+.food-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--paper-sunk);
+}
+
+.food-photo .photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.food-photo__when {
+  position: absolute;
+  left: var(--s-3);
+  bottom: var(--s-3);
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--ink);
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+}
+
+.food-head {
+  margin-bottom: var(--s-5);
+}
+
+.food-head .page-title {
+  font-size: var(--fs-headline-l);
+  margin-bottom: var(--s-2);
+}
+
+.food-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 var(--s-3);
+}
+
+.food-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  background: var(--paper-sunk);
+  color: var(--ink-2);
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+}
+
+.food-tag--iron {
+  background: var(--c-memory-soft);
+  color: var(--c-memory);
+}
+
+.food-head__her {
+  margin: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.food-wait {
+  margin-bottom: var(--s-5);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--paper-sunk);
+}
+
+.food-wait__title {
+  margin: 0 0 var(--s-1);
+  font-weight: 700;
+}
+
+.food-wait__text {
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+/* El protagonista: la tarjeta de cómo ofrecerlo */
+.offer {
+  margin-bottom: var(--s-6);
+}
+
+.offer .section__kicker {
+  margin: 0;
+}
+
+.offer__forms > button {
+  font-size: var(--fs-body-s);
+}
+
+.offer__card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.food-picto {
+  flex: none;
+}
+
+.offer__body {
+  min-width: 0;
+}
+
+.offer__form {
+  margin: 0 0 var(--s-1);
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.offer__text {
+  margin: 0;
+  font-size: var(--fs-body-l);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.offer__none {
+  margin: var(--s-2) 0 0;
+}
+
+/* Lo que no se negocia: atragantamiento. Llama la atención sin alarmar (no es una urgencia). */
+.offer__safety,
+.form-notice {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin: var(--s-2) 0 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-food-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.offer__safety .icon,
+.form-notice .icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-food);
+}
+
+/* El aviso de «antes de tiempo» al apuntar usa el mismo tono que el de atragantamiento (D26). */
+.form-notice {
+  margin: 0 0 var(--s-4);
+  font-weight: 500;
+}
+
+.food-prepare {
+  margin: 0;
+}
+
+.food-lines {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.food-lines li + li {
+  margin-top: var(--s-2);
+}
+
+.food-lines--small {
+  margin-top: var(--s-2);
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+/* Conservación: filas con icono */
+.keep {
+  list-style: none;
+  margin: 0 0 var(--s-2);
+  padding: 0;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.keep__row {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  min-height: 56px;
+  padding: var(--s-2) var(--s-4);
+}
+
+.keep__row + .keep__row {
+  border-top: 1px solid var(--line);
+}
+
+.keep__row .icon {
+  flex: none;
+  color: var(--c-growth);
+}
+
+.keep__what {
+  display: block;
+  font-size: var(--fs-body-s);
+  color: var(--ink-3);
+}
+
+.keep__time {
+  display: block;
+  font-weight: 600;
+}
+
+/* A tener en cuenta: líneas cortas con su motivo en pequeño encima */
+.food-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.food-notes li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.food-notes li + li {
+  margin-top: var(--s-3);
+}
+
+.food-notes__label {
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.food-sources {
+  margin-top: var(--s-5);
+}
+
+/* Lista de alimentos sin probar */
+/* Los filtros y su lista en tarjeta (015): el hueco de la casa entre un control y lo que filtra. */
+.chips--scroll + .food-list {
+  margin-top: var(--s-3);
+}
+
+.food-list .food-map__badge {
+  margin-right: var(--s-1);
+}
+
+.food-list__later {
+  margin-top: var(--s-5);
+}
+
+.food-tried__note {
+  margin-top: 0;
+}
+
+.allergen-summary {
+  margin: var(--s-2) 0 var(--s-4);
+}
+
+.allergen-summary__intro {
+  margin: var(--s-2) 0;
+}
+
+/* Guía de alimentación: índice arriba y anclas que no quedan bajo la barra */
+.food-liked {
+  margin: 0 0 var(--s-2);
+  color: var(--ink-2);
+}
+
+/* Alérgenos que se introducen: probado o no, como una lista de comprobación tranquila */
+.allergen-list .row:disabled {
+  opacity: 1;
+}
+
+.allergen-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: var(--ring-mark);
+}
+
+.allergen-mark.is-done {
+  background: var(--c-health);
+  box-shadow: none;
+  color: var(--accent-ink);
+}
+
+.allergen-mark.is-noticed {
+  background: var(--c-memory);
+  box-shadow: none;
+  color: var(--accent-ink);
+}
+
+/* Urgencias: el único bloque que se permite llamar la atención */
+.emergency {
+  margin-top: var(--s-4);
+  padding: var(--s-3) var(--s-4) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--danger-soft);
+}
+
+/* Pantalla que ha fallado al pintarse (ErrorBoundary) */
+.screen-error {
+  padding: calc(var(--safe-top) + var(--s-10)) var(--gutter) var(--s-6);
+  text-align: center;
+}
+
+.screen-error__detail {
+  font-size: var(--fs-label-m);
+  overflow-wrap: anywhere;
+}
+
+/* Sueño: horas al día frente a la referencia de su edad (MEJ-08) */
+.hours-range {
+  margin-bottom: var(--s-4);
+}
+
+.hours-range__ref {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-body-s);
+}
+
+.hours-range__value {
+  font-size: var(--fs-headline-m);
+  color: var(--ink);
+}
+
+.hours-range__bar {
+  position: relative;
+  height: 14px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--guide-line) 60%, transparent);
+}
+
+.hours-range__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--r-full);
+  background: var(--c-sleep-soft);
+  box-shadow: var(--ring-sleep);
+}
+
+.hours-range__her {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--c-sleep);
+}
+
+.hours-range__scale {
+  position: relative;
+  height: 18px;
+  margin-top: 4px;
+  font-size: var(--fs-label-m);
+  color: var(--ink-3);
+}
+
+.hours-range__scale span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.hours-range__scale span:first-child {
+  transform: none;
+}
+
+.hours-range__scale span:last-child {
+  transform: translateX(-100%);
+}
+
+.hours-range__her-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hours-range__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-sleep);
+}
+
+/* ── La noche (S3, D20): oscura, atenuada y con botones grandes ───────── */
+.hours-range__her-range {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: var(--r-full);
+  background: var(--chart-night);
+}
+
+.wake-list {
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.wake-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 10px var(--s-4);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-body-s);
+}
+
+.wake-list li:last-child {
+  border-bottom: 0;
+}
+
+.wake-list--edit {
+  margin: 0 0 var(--s-2);
+}
+
+.wake-list--edit li {
+  align-items: center;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.wake-add {
+  margin: var(--s-2) 0 var(--s-3);
+  padding: var(--s-3);
+  border-radius: var(--r-md);
+  background: var(--paper-sunk);
+}
+
+/* ── Sueño de hoy (S9, D30): el día o la noche en un arco, en tonos noche ── */
+.sleep-today {
+  --sleep-week-h: 52px;
+  min-height: calc(100dvh - var(--safe-top));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: 0 var(--gutter) calc(var(--s-6) + var(--safe-bottom));
+  color: var(--night-ink);
+}
+
+.screen:has(> .sleep-today) {
+  background: var(--night);
+  /* Sueño de hoy ya mide la pantalla y deja su propio margen abajo: sin el de las demás pantallas,
+     que lo hacía 40 px más alto y lo movía un poco al deslizar aunque todo cupiera. */
+  padding-bottom: 0;
+}
+
+.sleep-today__top {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin: var(--s-2) calc(var(--s-3) * -1) 0;
+}
+
+.sleep-today__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--night-ink);
+}
+
+.sleep-today__title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.sleep-today__date {
+  margin: 0;
+  font-size: var(--fs-title-l);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.sleep-today__age {
+  margin: 0;
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+.sleep-today__week {
+  min-height: var(--sleep-week-h);
+  display: grid;
+  grid-template-columns: 28px repeat(7, minmax(0, 1fr)) 28px;
+  gap: 2px;
+  align-items: center;
+  touch-action: pan-y;
+}
+
+.sleep-today__step {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border: 0;
+  background: none;
+  color: var(--night-ink-2);
+  padding: 0;
+}
+
+/* Las flechas se dibujan en 28 px, pero se tocan en 44 (P-05): el toque sale hacia el margen. */
+.sleep-today__step::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0 -4px -16px;
+}
+
+.sleep-today__step:last-child::after {
+  inset: -4px -16px -4px 0;
+}
+
+.sleep-today__step:disabled,
+.sleep-today__day:disabled {
+  opacity: 0.32;
+}
+
+.sleep-today__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--night-ink);
+  font: inherit;
+}
+
+.sleep-today__day[aria-pressed='true'] {
+  background: var(--night-3);
+}
+
+.sleep-today__wd {
+  font-size: var(--fs-label-m);
+  color: var(--night-ink-2);
+}
+
+.sleep-today__dn {
+  font-weight: 700;
+}
+
+/* El arco */
+.arc {
+  position: relative;
+}
+
+.arc--big {
+  width: 100%;
+  max-width: 360px;
+  align-self: center;
+}
+
+.arc--big > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.arc--mini {
+  flex: none;
+  width: 108px;
+}
+
+.arc--mini > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.arc > svg path {
+  fill: none;
+}
+
+.arc__track {
+  stroke: var(--night-line);
+  stroke-linecap: round;
+}
+
+.arc__seg {
+  stroke-linecap: round;
+}
+
+.arc__seg.is-siesta {
+  stroke: var(--night-seg-nap);
+}
+
+.arc__seg.is-noche {
+  stroke: var(--night-seg-night);
+}
+
+.arc__pulse {
+  animation: pulse var(--dur-pulse) var(--ease-house) infinite;
+}
+
+/* Con «menos animaciones», lo que está en curso se ve igual, sin latir. */
+@media (prefers-reduced-motion: reduce) {
+  .arc__pulse {
+    animation: none;
+  }
+}
+
+/* Una siesta o una noche del arco se toca para corregirla (AN-02). */
+.arc__item {
+  cursor: pointer;
+  outline: none;
+  transition: opacity var(--dur) var(--ease-enter);
+}
+
+.arc__item:focus-visible .arc__seg {
+  stroke-width: 30px;
+}
+
+.arc__ghost {
+  stroke: var(--night-seg-nap);
+  stroke-opacity: 0.16;
+  stroke-linecap: round;
+}
+
+.arc__hatch {
+  fill: var(--night-seg-nap);
+  fill-opacity: 0.55;
+}
+
+.arc__ghost-night {
+  opacity: 0.9;
+}
+
+.arc__now {
+  fill: var(--night-ink);
+  stroke: var(--night);
+  stroke-width: 3;
+}
+
+.arc__midnight {
+  stroke: var(--night-ink-2);
+  stroke-width: 2.4;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.arc > svg text {
+  font-family: var(--font-ui);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.arc__note,
+.arc__time {
+  /* Las horas, a 12 de verdad aunque el arco se estire (--svg-k, `svgScale.ts`; 011). */
+  font-size: calc(var(--fs-label-m) * var(--svg-k, 1));
+  font-weight: 700;
+  fill: var(--night-ink-2);
+}
+
+.arc__time.is-ghost {
+  fill: var(--night-seg-nap);
+}
+
+.arc__end {
+  font-size: calc(var(--fs-body-s) * var(--svg-k, 1));
+  font-weight: 700;
+}
+
+.arc__end.is-sun {
+  fill: var(--night-seg-nap);
+}
+
+.arc__end.is-moon {
+  fill: var(--night-seg-night);
+}
+
+.arc__marker-ring {
+  fill: var(--night);
+  stroke-width: 1.8;
+}
+
+.arc__marker.is-sun .arc__marker-ring {
+  stroke: var(--night-seg-nap);
+}
+
+.arc__marker.is-moon .arc__marker-ring {
+  stroke: var(--night-seg-night);
+}
+
+.arc__marker.is-usual .arc__marker-ring {
+  stroke-dasharray: 2.5 3.5;
+}
+
+.arc__marker.is-sun .arc__marker-fill {
+  fill: var(--night-seg-nap);
+}
+
+.arc__marker.is-moon .arc__marker-fill {
+  fill: var(--night-seg-night);
+}
+
+.arc__marker-rays {
+  stroke: var(--night-seg-nap);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.arc__dot.is-sun {
+  fill: var(--night-seg-nap);
+}
+
+.arc__dot.is-moon {
+  fill: none;
+  stroke: var(--night-seg-night);
+  stroke-width: 1.6;
+}
+
+.arc__center {
+  position: absolute;
+  top: 25%;
+  left: 15%;
+  right: 15%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* El centro no tapa las siestas del arco que pasan por debajo de sus bordes: solo lo suyo se toca. */
+.arc__center {
+  pointer-events: none;
+}
+
+.arc__center > * {
+  pointer-events: auto;
+}
+
+.arc__label {
+  margin: 0;
+  font-size: var(--fs-body-m);
+  color: var(--night-ink-2);
+}
+
+.arc__big {
+  margin: 0;
+  font-size: var(--fs-headline-l);
+  line-height: 1.15;
+}
+
+.arc__big.is-long {
+  font-size: var(--fs-headline-m);
+  /* Mismo alto que la cifra grande: el interruptor de abajo no se mueve. */
+  min-height: calc(var(--fs-headline-l) * 1.15);
+  display: flex;
+  align-items: center;
+}
+
+/* Siempre del mismo alto, se pueda tocar o no: el interruptor no salta al cambiar de día a noche. */
+.arc__small {
+  margin: 0;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-size: var(--fs-label-m);
+  color: var(--night-ink-2);
+}
+
+/* Se ve de 40 px y se toca en 48, solo en vertical (zona táctil de 48). */
+.arc__small--edit::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+/* «desde las 11:44», subrayado: se toca para cambiar la hora. */
+.arc__small--edit {
+  position: relative;
+  padding: 0 var(--s-2);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-label-m);
+  color: var(--night-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--night-ink-2);
+  text-underline-offset: 3px;
+}
+
+.arc__switch {
+  display: flex;
+  gap: var(--s-1);
+  margin-top: var(--s-3);
+  padding: var(--s-1);
+  border-radius: var(--r-full);
+  background: var(--night-2);
+}
+
+/* Se ve de 48×40 y se toca en 48×48: el hueco es el relleno de 4 px del interruptor (zona táctil de 48). */
+.arc__switch button::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.arc__switch button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--night-ink-2);
+}
+
+.arc__switch button[aria-pressed='true'] {
+  background: var(--night-3);
+  color: var(--night-ink);
+}
+
+.sleep-today__actions {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.sleep-today__main,
+.sleep-today__past {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 56px;
+  border-radius: var(--r-full);
+  font: inherit;
+  /* Los botones grandes de M3: 16 a 500 (encargo 002, L5; antes 800). */
+  font-size: var(--fs-label-xl);
+  font-weight: var(--fw-label-l);
+}
+
+.sleep-today__main {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  border: 0;
+  background: var(--night-seg-nap);
+  color: var(--night-ink-on-seg);
+}
+
+.sleep-today__past {
+  flex: none;
+  padding: 0 var(--s-5);
+  border: 1.5px solid var(--night-line);
+  background: none;
+  color: var(--night-ink);
+  font-weight: var(--fw-label-l);
+}
+
+/* ── Almacenamiento (U2-04) ────────────────────────────────────────────── */
+
+.storage__total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  margin: var(--s-4) 0 var(--s-4);
+}
+
+.storage__figure {
+  font-size: var(--fs-headline-l);
+  line-height: 1;
+}
+
+.storage__count {
+  color: var(--ink-2);
+}
+
+.storage__tips {
+  margin-bottom: var(--s-4);
+}
+
+.storage__tip-icon {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Se ve de 40 px y se toca en 48; ya es position: relative por .link-btn (zona táctil de 48). */
+.storage__tip-btn::after {
+  content: '';
+  position: absolute;
+  /* Y a lo ancho, como .link-btn: este ::after sustituye al suyo. */
+  inset: -4px min(0px, calc((100% - var(--tap)) / 2));
+}
+
+.storage__tip-btn {
+  align-self: flex-start;
+  margin-top: var(--s-1);
+  min-height: 40px;
+  font-weight: 700;
+}
+
+.storage__kinds {
+  margin-bottom: var(--s-1);
+}
+
+.storage__chip-size {
+  color: inherit;
+  opacity: var(--fade-text);
+  font-weight: 500;
+}
+
+.storage__where {
+  font-size: var(--fs-body-m);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storage__size {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.storage__more {
+  width: 100%;
+  margin-top: var(--s-3);
+}
+
+.storage__preview {
+  display: block;
+  width: 100%;
+  max-height: 40vh;
+  object-fit: contain;
+  border-radius: var(--r-md);
+  background: var(--paper-sunk);
+}
+
+.storage__detail {
+  margin: var(--s-3) 0;
+  color: var(--ink-2);
+}
+
+.storage__actions {
+  margin-bottom: var(--s-3);
+}
+
+.storage__work {
+  position: fixed;
+  inset: 0;
+  z-index: 450;
+  display: grid;
+  place-content: center;
+  gap: var(--s-2);
+  text-align: center;
+  background: var(--night);
+  color: var(--night-ink);
+}
+
+.storage__work p {
+  margin: 0;
+}
+
+.storage__work-pct {
+  font-size: var(--fs-headline-l);
+}
+
+/* ── Ajustes y notificaciones (U4-03, U4-04) ───────────────────────────── */
+
+.toggle {
+  border-bottom: 1px solid var(--line);
+}
+
+.toggle:last-child {
+  border-bottom: 0;
+}
+
+.toggle .switch-row {
+  border-bottom: 0;
+}
+
+.notice {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  padding: var(--s-4);
+  margin: var(--s-4) 0;
+  border-radius: var(--r-md);
+  background: var(--paper-sunk);
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice--warn {
+  background: var(--danger-soft);
+  color: var(--ink);
+}
+
+/* ── Papeles (U4-06) ───────────────────────────────────────────────────── */
+
+.papers-next {
+  margin: var(--s-4) 0 var(--s-2);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.papers-next__count {
+  margin: 0;
+  font-size: var(--fs-body-s);
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.papers-next__bar {
+  display: block;
+  height: 6px;
+  margin: var(--s-2) 0 var(--s-3);
+  border-radius: var(--r-full);
+  background: var(--paper-sunk);
+  overflow: hidden;
+}
+
+.papers-next__bar span {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--accent);
+}
+
+.papers-next__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+}
+
+.papers-next__label {
+  font-size: var(--fs-label-m);
+  color: var(--ink-2);
+}
+
+.papers-next__title {
+  margin: 0;
+  font-size: var(--fs-title-l);
+  line-height: 1.2;
+}
+
+.papers-next__sub {
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+/* Se ve de 40 px y se toca en 48; ya es position: relative por .link-btn (zona táctil de 48). */
+.papers-next__missing::after {
+  content: '';
+  position: absolute;
+  /* Y a lo ancho, como .link-btn: este ::after sustituye al suyo. */
+  inset: -4px min(0px, calc((100% - var(--tap)) / 2));
+}
+
+.papers-next__missing {
+  margin-top: var(--s-3);
+  min-height: 40px;
+  font-weight: 700;
+}
+
+.papers-folds {
+  margin-top: var(--s-5);
+}
+
+/* ── Papeles → Ayudas (D48) ────────────────────────────────────────────── */
+
+.aids-group-text {
+  margin: calc(-1 * var(--s-1)) 0 var(--s-2);
+  font-size: var(--fs-body-s);
+}
+
+.aid-list {
+  padding: 0 var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.aid-row .row__title {
+  line-height: 1.3;
+}
+
+.aid-row.is-off .row__title,
+.aid-row.is-off .row__sub {
+  color: var(--ink-3);
+}
+
+.aid-status {
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.aid-status.is-pendiente,
+.aid-status.is-en_curso {
+  color: var(--accent-text);
+}
+
+.aid-key__amount {
+  margin: 0;
+  font-size: var(--fs-headline-m);
+  line-height: 1.15;
+}
+
+.aid-key__when {
+  margin: var(--s-2) 0 0;
+  font-weight: 700;
+}
+
+.aid-key__when.is-soon {
+  color: var(--c-memory);
+}
+
+.aid-key__fit {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin: var(--s-3) 0 0;
+  font-size: var(--fs-body-s);
+  color: var(--ink-2);
+}
+
+.aid-key__fit .icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.aid-key__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  margin-top: var(--s-4);
+}
+
+.aid-key__actions .btn {
+  text-decoration: none;
+}
+
+.aid-key__actions .guide__link {
+  margin-top: 0;
+  min-height: var(--tap);
+}
+
+.aid-track {
+  margin-top: var(--s-6);
+}
+
+.aid-track__title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-body-l);
+  font-weight: 700;
+}
+
+/* «Guardar su escuela» (D76): se lee como acción, como las de las hojas de elegir. */
+.aid-school__add .row__icon {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.aid-school__add .row__title {
+  color: var(--accent-text);
+}
+
+.aid-steps {
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.aid-steps li {
+  position: relative;
+  padding: var(--s-3) 0 var(--s-3) 36px;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+  counter-increment: step;
+}
+
+.aid-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: var(--s-3);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+}
+
+.doc-icon {
+  background: var(--paper-sunk);
+  color: var(--ink-2);
+}
+
+.doc-title {
+  font-size: var(--fs-body-m);
+}
+
+.doc-soon {
+  color: var(--accent-text);
+}
+
+/* ── Calendario (D44) ─────────────────────────────────────────────────── */
+
+.cal__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 calc(-1 * var(--s-2)) var(--s-3);
+}
+
+.cal__month {
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--fs-headline-m);
+}
+
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  padding: var(--s-2) var(--s-1) var(--s-3);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  touch-action: pan-y;
+}
+
+.cal__wd {
+  padding: var(--s-1) 0 var(--s-2);
+  text-align: center;
+  font-size: var(--fs-label-m);
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* La celda mide 52 de alto y unos 46 de ancho a 375 (siete columnas con 2 px de hueco): 1 px a cada lado la lleva a 48
+   sin pisar a la vecina (zona táctil de 48). */
+.cal__day::after {
+  content: '';
+  position: absolute;
+  inset: 0 -1px;
+}
+
+.cal__day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 52px;
+  padding-top: 4px;
+  border-radius: var(--r-sm);
+}
+
+.cal__num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hoy, en melocotón; el día elegido, relleno de acento. */
+.cal__day.is-today .cal__num {
+  color: var(--c-memory);
+  box-shadow: var(--ring-today);
+  font-weight: 700;
+}
+
+.cal__day[aria-pressed='true'] .cal__num {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+
+.cal__dots {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+}
+
+.cal__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cat);
+}
+
+/* Previsto (aún no ha pasado o no está apuntado): solo el contorno. */
+.cal__dot--planned {
+  background: none;
+  border: 1.5px solid var(--cat);
+}
+
+.cal__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-label-m);
+  color: var(--ink-3);
+}
+
+.cal__dot--legend {
+  --cat: var(--ink-3);
+}
+
+.cal__dot--legend.cal__dot--planned {
+  margin-left: var(--s-2);
+}
+
+.cal-day {
+  margin-top: var(--s-6);
+}
+
+.cal-day__age {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.cal-day__planned {
+  margin-bottom: var(--s-3);
+}
+
+.cal-day__empty {
+  margin: 0 0 var(--s-4);
+}
+
+.cal-day__add {
+  margin-top: var(--s-4);
+}
+
+/* ── Hoja del sueño (D52) ────────────────────────────────────────────────
+   Como en Napper: se apunta en el sitio, con la hora grande para corregirla. Tonos noche. */
+
+.sheet.sleep-sheet {
+  color: var(--night-ink);
+}
+
+.sleep-sheet .sheet__handle {
+  background: var(--night-3);
+}
+
+.sleep-sheet .sheet__title {
+  color: var(--night-ink);
+}
+
+.sleep-sheet .icon-btn {
+  color: var(--night-ink-2);
+}
+
+.sleep-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding-bottom: var(--s-2);
+}
+
+.nudge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.nudge__label {
+  margin: 0;
+  font-weight: var(--fw-label-l);
+  color: var(--ink-2);
+}
+
+.nudge__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  width: 100%;
+}
+
+/* «−1 min» y «+1 min»: 64 px, para acertar con el pulgar sin mirar. */
+.nudge__step {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-full);
+  background: var(--glass-ctl-1);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-label-m);
+  font-weight: var(--fw-label-m);
+}
+
+.nudge__step:disabled {
+  opacity: 0.4;
+}
+
+/* Se desliza a los lados; el desplazamiento vertical de la hoja sigue siendo suyo. */
+.nudge__time {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: var(--s-2) 0;
+  border-radius: var(--r-md);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.nudge__time:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* La hora, en Google Sans Flex fina y con la redondez de las cifras. */
+.nudge__clock {
+  letter-spacing: var(--ls-display);
+  font-size: var(--fs-display-m);
+  font-weight: var(--fw-display-l);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: 'ROND' var(--rond-figure);
+}
+
+.nudge__day {
+  font-size: var(--fs-label-m);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.sleep-sheet__hint {
+  margin: 0;
+  min-height: 1.4em;
+  text-align: center;
+  color: var(--night-ink-2);
+}
+
+.sleep-sheet__go,
+.sleep-sheet__second {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: 56px;
+  border-radius: var(--r-full);
+  font: inherit;
+  font-size: var(--fs-label-l);
+  font-weight: var(--fw-label-l);
+}
+
+/* «Guardar»: la acción de la noche, en arena. */
+.sleep-sheet__go {
+  border: 0;
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.sleep-sheet__go:disabled {
+  opacity: 0.45;
+}
+
+.sleep-sheet__second {
+  border: 1.5px solid var(--night-line);
+  background: none;
+  color: var(--night-ink);
+  font-weight: var(--fw-label-l);
+}
+
+.sleep-sheet__acts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.sleep-sheet__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  border: 0;
+  background: none;
+  color: var(--night-ink-2);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sleep-sheet__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--r-md);
+  background: var(--night-2);
+}
+
+.sleep-sheet__rows li + li {
+  border-top: 1px solid var(--night-line);
+}
+
+.sleep-sheet__rows button {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 56px;
+  padding: 0 var(--s-4);
+  border: 0;
+  background: none;
+  color: var(--night-ink);
+  font: inherit;
+  text-align: left;
+}
+
+.sleep-sheet__rows strong {
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-sleep-sheet] .snackbar {
+  visibility: hidden;
+}
+
+/* Con el sueño en marcha los botones dicen más («Se ha vuelto a dormir»): parten línea y el icono no se encoge.
+   Los de Hoy (`.sleep-day__main`, `.sleep-day__past`), igual, en src/app/hoy/hoy.css. */
+.sleep-today__main,
+.sleep-today__past {
+  white-space: normal;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.sleep-today__main :is(svg, .icon) {
+  flex: none;
+}
+
+.sleep-today__main,
+.sleep-today__past {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: var(--s-3);
+}
+
+/* ── El cielo del sueño (D52) ──────────────────────────────────────────
+   Como en Napper: fondo índigo con estrellas pequeñas y quietas, un resplandor arriba y el arco
+   con brillo de neón. Todo lo del sueño lo comparte (Hoy, Sueño de hoy, la hoja, la barra y la
+   pantalla de Sueño). Las estrellas son degradados: ni imágenes ni lienzo. */
+
+.sleep-today,
+.sheet.sleep-sheet,
+.sleep-scope,
+.screen:has(> .sleep-today),
+.screen:has(> .sleep-scope) {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 12%, var(--night-star), transparent 70%),
+    radial-gradient(1px 1px at 27% 41%, color-mix(in srgb, var(--night-star) 70%, transparent), transparent 70%),
+    radial-gradient(1.4px 1.4px at 46% 8%, var(--night-star), transparent 70%),
+    radial-gradient(1px 1px at 63% 33%, color-mix(in srgb, var(--night-star) 60%, transparent), transparent 70%),
+    radial-gradient(1.2px 1.2px at 82% 17%, var(--night-star), transparent 70%),
+    radial-gradient(1px 1px at 91% 58%, color-mix(in srgb, var(--night-star) 70%, transparent), transparent 70%),
+    radial-gradient(1px 1px at 14% 72%, color-mix(in srgb, var(--night-star) 55%, transparent), transparent 70%),
+    radial-gradient(1.3px 1.3px at 38% 88%, var(--night-star), transparent 70%),
+    radial-gradient(1px 1px at 71% 79%, color-mix(in srgb, var(--night-star) 65%, transparent), transparent 70%),
+    radial-gradient(1px 1px at 55% 60%, color-mix(in srgb, var(--night-star) 45%, transparent), transparent 70%),
+    radial-gradient(120% 55% at 50% -8%, color-mix(in srgb, var(--night-glow) 20%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
+  background-size:
+    230px 230px, 230px 230px, 230px 230px, 230px 230px, 230px 230px,
+    170px 170px, 170px 170px, 170px 170px, 170px 170px, 170px 170px,
+    100% 100%, 100% 100%;
+}
+
+/* La pantalla entera lleva el cielo: dentro, sin repetirlo. */
+.screen:has(> .sleep-today) > .sleep-today,
+.screen:has(> .sleep-scope) > .sleep-scope {
+  background: none;
+}
+
+/* El bloque de Hoy, la barra y la hoja: un borde de luz muy fino, como un cristal. */
+.sleep-day,
+.sheet.sleep-sheet {
+  border: 1px solid color-mix(in srgb, var(--night-glow) 26%, transparent);
+  box-shadow: var(--night-shadow);
+}
+
+.sheet.sleep-sheet {
+  border-bottom: 0;
+}
+
+/* Neón del arco */
+.arc__halo {
+  fill: none;
+  stroke: var(--night-glow);
+  stroke-opacity: 0.07;
+  stroke-linecap: round;
+  filter: blur(14px);
+}
+
+.arc__seg.is-siesta {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--night-seg-nap) 60%, transparent));
+}
+
+.arc__seg.is-noche {
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--night-glow) 75%, transparent));
+}
+
+.arc__core {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.arc__core.is-siesta {
+  stroke: color-mix(in srgb, var(--night-seg-nap) 16%, var(--night-2));
+}
+
+.arc__core.is-noche {
+  stroke: color-mix(in srgb, var(--night-seg-night) 22%, var(--night-2));
+}
+
+.arc__track {
+  stroke: color-mix(in srgb, var(--night-line) 85%, transparent);
+}
+
+.arc__marker-ring {
+  fill: var(--night-deep);
+}
+
+.arc__marker.is-sun .arc__marker-ring {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--night-seg-nap) 70%, transparent));
+}
+
+.arc__marker.is-moon .arc__marker-ring {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--night-glow) 80%, transparent));
+}
+
+.arc__now {
+  filter: drop-shadow(0 0 5px var(--night-ink));
+}
+
+/* ── La pantalla de Sueño en tonos noche (D52) ─────────────────────────
+   Las Tendencias y la Guía usan los mismos componentes que el resto de la app: aquí solo se
+   cambian los tokens, así que todo (listas, gráficas, guía, pestañas) pasa a la noche. */
+/* Los tokens de la noche ([data-night], tokens.css) los lleva el ámbito; aquí, solo que la barra no pinte. */
+.sleep-scope .topbar {
+  background: transparent;
+}
+
+/* ── Sueño de hoy en dos niveles (D53) ─────────────────────────────────
+   «Ahora» para apuntar y, deslizando hacia abajo, el día con tres vistas y una barra flotante. */
+
+.sleep-now,
+.sleep-day-view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.sleep-now {
+  touch-action: pan-x;
+  min-height: calc(100dvh - var(--safe-top) - var(--s-6) - var(--safe-bottom));
+}
+
+.sleep-now__title {
+  flex: 1;
+  text-align: center;
+  font-weight: 700;
+  color: var(--night-ink-2);
+}
+
+.sleep-now__arc {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--s-4);
+}
+
+/* En «Ahora», el hueco de la semana del día: así el arco está a la misma altura en los dos niveles y
+   al deslizar no salta (AN-04). */
+.sleep-now__week-space {
+  flex: none;
+  height: var(--sleep-week-h);
+}
+
+.sleep-now .sleep-today__actions {
+  margin-top: auto;
+}
+
+/* Solo la flecha, centrada bajo el arco en los dos niveles. */
+.sleep-now__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 0;
+  background: none;
+  color: var(--night-ink-2);
+}
+
+/*
+ * La flecha de «Ahora» enseña que deslizando hacia abajo pasa algo (pedido de la familia, 25/10/2026): dos
+ * bajadas cada vez más cortas al entrar, cuando ha terminado el fundido, y quieta. La del día no se mueve. Una vez por montaje, y solo
+ * hasta que ya se ha deslizado tres veces (`hint.ts`). Todos los tiempos son tokens, tal cual (las dos bajadas en
+ * `--dur-wide`): con «menos animaciones» valen 0 y la flecha no se mueve.
+ */
+.sleep-now__more.is-hinting .icon {
+  animation: sleep-hint var(--dur-wide) var(--ease-enter) var(--dur) 1 both;
+}
+
+@keyframes sleep-hint {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(6px); }
+  80% { transform: translateY(3px); }
+}
+
+/*
+ * Al cambiar de nivel o de vista, un fundido (D61). Sin escalar ni mover: el arco está a la misma
+ * altura en «Ahora» y en el día (AN-04), y así se queda quieto mientras cambia lo de alrededor.
+ */
+.sleep-view-enter,
+.sleep-day-view__body {
+  animation: sleep-view-in var(--dur) var(--ease-enter);
+}
+
+@keyframes sleep-view-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.sleep-day-view__body {
+  flex: 1;
+  /* Deslizar a los lados es cambiar de día: que el navegador no lo tome por «atrás». */
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
+  padding-bottom: calc(var(--tap) + var(--s-8));
+}
+
+.sleep-day-view__arc {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--s-4);
+}
+
+/* Barra flotante: volver a ahora, las tres vistas y apuntar uno pasado. */
+.sleep-tools {
+  position: sticky;
+  bottom: calc(var(--s-4) + var(--safe-bottom));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-top: auto;
+}
+
+.sleep-tools__round,
+.sleep-tools__views {
+  border: 1px solid color-mix(in srgb, var(--night-glow) 26%, transparent);
+  background: color-mix(in srgb, var(--night-2) 97%, transparent);
+  box-shadow: var(--night-float);
+}
+
+.sleep-tools__round {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-full);
+  color: var(--night-ink);
+}
+
+.sleep-tools__views {
+  display: flex;
+  gap: var(--s-1);
+  padding: 4px;
+  border-radius: var(--r-full);
+}
+
+.sleep-tools__views button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 48px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--night-ink-2);
+}
+
+.sleep-tools__views button[aria-selected='true'] {
+  background: var(--night-3);
+  color: var(--night-seg-night);
+  box-shadow: var(--night-glow-on);
+}
+
+/* Lista del día */
+.sleep-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sleep-list__none {
+  margin: var(--s-6) 0;
+  text-align: center;
+  color: var(--night-ink-2);
+}
+
+.sleep-list__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px var(--s-3);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--s-3) var(--s-4) var(--s-3) var(--s-5);
+  border: 1px solid color-mix(in srgb, var(--night-glow) 14%, transparent);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--night-2) 88%, transparent);
+  color: var(--night-ink);
+  font: inherit;
+  text-align: left;
+}
+
+.sleep-list__card::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: var(--r-xs);
+  background: var(--night-seg-nap);
+  box-shadow: var(--night-glow-nap);
+}
+
+.sleep-list__card.is-night::before {
+  background: var(--night-seg-night);
+  box-shadow: var(--night-glow-mark);
+}
+
+.sleep-list__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+}
+
+.sleep-list__card.is-night .sleep-list__name .icon {
+  color: var(--night-seg-night);
+}
+
+.sleep-list__card:not(.is-night) .sleep-list__name .icon {
+  color: var(--night-seg-nap);
+}
+
+.sleep-list__time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sleep-list__sub {
+  grid-column: 1 / -1;
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+/* «Revisad este sueño» (D100): en la tinta de la noche, con la marca arena de lo que hay que mirar. */
+.sleep-list__review {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-size: var(--fs-body-s);
+  font-weight: var(--fw-label-l);
+  color: var(--night-ink);
+}
+
+.sleep-list__review .icon {
+  color: var(--night-seg-nap);
+}
+
+.sleep-list__wakes {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--s-1);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--night-line);
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sleep-list__awake {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-1) 0;
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+.sleep-list__awake .icon {
+  color: var(--night-seg-nap);
+}
+
+/* Resumen del día */
+.sleep-sum {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.sleep-sum__title {
+  margin: 0;
+  font-size: var(--fs-body-l);
+  font-weight: 700;
+}
+
+.sleep-sum__sub {
+  margin: 2px 0 0;
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+.sleep-sum__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  border: 1px solid color-mix(in srgb, var(--night-glow) 14%, transparent);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--night-2) 88%, transparent);
+}
+
+.sleep-sum__ring-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.sleep-sum__name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.sleep-sum__text {
+  margin: 2px 0 0;
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+.sleep-sum__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3) var(--s-4);
+  margin: 0;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--night-line);
+}
+
+.sleep-sum__grid dt {
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+.sleep-sum__grid dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring {
+  width: 96px;
+  height: 96px;
+  overflow: visible;
+}
+
+.ring circle {
+  fill: none;
+}
+
+.ring__track {
+  stroke: var(--night-line);
+  stroke-width: 8;
+}
+
+.ring__band {
+  stroke: var(--night-seg-night);
+  stroke-opacity: 0.45;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ring__value {
+  stroke: var(--night-seg-night);
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--night-glow) 80%, transparent));
+}
+
+.ring__value.is-nap {
+  stroke: var(--night-seg-nap);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--night-seg-nap) 60%, transparent));
+}
+
+.ring__label {
+  fill: var(--night-ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-title-m);
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* ── Tendencias y estadísticas (D54) ──────────────────────────────────── */
+
+.tperiod {
+  position: sticky;
+  top: var(--s-2);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto var(--s-4);
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--night-glow) 26%, transparent);
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--night-2) 98%, transparent);
+}
+
+/* Se ve de 40 px y se toca en 48: el hueco es el relleno de 4 px de la píldora, sin pisar a nadie (zona táctil de 48). */
+.tperiod__step::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.tperiod__step {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--night-ink);
+}
+
+.tperiod__step:disabled {
+  opacity: 0.3;
+}
+
+.tperiod__range {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0 var(--s-1);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Se ve de 40 px y se toca en 48, solo en vertical (zona táctil de 48). */
+.tperiod__mode::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.tperiod__mode {
+  position: relative;
+  min-height: 40px;
+  margin-left: var(--s-1);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-left: 1px solid var(--night-line);
+  border-radius: 0 var(--r-full) var(--r-full) 0;
+  background: none;
+  color: var(--night-ink);
+  font: inherit;
+  font-weight: 700;
+}
+
+.tchips {
+  display: flex;
+  gap: var(--s-2);
+  margin: 0 calc(var(--gutter) * -1) var(--s-4);
+  padding: 2px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tchips::-webkit-scrollbar {
+  display: none;
+}
+
+/* Se ve de 44 px y se toca en 48: los 2 px de arriba y abajo son el relleno de la fila (zona táctil de 48). */
+.tchips button::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
+.tchips button {
+  position: relative;
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1.5px solid transparent;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--night-2) 90%, transparent);
+  color: var(--night-ink);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tchips button[aria-selected='true'] {
+  border-color: var(--night-seg-night);
+  box-shadow: var(--night-glow-on);
+}
+
+.trends__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  animation: sleep-view-in var(--dur) var(--ease-enter);
+  touch-action: pan-y;
+}
+
+.tcard__title {
+  margin: 0 0 var(--s-2);
+  font-size: var(--fs-body-m);
+  font-weight: 700;
+  color: var(--night-ink-2);
+}
+
+.tcard__box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-3);
+  border: 1px solid color-mix(in srgb, var(--night-glow) 14%, transparent);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--night-2) 82%, transparent);
+}
+
+.tcard__avg {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.tcard__note {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+.tchart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tchart__empty {
+  margin: var(--s-4) 0;
+  text-align: center;
+  color: var(--night-ink-2);
+}
+
+.tchart__grid {
+  stroke: var(--night-line);
+  stroke-width: 1;
+}
+
+.tchart text {
+  font-family: var(--font-ui);
+  /* A su tamaño real aunque el dibujo se estire (--svg-k, `svgScale.ts`; 011): los ejes, a 11. */
+  font-size: calc(var(--fs-label-s) * var(--svg-k, 1));
+  font-weight: 700;
+  fill: var(--night-ink-3);
+}
+
+/* Los datos (el nombre de cada línea y la media), a 12. */
+.tchart .tchart__name,
+.tchart__avg text {
+  font-size: calc(var(--fs-label-m) * var(--svg-k, 1));
+  dominant-baseline: central;
+}
+
+.tchart .tchart__name {
+  fill: var(--night-ink-2);
+}
+
+/* La media del periodo, como línea de referencia (011). */
+.tchart__avg line {
+  stroke: var(--night-ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.tchart__avg text {
+  fill: var(--night-ink-2);
+  text-anchor: end;
+  dominant-baseline: auto;
+}
+
+.tchart__y {
+  text-anchor: end;
+  dominant-baseline: central;
+}
+
+.tchart__x {
+  text-anchor: middle;
+}
+
+.tchart__line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.tchart__area {
+  stroke: none;
+}
+
+/*
+ * Dos colores, cada uno con su significado (Cristal 1.4 §4; 011): la noche y lo de día (las siestas). Lo que va por
+ * orden (la 2.ª, 3.ª y 4.ª siesta o rato despierta), en tonos del mismo color, más apagados hacia el fondo.
+ */
+.tchart .is-night, .tdonut__part.is-night, .tlegend__dot.is-night { --tone: var(--night-seg-night); }
+.tchart .is-nap, .tdonut__part.is-nap, .tlegend__dot.is-nap { --tone: var(--night-seg-nap); }
+.tchart .is-nap2, .tlegend__dot.is-nap2 { --tone: color-mix(in srgb, var(--night-seg-nap) var(--chart-tone-2), var(--night-2)); }
+.tchart .is-nap3, .tlegend__dot.is-nap3 { --tone: color-mix(in srgb, var(--night-seg-nap) var(--chart-tone-3), var(--night-2)); }
+.tchart .is-nap4, .tlegend__dot.is-nap4 { --tone: color-mix(in srgb, var(--night-seg-nap) var(--chart-tone-4), var(--night-2)); }
+
+.tchart__line {
+  stroke: var(--tone);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tone) 70%, transparent));
+}
+
+.tchart__dot {
+  fill: var(--tone);
+  stroke: var(--night-2);
+  stroke-width: 1.5;
+}
+
+.tchart__bar {
+  fill: var(--tone);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tone) 50%, transparent));
+}
+
+.tchart__stop {
+  stop-color: var(--tone);
+}
+
+.tdonut {
+  display: block;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto;
+}
+
+.tdonut circle {
+  fill: none;
+  stroke-width: 14;
+}
+
+.tdonut__track {
+  stroke: var(--night-line);
+}
+
+.tdonut__part {
+  stroke: var(--tone);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tone) 60%, transparent));
+}
+
+.tdonut text {
+  font-family: var(--font-ui);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.tdonut__big {
+  fill: var(--night-ink);
+  font-size: calc(var(--fs-headline-s) * var(--svg-k, 1));
+  font-weight: 700;
+}
+
+.tdonut__sub {
+  fill: var(--night-ink-2);
+  font-size: calc(var(--fs-label-m) * var(--svg-k, 1));
+  font-weight: 700;
+}
+
+.tlegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-body-s);
+  color: var(--night-ink-2);
+}
+
+.tlegend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.tlegend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tone);
+  /* El brillo, como las líneas y los puntos del gráfico (filter: su color sale de --tone, que cambia por fila). */
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tone) 70%, transparent));
+}
+
+/* Se ve de 44 px y se toca en 48 (zona táctil de 48). */
+.trel::after {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
+.trel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 var(--s-1);
+  border: 0;
+  background: none;
+  color: var(--night-ink-2);
+  font: inherit;
+  font-weight: 700;
+}
+
+.trel__knob {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--r-full);
+  background: var(--night-3);
+}
+
+.trel__knob::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--night-ink);
+  /* 003 P1: el pulgar cambia de sitio, así que va con muelle (D83). */
+  transition: transform var(--dur-spring-fast) var(--ease-spring-fast);
+}
+
+.trel[aria-checked='true'] .trel__knob {
+  background: var(--night-seg-night);
+}
+
+.trel[aria-checked='true'] .trel__knob::after {
+  transform: translateX(18px);
+}

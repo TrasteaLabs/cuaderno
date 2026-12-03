@@ -1,0 +1,58 @@
+# Diseño de Cuaderno
+
+Cristal 1.6 aplicado a esta app (D82, D83, D84, D98 y D99). El manual completo es `estilo/cristal.md` del plugin Becario; aquí va solo lo que decide cómo se ve y se mueve **Cuaderno**. Lo leen la construcción y, si se usa, Impeccable (este fichero manda sobre su gusto). Es el resumen de [docs/DISENO.md](docs/DISENO.md); si chocan, manda `docs/`. Los valores están en `src/ui/tokens.css` (claro, los dos bloques de oscuro, trabajo, noche y opaco) y los componentes no usan otros.
+
+## Naturaleza
+- **Qué es y dónde se usa**: un cuaderno de vida privado para una familia: lo que le pasa a su bebé, con fecha, para volver a verlo años después. Dos personas, a diario, en el móvil (Android con la APK; iPhone con la web). Calma, orden y el bebé primero. No es un panel de control ni una app de bienestar.
+- **Escena** (luz y color, nunca un dibujo): una sola, detrás de todo. En Hoy, el Diario, su pestaña, Recuerdos y su perfil, tres manchas de color de su foto más reciente (acotadas en OKLCH a una banda por tema); sin fotos, salvia y nube. En el resto, «trabajo»: casi lisa y con el cristal más opaco. No respira en reposo ni se mueve al abrir.
+- **Color de la app**: salvia, nube y melocotón (`--today`, `--dot`); índigo y arena para lo del sueño.
+- **Protagonista y momento especial**: su edad, que cuenta los días desde la última vez que la visteis (el arranque), y «se ha dormido», que enciende la noche solo dentro del bloque del sueño.
+
+## Letra, material y forma
+- **Letra**: Google Sans Flex en toda la interfaz (`--font-ui`), dentro de la app; redondez 50 en el texto (`--rond-text`) y 100 en las cifras (`--rond-figure`). Espaciado entre letras −0,02 em solo en los display (`--ls-display`: `.figure--display-m`, `.figure--display-l` y `.nudge__clock`), 0 en el resto. Escala por rol de Material 3 (`--fs-*`, `--lh-*`, `--fw-*`; D84): display-l 57 · display-m 45 · display-s 36 · headline-l 32 · headline-m 28 · headline-s 24 · title-l 22 · title-m 16 · body-l 16 · body-m 14 · body-s 12 · label-l 14 · label-m 12 · label-s 11; su nombre en DM Serif, 40, queda fuera de esa escala; Cuaderno no tiene cifra fuera de escala. Los campos, nunca por debajo de 16.
+- **Segunda letra, solo en sus momentos**: DM Serif Display (su nombre en Hoy y en su pestaña, su inicial y el título de las guías), Newsreader (cartas y su voz), Caveat (álbumes y notas pegadas). Pesos finos solo en cifras grandes; títulos en 700; nunca mayúsculas con espaciado.
+- **Cristal** (`.glass`): relleno `--glass-1` → `--glass-2`, borde `--glass-edge` con `--glass-shine`, sombra `--glass-shadow`. Desenfoque (`--glass-blur`, 22 px) solo en la barra de pestañas. Tarjetas y listas, translúcidas sin desenfoque. La sombra suave de las tarjetas (`--glass-shadow`, `src/ui/glass.css`) es un recurso elegido por la app para tarjetas quietas (cristal.md §6), con su versión opaca ya medida en el móvil; nunca en hojas, chips ni lo que se arrastra o se anima.
+- **Opaco** (`--opaque`, `--sheet`): hojas, diálogos, avisos, el visor y el texto largo. **Noche** (`[data-night]`): solo lo del sueño, nunca en `:root` ni en la escena. **Reducir transparencia** (ajuste, `prefers-reduced-transparency` o sin soporte): sin desenfoque y todo el cristal opaco. **Más contraste** del sistema (`prefers-contrast: more`): lo mismo, todo opaco, y además el borde marcado (`--glass-edge` y `--glass-shine` a `--ink-3`).
+- **Álbumes**: papel cálido (`--album-*`), papel impreso que no cambia en oscuro.
+- **Forma y espacio**: radios `--r-*` (marca 6 · pequeño 12 · medio 18 · grande 22 · tarjeta 28 · hoja 32 · píldora), concéntricos, y dos fuera de escala: `--r-xs` 3 px (marca mínima) y `--r-tile` 9 px (miniaturas y losetas pequeñas dentro de una fila); espaciado de 4 en 4 (`--s-1` a `--s-10`); toques de 48 px (`--tap`).
+- **Color**: nube `#f3f5f4` (`--paper`); texto `--ink`, `--ink-2`, `--ink-3` (en oscuro, blanco al 93, 74 y 70 %); enlaces `--link`; «hoy» `--today` con su punto `--dot`; acción `--action` / `--on-action` (tinta en claro, blanco en oscuro, arena en la noche); categorías `--c-*` en pastillas, puntos e iconos, nunca en bloques grandes; noche (D52) índigo → índigo profundo con resplandor y arena.
+- **Fuera de la app**: el widget del sueño (cielo y cristal oscuro precalculados, sin desenfoque), los avisos con la «J.» monocroma y el icono (la «J.» sobre un tile salvia).
+
+## Movimiento
+- **El de la plataforma** (D84: en Android manda Material 3): pestañas con *fade through*, pantallas de lado con el eje X, hojas y cubiertas que suben desde abajo. Las cubiertas, deslizar a los lados y las pantallas siguen con muelles de amortiguación 0,9 (`--spring-fast` 1400, `--spring-normal` 700, `--spring-wide` 300; `animateSpring` en JS, `--ease-spring-*` en CSS) que conservan la velocidad del dedo (D83). La hoja va por tiempo (D27, abajo). Tiempos (`--dur-fast` 200, `--dur` 300, `--dur-wide` 420, `--dur-figure` 700, `--dur-scene` 900 ms) solo para lo que va por tiempo; la escena cambia de foto a trabajo en `--dur-wide`. En el hueco del eje X solo se ve la escena: lo que tapa una pantalla entera quieta se oculta (D101).
+- **Curvas** (D27, web): `--ease-out` = cubic-bezier(0.23, 1, 0.32, 1), para pulsar y la cifra que viaja; `--ease-enter` = (0.05, 0.7, 0.1, 1), la curva.entrada de M3, para lo que entra por tiempo (antes se llamaba `--ease-out`); `--ease-hoja` = (0.32, 0.72, 0, 1), solo en la hoja. `--ease-standard` / `--ease-house` para fundidos y el arranque.
+- **Al pulsar**: la capa de estado de M3 en CSS (`src/ui/state-layer.css`; `--state-press` 10 %, `--state-hover` 8 %, `--state-layer`) y además se hunde a `scale(0.97)` (`--sink-scale`, propiedad `scale`) en 160 ms (`--dur-sink`) con `--ease-out`; quieto con menos animaciones; el resalte solo con `@media (hover: hover)`. No hay luz que siga al dedo.
+- **La hoja** (`Sheet` y las pantallas que se abren como hoja; `sheetDrag.ts`, modo `timed`): abre en 500 ms (`--dur-sheet-open`) y cierra en 350 (`--dur-sheet-close`) con `--ease-hoja`, sin rebote. Se cierra pasado el 40 % o soltada bajando a más de 0,11 px/ms, y sale a la velocidad del dedo; si no, vuelve en 250 ms (`--dur-sheet-back`) con `--ease-out`. El velo sale de la posición; hacia arriba, goma creciente; agarrada a medio camino, sigue desde donde está. Con menos animaciones, fundido de 150 ms.
+- **La cifra que viaja** (su edad en el arranque): 500 ms (`--dur-travel`) con `--ease-out`, como mucho 40 pasos; sin indicador de barra. Con menos animaciones, fundido de 150 ms si cambió.
+- **La firma de la casa**: el arranque (su edad cuenta, la escena quieta) y la hoja que sube y se baja con el dedo (ninguna fila crece hasta ser la hoja; al soltar manda la velocidad).
+- **Con movimiento reducido** («menos animaciones» del sistema o del ajuste de la app): fundidos cortos, sin moverse, y los bucles (`--dur-pulse`, `--dur-blink`, `--dur-spin`) se paran. Nunca `ease-in` ni rebotes; solo `transform`, `opacity` y `clip-path`; nada se mueve solo salvo el sueño en marcha.
+
+## Componentes y estados
+- **Pantallas**: cada una con sus cinco estados (normal, cargando con esqueletos de cristal, vacío con una frase y su siguiente paso, error con la causa y la salida, y sin conexión: todo es local, solo Sincronizar y Copia lo dicen).
+- **La tortuga del asistente** (D90): solo con el asistente activado. Un SVG con piezas (`Turtle`), colores mezclados de tokens (`--turtle-*`), apoyada sobre el primer bloque con superficie (`--turtle-perch` 64 px). Disponible, pensando, hablando y descansando; burbuja opaca de frases fijas; en la conversación se apoya sobre el campo (`--chat-perch`). Solo `transform` y `opacity`; con movimiento reducido, quieta.
+- **Teclado y capas** (`src/ui/layers.ts`, `useLayer`): hojas, diálogos y cubiertas forman una pila. Al abrir, el foco entra; lo de detrás queda `inert`; Esc cierra solo la de arriba; el foco vuelve al cerrar. En el diálogo de borrar el foco empieza en «Cancelar». Las pantallas que se abren como hoja (registro, nuevo y editar) ya están en la pila: Esc hace lo mismo que atrás y el foco entra y vuelve a lo que la abrió. Los campos llevan aro de foco (`:focus-visible`, `--focus`).
+- **Lector de pantalla**: la edad animada va con `aria-hidden` y una región `aria-live` la anuncia una vez; las hojas con título anuncian un solo cierre (la franja de arrastre va `aria-hidden`); cada gesto tiene su botón (D60).
+- **Gráficas** (`src/ui/svgScale.ts`, `--svg-k`): la letra del SVG a su tamaño real, 11 en ejes y 12 en datos (también P3…P97 de crecimiento y las figuras de las guías). Dos colores con significado (noche y siesta); la 2.ª a 4.ª siesta, en tonos del mismo color con su nombre al final de la línea; la media del periodo, en línea discontinua «Promedio».
+- **Contraste medido** (`src/ui/tokens.contrast.test.ts`): texto a 4,5:1 sobre la escena «trabajo», el cristal de los controles, las pastillas `--c-*` usadas como texto, los atenuados (un solo token, `--fade-text` 80 %) y la noche (`--night-ink-2`, `--night-ink-3`, `--accent-text`, `--danger`); el aro `--focus` y los tonos de las gráficas, a 3:1.
+- **Tests de diseño** (cristal.md §14): voz (`src/ui/voice.test.ts`), contraste (`src/ui/tokens.contrast.test.ts`), opaco (`src/ui/tokens.opaque.test.ts`). Lo prohibido, vigilado: el desenfoque fuera de su sitio (`glass.test.ts`) y la luz que seguía al dedo (`stateLayer.test.ts`, «no queda rastro…»). El hundido al pulsar ya no está prohibido en la web.
+- **Sello**: «Acerca de» termina con la firma del estudio (quién la hace y «Trastea Labs»), tras la nota de privacidad.
+- **Toques de 48 px**, también en los controles pequeños (el `::after` de `.chip`). Letra del sistema al 200 % sin romper; `aria-label` en los botones de solo icono; nada que dependa solo del color.
+
+## Lo que no hacemos
+- Cristal sobre cristal; desenfoque en lo que se mueve o se desplaza; texto largo sobre cristal.
+- La noche fuera del sueño; una escena que respira o que dibuja.
+- Cosas de iOS en Android (interruptor de iPhone, «‹ Atrás», «Cancelar» abajo, ruedas de fecha).
+- Mayúsculas con espaciado, numeraciones 01/02/03 decorativas, emoji como marcador, icono en cuadrado redondeado como marcador de sección, hover o subida en cada bloque.
+- Valores escritos a mano: los cuenta `npm run check:tokens`, con un tope que solo baja.
+- Palabras: «¿Estás seguro?», «Cargando…», «¡Ups!», «pronto». Se habla a los dos («vosotros»), con fechas y horas concretas. La app compara con referencias y cita; nunca valora datos médicos.
+- Skills que impongan un look ajeno: de Impeccable, solo auditar.
+
+## Excepciones aceptadas
+- **El texto de los controles desactivados** queda fuera del contraste (WCAG lo exime).
+- **El foco del arco del sueño** es un trazo de 30 px en vez de un contorno.
+- **El aro de foco de la conversación del asistente** va hacia dentro, para que no lo recorte su contenedor.
+- **«El dinero» del manual no aplica**: Cuaderno no tiene importes.
+- **Las celdas del calendario a 360 px de ancho** se quedan en unos 46 de ancho (siete columnas): no llegan a 48.
+- **Los tramos del arco del sueño** se tocan sobre el propio arco (su banda mide menos de 48); cada sueño tiene también su fila en la lista del día.
+- **Las llamadas a las fuentes dentro del texto de las guías** (los números volados) son enlaces en línea, que WCAG 2.5.8 exime del tamaño; las fuentes enteras están también en «Fuentes · revisado el…», de 48.
+- **El cristal con desenfoque, solo en la barra de pestañas** (no en las tarjetas), y la noche dentro del sueño: choques con el manual decididos en D82 y recogidos en `docs/DISENO.md`.

@@ -1,0 +1,547 @@
+import { fileRefsIn } from '../domain/fileRefs'
+import type { Entry, FileMeta } from '../domain/types'
+import { decryptBytes, decryptStream, deriveKey, encryptBytes, BackupError, CHUNK, DEFAULT_ITERATIONS, EncryptedWriter, HEADER_LEN, newHeader, TAG, type ByteSource } from '../store/backup/crypto'
+import { ENTRY_MANIFEST, readPack, writePackEnd, writePackEntry, writePackStart } from '../store/backup/pack'
+import { base64ToBytes, bytesToBase64, mediaPath, thumbPath, type FileStore } from '../store/files'
+import { changesSince, mergeInto } from '../store/merge'
+import { SCHEMA_VERSION } from '../store/migrate'
+import type { Store } from '../store/records'
+import { RemoteError, type Remote, type RemoteFile } from './remote'
+
+/**
+ * Sincronización por una carpeta compartida en la nube (D39). Es la misma fusión que las copias: por
+ * registro gana la marca HLC mayor, así que da igual el orden en que lleguen los cambios o si llegan
+ * repetidos.
+ *
+ * - Cada móvil sube solo sus cambios, en paquetes cifrados numerados (`<móvil>-<n.º>.cdc`) que nunca
+ *   se reescriben: la carpeta guarda la historia entera y sirve también de copia.
+ * - Cada archivo (foto, vídeo, PDF) sube una vez, cifrado, con su miniatura aparte.
+ * - El móvil que guarda la copia completa (Android) baja también los originales; el iPhone baja solo
+ *   las miniaturas, y cada original cuando se abre (`fetchRemoteFile`).
+ */
+
+export const META_SYNC_PUSHED = 'sync_pushed_hlc'
+export const META_SYNC_SEQ = 'sync_seq'
+export const META_SYNC_APPLIED = 'sync_applied'
+/** Hasta dónde ha subido Android con la app cerrada (D67). */
+export const META_SYNC_PUSHED_BG = 'sync_pushed_bg_hlc'
+export const META_SYNC_SEQ_BG = 'sync_seq_bg'
+
+/**
+ * Lo que sube Android con la app cerrada (D67) va en una serie de paquetes aparte, `<móvil>w-<n.º>`:
+ * así su numeración nunca choca con la de la app, que puede estar sincronizando a la vez. Los
+ * identificadores de los móviles tienen 8 caracteres, así que no se confunde con otro móvil.
+ */
+export const backgroundDevice = (device: string) => `${device}w`
+
+/** Por encima de este tamaño, los archivos se suben y se bajan por trozos (D42). */
+export const STREAM_MIN = 8 * 1024 * 1024
+/** Cada cuántos paquetes nuevos se escribe una foto del cuaderno entero (D42). */
+export const SNAPSHOT_EVERY = 100
+/** Cuántos paquetes se bajan a la vez al ponerse al día (D65). */
+export const FETCH_CONCURRENCY = 6
+
+const FOLDER_FILE = 'cuaderno.json'
+const CHECK_TEXT = 'cuaderno-de-la-familia'
+const PACKAGE = /^([a-z0-9]{1,16})-(\d{8})\.cdc$/
+/** Foto del cuaderno: `snap-<móvil>-<total>.cdc`, con `total` = suma de los paquetes que incluye. */
+const SNAPSHOT = /^snap-([a-z0-9]{1,16})-(\d{8})\.cdc$/
+
+export interface FolderInfo {
+  format: 1
+  /** Sal común de la carpeta (base64): la clave se deriva una vez para todos sus archivos. */
+  salt: string
+  iterations: number
+  /** Un texto conocido cifrado con la frase: dice si la de este móvil es la misma. */
+  check: string
+  createdAt: string
+  createdBy: string
+}
+
+interface PackageManifest {
+  format: 1
+  /** `foto`: el cuaderno entero hasta `vector` (D42). */
+  kind: 'cambios' | 'foto'
+  /** Solo en las fotos: hasta qué paquete de cada móvil incluye. */
+  vector?: Record<string, number>
+  app: string
+  schema: number
+  device: string
+  /** Quién usa el móvil que lo subió («Papá», «Mamá»…), para decir de quién es lo último (D65). */
+  author?: string
+  seq: number
+  createdAt: string
+  records: Entry[]
+  files: FileMeta[]
+}
+
+export class SyncError extends Error {
+  readonly code: 'clave' | 'version'
+  constructor(code: SyncError['code'], message: string) {
+    super(message)
+    this.code = code
+    this.name = 'SyncError'
+  }
+}
+
+export interface SyncProgress {
+  label: string
+  done: number
+  total: number
+}
+
+export interface SyncOptions {
+  store: Store
+  files: FileStore
+  remote: Remote
+  passphrase: string
+  /**
+   * Qué originales se guardan en este móvil. Android guarda los recientes (o todos) y el iPhone ninguno:
+   * lo demás se trae de la carpeta al abrirlo. Con `freeSpace`, los que no se guardan y ya están en la
+   * carpeta se borran de aquí (D40).
+   */
+  keepOriginal: boolean | ((f: FileMeta) => boolean)
+  /** Borrar de este móvil los originales que no se guardan y ya están, completos, en la carpeta. */
+  freeSpace?: boolean
+  app?: string
+  /** Quién usa este móvil: viaja en sus paquetes (D65). */
+  author?: string
+  /** La ficha de la carpeta de una vuelta anterior: ahorra dos peticiones en cada vuelta (D65). */
+  folder?: FolderInfo
+  /** Solo en los tests, para no esperar a PBKDF2. */
+  iterations?: number
+  /** Solo en los tests: tamaño desde el que se sube y baja por trozos, y cada cuántos paquetes hay foto. */
+  streamMin?: number
+  snapshotEvery?: number
+  concurrency?: number
+  onProgress?: (p: SyncProgress) => void
+}
+
+export interface SyncResult {
+  /** Registros nuevos o más recientes que han llegado del otro móvil. */
+  received: number
+  /** Registros subidos. */
+  sent: number
+  uploaded: number
+  downloaded: number
+  /** Archivos que aún faltan por subir o bajar (se reintentan la próxima vez). */
+  pending: number
+  /** Bytes liberados en este móvil (originales que quedan solo en la carpeta). */
+  freed: number
+  /** Nombres que ha creado este móvil en la carpeta (para no confundirlos con lo del otro, D41). */
+  created: string[]
+  /** Lo último que ha llegado de cada uno de los otros móviles en esta vuelta: cuándo lo subió y quién. */
+  peers: Record<string, PeerInfo>
+  /** La ficha de la carpeta, para la vuelta siguiente. */
+  folder: FolderInfo
+}
+
+export interface PeerInfo {
+  at: string
+  author?: string
+}
+
+export const packageName = (device: string, seq: number) => `${device}-${String(seq).padStart(8, '0')}.cdc`
+export const snapshotName = (device: string, total: number) => `snap-${device}-${String(total).padStart(8, '0')}.cdc`
+export const remoteMediaName = (f: Pick<FileMeta, 'id' | 'ext'>) => `${f.id}.${f.ext}`
+export const remoteThumbName = (id: string) => `${id}.thumb`
+
+/** Lee (o crea, si la carpeta está vacía) la ficha de la carpeta y comprueba la frase de paso. */
+export async function openFolder(remote: Remote, passphrase: string, device: string, iterations = DEFAULT_ITERATIONS, create = true): Promise<FolderInfo> {
+  const root = await remote.list('raiz')
+  const file = root.find((f) => f.name === FOLDER_FILE)
+  if (!file && !create) throw new RemoteError('otro', 'No está la carpeta del cuaderno en Drive')
+  if (file) {
+    const info = JSON.parse(new TextDecoder().decode(await remote.get('raiz', file))) as FolderInfo
+    if (info.format > 1) throw new SyncError('version', 'La carpeta de Drive es de una versión más nueva de la app: actualízala primero')
+    try {
+      const plain = await decryptBytes(base64ToBytes(info.check), passphrase)
+      if (new TextDecoder().decode(plain) !== CHECK_TEXT) throw new Error()
+    } catch (e) {
+      if (e instanceof BackupError && e.code === 'version') throw new SyncError('version', e.message)
+      throw new SyncError('clave', 'La frase de paso de este móvil no es la de la carpeta de Drive')
+    }
+    return info
+  }
+  const salt = crypto.getRandomValues(new Uint8Array(16))
+  const check = await encryptBytes(new TextEncoder().encode(CHECK_TEXT), passphrase, salt, iterations)
+  const info: FolderInfo = { format: 1, salt: bytesToBase64(salt), iterations, check: bytesToBase64(check), createdAt: new Date().toISOString(), createdBy: device }
+  await remote.put('raiz', FOLDER_FILE, new TextEncoder().encode(JSON.stringify(info, null, 2)))
+  return info
+}
+
+async function readApplied(store: Store): Promise<Record<string, number>> {
+  try {
+    return JSON.parse((await store.getMeta(META_SYNC_APPLIED)) ?? '{}') as Record<string, number>
+  } catch {
+    return {}
+  }
+}
+
+async function encodePackage(m: PackageManifest): Promise<Uint8Array> {
+  const parts: Uint8Array[] = []
+  const out = { write: async (b: Uint8Array) => void parts.push(b) }
+  await writePackStart(out)
+  await writePackEntry(out, ENTRY_MANIFEST, 'manifest.json', new TextEncoder().encode(JSON.stringify(m)))
+  await writePackEnd(out)
+  const size = parts.reduce((a, p) => a + p.length, 0)
+  const bytes = new Uint8Array(size)
+  let off = 0
+  for (const p of parts) {
+    bytes.set(p, off)
+    off += p.length
+  }
+  return bytes
+}
+
+async function decodePackage(plain: Uint8Array): Promise<PackageManifest> {
+  for await (const entry of readPack((async function* () {
+    yield plain
+  })())) {
+    if (entry.type === ENTRY_MANIFEST) return JSON.parse(new TextDecoder().decode(entry.bytes)) as PackageManifest
+  }
+  throw new Error('Paquete sin datos')
+}
+
+/** Una vuelta completa: bajar lo del otro móvil, subir lo de este y ponerse al día con los archivos. */
+export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
+  const { store, files, remote, passphrase } = o
+  const keep = typeof o.keepOriginal === 'function' ? o.keepOriginal : () => o.keepOriginal as boolean
+  const info = o.folder ?? (await openFolder(remote, passphrase, store.device, o.iterations))
+  const result: SyncResult = { received: 0, sent: 0, uploaded: 0, downloaded: 0, pending: 0, freed: 0, created: [], peers: {}, folder: info }
+  const salt = base64ToBytes(info.salt)
+  const iterations = info.iterations
+
+  // 1. Bajar los paquetes nuevos de los demás móviles.
+  o.onProgress?.({ label: 'Buscando cambios…', done: 0, total: 0 })
+  // La lista de archivos se pide ya, a la vez que los paquetes: hace falta en el paso 2.
+  const archivos = remote.list('archivos')
+  archivos.catch(() => undefined)
+  const listing = await remote.list('cambios')
+  const firstTime = (await store.getMeta(META_SYNC_APPLIED)) === null
+  const applied = await readApplied(store)
+  const pulled = new Map<string, string>()
+  let ownSeq = Number((await store.getMeta(META_SYNC_SEQ)) ?? 0)
+  const packages: { file: RemoteFile; device: string; seq: number }[] = []
+  const snapshots: { file: RemoteFile; device: string; total: number }[] = []
+  const seenNames = new Set<string>()
+  for (const file of listing) {
+    if (seenNames.has(file.name)) continue
+    seenNames.add(file.name)
+    const snap = SNAPSHOT.exec(file.name)
+    if (snap) {
+      snapshots.push({ file, device: snap[1], total: Number(snap[2]) })
+      continue
+    }
+    const m = PACKAGE.exec(file.name)
+    if (!m) continue
+    packages.push({ file, device: m[1], seq: Number(m[2]) })
+    if (m[1] === store.device) ownSeq = Math.max(ownSeq, Number(m[2]))
+  }
+  snapshots.sort((a, b) => b.total - a.total)
+
+  // Un móvil que se conecta por primera vez empieza por la foto más completa del cuaderno (D42) y solo
+  // baja los paquetes posteriores.
+  const batch: PackageManifest[] = []
+  const best = snapshots.find((x) => x.device !== store.device)
+  if (firstTime && best) {
+    o.onProgress?.({ label: 'Trayendo el cuaderno…', done: 0, total: 0 })
+    const manifest = await decodePackage(await decryptBytes(await remote.get('cambios', best.file), passphrase))
+    if (manifest.schema > SCHEMA_VERSION) throw new SyncError('version', 'El otro móvil tiene una versión más nueva de la app: actualiza esta')
+    batch.push(manifest)
+    for (const [device, seq] of Object.entries(manifest.vector ?? {})) if (device !== store.device) applied[device] = Math.max(applied[device] ?? 0, seq)
+  }
+
+  // Todos los paquetes pendientes a la vez (D65): se bajan en paralelo y se aplican juntos, en una sola
+  // fusión, así lo del otro móvil aparece de golpe y no cambio a cambio.
+  // Lo que subió este mismo móvil con la app cerrada (D67) ya está aquí: no se vuelve a bajar.
+  const incoming = packages.filter((p) => p.device !== store.device && p.device !== backgroundDevice(store.device) && p.seq > (applied[p.device] ?? 0))
+  incoming.sort((a, b) => (a.device === b.device ? a.seq - b.seq : a.device < b.device ? -1 : 1))
+  let n = 0
+  const label = incoming.length === 1 ? 'Trayendo 1 cambio del otro móvil…' : `Trayendo ${incoming.length} cambios del otro móvil…`
+  if (incoming.length) o.onProgress?.({ label, done: 0, total: incoming.length })
+  const fetched = await mapLimit(incoming, o.concurrency ?? FETCH_CONCURRENCY, async (pkg) => {
+    const manifest = await decodePackage(await decryptBytes(await remote.get('cambios', pkg.file), passphrase))
+    o.onProgress?.({ label, done: ++n, total: incoming.length })
+    return manifest
+  })
+  // De cada móvil, solo los paquetes seguidos que han llegado bien: si falla uno, los siguientes se
+  // vuelven a pedir la próxima vez. Un paquete de una versión más nueva no se salta: se queda sin aplicar
+  // hasta actualizar la app.
+  let failure: unknown = null
+  const blocked = new Set<string>()
+  const done: { device: string; seq: number }[] = []
+  incoming.forEach((pkg, i) => {
+    if (blocked.has(pkg.device)) return
+    const r = fetched[i]
+    const err = 'error' in r ? r.error : r.value.schema > SCHEMA_VERSION ? new SyncError('version', 'El otro móvil tiene una versión más nueva de la app: actualiza esta') : null
+    if (err) {
+      failure ??= err
+      blocked.add(pkg.device)
+      return
+    }
+    batch.push((r as { value: PackageManifest }).value)
+    done.push(pkg)
+  })
+
+  if (batch.length) {
+    // Si un registro cambió varias veces, basta con su última versión.
+    const records = new Map<string, Entry>()
+    const metas = new Map<string, FileMeta>()
+    for (const m of batch) {
+      for (const r of m.records) if (!records.has(r.id) || records.get(r.id)!.hlc < r.hlc) records.set(r.id, r)
+      for (const f of m.files) if (!metas.has(f.id) || metas.get(f.id)!.hlc < f.hlc) metas.set(f.id, f)
+    }
+    const merged = await mergeInto(store, [...records.values()], [...metas.values()])
+    result.received += merged.applied
+    for (const r of records.values()) pulled.set(`r:${r.id}`, r.hlc)
+    for (const f of metas.values()) {
+      pulled.set(`f:${f.id}`, f.hlc)
+      // Lo quitado en el otro móvil se borra también aquí (D36).
+      if (f.deletedAt) {
+        await files.remove(mediaPath(f.id, f.ext))
+        await files.remove(thumbPath(f.id))
+      }
+    }
+    // Quién y cuándo subió lo último de cada móvil: así se sabe hasta dónde está al día este (D65).
+    for (const m of batch) {
+      if (m.kind !== 'cambios' || m.device === store.device) continue
+      const prev = result.peers[m.device]
+      if (!prev || prev.at < m.createdAt) result.peers[m.device] = { at: m.createdAt, ...(m.author ? { author: m.author } : {}) }
+    }
+  }
+  for (const pkg of done) applied[pkg.device] = Math.max(applied[pkg.device] ?? 0, pkg.seq)
+  // Queda guardado siempre: la próxima vez ya no es la primera.
+  await store.setMeta(META_SYNC_APPLIED, JSON.stringify(applied))
+  if (failure) throw failure
+
+  // 2. Archivos: subir lo que falta, bajar lo que falta y retirar lo quitado.
+  const remoteFiles = new Map((await archivos).map((f) => [f.name, f]))
+  const all = await store.listFiles(true)
+  // Solo se sube lo que usa algún registro: lo elegido en un formulario que aún no se ha guardado (o
+  // que se descarta) no sale del móvil.
+  const used = fileRefsIn(
+    (await store.list({ includeDeleted: true })).map((r) => r.data),
+    new Set(all.map((f) => f.id)),
+  )
+  type Job = { kind: 'up' | 'down' | 'remove'; name: string; path: string }
+  const jobs: Job[] = []
+  for (const f of all) {
+    const media = { name: remoteMediaName(f), path: mediaPath(f.id, f.ext) }
+    const thumb = { name: remoteThumbName(f.id), path: thumbPath(f.id) }
+    const parts = f.hasThumb ? [media, thumb] : [media]
+    for (const p of parts) {
+      const there = remoteFiles.has(p.name)
+      if (f.deletedAt) {
+        if (there) jobs.push({ kind: 'remove', ...p })
+        continue
+      }
+      const here = await files.exists(p.path)
+      if (here && !there && used.has(f.id)) jobs.push({ kind: 'up', ...p })
+      else if (!here && there && (p === thumb || keep(f))) jobs.push({ kind: 'down', ...p })
+    }
+  }
+  n = 0
+  for (const job of jobs) {
+    o.onProgress?.({ label: job.kind === 'up' ? 'Subiendo fotos y documentos…' : job.kind === 'down' ? 'Trayendo fotos y documentos…' : 'Ordenando la carpeta…', done: n++, total: jobs.length })
+    try {
+      if (job.kind === 'up') {
+        await uploadFile(remote, files, job.path, job.name, passphrase, salt, iterations, o.streamMin)
+        result.uploaded++
+        result.created.push(job.name)
+      } else if (job.kind === 'down') {
+        await downloadFile(remote, remoteFiles.get(job.name)!, passphrase, files, job.path, o.streamMin)
+        result.downloaded++
+      } else {
+        await remote.remove('archivos', remoteFiles.get(job.name)!)
+      }
+    } catch (e) {
+      // Un archivo que falla no para el resto: se reintenta en la siguiente vuelta.
+      // Lo que para todo (sin permiso, Drive lleno, sin conexión, sin carpeta) para la vuelta y se dice.
+      if (['auth', 'caducado', 'carpeta', 'papelera', 'lleno', 'red'].includes(String((e as { code?: string }).code))) throw e
+      console.error(e)
+      result.pending++
+    }
+  }
+
+  // 3. Subir los cambios de este móvil (sin devolver lo que acaba de llegar). Después de los archivos:
+  // así el otro móvil recibe cada recuerdo con sus fotos ya en la carpeta.
+  const since = (await store.getMeta(META_SYNC_PUSHED)) ?? ''
+  const changes = await changesSince(store, since)
+  const records = changes.records.filter((r) => pulled.get(`r:${r.id}`) !== r.hlc)
+  const metas = changes.files.filter((f) => pulled.get(`f:${f.id}`) !== f.hlc)
+  let top = since
+  for (const h of [...changes.records.map((r) => r.hlc), ...changes.files.map((f) => f.hlc), ...pulled.values()]) if (h > top) top = h
+  if (records.length || metas.length) {
+    o.onProgress?.({ label: 'Enviando los cambios de este móvil…', done: 0, total: 0 })
+    const seq = ownSeq + 1
+    const manifest: PackageManifest = { format: 1, kind: 'cambios', app: o.app ?? '', schema: SCHEMA_VERSION, device: store.device, ...(o.author ? { author: o.author } : {}), seq, createdAt: new Date().toISOString(), records, files: metas }
+    await remote.put('cambios', packageName(store.device, seq), await encryptBytes(await encodePackage(manifest), passphrase, salt, iterations))
+    result.created.push(packageName(store.device, seq))
+    await store.setMeta(META_SYNC_SEQ, String(seq))
+    result.sent = records.length
+  }
+  if (top !== since) await store.setMeta(META_SYNC_PUSHED, top)
+
+  // Compactar (D42): cada tantos paquetes, una foto del cuaderno entero, para que un móvil nuevo no tenga
+  // que bajarlos todos. Los paquetes se quedan: son la historia.
+  const vector: Record<string, number> = { ...applied, [store.device]: Number((await store.getMeta(META_SYNC_SEQ)) ?? 0) || ownSeq }
+  const total = Object.values(vector).reduce((a, b) => a + b, 0)
+  if (total - (snapshots[0]?.total ?? 0) >= (o.snapshotEvery ?? SNAPSHOT_EVERY)) {
+    o.onProgress?.({ label: 'Ordenando la carpeta…', done: 0, total: 0 })
+    const everything = await changesSince(store, '')
+    const manifest: PackageManifest = { format: 1, kind: 'foto', vector, app: o.app ?? '', schema: SCHEMA_VERSION, device: store.device, seq: vector[store.device], createdAt: new Date().toISOString(), records: everything.records, files: everything.files }
+    const name = snapshotName(store.device, total)
+    await remote.put('cambios', name, await encryptBytes(await encodePackage(manifest), passphrase, salt, iterations))
+    result.created.push(name)
+  }
+
+  // 4. Liberar espacio (D40): solo lo que ya está entero en la carpeta y tiene su miniatura aquí.
+  if (o.freeSpace) {
+    // Se vuelve a listar: incluye lo que se acaba de subir.
+    const stored = new Map((await remote.list('archivos')).map((f) => [f.name, f]))
+    for (const f of all) {
+      if (f.deletedAt || keep(f)) continue
+      const path = mediaPath(f.id, f.ext)
+      const size = await files.size(path)
+      if (size == null) continue
+      const up = stored.get(remoteMediaName(f))
+      if (!up || up.size !== encryptedSize(size)) continue
+      // Fotos y vídeos, solo con su miniatura aquí: las listas nunca necesitan el original.
+      const visual = /^(image|video)\//.test(f.mime)
+      if (visual && !(f.hasThumb && (await files.exists(thumbPath(f.id))))) continue
+      await files.remove(path)
+      result.freed += size
+    }
+  }
+  return result
+}
+
+/** `fn` sobre cada elemento, como mucho `limit` a la vez, sin parar en el primer error. */
+async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<({ value: R } | { error: unknown })[]> {
+  const out: ({ value: R } | { error: unknown })[] = new Array(items.length)
+  let next = 0
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++
+      try {
+        out[i] = { value: await fn(items[i]) }
+      } catch (error) {
+        out[i] = { error }
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker))
+  return out
+}
+
+/** Tamaño exacto de un archivo cifrado con el formato de las copias: así se sabe que subió entero. */
+export function encryptedSize(plain: number): number {
+  return HEADER_LEN + plain + TAG * Math.max(1, Math.ceil(plain / CHUNK))
+}
+
+/** Baja un archivo de la carpeta cuando se abre y no está en este móvil (el iPhone no los guarda todos). */
+export async function fetchRemoteFile(remote: Remote, passphrase: string, files: FileStore, meta: Pick<FileMeta, 'id' | 'ext'>, thumb = false): Promise<boolean> {
+  const name = thumb ? remoteThumbName(meta.id) : remoteMediaName(meta)
+  const file = await remote.find('archivos', name)
+  if (!file) return false
+  await downloadFile(remote, file, passphrase, files, thumb ? thumbPath(meta.id) : mediaPath(meta.id, meta.ext))
+  return true
+}
+
+/**
+ * Sube un archivo cifrado. Si es grande y este móvil lo puede leer por trozos (Android), se cifra y se
+ * sube por trozos, sin tenerlo entero en memoria (D42).
+ */
+async function uploadFile(remote: Remote, files: FileStore, path: string, name: string, passphrase: string, salt: Uint8Array, iterations: number, streamMin = STREAM_MIN) {
+  const readRange = files.readRange?.bind(files)
+  const size = readRange ? await files.size(path) : null
+  if (!readRange || size == null || size <= streamMin) {
+    await remote.put('archivos', name, await encryptBytes(await files.readBytes(path), passphrase, salt, iterations))
+    return
+  }
+  await remote.putStream('archivos', name, encryptedSize(size), async (send) => {
+    const header = newHeader(iterations, salt)
+    const writer = new EncryptedWriter(await deriveKey(passphrase, header.salt, header.iterations), header, send)
+    await writer.start()
+    for (let off = 0; off < size; off += CHUNK) await writer.write(await readRange(path, off, Math.min(CHUNK, size - off)))
+    await writer.finish()
+  })
+}
+
+/** Los bytes de un archivo de la carpeta, pidiendo trozos grandes para no hacer una petición por bloque. */
+function remoteSource(remote: Remote, file: RemoteFile, window = 8 * 1024 * 1024): ByteSource {
+  let cache: { offset: number; bytes: Uint8Array } | null = null
+  return {
+    size: file.size,
+    async read(offset, length) {
+      if (!cache || offset < cache.offset || offset + length > cache.offset + cache.bytes.length) {
+        cache = { offset, bytes: await remote.getRange('archivos', file, offset, Math.max(length, Math.min(window, file.size - offset))) }
+      }
+      return cache.bytes.subarray(offset - cache.offset, offset - cache.offset + length)
+    },
+  }
+}
+
+/**
+ * Baja y descifra un archivo de la carpeta: primero a `tmp/` y después a su sitio, para que un corte a
+ * medias nunca deje un archivo incompleto que parezca bueno. Los grandes, por trozos donde se puede (D42).
+ */
+async function downloadFile(remote: Remote, file: RemoteFile, passphrase: string, files: FileStore, path: string, streamMin = STREAM_MIN) {
+  const tmp = `tmp/dl-${file.name}`
+  const append = files.append?.bind(files)
+  if (append && file.size > streamMin) {
+    let first = true
+    for await (const plain of decryptStream(remoteSource(remote, file), passphrase)) {
+      if (first) await files.write(tmp, plain)
+      else await append(tmp, plain)
+      first = false
+    }
+  } else {
+    await files.write(tmp, await decryptBytes(await remote.get('archivos', file), passphrase))
+  }
+  await files.move(tmp, path)
+}
+
+export interface BackgroundPushOptions {
+  store: Store
+  remote: Remote
+  passphrase: string
+  app?: string
+  author?: string
+  /** Solo en los tests, para no esperar a PBKDF2. */
+  iterations?: number
+}
+
+/** `waiting`: hay fotos o documentos nuevos; se queda todo para la app, que los sube antes (D41). */
+export type BackgroundPush = { sent: number; name?: string; waiting?: 'archivos' }
+
+/**
+ * Sube lo de este móvil que aún no está en la carpeta, con la app cerrada (D67): lo apuntado en el
+ * widget o en la notificación del sueño llega al otro móvil sin abrir la app. Solo sube, nunca baja ni
+ * toca archivos: lo demás lo hace la app al abrirse, que además vuelve a enviar estos registros en su
+ * serie (llegan repetidos, y la fusión los deja igual).
+ */
+export async function pushInBackground(o: BackgroundPushOptions): Promise<BackgroundPush> {
+  const { store, remote, passphrase } = o
+  const pushed = (await store.getMeta(META_SYNC_PUSHED)) ?? ''
+  const pushedBg = (await store.getMeta(META_SYNC_PUSHED_BG)) ?? ''
+  const since = pushed > pushedBg ? pushed : pushedBg
+  const changes = await changesSince(store, since)
+  if (changes.files.length) return { sent: 0, waiting: 'archivos' }
+  if (!changes.records.length) return { sent: 0 }
+  const info = await openFolder(remote, passphrase, store.device, o.iterations, false)
+  const device = backgroundDevice(store.device)
+  let seq = Number((await store.getMeta(META_SYNC_SEQ_BG)) ?? 0)
+  for (const f of await remote.list('cambios')) {
+    const m = PACKAGE.exec(f.name)
+    if (m && m[1] === device) seq = Math.max(seq, Number(m[2]))
+  }
+  seq++
+  const manifest: PackageManifest = { format: 1, kind: 'cambios', app: o.app ?? '', schema: SCHEMA_VERSION, device, ...(o.author ? { author: o.author } : {}), seq, createdAt: new Date().toISOString(), records: changes.records, files: [] }
+  const name = packageName(device, seq)
+  await remote.put('cambios', name, await encryptBytes(await encodePackage(manifest), passphrase, base64ToBytes(info.salt), info.iterations))
+  await store.setMeta(META_SYNC_SEQ_BG, String(seq))
+  await store.setMeta(META_SYNC_PUSHED_BG, changes.records.reduce((top, r) => (r.hlc > top ? r.hlc : top), since))
+  return { sent: changes.records.length, name }
+}

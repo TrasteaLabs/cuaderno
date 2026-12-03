@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copia de src/main/res/xml/shortcuts.xml solo para Cuaderno dev (D81): un acceso directo no admite
+  ${applicationId}, y con el paquete de la familia el de Cuaderno dev abriría la app real. Si cambia
+  el de main, se cambia también aquí.
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="sueno"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_sleep"
+        android:shortcutShortLabel="@string/shortcut_sleep_short"
+        android:shortcutLongLabel="@string/shortcut_sleep_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="cuaderno://sueno/alternar"
+            android:targetPackage="com.trastealabs.cuaderno.dev"
+            android:targetClass="com.trastealabs.cuaderno.MainActivity" />
+    </shortcut>
+</shortcuts>

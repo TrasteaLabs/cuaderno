@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icono de la app (capa delantera), con el acabado de Cristal (H11; 016): un cuaderno cerrado en el papel,
+  con su lomo y la cinta de marcar en el melocotón del punto (dot). Sin letras: vale para cualquier familia.
+  Lienzo de 108 dp; todo cabe en la zona segura de 66 dp. El mismo dibujo que scripts/build-app-icon.mjs.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="@color/ic_launcher_ink" android:pathData="M33,31A5,5 0,0 1,38 26V82A5,5 0,0 1,33 77Z" />
+    <path android:fillColor="@color/ic_launcher_ink" android:pathData="M40,26H55.5V54.6L60,50.9L64.5,54.6V26H70A5,5 0,0 1,75 31V77A5,5 0,0 1,70 82H40Z" />
+    <path android:fillColor="@color/ic_launcher_dot" android:pathData="M57,22H63V52L60,49L57,52Z" />
+</vector>

@@ -1,0 +1,876 @@
+{
+  "meta": {
+    "kind": "informacion-general",
+    "disclaimer": "Información general de fuentes oficiales. No se refiere a nuestra hija ni sustituye al pediatra.",
+    "question": "Los 20 dientes de leche, en qué orden y en qué ventanas de edad suelen salir, y que la variación es grande; las molestias y qué hacer (y qué no); el primer cepillado y el flúor. Sin valorar.",
+    "generated": "2026-10-26",
+    "strengthValues": [
+      "consenso",
+      "recomendación de X",
+      "orientativo / poca evidencia",
+      "NO VERIFICADO"
+    ],
+    "rules": "Una sola fuente primaria por par de dientes: la AEP para los incisivos centrales de abajo (los primeros) y la tabla de la ADA para los demás, que la AAP reproduce (no suman). Las ventanas, orientativas y con «no hay reglas fijas» al lado. La SEOP solo acompaña (colaboradores comerciales del tema). Sin dosis ni edades de cada analgésico (D45). La app nunca resalta un diente «pendiente para su edad».",
+    "notation": "Notación de dos cifras de la FDI (ISO 3950): cuadrante 5, arriba a su derecha; 6, arriba a su izquierda; 7, abajo a su izquierda; 8, abajo a su derecha; posición 1 (incisivo central) a 5 (segunda muela) desde el centro. Se usa por dentro y nunca se enseña."
+  },
+  "sources": [
+    {
+      "id": "aep-ef-dientes",
+      "org": "AEP – En Familia (PrevInfad)",
+      "title": "Le están saliendo los dientes a mi bebé",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/le-estan-saliendo-dientes-mi-bebe",
+      "date": null,
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)",
+      "note": "M. J. Esparza Olcina, PrevInfad. La web nueva de En Familia no muestra la fecha."
+    },
+    {
+      "id": "aep-ef-fluor",
+      "org": "AEP – En Familia (PrevInfad)",
+      "title": "Flúor: previene caries, cómo aplicarlo y quién",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/fluor-previene-caries-como-aplicarlo-quien",
+      "date": null,
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)",
+      "note": "M. J. Esparza Olcina, PrevInfad. Sin fecha en la web nueva."
+    },
+    {
+      "id": "aep-ef-primer-diente",
+      "org": "AEP – En Familia (PrevInfad)",
+      "title": "Dientes del bebé. ¿Hay que limpiar ya el primer diente del bebé?",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/dientes-bebe-hay-que-limpiar-ya-primer-diente-bebe",
+      "date": "2018-12-09",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)",
+      "note": "La fecha es la del listado de En Familia."
+    },
+    {
+      "id": "aep-ef-cepillado",
+      "org": "AEP – En Familia (PrevInfad)",
+      "title": "Cepillado de los dientes",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/cepillado-dientes",
+      "date": "2018-12-12",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)",
+      "note": "Solo para «Lo que no entra». La fecha es la del listado de En Familia."
+    },
+    {
+      "id": "aep-ef-fiebre",
+      "org": "AEP – En Familia",
+      "title": "Fiebre. ¿Qué hay que saber?",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/la-fiebre",
+      "date": "2011-07-08",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEP, sociedad científica)",
+      "note": "La misma que cita la guía de la fiebre: «No se ha comprobado que la erupción de los dientes produzca fiebre»."
+    },
+    {
+      "id": "fys-dientes-leche",
+      "org": "AEPap – Familia y Salud",
+      "title": "Los dientes de leche, ¿por qué son tan importantes?",
+      "url": "https://www.familiaysalud.es/vivimos-sanos/higiene/salud-bucodental/los-dientes-de-leche-por-que-son-tan-importantes",
+      "date": "2018-08-08",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AEPap, sección de la AEP: no suma organismo)",
+      "note": "L. A. Moreno López, odontólogo, Universidad Complutense."
+    },
+    {
+      "id": "previnfad-bucodental",
+      "org": "PrevInfad (AEPap) / PAPPS",
+      "title": "Vitoria Miñana I. Promoción de la salud bucodental. Recomendación",
+      "url": "https://previnfad.aepap.org/recomendacion/bucodental-rec",
+      "date": "2011-03",
+      "accessed": "2026-10-26",
+      "audience": "profesionales",
+      "independence": "independiente (AEPap, sociedad científica)",
+      "note": "La propia página avisa de que han pasado más de 5 años desde su última actualización."
+    },
+    {
+      "id": "aepap-psi-2009",
+      "org": "AEPap (Programa de Salud Infantil)",
+      "title": "Promoción de la salud bucodental",
+      "url": "https://aepap.org/wp-content/uploads/2024/02/PSI-Promocion-de-la-salud-bucodental.pdf",
+      "date": "2009",
+      "accessed": "2026-10-26",
+      "audience": "profesionales",
+      "independence": "independiente (AEPap, sociedad científica)",
+      "note": "Solo para «Lo que no entra» (pastas de 250 y 500 ppm, superado)."
+    },
+    {
+      "id": "seop-faq-0-2",
+      "org": "SEOP (Sociedad Española de Odontopediatría)",
+      "title": "Preguntas frecuentes: Cuidado dental en niños de 0 a 2 años",
+      "url": "https://www.odontologiapediatrica.com/para-padres/preguntas-frecuentes/0-2-anos/",
+      "date": "2025-03-11",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "sociedad científica con colaboradores comerciales del tema (Suavinex, MAM, Colgate, Chicco, ISDIN, Oral-B); la página no lleva marca, pero sí, como toda la web, el logo de la ACFF (Alliance for a Cavity-Free Future), una alianza que apoya Colgate-Palmolive. Solo acompaña",
+      "note": "Publicada el 25-feb-2025 y modificada el 11-mar-2025."
+    },
+    {
+      "id": "seop-fluor-2019",
+      "org": "SEOP (Sociedad Española de Odontopediatría)",
+      "title": "La Sociedad Española de Odontopediatría informa: uso de compuestos fluorados para uso individual",
+      "url": "https://riojasalud.es/files/content/ciudadanos/escuela-salud/cuida-tu-salud/salud-bucodental/2019_SEOP%20Profesionales_Uso%20de%20compuestos%20fluorados.pdf",
+      "date": "2019",
+      "accessed": "2026-10-26",
+      "audience": "profesionales",
+      "independence": "sociedad científica con colaboradores comerciales del tema; el documento no lleva marca, pero recomienda, «siempre que se pueda», una pasta con arginina al 1,5 % y zinc, un ingrediente que no está en todas las marcas. Solo acompaña",
+      "note": "Alojado por Rioja Salud."
+    },
+    {
+      "id": "ada-eruption",
+      "org": "ADA (American Dental Association)",
+      "title": "Eruption Charts: Primary Tooth Development",
+      "url": "https://www.mouthhealthy.org/all-topics-a-z/eruption-charts",
+      "date": "2012",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (asociación profesional de dentistas, sin ánimo de lucro, no sociedad científica; cobra a los fabricantes por evaluar productos para su Sello ADA, pero la tabla no es de ningún producto y la página no lleva patrocinio). La AAP reproduce su tabla: no son dos fuentes",
+      "note": "La tabla, en PDF de 2012: https://www.mouthhealthy.org/-/media/project/ada-organization/ada/mouthhealthy/files/activity-sheets/adaprimarytoothdev_eng.pdf. No dice de qué estudio sale."
+    },
+    {
+      "id": "aap-first-tooth",
+      "org": "AAP – HealthyChildren",
+      "title": "Baby's First Tooth: 7 Facts Parents Should Know",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx",
+      "date": "2022-11-19",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AAP, sociedad científica; la web HealthyChildren tiene patrocinadores, ninguno de dientes: Regeneron, Sanofi, Genentech, BioMarin, Newport Healthcare y Goldfish Swim School)",
+      "note": "La tabla de erupción que incluye es la de la ADA («Used with permission from the American Dental Association»)."
+    },
+    {
+      "id": "aap-teething",
+      "org": "AAP – HealthyChildren",
+      "title": "When Does Teething Start?",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-4-to-7-Months.aspx",
+      "date": "2024-06-26",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AAP, sociedad científica; la web HealthyChildren tiene patrocinadores, ninguno de dientes: Regeneron, Sanofi, Genentech, BioMarin, Newport Healthcare y Goldfish Swim School)",
+      "note": "Adaptada de Caring for Your Baby and Young Child, 7.ª ed. (2019)."
+    },
+    {
+      "id": "aap-teething-pain",
+      "org": "AAP – HealthyChildren (Section on Oral Health)",
+      "title": "Teething Pain Relief: How to Soothe Your Baby's Discomfort",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/teething-pain.aspx",
+      "date": "2025-07-09",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AAP, sociedad científica; la web HealthyChildren tiene patrocinadores, ninguno de dientes: Regeneron, Sanofi, Genentech, BioMarin, Newport Healthcare y Goldfish Swim School)"
+    },
+    {
+      "id": "aap-amber",
+      "org": "AAP – HealthyChildren",
+      "title": "Teething Necklaces and Beads: A Caution for Parents",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Amber-Teething-Necklaces.aspx",
+      "date": "2018-12-20",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (AAP, sociedad científica; la web HealthyChildren tiene patrocinadores, ninguno de dientes: Regeneron, Sanofi, Genentech, BioMarin, Newport Healthcare y Goldfish Swim School)"
+    },
+    {
+      "id": "aapd-growth",
+      "org": "AAPD (American Academy of Pediatric Dentistry)",
+      "title": "Reference Manual, Resource section: Dental Growth and Development (Logan y Kronfeld, 1933, adaptada en 2003)",
+      "url": "https://www.aapd.org/assets/1/7/RS_DentGrowthandDev1.PDF",
+      "date": "2016",
+      "accessed": "2026-10-26",
+      "audience": "profesionales",
+      "independence": "independiente (sociedad científica)",
+      "note": "Solo para ver que las tablas no coinciden."
+    },
+    {
+      "id": "nhs-teething-symptoms",
+      "org": "NHS",
+      "title": "Baby teething symptoms",
+      "url": "https://www.nhs.uk/baby/babys-development/teething/baby-teething-symptoms/",
+      "date": "2026-05-14",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)",
+      "note": "Próxima revisión, 14-may-2029."
+    },
+    {
+      "id": "nhs-teething-tips",
+      "org": "NHS",
+      "title": "Tips for helping your teething baby",
+      "url": "https://www.nhs.uk/baby/babys-development/teething/tips-for-helping-your-teething-baby/",
+      "date": "2025-10-23",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)",
+      "note": "Próxima revisión, 23-oct-2028."
+    },
+    {
+      "id": "nhs-baby-teeth",
+      "org": "NHS",
+      "title": "Looking after your baby's teeth",
+      "url": "https://www.nhs.uk/baby/babys-development/teething/looking-after-your-babys-teeth/",
+      "date": "2025-04-01",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)",
+      "note": "Próxima revisión, 1-abr-2028."
+    },
+    {
+      "id": "nhs-children-teeth",
+      "org": "NHS",
+      "title": "Taking care of children's teeth",
+      "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/",
+      "date": "2025-06-30",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público)",
+      "note": "Próxima revisión, 30-jun-2028."
+    },
+    {
+      "id": "fda-teething",
+      "org": "FDA",
+      "title": "Safely Soothing Teething Pain in Infants and Children (Consumer Updates)",
+      "url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+      "date": "2024-06-26",
+      "accessed": "2026-10-26",
+      "audience": "familias",
+      "independence": "independiente (organismo público de EE. UU.)"
+    },
+    {
+      "id": "cima-47137",
+      "org": "AEMPS (CIMA)",
+      "title": "Ficha técnica de un gel con benzocaína al 5 % para la dentición",
+      "url": "https://cima.aemps.es/cima/pdfs/ft/47137/FT_47137.pdf",
+      "date": null,
+      "accessed": "2026-10-26",
+      "audience": "profesionales",
+      "independence": "comercial (la redacta el titular; la autoriza la AEMPS)",
+      "note": "Solo para «NO VERIFICADO»."
+    },
+    {
+      "id": "iso-3950",
+      "org": "ISO / FDI",
+      "title": "ISO 3950, Dentistry — Designation system for teeth and areas of the oral cavity (notación de dos cifras de la FDI)",
+      "url": "https://www.iso.org/standard/9600.html",
+      "date": "2016",
+      "accessed": "2026-10-26",
+      "audience": "convención",
+      "independence": "independiente (organismo de normalización)",
+      "note": "La página de la edición de 1984 (la URL) la da por sustituida, hoy por la de 2016, cuya página no se ha podido abrir (iso.org bloquea las descargas). La correspondencia de cuadrantes se ha comprobado en fuentes secundarias."
+    }
+  ],
+  "windows": [
+    {
+      "id": "incisivo-central-inferior",
+      "arch": "inferior",
+      "kind": "incisivo-central",
+      "from": 6,
+      "to": 12,
+      "sourceIds": [
+        "aep-ef-dientes"
+      ],
+      "strength": "orientativo",
+      "note": "La AEP lo dice de «los primeros dientes», que casi siempre son los incisivos inferiores; `scope` lo lleva a la app. La ADA y Familia y Salud, que dan una cifra para este diente, dicen de 6 a 10. Es lo mismo que dice Su desarrollo del primer diente.",
+      "scope": "Los primeros dientes, que casi siempre son estos"
+    },
+    {
+      "id": "incisivo-central-superior",
+      "arch": "superior",
+      "kind": "incisivo-central",
+      "from": 8,
+      "to": 12,
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "strength": "orientativo"
+    },
+    {
+      "id": "incisivo-lateral-superior",
+      "arch": "superior",
+      "kind": "incisivo-lateral",
+      "from": 9,
+      "to": 13,
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "strength": "orientativo"
+    },
+    {
+      "id": "incisivo-lateral-inferior",
+      "arch": "inferior",
+      "kind": "incisivo-lateral",
+      "from": 10,
+      "to": 16,
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "strength": "orientativo"
+    },
+    {
+      "id": "primera-muela-superior",
+      "arch": "superior",
+      "kind": "primera-muela",
+      "from": 13,
+      "to": 19,
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "strength": "orientativo"
+    },
+    {
+      "id": "primera-muela-inferior",
+      "arch": "inferior",
+      "kind": "primera-muela",
+      "from": 14,
+      "to": 18,
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "strength": "orientativo"
+    },
+    {
+      "id": "canino-superior",
+      "arch": "superior",
+      "kind": "canino",
+      "from": 16,
+      "to": 22,
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "strength": "orientativo"
+    },
+    {
+      "id": "canino-inferior",
+      "arch": "inferior",
+      "kind": "canino",
+      "from": 17,
+      "to": 23,
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "strength": "orientativo"
+    },
+    {
+      "id": "segunda-muela-inferior",
+      "arch": "inferior",
+      "kind": "segunda-muela",
+      "from": 23,
+      "to": 31,
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "strength": "orientativo"
+    },
+    {
+      "id": "segunda-muela-superior",
+      "arch": "superior",
+      "kind": "segunda-muela",
+      "from": 25,
+      "to": 33,
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "strength": "orientativo"
+    }
+  ],
+  "windowNote": {
+    "text": "no hay reglas fijas",
+    "from": "sin-reglas-fijas"
+  },
+  "order": [
+    {
+      "id": "veinte",
+      "text": "Son 20: diez arriba y diez abajo, cinco a cada lado del centro.",
+      "sourceIds": [
+        "ada-eruption",
+        "aap-teething-pain"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "primeros",
+      "text": "Los primeros suelen ser los incisivos centrales de abajo, los dos de delante.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "aap-first-tooth",
+        "nhs-teething-symptoms",
+        "seop-faq-0-2"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "orden",
+      "text": "Después suelen venir los incisivos centrales de arriba, los laterales, las primeras muelas, los colmillos y, los últimos, las segundas muelas: los colmillos suelen salir después de las primeras muelas, aunque estén más adelante.",
+      "sourceIds": [
+        "nhs-teething-symptoms",
+        "aap-teething",
+        "fys-dientes-leche"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "todos",
+      "text": "Suelen estar los 20 antes de los 3 años.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "aap-first-tooth",
+        "nhs-teething-symptoms",
+        "seop-faq-0-2"
+      ],
+      "strength": "consenso"
+    }
+  ],
+  "variation": [
+    {
+      "id": "sin-reglas-fijas",
+      "text": "No hay reglas fijas: a algunos les salen antes (hay bebés que nacen con algún diente) y a otros les tardan más en salir.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "nhs-teething-symptoms",
+        "aap-first-tooth"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "cambio",
+      "text": "A quien le salen después, también se le cambian después por los definitivos.",
+      "sourceIds": [
+        "aep-ef-dientes"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "id": "manos",
+      "text": "Hacia los 3 meses muchos bebés se meten las manos en la boca: suele ser su forma de explorar, no los dientes, que suelen tardar todavía unos meses.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "aap-first-tooth"
+      ],
+      "strength": "consenso"
+    }
+  ],
+  "discomfort": [
+    {
+      "id": "molestias",
+      "text": "Muchos bebés no notan nada; otros están más inquietos, babean más y lo muerden todo cuando la encía está hinchada y algo roja.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "nhs-teething-symptoms",
+        "aap-teething-pain"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "hematoma",
+      "text": "A veces sale un pequeño hematoma en la encía antes del diente (más a menudo, de una muela): no tiene importancia y el diente acaba saliendo.",
+      "sourceIds": [
+        "aep-ef-dientes"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "id": "babas",
+      "text": "Babear más puede irritarle la piel de alrededor de la boca; limpiarle la cara con suavidad puede ayudar a evitarlo.",
+      "sourceIds": [
+        "nhs-teething-tips",
+        "aap-teething-pain"
+      ],
+      "strength": "consenso",
+      "note": "Lo de limpiarle la cara es del NHS; la AAP dice que el sarpullido viene de las babas."
+    }
+  ],
+  "fever": [
+    {
+      "id": "fiebre",
+      "text": "La fiebre no se debe a los dientes: si tiene fiebre o se la nota enferma o decaída, hay que consultar con su pediatra.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "aep-ef-fiebre"
+      ],
+      "strength": "recomendación de AEP",
+      "note": "La misma frase y la misma fuente que fiebre.json → teeth. El NHS y la AAP hablan de una temperatura algo más alta por debajo de 38 °C; coinciden en que lo que ya es fiebre no es de los dientes."
+    },
+    {
+      "id": "otros-sintomas",
+      "text": "Tampoco hay que achacar a los dientes la diarrea o los vómitos: puede ser otra enfermedad.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "nhs-teething-symptoms",
+        "aap-teething-pain"
+      ],
+      "strength": "consenso"
+    }
+  ],
+  "relief": [
+    {
+      "id": "no-tratar",
+      "text": "No hace falta tratar la salida de los dientes, ni llevarla al médico por eso.",
+      "sourceIds": [
+        "aep-ef-dientes"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "id": "frio",
+      "text": "Para aliviarla: algo frío para morder (un mordedor o el chupete enfriados en la nevera) o frotarle la encía con un dedo limpio o con una cucharilla fría.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "nhs-teething-tips",
+        "aap-teething-pain"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "congelador",
+      "text": "El mordedor, firme y no relleno de líquido, y en la nevera, no en el congelador: congelado se pone demasiado duro para sus encías.",
+      "sourceIds": [
+        "nhs-teething-tips",
+        "aap-teething",
+        "aap-first-tooth",
+        "fda-teething"
+      ],
+      "strength": "consenso",
+      "note": "Firme y sin líquido: AAP y FDA. Sin congelar: NHS, AAP y FDA."
+    },
+    {
+      "id": "seguro",
+      "text": "Que muerda solo cosas seguras: nada que pueda soltar trozos, como una zanahoria cruda, porque podría atragantarse.",
+      "sourceIds": [
+        "aep-ef-dientes"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "id": "presion",
+      "text": "Lo que calma es la presión sobre la encía, no el producto que se ponga: por eso lo mejor son las medidas físicas, como la presión y el frío.",
+      "sourceIds": [
+        "aep-ef-dientes"
+      ],
+      "strength": "recomendación de AEP"
+    },
+    {
+      "id": "analgesico",
+      "text": "Si una noche está muy incómoda, se le puede dar un analgésico por boca (paracetamol o ibuprofeno), nunca sobre las encías; cuál puede tomar a su edad y cuánto, por su peso, lo dicen el prospecto y su pediatra.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "nhs-teething-tips",
+        "aap-first-tooth"
+      ],
+      "strength": "consenso"
+    }
+  ],
+  "avoid": [
+    {
+      "id": "benzocaina",
+      "text": "Geles con benzocaína para las encías, no: pueden producir metahemoglobinemia, una enfermedad de la sangre que puede ser peligrosa.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "aap-first-tooth",
+        "aap-teething-pain",
+        "fda-teething"
+      ],
+      "strength": "consenso",
+      "note": "La FDA añade los geles de lidocaína (ver «excluded»)."
+    },
+    {
+      "id": "ambar",
+      "text": "Collares de ámbar, no: no alivian nada y pueden estrangularla, como cualquier cosa alrededor del cuello; si se rompen, puede atragantarse con una cuenta.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "aap-amber",
+        "aap-first-tooth",
+        "fda-teething"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "homeopaticos",
+      "text": "Tampoco pastillas o geles homeopáticos o «naturales»: también pueden ser tóxicos.",
+      "sourceIds": [
+        "aep-ef-dientes",
+        "aap-first-tooth",
+        "nhs-teething-tips",
+        "fda-teething"
+      ],
+      "strength": "consenso"
+    }
+  ],
+  "brushing": [
+    {
+      "id": "desde-el-primero",
+      "text": "Desde que sale el primer diente, se le limpian los dientes dos veces al día, una de ellas antes de dormir.",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "aep-ef-primer-diente",
+        "seop-faq-0-2",
+        "nhs-baby-teeth",
+        "aap-first-tooth"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "grano-de-arroz",
+      "text": "Hasta los 3 años, con pasta de dientes de 1000 ppm de flúor y la cantidad de un grano de arroz.",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "aep-ef-primer-diente",
+        "nhs-children-teeth",
+        "seop-faq-0-2"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "con-que",
+      "text": "Con una gasa, un dedil de silicona o un cepillo pequeño, del tamaño de su boca.",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "nhs-baby-teeth"
+      ],
+      "strength": "consenso",
+      "note": "La gasa y el dedil son de la AEP; el NHS dice un cepillo de bebé."
+    },
+    {
+      "id": "guisante",
+      "text": "De los 3 a los 6 años, la cantidad de un guisante.",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "nhs-baby-teeth",
+        "aap-first-tooth"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "escupir",
+      "text": "Cuando sepa, que escupa la pasta después de cepillarse, sin enjuagarse con agua: así el flúor hace más efecto.",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "nhs-baby-teeth",
+        "aap-first-tooth",
+        "seop-faq-0-2"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "un-adulto",
+      "text": "Hasta los 7 u 8 años, un adulto la cepilla o la ayuda; después, conviene seguir mirando cómo lo hace.",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "nhs-baby-teeth",
+        "aap-first-tooth"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "tubo",
+      "text": "Que no chupe ni coma pasta del tubo.",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "nhs-baby-teeth"
+      ],
+      "strength": "consenso"
+    },
+    {
+      "id": "biberon",
+      "text": "Que no se duerma con el biberón de leche ni de otro líquido dulce, y el chupete, nunca mojado en azúcar, miel ni nada dulce.",
+      "sourceIds": [
+        "aep-ef-primer-diente",
+        "aap-first-tooth",
+        "aap-teething",
+        "nhs-baby-teeth"
+      ],
+      "strength": "consenso",
+      "note": "El NHS sostiene lo de las bebidas dulces y el chupete (por la noche, solo leche materna, de fórmula o agua); lo de no dormirse con el biberón de leche es de la AEP y la AAP."
+    }
+  ],
+  "disagree": [
+    {
+      "id": "ventanas",
+      "title": "Cuándo sale cada uno",
+      "text": "Las tablas no coinciden: la app da para cada diente una sola fuente, y estas son las tres.",
+      "rows": [
+        {
+          "who": "AEP",
+          "what": "Los primeros, entre los 6 y los 12 meses; casi siempre los incisivos centrales de abajo. Antes de los 3 años suelen estar todos.",
+          "sourceIds": [
+            "aep-ef-dientes"
+          ]
+        },
+        {
+          "who": "ADA (y la AAP, que reproduce su tabla)",
+          "what": "Incisivos centrales: de 6 a 10 meses abajo y de 8 a 12 arriba. Laterales: de 9 a 13 arriba y de 10 a 16 abajo. Primeras muelas: de 13 a 19 arriba y de 14 a 18 abajo. Colmillos: de 16 a 22 arriba y de 17 a 23 abajo. Segundas muelas: de 23 a 31 abajo y de 25 a 33 arriba.",
+          "sourceIds": [
+            "ada-eruption",
+            "aap-first-tooth"
+          ]
+        },
+        {
+          "who": "NHS",
+          "what": "Hacia los 6 meses los incisivos centrales, hacia los 8 los laterales, hacia los 12 las primeras muelas, hacia los 18 los colmillos y hacia los 24 las segundas muelas, sin separar los de arriba y los de abajo.",
+          "sourceIds": [
+            "nhs-teething-symptoms"
+          ]
+        }
+      ],
+      "sourceIds": [
+        "aep-ef-dientes",
+        "ada-eruption",
+        "aap-first-tooth",
+        "nhs-teething-symptoms"
+      ],
+      "strength": "orientativo"
+    }
+  ],
+  "excluded": [
+    {
+      "text": "Darle fruta y verdura cruda para morder desde los 6 meses.",
+      "sourceIds": [
+        "nhs-teething-tips"
+      ],
+      "reason": "La AEP dice lo contrario (nada que suelte trozos, como una zanahoria cruda) y la guía de alimentación pone la manzana y la zanahoria crudas entre lo que evitar."
+    },
+    {
+      "text": "Usar un gel para la dentición de farmacia, si se decide usar uno.",
+      "sourceIds": [
+        "nhs-teething-tips"
+      ],
+      "reason": "La AEP desaconseja los de benzocaína y dice que lo que alivia es la presión; la app no recomienda productos."
+    },
+    {
+      "text": "Desde qué edad se da cada analgésico (NHS: paracetamol desde los 2 meses e ibuprofeno desde los 3; AAP: ibuprofeno desde los 6).",
+      "sourceIds": [
+        "nhs-teething-tips",
+        "aap-first-tooth"
+      ],
+      "reason": "Edades mínimas de cada medicina (D45), y no coinciden."
+    },
+    {
+      "text": "Que los que tardan más no deben preocupar porque puede ser herencia.",
+      "sourceIds": [
+        "aap-teething"
+      ],
+      "reason": "Una sola fuente, que choca con el criterio de PrevInfad para profesionales; la app no valora la edad de un diente ni en un sentido ni en otro."
+    },
+    {
+      "text": "Que se considera anormal que no haya salido ninguno a los 15 meses, o que falte alguno a los 30.",
+      "sourceIds": [
+        "previnfad-bucodental"
+      ],
+      "reason": "Criterio para profesionales, de 2011; la app no valora."
+    },
+    {
+      "text": "Cuándo ir por primera vez al dentista (NHS, AAP y SEOP: con el primer diente o antes del año; Familia y Salud: cuando estén todos, y revisiones desde los 2 años).",
+      "sourceIds": [
+        "nhs-children-teeth",
+        "aap-teething",
+        "seop-faq-0-2",
+        "fys-dientes-leche"
+      ],
+      "reason": "Coinciden el NHS, la AAP y la SEOP, pero no la de la AEP (Familia y Salud), y no se ha investigado qué cubre la sanidad pública en Andalucía; lo dice su pediatra."
+    },
+    {
+      "text": "Suplementos de flúor en gotas o pastillas.",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "aap-first-tooth",
+        "previnfad-bucodental"
+      ],
+      "reason": "La AEP: casi nunca y solo si lo indica el dentista; la AAP los liga al agua del grifo de EE. UU."
+    },
+    {
+      "text": "Desde cuándo el hilo dental (AEP «Flúor»: desde que salen las muelas; AEP «Cepillado»: cuando los dientes se tocan, entre los 2 y los 6 años).",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "aep-ef-cepillado"
+      ],
+      "reason": "Las dos páginas de la AEP no coinciden."
+    },
+    {
+      "text": "Cuánto flúor de los 3 a los 6 años (AEP: de 1000 a 1450 ppm según el riesgo de caries; NHS: de 1000 a 1500; SEOP 2019: 1000).",
+      "sourceIds": [
+        "aep-ef-fluor",
+        "nhs-children-teeth",
+        "seop-fluor-2019"
+      ],
+      "reason": "No coinciden del todo; la cantidad (un guisante) sí entra."
+    },
+    {
+      "text": "Evitar las tomas de pecho largas y seguidas por la noche una vez que hay dientes.",
+      "sourceIds": [
+        "aep-ef-primer-diente"
+      ],
+      "reason": "Toca la lactancia, con su propia guía; no se ha investigado aquí."
+    },
+    {
+      "text": "Pastas de 250 o 500 ppm para los menores de 6 años.",
+      "sourceIds": [
+        "aepap-psi-2009"
+      ],
+      "reason": "Superado: la AEP y PrevInfad dicen hoy 1000 ppm desde el primer diente."
+    },
+    {
+      "text": "La tabla de la AAPD (Logan y Kronfeld).",
+      "sourceIds": [
+        "aapd-growth"
+      ],
+      "reason": "Para profesionales; solo sirve para ver que las tablas no coinciden."
+    },
+    {
+      "text": "Otras molestias que da el NHS (una mejilla colorada, frotarse la oreja, dormir peor).",
+      "sourceIds": [
+        "nhs-teething-symptoms"
+      ],
+      "reason": "No cambian lo que se hace."
+    },
+    {
+      "text": "Cuándo se caen los de leche.",
+      "sourceIds": [
+        "ada-eruption"
+      ],
+      "reason": "No es de esta edad."
+    },
+    {
+      "text": "Los geles o soluciones con lidocaína para las encías, tampoco.",
+      "sourceIds": [
+        "fda-teething",
+        "aap-teething-pain"
+      ],
+      "reason": "Lo dicen la FDA y la AAP, pero no la AEP; en España no se ha investigado qué hay a la venta. La frase de la benzocaína ya dice que los geles no."
+    },
+    {
+      "text": "El barniz de flúor en la consulta (NHS: desde los 3 años, dos veces al año; AAP: con el primer diente; AEP: solo a los niños con riesgo de caries).",
+      "sourceIds": [
+        "nhs-children-teeth",
+        "aap-first-tooth",
+        "aep-ef-fluor"
+      ],
+      "reason": "No coinciden, y lo decide el profesional."
+    }
+  ],
+  "unverified": [
+    {
+      "text": "Un aviso de la AEMPS sobre los geles con benzocaína o los collares de ámbar.",
+      "note": "No encontrado. En CIMA está la ficha técnica de un gel con benzocaína al 5 % autorizado para la dentición desde los 4 meses (cima-47137), que redacta el titular: no sostiene nada.",
+      "sourceIds": [
+        "cima-47137"
+      ]
+    },
+    {
+      "text": "Una ventana por diente de la AEP o de un organismo español.",
+      "note": "No la hay, que se encuentre."
+    },
+    {
+      "text": "De qué estudio sale la tabla de la ADA.",
+      "note": "La tabla no lo dice; sus cifras coinciden con las que se atribuyen a Lunt y Law (JADA, 1974), sin poder leerlo."
+    },
+    {
+      "text": "La fecha de las páginas de AEP En Familia sobre los dientes.",
+      "note": "La web nueva no la muestra."
+    }
+  ]
+}

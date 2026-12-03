@@ -1,0 +1,45 @@
+/*
+ * La escena (encargo 001, H5; Scene.tsx). Detrás de todo, dentro de .app: la nube de trabajo abajo y, encima,
+ * la luz de su foto, que se funde al pasar a una pantalla de trabajo. Quieta en reposo: sin animaciones; solo
+ * el fundido de opacidad al cambiar de una a otra.
+ */
+
+.scene {
+  /* Sin z-index: es lo primero de .app, así que las pantallas (también absolutas) se pintan encima. */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene__work,
+.scene__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.scene__work {
+  background: var(--scene-work);
+}
+
+.scene__photo {
+  /* Al ritmo de la pantalla que entra o sale (014): con 900 ms, al volver a Hoy la luz de su foto llegaba 650 ms tarde. */
+  transition: opacity var(--dur-wide) var(--ease-house);
+}
+
+.scene[data-kind='work'] .scene__photo {
+  opacity: 0;
+}
+
+/* Las pestañas dejan ver la escena. Las pantallas apiladas a pantalla completa la tapan al entrar, así que
+   pintan la suya (la misma luz); las hojas siguen con su material, y las del sueño, con su cielo (app.css). */
+.app > .screen[data-root='true'] {
+  background: transparent;
+}
+
+.app > .screen[data-root='false']:not(.screen--sheet, :has(> .sleep-today, > .sleep-scope))[data-scene='work'] {
+  background: var(--scene-work);
+}
+
+.app > .screen[data-root='false']:not(.screen--sheet, :has(> .sleep-today, > .sleep-scope))[data-scene='photo'] {
+  background: var(--scene-photo, var(--scene-work));
+}

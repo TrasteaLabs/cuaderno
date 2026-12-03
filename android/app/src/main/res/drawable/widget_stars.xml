@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estrellas pequeñas y quietas del widget (D52), como las de la app. Se estiran con el widget: son puntos. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="160dp"
+    android:viewportWidth="320"
+    android:viewportHeight="160">
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.90" android:pathData="M24,18m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.60" android:pathData="M78,46m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.90" android:pathData="M140,12m-1.1,0a1.1,1.1 0,1 1,2.2 0a1.1,1.1 0,1 1,-2.2 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.50" android:pathData="M196,38m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.90" android:pathData="M262,20m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.60" android:pathData="M300,70m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.45" android:pathData="M44,112m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.80" android:pathData="M120,140m-1,0a1,1 0,1 1,2 0a1,1 0,1 1,-2 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.50" android:pathData="M226,126m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.40" android:pathData="M170,92m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0" />
+    <path android:fillColor="@color/widget_star" android:fillAlpha="0.70" android:pathData="M290,146m-0.9,0a0.9,0.9 0,1 1,1.8 0a0.9,0.9 0,1 1,-1.8 0" />
+</vector>

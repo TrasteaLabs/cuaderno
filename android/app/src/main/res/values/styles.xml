@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">#3F6B4C</item>
+        <item name="colorPrimaryDark">#F3F5F4</item>
+        <item name="colorAccent">#3F6B4C</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <!-- Color de los diálogos del sistema (calendario, hora): salvia, como la app. -->
+        <item name="colorPrimary">#3F6B4C</item>
+        <item name="colorAccent">#3F6B4C</item>
+        <item name="android:colorAccent">#3F6B4C</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <!-- Fondo de la ventana (zona de las barras del sistema): mismo papel que la app. -->
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+
+    <!-- Arranque: color papel con el icono del cuaderno. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>
