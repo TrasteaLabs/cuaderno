@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cuaderno es una app para guardar el día a día, la salud y los recuerdos de tu bebé. Gratis, sin cuentas y sin anuncios." />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Cuaderno</title>
+    <style>
+      :root { color-scheme: light dark; --paper: #f3f5f4; --ink: #1f332a; --ink-2: #4c5c54; --line: #d5dcd8; }
+      @media (prefers-color-scheme: dark) { :root { --paper: #131917; --ink: #e6ece8; --ink-2: #b6c2bb; --line: #2c3632; } }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+      main { max-width: 640px; margin: 0 auto; padding: 32px 20px 48px; }
+      header { display: flex; align-items: center; gap: 16px; margin: 0 0 8px; }
+      header img { border-radius: 14px; }
+      h1 { font-family: Georgia, serif; font-weight: 400; font-size: 40px; margin: 0; }
+      h2 { font-size: 18px; margin: 28px 0 6px; }
+      p, li { color: var(--ink-2); }
+      a { color: inherit; }
+      .lead { font-size: 18px; color: var(--ink); }
+      nav { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+      footer { margin: 36px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/icon-192.png" alt="" width="64" height="64" />
+        <h1>Cuaderno</h1>
+      </header>
+
+      <p class="lead">Cuaderno es una app para guardar el día a día, la salud y los recuerdos de tu bebé. Es gratis, no tiene cuentas ni anuncios, y lo que apuntas se queda en tu móvil.</p>
+
+      <nav>
+        <a href="/">Abrir Cuaderno en el navegador</a>
+        <a href="https://github.com/TrasteaLabs/cuaderno/releases/latest">Descargar para Android</a>
+        <a href="/privacidad.html">Política de privacidad</a>
+      </nav>
+
+      <h2>Qué hace</h2>
+
+      <ul>
+        <li>Apunta el día a día: el sueño, las tomas, las comidas y los pañales.</li>
+        <li>Guarda las citas, las vacunas, las medicinas y los papeles de salud.</li>
+        <li>Sigue el peso y la talla sobre las curvas de la OMS.</li>
+        <li>Guarda los recuerdos con fotos, vídeos y audios, y hace con ellos un álbum en PDF.</li>
+        <li>Trae el calendario de vacunas y las ayudas de cada comunidad autónoma de España.</li>
+        <li>Lo que cuenta sobre sueño, alimentación y desarrollo dice de qué guía oficial sale.</li>
+      </ul>
+
+      <p>No da diagnósticos ni dosis, y no sustituye al pediatra.</p>
+
+      <h2>Para qué pide acceso a Google Drive</h2>
+
+      <p>Solo si quieres que dos móviles de la misma familia tengan el mismo cuaderno. Es opcional: sin conectar Drive, la app funciona igual y nada sale del móvil.</p>
+
+      <ul>
+        <li>Cuaderno pide un único permiso de Google, el de ver y cambiar solo los archivos que crea ella (<code>drive.file</code>). No puede ver el resto de tu Drive.</li>
+        <li>Con ese permiso crea una carpeta «Cuaderno» en tu Google Drive y guarda en ella lo apuntado, las fotos y los documentos, siempre cifrados con una frase de paso que solo sabe tu familia.</li>
+        <li>Lo usa nada más que para eso: poner al día los móviles de la familia. No comparte esos datos con nadie ni los usa para otra cosa, y Trastea Labs no los recibe.</li>
+        <li>Puedes retirar el permiso cuando quieras desde tu cuenta de Google, y borrar la carpeta.</li>
+      </ul>
+
+      <p>Todo el detalle está en la <a href="/privacidad.html">política de privacidad</a>.</p>
+
+      <h2>Cómo usarla</h2>
+
+      <ul>
+        <li>En Android, <a href="https://github.com/TrasteaLabs/cuaderno/releases/latest">descarga la última versión</a> desde GitHub. Después se actualiza desde sus propios ajustes.</li>
+        <li>En el iPhone, <a href="/">abre Cuaderno en el navegador</a> y añádela a la pantalla de inicio.</li>
+      </ul>
+
+      <h2>Quién la hace</h2>
+
+      <p>Cuaderno la hace <a href="https://trastealabs.com/apps/cuaderno/">Trastea Labs</a>. El código está abierto, con licencia GPL-3.0, en <a href="https://github.com/TrasteaLabs/cuaderno">github.com/TrasteaLabs/cuaderno</a>. Para cualquier duda, escribe a hola@trastealabs.com.</p>
+
+      <footer>
+        <p><a href="/privacidad.html">Política de privacidad</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

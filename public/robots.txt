@@ -1,2 +1,4 @@
 User-agent: *
+Allow: /acerca.html
+Allow: /privacidad.html
 Disallow: /
