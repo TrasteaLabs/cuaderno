@@ -10,5 +10,10 @@
   Permissions-Policy: camera=(self), microphone=(self), geolocation=(self)
   Strict-Transport-Security: max-age=15552000
 
+# La política de privacidad sí se deja leer a los robots: es la que Google comprueba al verificar la marca del
+# permiso de Drive, y con «noindex» la daba por vacía.
+/privacidad.html
+  ! X-Robots-Tag
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
