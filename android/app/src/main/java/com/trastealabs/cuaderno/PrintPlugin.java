@@ -1,10 +1,8 @@
 package com.trastealabs.cuaderno;
 
-import android.content.Context;
 import android.print.PdfExporter;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
-import android.print.PrintManager;
 import android.webkit.WebView;
 
 import com.getcapacitor.JSObject;
@@ -19,31 +17,9 @@ import java.io.File;
  * La propia página de la app, en PDF. La página se maqueta con HTML y CSS de impresión (@media print).
  * - `savePdf`: escribe el PDF sin diálogo y con el tamaño de página pedido (los álbumes, 21 × 21 cm, D34).
  *   El diálogo de Android forzaría un tamaño de papel (A4) y el álbum saldría encajado en folios.
- * - `print`: el diálogo de impresión de Android, en A4 (el libro de la 0.12.0).
  */
 @CapacitorPlugin(name = "Printer")
 public class PrintPlugin extends Plugin {
-
-    @PluginMethod
-    public void print(PluginCall call) {
-        String name = call.getString("name", "Cuaderno");
-        getActivity().runOnUiThread(() -> {
-            try {
-                WebView webView = getBridge().getWebView();
-                PrintManager manager = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
-                PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter(name);
-                PrintAttributes attributes = new PrintAttributes.Builder()
-                    .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
-                    .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
-                    .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
-                    .build();
-                manager.print(name, adapter, attributes);
-                call.resolve();
-            } catch (Exception e) {
-                call.reject("No se pudo abrir la impresión", e);
-            }
-        });
-    }
 
     @PluginMethod
     public void savePdf(PluginCall call) {
