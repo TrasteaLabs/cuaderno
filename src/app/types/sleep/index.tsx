@@ -14,9 +14,9 @@ import { sleepSpec } from '../../../domain/types/sleep'
 import { ChoiceChips, DateField, NumberField, TextArea, TimeField } from '../../../ui/fields'
 
 /** Cómo se durmió: opciones cortas y neutras (S3). */
-export const FELL_ASLEEP = ['en su cuna', 'en brazos', 'tomando', 'en el carrito', 'en el coche']
+const FELL_ASLEEP = ['en su cuna', 'en brazos', 'tomando', 'en el carrito', 'en el coche']
 
-export function SleepForm({ draft, setData }: FormProps<'sleep'>) {
+function SleepForm({ draft, setData }: FormProps<'sleep'>) {
   const s = draft.data
   const start = new Date(s.start)
   const end = s.end ? new Date(s.end) : null

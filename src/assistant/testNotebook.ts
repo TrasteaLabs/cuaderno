@@ -167,7 +167,7 @@ export async function testNotebook(store: Store, opts: TestNotebookOptions = {})
 }
 
 /** El contexto de las herramientas sobre el cuaderno de prueba. */
-export function toolContext(nb: TestNotebook, now: Date = TEST_NOW): ToolContext {
+function toolContext(nb: TestNotebook, now: Date = TEST_NOW): ToolContext {
   return { store: nb.store, child: nb.child, now, fichaValues: fichaValues(nb.child) }
 }
 

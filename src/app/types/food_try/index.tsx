@@ -36,7 +36,7 @@ function EarlyNotice({ draft, child }: { draft: Draft<'food_try'>; child: Entry<
   )
 }
 
-export function FoodTryForm({ draft, setData, setDraft, child }: FormProps<'food_try'>) {
+function FoodTryForm({ draft, setData, setDraft, child }: FormProps<'food_try'>) {
   return (
     <>
       <FoodPicker childId={child.id} value={{ foodId: draft.data.foodId, foodName: draft.data.foodName }} onChange={(v) => setData(v)} />

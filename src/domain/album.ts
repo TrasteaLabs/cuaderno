@@ -1,7 +1,7 @@
 import { ageAt, monthBirthday } from './age'
 import { gendered } from './gender'
 import { addDays, diffDays, formatLongDate, MONTHS, parseDate } from './dates'
-import { chapterLabel, isLetter, isMemory, isSealed, memoryFields, monthLabel, monthOf, monthRange, yearRange, type MemoryEntry } from './memories'
+import { chapterLabel, isLetter, isMemory, isSealed, memoryFields, monthLabel, monthOf, monthRange, yearRange } from './memories'
 import { CLOSING_PHRASE, BACK_PHRASE, DAY_PHRASES, FAVORITES_TITLE, FIRSTS_TITLE, LATER_PHRASES, MONTH_PHRASES, MORE_TITLE, OPENING_PHRASES, phrase } from '../content/albumFrases'
 import { DOODLE_THEMES, geometry, hashOf, innerBox, templatesFor, type DoodleKind, type Paper, type TemplateId } from './albumTemplates'
 import type { AlbumData, AnyEntry, Entry, FileMeta, Geo, IsoDate } from './types'
@@ -105,7 +105,7 @@ function titleOf(e: AnyEntry): string | undefined {
 
 const byTime = (a: PoolPhoto, b: PoolPhoto) => a.date.localeCompare(b.date) || a.at.localeCompare(b.at)
 
-export const inRange = (p: PoolPhoto, from: IsoDate, to: IsoDate) => p.date >= from && p.date <= to
+const inRange = (p: PoolPhoto, from: IsoDate, to: IsoDate) => p.date >= from && p.date <= to
 
 // ── Secciones: por mes de vida, por semana o por día ──────────────────────
 
@@ -122,7 +122,7 @@ export interface Section {
 const FEM_ORDINAL = ['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava', 'novena', 'décima']
 
 /** «5 de agosto»: corto, para que quepa en el título de la página. */
-export function dayTitle(date: IsoDate): string {
+function dayTitle(date: IsoDate): string {
   const d = parseDate(date)
   return `${d.getDate()} de ${MONTHS[d.getMonth()]}`
 }
@@ -221,7 +221,7 @@ export interface Recommendation {
 }
 
 /** Mínimo de fotos para proponer un álbum que no es el del año. */
-export const MIN_PHOTOS = 8
+const MIN_PHOTOS = 8
 const MIN_SHORT = 6
 const ORDINAL = ['primer', 'segundo', 'tercer', 'cuarto', 'quinto', 'sexto', 'séptimo', 'octavo', 'noveno', 'décimo']
 
@@ -298,7 +298,7 @@ export function poolFor(pool: PoolPhoto[], album: Pick<AlbumData, 'from' | 'to' 
 // ── Viajes ────────────────────────────────────────────────────────────────
 
 /** Distancia en km entre dos puntos. */
-export function distanceKm(a: Geo, b: Geo): number {
+function distanceKm(a: Geo, b: Geo): number {
   const R = 6371
   const rad = (d: number) => (d * Math.PI) / 180
   const dLat = rad(b.lat - a.lat)
@@ -308,7 +308,7 @@ export function distanceKm(a: Geo, b: Geo): number {
 }
 
 /** Casa: la zona (celdas de unos 10 km) donde se han hecho más recuerdos. */
-export function homeOf(pool: PoolPhoto[]): Geo | null {
+function homeOf(pool: PoolPhoto[]): Geo | null {
   const cells = new Map<string, { n: number; lat: number; lon: number; entries: Set<string> }>()
   for (const p of pool) {
     if (!p.geo) continue
@@ -327,7 +327,7 @@ export function homeOf(pool: PoolPhoto[]): Geo | null {
 }
 
 /** A partir de qué distancia de casa se considera que estáis fuera. */
-export const AWAY_KM = 40
+const AWAY_KM = 40
 
 /**
  * Viajes: días seguidos (con huecos de hasta 2 días) con fotos lejos de casa. Sin ubicación, vale el
@@ -379,7 +379,7 @@ const norm = (s: string) => s.trim().toLowerCase()
 
 /** Fotos por mes en el álbum del año: lo que cabe en 2 páginas. */
 export const YEAR_CAP = 8
-export const PER_PAGE = 4
+const PER_PAGE = 4
 
 export function newAlbum(pool: PoolPhoto[], r: Pick<Recommendation, 'key' | 'kind' | 'title' | 'from' | 'to' | 'grouping'>, birth: IsoDate): AlbumData {
   const base: AlbumData = {
@@ -430,7 +430,7 @@ export function customAlbum(pool: PoolPhoto[], fileIds: string[], title: string)
 
 // ── Páginas ───────────────────────────────────────────────────────────────
 
-export interface FirstItem {
+interface FirstItem {
   title: string
   age: string
   suggestionId?: string | null
@@ -490,8 +490,8 @@ export interface AlbumLayout {
 }
 
 /** Su primer mes, día a día: desde cuántas fotos tiene su página. */
-export const DAILY_MIN = 6
-export const DAILY_TITLE = 'Su primer mes, día a día'
+const DAILY_MIN = 6
+const DAILY_TITLE = 'Su primer mes, día a día'
 
 const PAPER_RHYTHM: Paper[] = ['paper', 'sage', 'paper', 'peach', 'paper', 'sand']
 
@@ -762,5 +762,3 @@ export function replaceInSelection(selection: string[], from: string, to: string
   if (selection.includes(to)) return selection.map((id) => (id === from ? to : id === to ? from : id))
   return selection.map((id) => (id === from ? to : id))
 }
-
-export type { MemoryEntry }

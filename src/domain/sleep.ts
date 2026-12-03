@@ -1,4 +1,4 @@
-import { addDays, toIsoDate, toIsoTime } from './dates'
+import { toIsoDate, toIsoTime } from './dates'
 import type { Entry, IsoDate, SleepData } from './types'
 import type { Store } from '../store/records'
 
@@ -38,19 +38,6 @@ export function sleepPlacement(start: Date): { date: IsoDate; time: string } {
   return { date: toIsoDate(start), time: toIsoTime(start) }
 }
 
-/**
- * Minutos dormidos que caen dentro de un día local (de 00:00 a 24:00).
- * Una noche que empieza a las 21:00 reparte sus minutos entre los dos días.
- */
-export function minutesWithinDay(d: SleepData, day: IsoDate, now = new Date()): number {
-  const [y, m, dd] = day.split('-').map(Number)
-  const dayStart = new Date(y, m - 1, dd).getTime()
-  const dayEnd = new Date(y, m - 1, dd + 1).getTime()
-  const s = new Date(d.start).getTime()
-  const e = d.end ? new Date(d.end).getTime() : now.getTime()
-  return Math.max(0, (Math.min(e, dayEnd) - Math.max(s, dayStart)) / 60000)
-}
-
 export interface DaySleep {
   date: IsoDate
   totalMinutes: number
@@ -60,36 +47,7 @@ export interface DaySleep {
   sessions: Entry<'sleep'>[]
 }
 
-/** Media de los días registrados (no cuenta días sin registros como cero). */
-export function averageOf(days: DaySleep[], pick: (d: DaySleep) => number): number | null {
-  if (days.length === 0) return null
-  return days.reduce((acc, d) => acc + pick(d), 0) / days.length
-}
-
-export { addDays }
-
-/**
- * Tiempo despierta entre un sueño y el siguiente (datos de ella, no una referencia).
- * Solo cuenta huecos entre 10 min y 6 h, para no mezclar días sin registrar.
- */
-export function awakeGaps(sessions: Entry<'sleep'>[]): number[] {
-  const done = sessions.filter((s) => s.data.end).sort((a, b) => (a.data.start < b.data.start ? -1 : 1))
-  const gaps: number[] = []
-  for (let i = 1; i < done.length; i++) {
-    const gap = (new Date(done[i].data.start).getTime() - new Date(done[i - 1].data.end!).getTime()) / 60000
-    if (gap >= 10 && gap <= 360) gaps.push(gap)
-  }
-  return gaps
-}
-
-export function median(values: number[]): number | null {
-  if (!values.length) return null
-  const s = [...values].sort((a, b) => a - b)
-  const m = Math.floor(s.length / 2)
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
-}
-
-export interface SleepSegment {
+interface SleepSegment {
   id: string
   /** Minutos desde las 00:00 del día (0–1440), ya recortados al día. */
   from: number
@@ -169,7 +127,7 @@ export const openWake = (d: SleepData) => d.wakes?.find((w) => !w.end) ?? null
  * sin hora de fin solo se quita si el sueño sigue en marcha (está despierta ahora); en uno ya terminado no se sabe
  * cuánto duró y no se quita.
  */
-export function asleepIntervals(d: Pick<SleepData, 'start' | 'end' | 'wakes'>, now = new Date()): [number, number][] {
+function asleepIntervals(d: Pick<SleepData, 'start' | 'end' | 'wakes'>, now = new Date()): [number, number][] {
   const a = new Date(d.start).getTime()
   const b = d.end ? new Date(d.end).getTime() : now.getTime()
   if (!(b > a)) return []
@@ -213,16 +171,10 @@ export function asleepMinutes(sessions: Pick<SleepData, 'start' | 'end' | 'wakes
   return total / 60000
 }
 
-/** Minutos dormidos de un sueño, descontando los despertares apuntados (`asleepMinutes` de uno solo). */
-export function sleptMinutes(d: SleepData, now = new Date()): number {
-  return asleepMinutes([d], -Infinity, Infinity, now)
-}
-
 /** Momento del día en que empezó a estar despierta (para comparar con lo parecido). */
 export type AwakeSlot = 'levantarse' | 'mediodia' | 'tarde' | 'antes-noche'
-export const AWAKE_SLOT_LABEL: Record<AwakeSlot, string> = { levantarse: 'Al levantarse', mediodia: 'A mediodía', tarde: 'Por la tarde', 'antes-noche': 'Antes de la noche' }
 
-export function awakeSlot(d: Date): AwakeSlot {
+function awakeSlot(d: Date): AwakeSlot {
   const h = d.getHours()
   return h >= 5 && h < 9 ? 'levantarse' : h >= 9 && h < 13 ? 'mediodia' : h >= 13 && h < 17 ? 'tarde' : 'antes-noche'
 }
@@ -250,24 +202,8 @@ export function awakeIntervals(sessions: Entry<'sleep'>[]): AwakeInterval[] {
   return out
 }
 
-/** Datos mínimos (D19; decisión de diseño, no evidencia): desde las 8 semanas, 5 ratos o más en 4 días o más. */
+/** Datos mínimos (D19; decisión de diseño, no evidencia): desde las 8 semanas. */
 export const RANGE_MIN_AGE_DAYS = 56
-const RANGE_MIN_INTERVALS = 5
-const RANGE_MIN_DAYS = 4
-
-/**
- * Su rango despierta a esta hora del día en los últimos 7 días: lo que ha pasado, no un horario.
- */
-export function awakeRangeNow(sessions: Entry<'sleep'>[], awakeSince: Date, ageDays: number, now = new Date()): { lo: number; hi: number; n: number; days: number } | null {
-  if (ageDays < RANGE_MIN_AGE_DAYS) return null
-  const since = now.getTime() - 7 * 86_400_000
-  const slot = awakeSlot(awakeSince)
-  const list = awakeIntervals(sessions).filter((i) => i.from.getTime() >= since && i.from.getTime() < awakeSince.getTime() && i.slot === slot)
-  const days = new Set(list.map((i) => i.from.toDateString())).size
-  if (list.length < RANGE_MIN_INTERVALS || days < RANGE_MIN_DAYS) return null
-  const r = typicalRange(list.map((i) => i.minutes))!
-  return { lo: r.lo, hi: r.hi, n: r.n, days }
-}
 
 export interface Range {
   lo: number

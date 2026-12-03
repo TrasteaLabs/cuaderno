@@ -45,7 +45,7 @@ const TITLE: Record<HealthKind, [string, string]> = {
  * y dónde. Si ya ha pasado, lo esencial a la vista (qué os dijeron) y lo demás plegado. Cuando está
  * mala, el diagnóstico y la medicación, a la vista: las medicinas, con su pauta, avisan de cada toma.
  */
-export function HealthForm({ draft, setData, setDraft }: FormProps<'health'>) {
+function HealthForm({ draft, setData, setDraft }: FormProps<'health'>) {
   const params = useParams()
   const k = draft.data.kind
   // «Apuntar una cita» para hoy sin hora todavía también es una cita.

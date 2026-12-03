@@ -11,7 +11,7 @@ import { apkProblemOf, type ApkProblem, type UpdaterNative } from '../native/upd
 /** Por qué no se ha podido comprobar. En la pantalla, «sin conexión» y lo demás. */
 export type CheckFailure = 'offline' | 'rate' | 'not-found' | 'other'
 
-export type Phase =
+type Phase =
   | { kind: 'idle' }
   | { kind: 'downloading'; done: number; total: number }
   | { kind: 'ready'; path: string }

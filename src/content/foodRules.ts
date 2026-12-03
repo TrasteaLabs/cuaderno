@@ -13,7 +13,7 @@
  * preparación; el gluten, la etiqueta o la edad de los lácteos ya no cuentan como «prepararlo» (lo
  * comprueba un test). Lo que no aparece aquí es «libre».
  */
-export type FoodLevel = 'libre' | 'preparar' | 'limitar' | 'evitar'
+type FoodLevel = 'libre' | 'preparar' | 'limitar' | 'evitar'
 
 export interface FoodRule {
   level: FoodLevel

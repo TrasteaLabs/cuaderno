@@ -145,7 +145,7 @@ const VENTANAS = {
   ],
 }
 
-export const SUENO_0_3: Article = {
+const SUENO_0_3: Article = {
   id: 'sueno-0-3',
   module: 'sueno',
   kicker: 'Guía de sueño · 0–3 meses',
@@ -187,7 +187,7 @@ export const SUENO_0_3: Article = {
   next: 'sueno-4-12',
 }
 
-export const SUENO_4_12: Article = {
+const SUENO_4_12: Article = {
   id: 'sueno-4-12',
   module: 'sueno',
   kicker: 'Guía de sueño · 4–12 meses',
@@ -234,7 +234,7 @@ export const SUENO_4_12: Article = {
   next: 'sueno-1-2',
 }
 
-export const SUENO_1_2: Article = {
+const SUENO_1_2: Article = {
   id: 'sueno-1-2',
   module: 'sueno',
   kicker: 'Guía de sueño · 1–2 años',
@@ -276,7 +276,7 @@ export const SUENO_1_2: Article = {
   next: 'sueno-3-5',
 }
 
-export const SUENO_3_5: Article = {
+const SUENO_3_5: Article = {
   id: 'sueno-3-5',
   module: 'sueno',
   kicker: 'Guía de sueño · 3–5 años',

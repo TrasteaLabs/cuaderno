@@ -13,7 +13,6 @@ import { PhotoViewer } from '../../ui/PhotoViewer'
 import { formatAge } from '../../domain/age'
 import { formatLongDate, today, weekday } from '../../domain/dates'
 import { CATEGORY_LABEL, filesOf, summarize, TYPE_CATEGORY, TYPE_LABEL } from '../../domain/kinds'
-import { assess, formatPercentile } from '../../domain/growth'
 import type { AnyEntry, Entry, FileMeta, RecordType } from '../../domain/types'
 import { iconFor } from '../../ui/icons'
 import { entryNeighbors, swipeTypes } from '../../domain/neighbors'
@@ -252,6 +251,3 @@ function EntryDocs({ ids }: { ids: string[] }) {
     </Block>
   )
 }
-
-export { assess, formatPercentile }
-

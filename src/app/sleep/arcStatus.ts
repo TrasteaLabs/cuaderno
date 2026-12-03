@@ -17,7 +17,7 @@ const clock = (d: Date | string | number) => {
 }
 
 /** «20–50 min», «50–75 min», «2 h – 2 h 30», «menos de 20 min» (D30: siempre un rango, nunca una cifra exacta). */
-export function countdownText(lo: number, hi: number): string {
+function countdownText(lo: number, hi: number): string {
   if (lo <= 0) return `menos de ${durShort(hi)}`
   if (lo === hi) return durShort(lo)
   if (hi < 120) return `${lo}–${hi} min`

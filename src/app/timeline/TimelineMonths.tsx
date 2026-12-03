@@ -59,7 +59,7 @@ export function TimelineMonths({ months, birth }: { months: TimelineMonth[]; bir
  * deja ver la escena (tras la entrega del 002: en el Diario, con la luz de su foto, salía una franja lisa).
  * Escucha el desplazamiento de su `.screen`, pasivo y una vez por fotograma; solo escribe lo que cambia.
  */
-export function useStuckHeads(probe: RefObject<HTMLElement | null>, deps: unknown) {
+function useStuckHeads(probe: RefObject<HTMLElement | null>, deps: unknown) {
   useEffect(() => {
     const scroller = probe.current?.closest('.screen')
     if (!scroller) return

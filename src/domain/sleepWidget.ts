@@ -26,8 +26,7 @@ export const META_SLEEP_WIDGET = 'sleep_widget'
  * - `backToSleep`: se ha vuelto a dormir (cierra el despertar);
  * - `endNight`: fin de la noche (si estaba despierta, la noche terminó al despertarse).
  */
-export type WidgetAction = 'sleep' | 'wake' | 'nightWake' | 'backToSleep' | 'endNight'
-export const WIDGET_ACTIONS: WidgetAction[] = ['sleep', 'wake', 'nightWake', 'backToSleep', 'endNight']
+type WidgetAction = 'sleep' | 'wake' | 'nightWake' | 'backToSleep' | 'endNight'
 
 export interface WidgetTap {
   id: string

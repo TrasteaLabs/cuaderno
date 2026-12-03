@@ -4,7 +4,7 @@ import type { Entry } from '../../domain/types'
 import type { Store } from '../../store/records'
 import { moduleOf } from '../types/registry'
 
-export { measurementFromStrings, parseWeight } from '../../domain/types/measurement'
+export {  parseWeight } from '../../domain/types/measurement'
 
 /** Devuelve un mensaje si falta algo imprescindible. Se pide lo mínimo: la fecha y lo que diga su tipo. */
 export function validate(d: Draft): string | null {

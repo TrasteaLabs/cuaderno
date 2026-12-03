@@ -10,7 +10,7 @@ import { useFeedback } from '../../ui/feedback'
  * nada. El texto lo pide al tocar (`getText`), con el párrafo tal como esté en ese momento.
  */
 
-export const SHARE_DIALOG = {
+const SHARE_DIALOG = {
   title: 'Compartir como texto',
   text: 'Sale sin cifrar, a la app que elijáis. Sin fotos ni Ficha.',
   cancel: 'Ahora no',
@@ -24,7 +24,7 @@ const cancelled = (e: unknown) => (e instanceof Error && e.name === 'AbortError'
  * Manda el texto por el menú del sistema; `'copied'` si lo ha copiado en su lugar (no hay menú, o ha fallado: Safari sin
  * el gesto a mano, el trozo del plugin sin descargar), `'failed'` si no ha podido ni eso.
  */
-export async function shareSummaryText(text: string): Promise<'shared' | 'cancelled' | 'copied' | 'failed'> {
+async function shareSummaryText(text: string): Promise<'shared' | 'cancelled' | 'copied' | 'failed'> {
   try {
     if (Capacitor.isNativePlatform()) {
       const { Share } = await import('@capacitor/share')

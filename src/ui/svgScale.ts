@@ -7,7 +7,7 @@ import { useLayoutEffect, type RefObject } from 'react'
  * de su texto multiplica su token por ella (`calc(var(--fs-label-s) * var(--svg-k, 1))`). Sin `ResizeObserver`
  * (jsdom), nada: vale 1.
  */
-export function svgTextScale(svg: SVGSVGElement): number | null {
+function svgTextScale(svg: SVGSVGElement): number | null {
   const vb = svg.viewBox?.baseVal
   const w = svg.getBoundingClientRect().width
   if (!vb?.width || !w) return null

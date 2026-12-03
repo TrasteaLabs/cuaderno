@@ -14,7 +14,7 @@ import { matchPath } from '../domain/paths'
 
 /** Ajustes locales de la sincronización (no se sincronizan). */
 export const META_SYNC_BACKEND = 'sync_backend'
-export const META_SYNC_ACCOUNT = 'sync_account'
+const META_SYNC_ACCOUNT = 'sync_account'
 /**
  * Hasta la 2.16, el token de renovación de la web (canjeado con un secreto). Desde la 2.17 (D106) no se usa:
  * al arrancar se olvida.
@@ -25,12 +25,12 @@ export const META_SYNC_ERROR = 'sync_last_error'
 /** Meses de fotos y vídeos cuyo original se guarda en este móvil (D40). Sin valor: todos. */
 export const META_KEEP_MONTHS = 'sync_keep_months'
 /** Lo último que ha llegado de cada uno de los otros móviles: cuándo lo subió y quién (D65). */
-export const META_SYNC_PEERS = 'sync_peers'
+const META_SYNC_PEERS = 'sync_peers'
 /**
  * Qué carpeta es la de este móvil (su `createdAt` y `createdBy`, 020). Si cambia (el otro móvil la ha creado de
  * nuevo), este vuelve a subir todo lo suyo: en la carpeta nueva solo está lo que tenía el otro.
  */
-export const META_SYNC_FOLDER = 'sync_folder'
+const META_SYNC_FOLDER = 'sync_folder'
 /** Quién usa este móvil (el `META_AUTHOR` de los recuerdos): viaja en los paquetes. */
 const META_AUTHOR = 'author'
 
@@ -45,7 +45,7 @@ export function keepCutoff(months: number | null, now = new Date()): string | nu
   return d.toISOString()
 }
 
-export type SyncErrorCode = RemoteErrorCode | 'clave' | 'version' | 'frase'
+type SyncErrorCode = RemoteErrorCode | 'clave' | 'version' | 'frase'
 
 /**
  * Si se puede salir de la página para ir a Google y volver sin perder nada: no en un formulario, la cámara

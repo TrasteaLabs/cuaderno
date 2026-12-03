@@ -5,7 +5,7 @@ import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor
  * la compilación anunciada y la misma firma que la app instalada, la de `firma.sha256` en la de la familia) y se lo
  * pasa al instalador del sistema. En la web no existe: la web se actualiza sola (D43).
  */
-export interface UpdaterInfo {
+interface UpdaterInfo {
   packageName: string
   versionName: string
   versionCode: number

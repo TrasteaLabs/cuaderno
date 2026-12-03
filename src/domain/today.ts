@@ -39,7 +39,7 @@ export interface TodayFacts {
   total: number
 }
 
-export const SLEEP_FEATURED_DAYS = 10
+const SLEEP_FEATURED_DAYS = 10
 export const SLEEP_ROW_MAX_AGE_DAYS = 3 * 365
 
 /** El sueño sigue siendo el destacado mientras se apunte (o el cronómetro corra), y los primeros diez días de vida. */

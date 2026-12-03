@@ -18,8 +18,6 @@ import { useSleepSheet } from './SleepSheet'
 import { to } from '../../domain/paths'
 import { TurtlePerch } from '../assistant/TurtlePerch'
 
-export { guideForAge }
-
 type Tab = TrendTab | 'guia'
 
 const sourceMap = new Map(sleepContent.sources.map((s) => [s.id, s]))

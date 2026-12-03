@@ -8,12 +8,12 @@
  * nombre, no por el código: «2.18.0-beta.3» es más nueva que «2.18.0-beta.2», y la estable que la promociona es la
  * misma compilación (al día, no se vuelve a instalar).
  */
-export const UPDATE_REPO = { owner: 'TrasteaLabs', repo: 'cuaderno' } as const
-export const REPO_URL = `https://github.com/${UPDATE_REPO.owner}/${UPDATE_REPO.repo}`
+const UPDATE_REPO = { owner: 'TrasteaLabs', repo: 'cuaderno' } as const
+const REPO_URL = `https://github.com/${UPDATE_REPO.owner}/${UPDATE_REPO.repo}`
 export const RELEASES_API_URL = `https://api.github.com/repos/${UPDATE_REPO.owner}/${UPDATE_REPO.repo}/releases?per_page=100`
-export const APK_SLUG = 'cuaderno'
+const APK_SLUG = 'cuaderno'
 
-export interface GithubAsset {
+interface GithubAsset {
   name?: string
   browser_download_url?: string
   size?: number
@@ -102,7 +102,7 @@ export function sha256FromDigest(digest: string | null | undefined): string | nu
 }
 
 /** Las notas de GitHub pueden ser largas: se guardan y se enseñan hasta aquí. */
-export const MAX_NOTES = 1500
+const MAX_NOTES = 1500
 
 /**
  * La release que se ofrecería con este canal, sin mirar la instalada: ni borradores, ni releases sin un APK con nombre

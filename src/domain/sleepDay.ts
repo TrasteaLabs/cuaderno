@@ -65,7 +65,7 @@ const midnightOf = (date: IsoDate) => {
  * Los trozos de la noche de un día: los registros de noche desde el primero (al acostarla) hasta el que termina al
  * levantarse a la mañana siguiente. Si esa mañana aún no ha llegado, los que hayan empezado antes de las 06:00.
  */
-export function nightPieces(sessions: Entry<'sleep'>[], first: Entry<'sleep'> | null, date: IsoDate, now = new Date()): Entry<'sleep'>[] {
+function nightPieces(sessions: Entry<'sleep'>[], first: Entry<'sleep'> | null, date: IsoDate, now = new Date()): Entry<'sleep'>[] {
   if (!first) return []
   const bed = ms(first.data.start)
   const last = morningNight(sessions, addDays(date, 1), now.getTime())

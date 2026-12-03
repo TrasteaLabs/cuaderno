@@ -18,7 +18,7 @@ import { AttachmentsEditor } from '../../../ui/photos'
  * Momento o carta. Son recuerdos distintos (U3-03): el momento no se puede convertir en carta desde su
  * formulario; la carta tiene su propia entrada en «Apuntar».
  */
-export function NoteForm({ draft, setData, setDraft, child }: FormProps<'note'>) {
+function NoteForm({ draft, setData, setDraft, child }: FormProps<'note'>) {
   const params = useParams()
   const { onFilesAdded, banner } = usePhotoDateSuggestion(draft, setDraft as never)
 

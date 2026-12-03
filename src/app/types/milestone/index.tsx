@@ -23,7 +23,7 @@ import { OptionSheet, type PickOption } from '../../../ui/picker'
  * listas de su edad (CDC) y de los hitos más apuntados; las primeras veces que no son desarrollo
  * (su primer baño, conocer a los abuelos) van como momento. Sin favoritos ni «Otros detalles» (D44).
  */
-export function MilestoneForm({ draft, setData, setDraft, child }: FormProps<'milestone'>) {
+function MilestoneForm({ draft, setData, setDraft, child }: FormProps<'milestone'>) {
   const nav = useNav()
   const editingId = useParams().id
   const { onFilesAdded, banner } = usePhotoDateSuggestion(draft, setDraft as never)

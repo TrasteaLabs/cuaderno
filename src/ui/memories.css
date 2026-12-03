@@ -14,11 +14,6 @@
   cursor: default;
 }
 
-.grow--check.is-out .grow__title,
-.grow--check.is-out .grow__thumb {
-  opacity: 0.55;
-}
-
 /* ── Pestaña Recuerdos ────────────────────────────────────────────────── */
 
 .rec-hl {
@@ -252,12 +247,6 @@
   font-weight: 600;
   font-size: var(--fs-body-m);
   color: var(--ink);
-}
-
-.pill-btn--memory {
-  background: var(--c-memory-soft);
-  color: var(--c-memory);
-  box-shadow: none;
 }
 
 .pill-btn:disabled {

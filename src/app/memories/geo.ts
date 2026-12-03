@@ -4,7 +4,7 @@ import { photoGeo } from '../../store/media'
 import { currentGeo, META_GEO } from '../../native/location'
 
 /** ¿Guardar dónde se hacen los recuerdos en este móvil? Activado salvo que se quite en Ajustes (D35). */
-export async function geoEnabled(store: Store): Promise<boolean> {
+async function geoEnabled(store: Store): Promise<boolean> {
   return (await store.getMeta(META_GEO)) !== 'no'
 }
 
@@ -14,7 +14,7 @@ export async function geoEnabled(store: Store): Promise<boolean> {
  * es un recuerdo de hoy o de ayer, la del móvil. Un recuerdo antiguo apuntado desde casa no se queda
  * con la de casa.
  */
-export async function geoFor(store: Store, draft: { type: string; date: string | null; data: unknown }, isNew: boolean): Promise<{ lat: number; lon: number } | null> {
+async function geoFor(store: Store, draft: { type: string; date: string | null; data: unknown }, isNew: boolean): Promise<{ lat: number; lon: number } | null> {
   const d = draft.data as { files?: string[]; geo?: unknown }
   if (!['note', 'milestone', 'monthly', 'daily', 'interview'].includes(draft.type) || d.geo) return null
   if (!(await geoEnabled(store))) return null

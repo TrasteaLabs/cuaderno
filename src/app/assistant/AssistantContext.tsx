@@ -26,7 +26,7 @@ const OFF: AssistantView = { settings: null, sleeping: false, childName: '', ref
 const AssistantCtx = createContext<AssistantView>(OFF)
 
 /** El evento con el que avisa quien cambia los ajustes fuera de React (`__demo`, la consola). */
-export const ASSISTANT_CHANGED = 'cuaderno:assistant-settings'
+const ASSISTANT_CHANGED = 'cuaderno:assistant-settings'
 export const notifyAssistantChanged = () => window.dispatchEvent(new Event(ASSISTANT_CHANGED))
 
 export function AssistantProvider({ children }: { children: ReactNode }) {

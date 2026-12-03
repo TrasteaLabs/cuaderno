@@ -28,6 +28,6 @@ export function useCover(ref: RefObject<HTMLElement | null>): (then: () => void)
 }
 
 /** El movimiento de una cubierta: sube con el muelle amplio y baja con el normal. */
-export function coverMotion(el: HTMLElement) {
+function coverMotion(el: HTMLElement) {
   return sheetMotion(el, { wide: true, closeSpring: '--spring-normal' })
 }

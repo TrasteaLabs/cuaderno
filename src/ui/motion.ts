@@ -7,8 +7,6 @@ import { reducedMotion } from './presence'
  * Los muelles (D83) se leen con `tokenSpring`, que vive con ellos en `motion/spring.ts`.
  */
 
-export { tokenSpring } from './motion/spring'
-
 /** Un token de duración de `tokens.css`, en milisegundos (0 con «menos animaciones»). */
 export function tokenMs(name: string): number {
   const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
@@ -26,7 +24,7 @@ export function tokenEase(name: string): string {
  * Un fundido de entrada corto (--dur-reduced, 150 ms): para cambiar de pestaña o de sección (D83: lo que no sube ni
  * se arrastra, se funde). Sin Web Animations (jsdom), nada.
  */
-export function fadeIn(el: HTMLElement): void {
+function fadeIn(el: HTMLElement): void {
   if (typeof el.animate !== 'function') return
   el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: tokenMs('--dur-reduced'), easing: tokenEase('--ease-standard') })
 }

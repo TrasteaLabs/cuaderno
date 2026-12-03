@@ -65,7 +65,7 @@ export function MedicationFields({ line, onChange }: { line: MedLine; onChange: 
 }
 
 /** Una medicina nueva para la visita del día `date`: si es hoy, la primera toma a la siguiente hora en punto. */
-export function newMedLine(date: string): MedLine {
+function newMedLine(date: string): MedLine {
   const now = new Date()
   const next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 1)
   const isToday = date === today(now)

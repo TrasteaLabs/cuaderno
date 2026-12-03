@@ -30,7 +30,7 @@ const ageLabel = (m: number) => (m >= 24 && m % 12 === 0 ? `${m / 12} años` : m
 
 const CDC = DEVELOPMENT_SOURCES.find((s) => s.id === 'cdc-milestones')!
 
-export const ACTIVITY_ORIGIN: Origin = {
+const ACTIVITY_ORIGIN: Origin = {
   kind: 'guide',
   title: 'Su desarrollo: lo que suele hacer a cada edad',
   sourceTitle: `${CDC.org}: ${CDC.title}`,

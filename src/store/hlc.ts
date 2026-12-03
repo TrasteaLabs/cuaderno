@@ -17,7 +17,7 @@ const MS_LEN = 9
 const COUNTER_LEN = 4
 const MAX_COUNTER = 36 ** COUNTER_LEN - 1
 
-export function formatHlc(h: Hlc): string {
+function formatHlc(h: Hlc): string {
   return `${h.ms.toString(36).padStart(MS_LEN, '0')}-${h.counter.toString(36).padStart(COUNTER_LEN, '0')}-${h.device}`
 }
 

@@ -1,6 +1,5 @@
 import whoGirls from '../content/who-girls.json'
 import whoBoys from '../content/who-boys.json'
-import { ageInMonthsExact } from './age'
 import { diffDays } from './dates'
 import type { ChildData, IsoDate } from './types'
 
@@ -85,7 +84,7 @@ export function zScore(indicator: Indicator, ageDays: number, value: number, sex
 }
 
 /** Función de distribución normal estándar (Abramowitz-Stegun 7.1.26, error < 1,5e-7). */
-export function normalCdf(z: number): number {
+function normalCdf(z: number): number {
   const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2)
   const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(z * z) / 2)
   return z >= 0 ? (1 + y) / 2 : (1 - y) / 2
@@ -167,5 +166,3 @@ export function curve(indicator: Indicator, sex: Sex | undefined, z: number, fro
   }
   return out
 }
-
-export { ageInMonthsExact }

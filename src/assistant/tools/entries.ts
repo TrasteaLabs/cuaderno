@@ -135,7 +135,7 @@ function number(o: Obj, k: string, where: string): SpokenNumber | undefined {
 }
 
 /** Un ítem tal como lo manda el modelo → `SpokenItem`; lo que no está en su tipo se quita, lo que no vale lanza `ArgsError`. */
-export function readItem(raw: unknown, i: number): SpokenItem {
+function readItem(raw: unknown, i: number): SpokenItem {
   const where = `items[${i}]`
   if (!isObj(raw)) throw new ArgsError(`${where}: tiene que ser un objeto`)
   const kind = oneOf(raw, 'kind', where, KINDS)

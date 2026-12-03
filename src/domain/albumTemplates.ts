@@ -40,7 +40,7 @@ export interface Slot {
   caption?: boolean
 }
 
-export interface Box {
+interface Box {
   x: number
   y: number
   w: number
@@ -57,8 +57,8 @@ export interface Geometry {
 }
 
 /** Grosor del marco y de la banda del pie, en % de la página. */
-export const FRAME_PAD = 1.3
-export const CAPTION_BAND = 4.8
+const FRAME_PAD = 1.3
+const CAPTION_BAND = 4.8
 
 /** Caja de la foto dentro de su hueco. */
 export function innerBox(s: Slot): { w: number; h: number } {

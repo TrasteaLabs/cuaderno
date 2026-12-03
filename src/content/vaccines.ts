@@ -27,7 +27,7 @@ import { CEUTA } from './calendarios/ceuta'
 import { MELILLA } from './calendarios/melilla'
 
 export { CAMPAIGN_ASK, GRIPE, VRS } from './calendarios/base'
-export { REGIONS, type PlanId, type PlannedDose, type Region, type SeasonCampaign, type VaccinePlan } from './calendarios/base'
+export { REGIONS, type PlanId, type PlannedDose,   type VaccinePlan } from './calendarios/base'
 
 /**
  * Todos los calendarios (018): el común del Ministerio y el de cada territorio, cada uno en su fichero de `calendarios/`

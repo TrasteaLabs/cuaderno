@@ -64,7 +64,7 @@ export interface PlannedDose {
 }
 
 /** Una parte de la campaña (VRS o gripe): qué dice ese territorio esta temporada y dónde lo dice. */
-export interface CampaignPart {
+interface CampaignPart {
   text: string
   source: { title: string; url: string }
 }
@@ -73,7 +73,7 @@ export interface CampaignPart {
  * La campaña de una temporada (VRS y gripe), aparte del calendario anual: cambia cada otoño. Una parte `null` es que no
  * está verificada (la investigación la marca «NO VERIFICADO»): la pantalla da el texto general y manda al centro de salud.
  */
-export interface SeasonCampaign {
+interface SeasonCampaign {
   season: string
   /** Fecha de lectura de sus fuentes. */
   reviewedAt: string

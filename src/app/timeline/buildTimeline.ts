@@ -10,7 +10,7 @@ export type TimelineItem =
   | { kind: 'sleep-day'; key: string; date: IsoDate; time: null; totalMinutes: number; naps: number; nightMinutes: number; ids: string[] }
   | { kind: 'birth'; key: string; date: IsoDate; time: string | null; child: Entry<'child'> }
 
-export interface TimelineDay {
+interface TimelineDay {
   date: IsoDate
   items: TimelineItem[]
 }

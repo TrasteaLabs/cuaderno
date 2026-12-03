@@ -96,7 +96,7 @@ export interface TypeView<K extends RecordType = RecordType> {
   removedText?(e: Entry<K>, children: AnyEntry[]): string | undefined
 }
 
-export interface TypeEditor<K extends RecordType = RecordType> {
+interface TypeEditor<K extends RecordType = RecordType> {
   Form: ComponentType<FormProps<K>>
   /** El título de la pantalla al apuntar uno nuevo (al editar, «Editar»). */
   title(d: Draft<K>, params: Record<string, string>): string

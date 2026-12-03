@@ -18,7 +18,7 @@ import { TextArea } from '../../../ui/fields'
 import { AttachmentsEditor, useFiles } from '../../../ui/photos'
 
 /** La foto de un día de su primer mes (U3-05): la del día que toca o la de un día que ya pasó. */
-export function DailyForm({ draft, setData, setDraft, child }: FormProps<'daily'>) {
+function DailyForm({ draft, setData, setDraft, child }: FormProps<'daily'>) {
   const nav = useNav()
   const params = useParams()
   const n = draft.data.day

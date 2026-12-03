@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lastHours, napCount, rhythmDay, sleepChanges, sleepRhythm, typicalRange, weeklyStats } from './sleepRhythm'
+import { napCount, rhythmDay, sleepRhythm, typicalRange } from './sleepRhythm'
 import { toIsoDate } from './dates'
 import type { Entry, SleepWake } from './types'
 
@@ -120,55 +120,9 @@ describe('Siestas al día', () => {
   })
 })
 
-describe('Semanas y cambios', () => {
-  const now = at(28, 12)
-  // Hace un mes: 3 siestas y a dormir a las 21:20; estas dos semanas: 2 siestas y a las 20:45.
-  const old = Array.from({ length: 20 }, (_, i) => day(i - 15 + 1, [[9, 0, 45], [12, 0, 60], [15, 30, 40]], 80)).flat()
-  const recent = Array.from({ length: 14 }, (_, i) => day(15 + i, undefined, 45)).flat()
-
-  it('ve los cambios frente a sus propias semanas', () => {
-    const ch = sleepChanges([...old, ...recent], iso(28), 200, now)!
-    const naps = ch.find((c) => c.metric === 'naps')!
-    expect(naps).toMatchObject({ changed: true, before: 3, after: 2 })
-    const bed = ch.find((c) => c.metric === 'bedtime')!
-    expect(bed.changed).toBe(true)
-    expect(bed.after).toBeLessThan(bed.before)
-    expect(ch.find((c) => c.metric === 'wake')!.changed).toBe(false)
-  })
-
-  it('sin datos de hace un mes no compara', () => {
-    expect(sleepChanges(recent, iso(28), 200, now)).toBeNull()
-    expect(sleepChanges([...old, ...recent], iso(28), 60, now)).toBeNull()
-  })
-
-  it('resume cada semana', () => {
-    const w = weeklyStats([...old, ...recent], iso(28), 4, 200, now)
-    expect(w).toHaveLength(4)
-    expect(w[3].end).toBe(iso(28))
-    expect(w[3].naps?.mode).toBe(2)
-    expect(w[0].naps?.mode).toBe(3)
-    // Cada semana lleva su rango (para la gráfica de «Cómo cambia», S11).
-    const r = w[3].ranges.night!
-    expect(r.lo).toBeLessThanOrEqual(r.mid)
-    expect(r.hi).toBeGreaterThanOrEqual(r.mid)
-    expect(r.mid).toBe(w[3].night)
-  })
-})
-
-describe('Últimas 24 horas', () => {
-  it('suma lo dormido y el sueño más largo', () => {
-    const now = at(10, 12)
-    const s = [mk(at(9, 9), at(9, 11), 'siesta'), mk(at(9, 14), at(9, 15), 'siesta'), mk(at(10, 1), at(10, 4), 'noche'), mk(at(10, 11), null, 'siesta')]
-    const r = lastHours(s, 24, now)
-    expect(r.count).toBe(3)
-    expect(r.totalMinutes).toBe(60 + 180 + 60)
-    expect(r.longest).toBe(180)
-  })
-})
-
 describe('Día natural (franja de 0:00 a 24:00)', () => {
   it('parte en dos filas un sueño que cruza la medianoche, sin duplicar ni tocar el registro', async () => {
-    const { calendarDay, calendarDays } = await import('./sleepRhythm')
+    const { calendarDay } = await import('./sleepRhythm')
     const night = mk(at(9, 20, 30), at(10, 7), 'noche')
     const before = JSON.stringify(night)
     const now = at(10, 12)
@@ -179,8 +133,6 @@ describe('Día natural (franja de 0:00 a 24:00)', () => {
     const drawn = [...d9.segments, ...d10.segments].reduce((a, s) => a + (s.to - s.from) / 60000, 0)
     expect(drawn).toBe(630)
     expect(JSON.stringify(night)).toBe(before)
-    // Del más reciente hacia atrás
-    expect(calendarDays([night], iso(10), 3, now).map((r) => r.date)).toEqual([iso(10), iso(9), iso(8)])
   })
 })
 

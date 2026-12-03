@@ -6,7 +6,7 @@
  * que React pinta como texto.
  */
 
-export interface Span {
+interface Span {
   text: string
   strong?: true
 }

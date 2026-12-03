@@ -49,7 +49,7 @@ export function over(top: Rgba, bottom: Rgba): Rgba {
 }
 
 /** Luminancia relativa WCAG 2 (de un color opaco). */
-export function luminance(c: Rgba): number {
+function luminance(c: Rgba): number {
   const lin = (v: number) => {
     const x = v / 255
     return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4

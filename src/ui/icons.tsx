@@ -1,4 +1,3 @@
-import type { Category } from '../domain/kinds'
 import { withFallback } from '../domain/types/registry'
 import type { AnyEntry, RecordType } from '../domain/types'
 import type { IconName } from './icons/names'
@@ -32,16 +31,6 @@ export const TYPE_ICON: Record<RecordType, IconName> = withFallback<IconName>(
   },
   'draft',
 )
-
-export const CATEGORY_ICON: Record<Category, IconName> = {
-  memory: 'auto_awesome',
-  health: 'monitor_heart',
-  growth: 'straighten',
-  food: 'restaurant',
-  sleep: 'bed',
-  papers: 'description',
-  other: 'photo_library',
-}
 
 export function iconFor(e: AnyEntry): IconName {
   if (e.type === 'note') return e.data.letter ? 'mail' : e.data.files.length ? 'photo_camera' : 'edit_note'

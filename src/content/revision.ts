@@ -17,7 +17,7 @@ import { VACCINE_PLANS, type PlanId } from './vaccines'
  * cada territorio; los demás, al año de su fecha. El calendario para leer es REVISION.md, aquí al lado;
  * un test exige que diga lo mismo.
  */
-export type ContentBlockId = `vacunas-${PlanId}` | `campana-${PlanId}` | 'ayudas-estado' | `ayudas-${Region}` | 'desarrollo' | 'crecimiento' | 'alimentacion' | 'sueno' | 'tramites-estado' | `tramites-${Region}` | 'alarmas' | 'juego'
+type ContentBlockId = `vacunas-${PlanId}` | `campana-${PlanId}` | 'ayudas-estado' | `ayudas-${Region}` | 'desarrollo' | 'crecimiento' | 'alimentacion' | 'sueno' | 'tramites-estado' | `tramites-${Region}` | 'alarmas' | 'juego'
 
 export interface ContentBlock {
   id: ContentBlockId

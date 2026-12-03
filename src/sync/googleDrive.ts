@@ -11,7 +11,7 @@ const FOLDER = 'application/vnd.google-apps.folder'
 const BIN = 'application/octet-stream'
 export const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file'
 // Las pruebas con una cuenta real usan otra carpeta (VITE_DRIVE_FOLDER) para no tocar la de la familia.
-export const ROOT_NAME = (import.meta.env.VITE_DRIVE_FOLDER as string | undefined) || 'Cuaderno'
+const ROOT_NAME = (import.meta.env.VITE_DRIVE_FOLDER as string | undefined) || 'Cuaderno'
 /** Hasta aquí, una sola petición; por encima, subida reanudable. */
 const MULTIPART_MAX = 5 * 1024 * 1024
 /** Partes de la subida por trozos: múltiplo de 256 KiB, como pide Drive (D42). */

@@ -56,8 +56,6 @@ export const isAidProcedure = (p: Entry<'procedure'>) => !!aidById(p.data.templa
 /** Trámites de plantillas retiradas (el VRS): se conservan, pero no se muestran ni avisan. */
 export const isRetired = (p: Entry<'procedure'>) => !!p.data.templateId && RETIRED_TEMPLATE_IDS.includes(p.data.templateId)
 
-export const STATUS_ORDER: ProcedureStatus[] = ['en_curso', 'pendiente', 'hecho', 'no_aplica']
-
 /** Datos de un trámite nuevo creado desde una plantilla o desde una ayuda. */
 export function procedureFromTemplate(templateId: string, status: ProcedureStatus = 'pendiente', home: Home = { region: null, territory: null }): ProcedureData {
   // El título, como se llama donde viven (019): «Tarjeta sanitaria y pediatra (SAS)» en Andalucía.

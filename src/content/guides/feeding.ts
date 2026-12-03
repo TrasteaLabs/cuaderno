@@ -59,7 +59,7 @@ const INTERVALO: Block = {
   ],
 }
 
-export const COMER_0_6: Article = {
+const COMER_0_6: Article = {
   id: 'comer-0-6',
   module: 'alimentacion',
   kicker: 'Por etapas · 0–6 meses',
@@ -87,7 +87,7 @@ export const COMER_0_6: Article = {
   next: 'comer-6-8',
 }
 
-export const COMER_6_8: Article = {
+const COMER_6_8: Article = {
   id: 'comer-6-8',
   module: 'alimentacion',
   kicker: 'Por etapas · 6–8 meses',
@@ -224,7 +224,7 @@ export const COMER_6_8: Article = {
   next: 'comer-9-11',
 }
 
-export const COMER_9_11: Article = {
+const COMER_9_11: Article = {
   id: 'comer-9-11',
   module: 'alimentacion',
   kicker: 'Por etapas · 9–11 meses',
@@ -292,7 +292,7 @@ export const COMER_9_11: Article = {
   next: 'comer-12-23',
 }
 
-export const COMER_12_23: Article = {
+const COMER_12_23: Article = {
   id: 'comer-12-23',
   module: 'alimentacion',
   kicker: 'Por etapas · 1–2 años',
@@ -353,7 +353,7 @@ export const COMER_12_23: Article = {
   next: 'comer-24-60',
 }
 
-export const COMER_24_60: Article = {
+const COMER_24_60: Article = {
   id: 'comer-24-60',
   module: 'alimentacion',
   kicker: 'Por etapas · 2–5 años',
@@ -393,7 +393,7 @@ export const COMER_24_60: Article = {
   ],
 }
 
-export const QUE_EVITAR: Article = {
+const QUE_EVITAR: Article = {
   id: 'que-evitar',
   module: 'alimentacion',
   kicker: 'Guía de alimentación',
@@ -403,7 +403,7 @@ export const QUE_EVITAR: Article = {
   sections: [{ id: 'lista', title: 'Por edades', blocks: [{ type: 'avoid' }] }],
 }
 
-export const ALERGENOS: Article = {
+const ALERGENOS: Article = {
   id: 'alergenos',
   module: 'alimentacion',
   kicker: 'Guía de alimentación',
@@ -437,7 +437,7 @@ export const ALERGENOS: Article = {
   ],
 }
 
-export const CADA_VEZ: Article = {
+const CADA_VEZ: Article = {
   id: 'cada-vez-que-come',
   module: 'alimentacion',
   kicker: 'Guía de alimentación',

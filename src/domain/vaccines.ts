@@ -2,7 +2,7 @@ import { VACCINE_PLANS, type PlanId, type PlannedDose, type VaccinePlan } from '
 import { addMonths, diffDays, formatCompactDate, parseDate } from './dates'
 import type { Entry, IsoDate } from './types'
 
-export type DoseStatus = 'puesta' | 'pendiente' | 'proxima' | 'futura'
+type DoseStatus = 'puesta' | 'pendiente' | 'proxima' | 'futura'
 
 export interface DoseState {
   dose: PlannedDose
@@ -52,7 +52,7 @@ export interface DoseGroup {
   doses: DoseState[]
 }
 
-export function ageLabel(months: number): string {
+function ageLabel(months: number): string {
   if (months === 0) return 'Al nacer'
   if (months < 24) return `${months} ${months === 1 ? 'mes' : 'meses'}`
   if (months % 12 === 0) return `${months / 12} años`
@@ -60,7 +60,7 @@ export function ageLabel(months: number): string {
 }
 
 /** Cuándo toca una dosis, en palabras: su rango o curso si lo tiene («6.º de Primaria»); si no, su edad. */
-export const doseWhen = (dose: PlannedDose): string => dose.when ?? ageLabel(dose.ageMonths)
+const doseWhen = (dose: PlannedDose): string => dose.when ?? ageLabel(dose.ageMonths)
 
 /** Lo mismo detrás de «las de…»: «los 4 meses», «6.º de Primaria (11-12 años)», «entre los 2 y los 6 meses». */
 export const doseWhenAfterDe = (dose: PlannedDose): string => (dose.when ? dose.when.charAt(0).toLowerCase() + dose.when.slice(1) : `los ${ageLabel(dose.ageMonths).toLowerCase()}`)

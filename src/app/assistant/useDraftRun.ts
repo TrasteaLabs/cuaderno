@@ -12,7 +12,7 @@ import type { Problem } from './ProblemCard'
  * **solo** el texto que se le da. Salir corta la petición y la tortuga deja de pensar (`onBusy`).
  */
 
-export const PROVIDER_NAME: Record<ProviderId, string> = { anthropic: 'Claude', openai: 'ChatGPT', gemini: 'Gemini', fake: 'El asistente de prueba' }
+const PROVIDER_NAME: Record<ProviderId, string> = { anthropic: 'Claude', openai: 'ChatGPT', gemini: 'Gemini', fake: 'El asistente de prueba' }
 
 /*
  * El proveedor de los tests y de `__demo` (guionizado); sin él, el de los ajustes, cargado al pedir. Fuera de desarrollo

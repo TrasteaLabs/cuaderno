@@ -16,13 +16,13 @@ import type { Entry, IsoDate } from './types'
 const H = 3600_000
 
 /** Mínimo de noches o de días completos para dar un rango (decisión de diseño, no evidencia). */
-export const RHYTHM_MIN = 5
+const RHYTHM_MIN = 5
 /** Un rato despierta de más de 8 h en el día casi siempre es que faltó apuntar una siesta. */
 const MAX_DAY_GAP_H = 8
 /** Desde los 3 años muchos ya no duermen siesta: un día sin siestas puede estar completo. */
 const NO_NAP_CHECK_MONTHS = 36
 
-export interface Segment {
+interface Segment {
   id: string
   kind: 'noche' | 'siesta'
   /** Milisegundos, ya recortados a la ventana. */
@@ -120,11 +120,6 @@ export function calendarDay(sessions: Entry<'sleep'>[], date: IsoDate, now = new
   return { date, from, to, segments }
 }
 
-/** Días naturales, del más reciente (`last`) hacia atrás. */
-export function calendarDays(sessions: Entry<'sleep'>[], last: IsoDate, count: number, now = new Date()): StripRow[] {
-  return Array.from({ length: count }, (_, i) => calendarDay(sessions, addDays(last, -i), now))
-}
-
 /** Un día de su ritmo. */
 export function rhythmDay(sessions: Entry<'sleep'>[], date: IsoDate, ageMonths: number, now = new Date()): RhythmDay {
   const nowMs = now.getTime()
@@ -183,7 +178,7 @@ export function rhythmDay(sessions: Entry<'sleep'>[], date: IsoDate, ageMonths: 
 }
 
 /** Los días de su ritmo que terminan en `last`, del más antiguo al más reciente. */
-export function rhythmDays(sessions: Entry<'sleep'>[], last: IsoDate, count: number, ageMonths: number, now = new Date()): RhythmDay[] {
+function rhythmDays(sessions: Entry<'sleep'>[], last: IsoDate, count: number, ageMonths: number, now = new Date()): RhythmDay[] {
   return Array.from({ length: count }, (_, i) => rhythmDay(sessions, addDays(last, i - count + 1), ageMonths, now))
 }
 
@@ -211,13 +206,13 @@ export function napCount(days: RhythmDay[]): NapCount | null {
   return { mode, modeDays, days: days.length, others, mixed }
 }
 
-export interface AwakeBySlot {
+interface AwakeBySlot {
   slot: AwakeSlot
   range: Range
   days: number
 }
 
-export interface Rhythm {
+interface Rhythm {
   /** Días mirados (7 o 14). */
   period: number
   nights: number
@@ -279,127 +274,4 @@ export function sleepRhythm(sessions: Entry<'sleep'>[], today: IsoDate, ageDays:
   }
   if (r.nights < RHYTHM_MIN && r.fullDays < RHYTHM_MIN && !r.awake.length) return { ok: false, reason: 'datos', nights: r.nights, fullDays: r.fullDays }
   return { ok: true, rhythm: r }
-}
-
-export interface WeekStats {
-  /** Primer y último día de la semana (bloques de 7 días que acaban hoy). */
-  start: IsoDate
-  end: IsoDate
-  nights: number
-  fullDays: number
-  /** Lo habitual de cada semana (mediana), con 3 días o más. */
-  total: number | null
-  night: number | null
-  bedtime: number | null
-  wake: number | null
-  wakings: number | null
-  naps: NapCount | null
-  /** De lo más bajo a lo más alto de esa semana (como en «Su ritmo»), con 3 días o más. */
-  ranges: { total: Range | null; night: Range | null; bedtime: Range | null; wake: Range | null; wakings: Range | null }
-}
-
-const rangeOf = (v: number[]) => (v.length >= 3 ? typicalRange(v) : null)
-const medianOf = (v: number[]) => (v.length >= 3 ? typicalRange(v)!.mid : null)
-
-/** Semana a semana, de la más antigua a la actual (bloques de 7 días que terminan hoy). */
-export function weeklyStats(sessions: Entry<'sleep'>[], today: IsoDate, weeks: number, ageDays: number, now = new Date()): WeekStats[] {
-  const ageMonths = ageDays / 30.44
-  const all = rhythmDays(sessions, today, weeks * 7, ageMonths, now)
-  return Array.from({ length: weeks }, (_, w) => {
-    const days = all.slice(w * 7, w * 7 + 7)
-    const nights = days.filter((d) => d.night).map((d) => d.night!)
-    const full = days.filter((d) => d.complete)
-    const counts = nights.map((n) => n.wakings).filter((x): x is number => x != null)
-    return {
-      start: days[0].date,
-      end: days[days.length - 1].date,
-      nights: nights.length,
-      fullDays: full.length,
-      total: medianOf(full.map((d) => d.totalMinutes)),
-      night: medianOf(nights.map((n) => n.minutes)),
-      bedtime: medianOf(nights.map((n) => n.bedtime)),
-      wake: medianOf(nights.map((n) => n.wake)),
-      wakings: medianOf(counts),
-      naps: full.length >= 3 ? napCount(full) : null,
-      ranges: {
-        total: rangeOf(full.map((d) => d.totalMinutes)),
-        night: rangeOf(nights.map((n) => n.minutes)),
-        bedtime: rangeOf(nights.map((n) => n.bedtime)),
-        wake: rangeOf(nights.map((n) => n.wake)),
-        wakings: rangeOf(counts),
-      },
-    }
-  })
-}
-
-export type ChangeMetric = 'night' | 'bedtime' | 'wake' | 'naps' | 'wakings' | 'total'
-
-export interface SleepChange {
-  metric: ChangeMetric
-  changed: boolean
-  /** Lo habitual hace un mes y estas dos semanas. */
-  before: number
-  after: number
-  /** Solo para las siestas: el reparto de las dos épocas. */
-  napsBefore?: NapCount
-  napsAfter?: NapCount
-}
-
-/** Cuánto tiene que moverse algo para contarlo como cambio (decisión de diseño, no evidencia). */
-export const CHANGE_THRESHOLD: Record<Exclude<ChangeMetric, 'naps'>, number> = { night: 30, bedtime: 20, wake: 20, wakings: 1, total: 45 }
-
-/**
- * Cambios frente a sus propias semanas (S6): estas dos semanas frente a hace un mes (de 4 a 8
- * semanas atrás). Solo compara cosas con 5 días o más en las dos épocas. Observaciones, no
- * explicaciones: no dice por qué (D19).
- */
-export function sleepChanges(sessions: Entry<'sleep'>[], today: IsoDate, ageDays: number, now = new Date()): SleepChange[] | null {
-  if (ageDays < RANGE_MIN_AGE_DAYS + 28) return null
-  const ageMonths = ageDays / 30.44
-  const recent = rhythmDays(sessions, today, 14, ageMonths, now)
-  const before = rhythmDays(sessions, addDays(today, -28), 28, ageMonths, now)
-  const out: SleepChange[] = []
-  const nightsOf = (days: RhythmDay[]) => days.filter((d) => d.night).map((d) => d.night!)
-  const compare = (metric: Exclude<ChangeMetric, 'naps'>, a: number[], b: number[]) => {
-    if (a.length < RHYTHM_MIN || b.length < RHYTHM_MIN) return
-    const x = typicalRange(a)!.mid
-    const y = typicalRange(b)!.mid
-    out.push({ metric, changed: Math.abs(y - x) >= CHANGE_THRESHOLD[metric], before: x, after: y })
-  }
-  const nb = nightsOf(before)
-  const na = nightsOf(recent)
-  compare('night', nb.map((n) => n.minutes), na.map((n) => n.minutes))
-  compare('bedtime', nb.map((n) => n.bedtime), na.map((n) => n.bedtime))
-  compare('wake', nb.map((n) => n.wake), na.map((n) => n.wake))
-  const wb = nb.map((n) => n.wakings).filter((x): x is number => x != null)
-  const wa = na.map((n) => n.wakings).filter((x): x is number => x != null)
-  compare('wakings', wb, wa)
-  const fb = before.filter((d) => d.complete)
-  const fa = recent.filter((d) => d.complete)
-  compare('total', fb.map((d) => d.totalMinutes), fa.map((d) => d.totalMinutes))
-  if (fb.length >= RHYTHM_MIN && fa.length >= RHYTHM_MIN) {
-    const x = napCount(fb)!
-    const y = napCount(fa)!
-    out.push({ metric: 'naps', changed: x.mode !== y.mode || (y.mixed && !x.mixed), before: x.mode, after: y.mode, napsBefore: x, napsAfter: y })
-  }
-  return out.length ? out : null
-}
-
-/** Lo dormido en las últimas `hours` horas: para los primeros meses, cuando aún no hay ritmo. */
-export function lastHours(sessions: Entry<'sleep'>[], hours: number, now = new Date()) {
-  const nowMs = now.getTime()
-  const from = nowMs - hours * H
-  const segments: Segment[] = []
-  let total = 0
-  let longest = 0
-  for (const s of sessions) {
-    const a = Math.max(startMs(s), from)
-    const b = Math.min(endMs(s, nowMs), nowMs)
-    if (b <= a) continue
-    total += (b - a) / 60000
-    longest = Math.max(longest, ...stretches(s, nowMs))
-    segments.push(segmentOf(s, a, b, [], nowMs))
-  }
-  segments.sort((x, y) => x.from - y.from)
-  return { from, to: nowMs, segments, totalMinutes: Math.round(total), count: segments.length, longest: Math.round(longest) }
 }

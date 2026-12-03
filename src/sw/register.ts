@@ -86,7 +86,7 @@ function keepUpdated(reg: ServiceWorkerRegistration) {
  * Nada que se pueda perder: en una pestaña raíz, sin hojas ni visores, y sin un campo con el cursor.
  * Si se ha pedido la actualización, vale cualquier pantalla: las pantallas no guardan nada a medias.
  */
-export function isSafeToReload(anyScreen = false): boolean {
+function isSafeToReload(anyScreen = false): boolean {
   const depth = typeof history.state?.depth === 'number' ? history.state.depth : 0
   if (depth > 0 && !anyScreen) return false
   if (document.querySelector('[role="dialog"]')) return false

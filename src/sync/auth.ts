@@ -48,7 +48,7 @@ export const NOT_CONFIGURED = 'Esta versión no tiene configurado Google Drive'
 let nativeToken: string | null = null
 
 /** Traduce lo que contesta el servicio de autorización de Android a un fallo con su salida. */
-export function nativeAuthError(e: unknown, interactive: boolean): RemoteError {
+function nativeAuthError(e: unknown, interactive: boolean): RemoteError {
   const code = String((e as { code?: string })?.code ?? '')
   const msg = String((e as Error)?.message ?? e)
   if (code === 'cancel' || /cancel/i.test(msg)) return new RemoteError('auth', 'Habéis cancelado la conexión con Google')

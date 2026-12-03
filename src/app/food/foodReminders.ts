@@ -27,7 +27,7 @@ export interface FoodReminderPrefs {
   weeklyHour: number
 }
 
-export const DEFAULT_FOOD_PREFS: FoodReminderPrefs = { followUp: false, followUpHour: 10, weekly: false, weekday: 6, weeklyHour: 10 }
+const DEFAULT_FOOD_PREFS: FoodReminderPrefs = { followUp: false, followUpHour: 10, weekly: false, weekday: 6, weeklyHour: 10 }
 export const META_FOOD_REMINDERS = 'food_reminders'
 export const META_IDEA_DISMISSED = 'food_idea_dismissed'
 
@@ -62,7 +62,7 @@ export async function dismissIdea(store: Store, childId: string, keys: string[],
 }
 
 /** El próximo día de la semana elegido, a su hora, después de `now`. */
-export function nextWeekly(now: Date, weekday: number, hour: number): Date {
+function nextWeekly(now: Date, weekday: number, hour: number): Date {
   const d = new Date(now)
   d.setHours(hour, 0, 0, 0)
   const ahead = (weekday - d.getDay() + 7) % 7

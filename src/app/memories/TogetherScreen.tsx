@@ -16,7 +16,7 @@ import { isVideo } from '../../store/media'
 import { firstVisual, memoryTitle, useFileMap, useMemories } from './parts'
 
 /** «Tenías 3 meses»: la edad dicha a ella, sin días (D32, Mirar juntas). */
-export function youWere(birth: string, date: string): string {
+function youWere(birth: string, date: string): string {
   const a = ageAt(birth, date)
   if (a.days <= 0) return 'Acababas de nacer'
   if (a.days < 14) return `Tenías ${a.days} ${a.days === 1 ? 'día' : 'días'}`

@@ -66,7 +66,7 @@ function wordMatches(word: string, root: string, prefix: boolean): boolean {
 const UNIT = /^\s*(cm|centimetro|kg|kilo|g\b|gr\b|gramo|ml|mililitro|semana|dia|mes|hora|minuto|ano|anos|%|vez|veces|percentil|toma|biberon|cacito)/
 
 /** Las palabras de la pregunta, con «fiebre», `temp39` y `temp40` donde hay una temperatura. */
-export function alarmTokens(question: string): string[] {
+function alarmTokens(question: string): string[] {
   const text = normalizeText(question)
   const extra: string[] = []
   for (const m of text.matchAll(/(?<![\d.,])(3[5-9]|4[0-3])(?:[.,](\d))?(?![\d])/g)) {
