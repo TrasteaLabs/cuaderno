@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Actualizado: 03/12/2026 (2.19.0, primera estable pública, y la web)
+Actualizado: 03/12/2026 (2.19.1 publicada; verificación de marca de Google a medias)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
 Ninguno en construcción. El 022 (abrir) sigue abierto por lo que depende de quien mantiene la app (ver Pendiente).
 
-**2.19.0, estable publicada el 03/12/2026**: es la beta 12 (con el 023 dentro), en las releases de `TrasteaLabs/cuaderno`, y la web en `cuaderno.trastealabs.com`. La ficha de Cuaderno en la web del estudio ya está publicada, con su descarga.
+**2.19.0, estable publicada el 03/12/2026**: es la beta 12 (con el 023 dentro), en las releases de `TrasteaLabs/cuaderno`, y la web en `cuaderno.trastealabs.com`. La ficha de Cuaderno en la web del estudio ya está publicada, con su descarga. **2.19.1** (mismo día): la política de privacidad de la web se deja leer a los robots (sin `noindex`), que Google la daba por vacía; el resto de la web sigue sin indexarse.
 
 ## Qué hay hecho
 - **2.19.0** (022 y 023, publicada): traer una copia desde el alta (la mudanza, D108); la web pública en Cloudflare (`cuaderno.trastealabs.com`), que sale con cada estable (D109); licencias cerradas (`PERMISO-ADICIONAL.md`) y privacidad igual en el repo y la web; el código aligerado y `check:sobras` en el `check` (023).
@@ -18,7 +18,7 @@ Ninguno en construcción. El 022 (abrir) sigue abierto por lo que depende de qui
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Pendiente
-- **Del 022, con quien mantiene la app** (`abrir.md` y `mudanza.md`): probar Drive en la web pública con una cuenta de pruebas; enviar la verificación de marca de Google (con el logotipo); registrar el paquete en Play Console; la mudanza de la familia (copia nueva, Drive en la app nueva, el otro móvil con la web nueva); archivar el repo de antes y retirar la web de antes. Por probar en el móvil: abrir una foto grande y un PDF en la app nueva.
+- **Del 022, con quien mantiene la app** (`abrir.md` y `mudanza.md`): probar Drive en la web pública con una cuenta de pruebas; la verificación de marca de Google: logotipo y página principal (`trastealabs.com/apps/cuaderno/`, que enlaza a la privacidad) guardados; la comprobación automática ya acepta la privacidad pero rechaza la página principal a ratos, falta apelar a revisión manual; registrar el paquete en Play Console; la mudanza de la familia (copia nueva, Drive en la app nueva, el otro móvil con la web nueva); archivar el repo de antes y retirar la web de antes. Por probar en el móvil: abrir una foto grande y un PDF en la app nueva.
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
 - **Para más adelante (candidatos a encargo):**
