@@ -2,7 +2,7 @@ import { firstLine } from '../labels'
 import type { TypeSpec } from './registry'
 
 /** Hasta qué mes hay foto del mes (la de los 3 años es la última). */
-export const MONTHLY_UNTIL_MONTHS = 36
+const MONTHLY_UNTIL_MONTHS = 36
 
 export const monthlySpec: TypeSpec<'monthly'> = {
   type: 'monthly',

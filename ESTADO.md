@@ -5,7 +5,7 @@ Actualizado: 03/12/2026 (repo público abierto, primera beta; 023 en construcci�
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-023-codigo-mas-ligero · fase: construcción
+023-codigo-mas-ligero · fase: entregado
 
 Antes de la primera estable, una revisión para simplificar, optimizar y quitar lo que no se usa, sin cambiar nada de lo que ve la familia: `docs/encargos/023-codigo-mas-ligero/plan.md`.
 

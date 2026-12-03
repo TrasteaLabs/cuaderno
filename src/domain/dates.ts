@@ -100,17 +100,6 @@ export function weekday(s: IsoDate): string {
   return WEEKDAYS[parseDate(s).getDay()]
 }
 
-/** «Hoy», «Ayer», «Mañana», «el martes» (esta semana) o la fecha. */
-export function relativeDay(s: IsoDate, now = new Date()): string {
-  const diff = diffDays(toIsoDate(now), s)
-  if (diff === 0) return 'Hoy'
-  if (diff === -1) return 'Ayer'
-  if (diff === 1) return 'Mañana'
-  if (diff > 1 && diff < 7) return `El ${weekday(s)}`
-  if (diff < -1 && diff > -7) return `El ${weekday(s)} pasado`
-  return formatCompactDate(s, now)
-}
-
 /**
  * La fecha de un campo de formulario (014): «Hoy, 29 nov», «Ayer, 28 nov», «Mañana, 30 nov» o el día de la semana
  * corto, «Vie, 27 nov» (con el año si no es el de ahora). Cabe en media fila a 360 dp.

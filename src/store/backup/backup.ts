@@ -16,7 +16,7 @@ import { ENTRY_FILE, ENTRY_MANIFEST, readPack, writePackEnd, writePackEntry, wri
 export const META_PASSPHRASE = 'backup_passphrase'
 export const META_LAST_BACKUP = 'last_backup_at'
 
-export interface Manifest {
+interface Manifest {
   format: 1
   app: string
   schema: number

@@ -6,7 +6,7 @@ import type { AnyEntry, RecordType } from './types'
  * pero se ven con todos los hermanos. Lo demás (también los trámites, las ayudas, los documentos y las dudas) es de
  * cada niño. Los ajustes globales (quién apunta, la ubicación, el tema) están en `meta`, no en registros.
  */
-export const HOUSE_TYPES: readonly RecordType[] = ['contact', 'family_fact', 'food']
+const HOUSE_TYPES: readonly RecordType[] = ['contact', 'family_fact', 'food']
 
 export const isHouseType = (type: RecordType): boolean => HOUSE_TYPES.includes(type)
 

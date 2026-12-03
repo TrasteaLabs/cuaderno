@@ -27,7 +27,7 @@ import { ESTADO } from './ayudas/estado'
 import { RETIRED_AIDS } from './ayudas/retiradas'
 
 export * from './ayudas/base'
-export { ESTADO, RETIRED_AIDS }
+export { ESTADO,  }
 
 /** Las de cada territorio, todos (los 17 y Ceuta y Melilla), en el orden de `REGIONS`. */
 export const AID_TERRITORIES: Record<Region, TerritoryContent> = {
@@ -51,8 +51,6 @@ export const AID_TERRITORIES: Record<Region, TerritoryContent> = {
   ceuta: CEUTA,
   melilla: MELILLA,
 }
-
-export const AIDS_REVIEWED_AT = ESTADO.aidsReviewedAt
 
 /** Todas, de todos los territorios y también las retiradas: para pintar el trámite de quien ya la apuntó. */
 export const AIDS: AidGuide[] = [...ESTADO.aids, ...Object.values(AID_TERRITORIES).flatMap((t) => t?.aids ?? []), ...RETIRED_AIDS]

@@ -44,7 +44,7 @@ function others(words: Entry<'word'>[], except?: string): Entry<'word'>[] {
 }
 
 /** Todas las copias vivas de una palabra (la de este móvil y, si se apuntó también en el otro, la de allí). */
-export const copiesOf = (words: Entry<'word'>[], e: Entry<'word'>) => words.filter((w) => !w.deletedAt && wordKey(w.data.word) === wordKey(e.data.word))
+const copiesOf = (words: Entry<'word'>[], e: Entry<'word'>) => words.filter((w) => !w.deletedAt && wordKey(w.data.word) === wordKey(e.data.word))
 
 /**
  * Quita una palabra (borrado lógico) con todas sus copias vivas, en un solo guardado: si no, al quitar la de la lista

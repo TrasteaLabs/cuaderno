@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { asleepMinutes, sleepToday, sleptMinutes } from './sleep'
+import { asleepMinutes, sleepToday } from './sleep'
 import { sleepDayDetail, sleepDays } from './sleepDay'
 import { dayStats, statsRange } from './sleepTrends'
 import { nightArc } from './sleepArc'
@@ -147,7 +147,6 @@ describe('la cuenta de «dormida» (D100)', () => {
       expect(asleepMinutes([running.data], -Infinity, Infinity, now)).toBe(120)
       const awake = mk(at(20, 12), null, 'siesta', [wake(at(20, 13, 30), null)])
       expect(asleepMinutes([awake.data], -Infinity, Infinity, now)).toBe(90)
-      expect(sleptMinutes(awake.data, now)).toBe(90)
     })
 
     it('un despertar sin hora de fin en un sueño ya terminado no se resta (no se sabe cuánto duró)', () => {

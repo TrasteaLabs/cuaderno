@@ -659,10 +659,6 @@ button.stepper__value .icon {
   margin: 0 0 var(--s-3);
 }
 
-.entry__title--letter {
-  font-style: italic;
-}
-
 .entry__block {
   margin-top: var(--s-6);
 }

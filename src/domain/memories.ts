@@ -170,15 +170,6 @@ export const yearsAgoLabel = (n: number) => `Hace ${n} ${n === 1 ? 'año' : 'añ
 /** Desde qué edad se propone la entrevista de cumpleaños. */
 export const INTERVIEW_FROM_AGE = 3
 
-/** Próximo cumpleaños (o el de hoy) y cuántos días faltan. */
-export function nextBirthday(birth: IsoDate, today: IsoDate): { age: number; date: IsoDate; days: number } {
-  const a = ageAt(birth, today)
-  const thisOne = addMonths(birth, a.years * 12)
-  if (a.years >= 1 && thisOne === today) return { age: a.years, date: today, days: 0 }
-  const date = addMonths(birth, (a.years + 1) * 12)
-  return { age: a.years + 1, date, days: diffDays(today, date) }
-}
-
 /**
  * La carta de su cumpleaños: se propone desde 14 días antes hasta 7 después si no hay ya una carta
  * escrita en ese margen.

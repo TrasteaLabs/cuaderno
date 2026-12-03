@@ -32,9 +32,9 @@ export interface BubbleLine {
 }
 
 /** El aire de un sueño recién acabado: menos de 30 minutos. */
-export const JUST_WOKE_MIN = 30
+const JUST_WOKE_MIN = 30
 /** Desde cuántos apuntes del día ofrece el resumen. */
-export const ENTRIES_FOR_SUMMARY = 3
+const ENTRIES_FOR_SUMMARY = 3
 
 type Rule = (f: BubbleFacts) => BubbleLine | null
 

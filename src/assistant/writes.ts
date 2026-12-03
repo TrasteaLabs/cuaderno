@@ -84,7 +84,7 @@ export async function acceptFact(store: WriteStore, text: string, now: Date = ne
 export type ProposalWriteStore = Pick<Store, 'create' | 'batch' | 'markDeleted' | 'list' | 'getMeta'>
 
 /** Una fila de la tarjeta que no pasa la validación de su formulario: no se apunta ninguna (todo o nada). */
-export class ProposalInvalidError extends Error {
+class ProposalInvalidError extends Error {
   readonly key: string
   constructor(key: string, reason: string) {
     super(`No se puede apuntar «${key}»: ${reason}`)

@@ -52,7 +52,7 @@ export interface DemoDeps {
 }
 
 /** Las escenas de la maqueta de la variante B (l. 637–643): tres colores, de arriba abajo. Las pinta la escena de P3. */
-export const DEMO_SCENES = {
+const DEMO_SCENES = {
   foto: ['#ee9f8a', '#b9d3bf', '#e9d3a6'],
   atardecer: ['#f2a36f', '#f5c9a0', '#d6a9c4'],
   blanca: ['#fbfaf7', '#f0eee9', '#e8ebee'],
@@ -61,7 +61,7 @@ export const DEMO_SCENES = {
 } as const
 export type DemoScene = keyof typeof DEMO_SCENES
 /** El evento que avisa a la escena (P3) de que `__demo.scene` ha cambiado; `detail`, los tres colores. */
-export const DEMO_SCENE_EVENT = 'cuaderno:demo-scene'
+const DEMO_SCENE_EVENT = 'cuaderno:demo-scene'
 
 type Opener = { tab: Nav['tab']; bubble?: string } | { path: Path | ((s: Services) => Promise<Path | null>) } | { capture: true }
 
@@ -558,10 +558,8 @@ export function createDemo(deps: DemoDeps) {
   }
 }
 
-export type Demo = ReturnType<typeof createDemo>
-
 /** Los estados de «Para el pediatra» (006 P6), los de la maqueta. */
-export const PEDIATRICIAN_STATES = ['datos', 'cargando', 'vacio', 'error', 'sin-conexion'] as const
+const PEDIATRICIAN_STATES = ['datos', 'cargando', 'vacio', 'error', 'sin-conexion'] as const
 export type PediatricianState = (typeof PEDIATRICIAN_STATES)[number]
 /** «Redactar con la tortuga» (006 P7) en los estados de la maqueta. */
 export const DRAFT_CASES = ['redactando', 'redactado', 'cifra', 'sin-conexion', 'error'] as const
@@ -672,7 +670,7 @@ export async function proposalScript(caso: ProposalCase, s: Services): Promise<{
 
 /* ---------- La conversación de prueba (005 P6) ---------- */
 
-export const CHAT_CASES = ['vacia', 'pensando', 'respuesta', 'foto', 'guia', 'ia', 'alarma', 'ficha', 'cortada', 'sin-conexion', 'sin-clave', 'clave-rechazada', 'sin-saldo', 'caido', 'ya-no-existe'] as const
+const CHAT_CASES = ['vacia', 'pensando', 'respuesta', 'foto', 'guia', 'ia', 'alarma', 'ficha', 'cortada', 'sin-conexion', 'sin-clave', 'clave-rechazada', 'sin-saldo', 'caido', 'ya-no-existe'] as const
 export type ChatCase = (typeof CHAT_CASES)[number]
 
 const abortError = () => new DOMException('Parada', 'AbortError')
@@ -795,7 +793,7 @@ async function chatScript(caso: ChatCase, s: Services): Promise<Script> {
  * cuaderno (las medidas, las fotos, las vacunas, una idea de alimento) y redactando con lo que le devuelven. Cita el
  * registro por su id, como haría un modelo, para que la app ponga su tarjeta. Sin red ni clave.
  */
-export function devFakeProvider(): Provider {
+function devFakeProvider(): Provider {
   return {
     id: 'fake',
     async *stream(req): AsyncGenerator<StreamEvent> {
@@ -842,4 +840,3 @@ export function devFakeProvider(): Provider {
     },
   }
 }
-

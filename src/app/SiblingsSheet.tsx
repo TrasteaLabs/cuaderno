@@ -11,7 +11,7 @@ import { useChild, useSiblings } from './child'
 import { useNav } from './router'
 
 /** La cara de un niño en una fila: su foto o su inicial, en redondo (rows.css). */
-export function ChildFace({ child }: { child: Entry<'child'> }) {
+function ChildFace({ child }: { child: Entry<'child'> }) {
   const { data } = useFiles(child.data.photoFileId ? [child.data.photoFileId] : [])
   const url = useFileUrl(data?.[0])
   return <span className="row__icon row__face">{url ? <img src={url} alt="" /> : <span aria-hidden>{child.data.name.slice(0, 1).toUpperCase()}</span>}</span>

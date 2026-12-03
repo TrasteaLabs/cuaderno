@@ -4,7 +4,7 @@ import { createDb } from '../store/db/createDb'
 import { capacitorFileStore, type FileStore } from '../store/files'
 import { migrate } from '../store/migrate'
 import { Store } from '../store/records'
-import type { Entry, RecordType } from '../domain/types'
+import type { RecordType } from '../domain/types'
 import { SyncService, withRemoteFiles, type SyncStatus } from '../sync/service'
 
 /**
@@ -235,8 +235,3 @@ export function useLive<T>(
 }
 
 const sameDeps = (a: unknown[] | null, b: unknown[]) => !!a && a.length === b.length && a.every((d, i) => Object.is(d, b[i]))
-
-/** Un registro concreto, en vivo. */
-export function useEntry<K extends RecordType>(id: string | null | undefined, type: K) {
-  return useLive(async ({ store }) => (id ? store.get<K>(id) : null) as Promise<Entry<K> | null>, [id], [type, 'file'])
-}

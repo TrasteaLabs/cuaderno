@@ -41,7 +41,7 @@ export function activeReminders(sleep: SleepReminderPrefs, food: FoodReminderPre
 }
 
 /** Lo elegido de cada aviso con opciones, en una línea (la fila lo enseña siempre, encendido o no). */
-export const daysBeforeText = (d: number) => (d === 0 ? 'Solo el día' : d === 1 ? 'El día antes' : `${d} días antes`)
+const daysBeforeText = (d: number) => (d === 0 ? 'Solo el día' : d === 1 ? 'El día antes' : `${d} días antes`)
 const hourText = (h: number) => `${h}:00`
 
 type Editing = 'citas' | 'vista' | 'apuntar' | 'duerme' | 'sento' | 'idea' | null

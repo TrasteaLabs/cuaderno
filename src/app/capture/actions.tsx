@@ -13,7 +13,7 @@ export interface CaptureCtx {
 }
 
 /** Adónde lleva una acción: una pantalla, o la hoja del sueño (empezar o parar el cronómetro, o uno pasado). */
-export type CaptureTarget = Path | { sleep: 'toggle' | 'past' }
+type CaptureTarget = Path | { sleep: 'toggle' | 'past' }
 
 export interface CaptureAction {
   /** El icono (Material Symbols): la loseta y la fila lo pintan a 24 px. */

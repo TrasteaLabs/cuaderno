@@ -10,8 +10,6 @@ import ramita from '../../assets/album/ramita.svg'
 import conejo from '../../assets/album/conejo.svg'
 import { Doodle } from './Doodle'
 
-export type TextField = 'title' | 'text' | 'sub'
-
 export interface PageHandlers {
   onPhoto?: (page: AlbumPage, index: number) => void
   onText?: (page: AlbumPage) => void
@@ -207,7 +205,7 @@ function SlotView({
 }
 
 /** Foto del álbum: miniatura en la vista previa y a calidad de archivo al imprimir. */
-export function AlbumImg({ file, full, focal, onDone }: { file: FileMeta | undefined; full: boolean; focal?: { fx?: number; fy?: number }; onDone?: (ok: boolean) => void }) {
+function AlbumImg({ file, full, focal, onDone }: { file: FileMeta | undefined; full: boolean; focal?: { fx?: number; fy?: number }; onDone?: (ok: boolean) => void }) {
   const url = useFileUrl(file, full)
   const done = useRef(false)
   const finish = (ok: boolean) => {

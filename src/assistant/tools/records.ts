@@ -23,7 +23,7 @@ import { ArgsError, EMPTY, isIsoDate } from './args'
 const NOT_LISTABLE: RecordType[] = ['child', 'question', 'family_fact']
 
 /** Todos los tipos menos los de `NOT_LISTABLE`. */
-export const LISTABLE: RecordType[] = ALL_SPECS.map((s) => s.type).filter((t) => !NOT_LISTABLE.includes(t))
+const LISTABLE: RecordType[] = ALL_SPECS.map((s) => s.type).filter((t) => !NOT_LISTABLE.includes(t))
 
 const MAX_LIMIT = 30
 const NOTEBOOK = { kind: 'notebook' } as const
@@ -31,7 +31,7 @@ const NOTEBOOK = { kind: 'notebook' } as const
 const types = { type: 'array', items: { type: 'string', enum: LISTABLE }, description: 'Solo estos tipos de registro' } as const
 const limit = { type: 'integer', minimum: 1, maximum: MAX_LIMIT, description: `Cuántos, como mucho ${MAX_LIMIT} (por defecto 20)` } as const
 
-export interface RecordRow {
+interface RecordRow {
   id: string
   type: RecordType
   typeLabel: string
@@ -75,7 +75,7 @@ async function visible(store: ReadStore, childId: string, q: NonNullable<Paramet
 }
 
 /** ¿Hay algo apuntado del niño (o de la casa) además de la ficha? */
-export async function hasRecords(store: ReadStore, childId: string): Promise<boolean> {
+async function hasRecords(store: ReadStore, childId: string): Promise<boolean> {
   const { own, house } = splitTypes(LISTABLE)
   if ((await store.count({ types: own, childId })) > 0) return true
   // De la casa (017): sin filtrar por niño.

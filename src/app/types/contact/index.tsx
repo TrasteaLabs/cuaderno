@@ -13,7 +13,7 @@ import { ChoiceChips, Fold, Folds, TextArea, TextField } from '../../../ui/field
 
 const CENTER_ROLES_NEW = ['Centro de salud', 'Hospital', 'Urgencias', 'Clínica o consulta']
 
-export function ContactForm({ draft, setData }: FormProps<'contact'>) {
+function ContactForm({ draft, setData }: FormProps<'contact'>) {
   const params = useParams()
   const c = draft.data
   const kind = contactKind(c)

@@ -10,10 +10,10 @@ import { AVOID_LINKS } from '../content/foodRules'
  * - sus líneas propias de seguridad (foodSafety) y las cautelas ya verificadas, separadas por motivo.
  */
 export type FormId = 'pure' | 'mano' | 'trocitos'
-export type Motive = 'atragantamiento' | 'preparacion' | 'edad' | 'cantidad' | 'alergeno' | 'etiqueta' | 'contaminante' | 'otro'
+type Motive = 'atragantamiento' | 'preparacion' | 'edad' | 'cantidad' | 'alergeno' | 'etiqueta' | 'contaminante' | 'otro'
 export type Picto = 'tira' | 'cuartos' | 'chafado' | 'desmigado' | 'trocitos' | 'molido' | 'untado' | 'cuchara'
 
-export const MOTIVE_LABEL: Record<Motive, string> = {
+const MOTIVE_LABEL: Record<Motive, string> = {
   atragantamiento: 'Atragantamiento',
   preparacion: 'Preparación',
   edad: 'Edad',
@@ -34,7 +34,7 @@ export interface Line {
   by?: string
 }
 
-export interface FormGuide {
+interface FormGuide {
   id: FormId
   label: string
   text: string
@@ -118,8 +118,7 @@ export function storageGuide(key: string | null): StorageGuide | null {
 }
 
 export const MEAL = prep.meal as (Line & { title: string })[]
-export const FORM_NOTE = prep.formNote as Line
-export const DISCREPANCIES = prep.discrepancies as { topic: string; text: string; sources: string[] }[]
+const DISCREPANCIES = prep.discrepancies as { topic: string; text: string; sources: string[] }[]
 export const PREP_SOURCES = prep.sources as { id: string; org: string; title: string; url: string; date: string | null }[]
 export const PREP_REVIEWED_AT = prep.reviewedAt
 
@@ -144,7 +143,6 @@ export interface AllergenItem {
   prefer?: string[]
 }
 export const ALLERGEN_LIST = prep.allergens.list as AllergenItem[]
-export const ALLERGEN_POINTS = prep.allergens.points as Line[]
 
 export function matchesAllergen(item: AllergenItem, food: Pick<CatalogFood, 'allergens' | 'group'>): boolean {
   return (item.allergenIds ?? []).some((a) => food.allergens.includes(a)) || (item.groups ?? []).includes(food.group)

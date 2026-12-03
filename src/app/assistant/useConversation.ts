@@ -26,9 +26,9 @@ import type { TurtleState } from './Turtle'
  * fila queda «Guardado desde su formulario» (`saved`, con su id) y sale de «Apuntar». Cerrar sin guardar no cambia nada.
  */
 
-export type TurnPhase = 'thinking' | 'speaking' | 'done' | 'error' | 'stopped'
+type TurnPhase = 'thinking' | 'speaking' | 'done' | 'error' | 'stopped'
 export type FactState = 'proposed' | 'accepted' | 'declined'
-export type EntryCardStatus = 'open' | 'saving' | 'committed' | 'discarded'
+type EntryCardStatus = 'open' | 'saving' | 'committed' | 'discarded'
 
 /** La tarjeta de una propuesta (006 P3): lo que se ve y lo que se ha apuntado desde ella. */
 export interface EntryCard {

@@ -17,13 +17,11 @@ import { animateCurve, tokenCurve, type CurveAnimation } from './curve'
  */
 
 /** px/s: un golpe de dedo hacia abajo más rápido que esto cierra, esté donde esté. */
-export const CLOSE_VELOCITY = 600
+const CLOSE_VELOCITY = 600
 /** s: a dónde iría con la velocidad que lleva (posición + velocidad × esto). */
-export const PROJECTION = 0.18
+const PROJECTION = 0.18
 /** Por debajo de esta parte de su alto (con la proyección), se cierra. */
-export const CLOSE_AT = 0.4
-/** El velo arriba del todo. */
-export const VEIL = 0.35
+const CLOSE_AT = 0.4
 /** px que baja de más al cerrarse, para que no quede a la vista su sombra. */
 const GAP = 16
 /** px: lo que tiene que tirar el dedo hacia abajo desde el contenido para que el gesto sea de la hoja. */
@@ -46,9 +44,9 @@ export const FLING = 0.11
 /** ms: la velocidad al soltar sale de las muestras de este último rato (la guía de Cristal). */
 export const VELOCITY_WINDOW = 100
 /** La goma hacia arriba: cuanto más se tira, menos sube (la de la guía de Cristal). */
-export const RESISTANCE = 0.55
+const RESISTANCE = 0.55
 /** ms: lo menos que tarda en salir, aunque el dedo la lance muy deprisa. */
-export const MIN_EXIT = 150
+const MIN_EXIT = 150
 /** --ease-hoja arranca a unas 2,25 veces su velocidad media: con esa duración sale a la velocidad del dedo. */
 const HOJA_START = 2.25
 
@@ -69,11 +67,6 @@ export function dragOffset(raw: number, height: number): number {
   const d = -raw
   const h = Math.max(1, height)
   return -((d * h * RESISTANCE) / (h + RESISTANCE * d))
-}
-
-/** El velo según lo que ha subido: del 35 % arriba del todo a 0 abajo. */
-export function veilFor(y: number, travel: number): number {
-  return VEIL * Math.min(1, Math.max(0, 1 - y / travel))
 }
 
 /**

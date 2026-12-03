@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FLING, PULL_DELAY, dragOffset, exitMs, pullReady, sheetShouldClose, shouldClose, veilFor, velocityTracker } from './sheetDrag'
+import { FLING, PULL_DELAY, dragOffset, exitMs, pullReady, sheetShouldClose, shouldClose, velocityTracker } from './sheetDrag'
 
 // Encargo 012 (Cristal 1.6, D27): la hoja de la web.
 describe('sheetShouldClose (D27: pasado el 40 % o soltada a más de 0,11 px/ms)', () => {
@@ -83,16 +83,6 @@ describe('velocityTracker', () => {
     v.add(20, 10)
     v.reset()
     expect(v.velocity()).toBe(0)
-  })
-})
-
-describe('veilFor', () => {
-  it('va del 35 % arriba del todo a 0 abajo, sin salirse', () => {
-    expect(veilFor(0, 500)).toBeCloseTo(0.35)
-    expect(veilFor(250, 500)).toBeCloseTo(0.175)
-    expect(veilFor(500, 500)).toBe(0)
-    expect(veilFor(-40, 500)).toBeCloseTo(0.35)
-    expect(veilFor(900, 500)).toBe(0)
   })
 })
 

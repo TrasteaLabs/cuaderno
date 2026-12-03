@@ -82,7 +82,7 @@ function MonthDraftBody({ child, month, text, setText }: { child: Entry<'child'>
   )
 }
 
-export function MonthlyForm({ draft, setData, setDraft, child }: FormProps<'monthly'>) {
+function MonthlyForm({ draft, setData, setDraft, child }: FormProps<'monthly'>) {
   const nav = useNav()
   const params = useParams()
   const m = draft.data.month

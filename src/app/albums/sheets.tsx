@@ -4,6 +4,7 @@ import { Sheet } from '../../ui/Sheet'
 import { Switch as SwitchControl } from '../../ui/Switch'
 import { TextArea, TextField } from '../../ui/fields'
 import { Photo, useFileUrl } from '../../ui/photos'
+import { ThumbRow } from '../../ui/rows'
 import { geometry, innerBox, isLowRes } from '../../domain/albumTemplates'
 import type { AlbumPage, PoolPhoto } from '../../domain/album'
 import type { AlbumData, FileMeta } from '../../domain/types'
@@ -107,11 +108,11 @@ export function PhotoSheet({
         />
       )}
       <ul className="group">
-        <SheetRow icon={<Icon name="photo_library" size="lg" />} title="Cambiar por otra" onClick={() => setMode('swap')} />
-        <SheetRow icon={<Icon name="open_with" size="lg" />} title="Recolocar" onClick={() => setMode('frame')} />
-        {!special && <SheetRow icon={<Icon name="star" size="lg" />} title="Usar de portada" onClick={() => onCover(photo.fileId)} />}
+        <ThumbRow icon={<Icon name="photo_library" size="lg" />} title="Cambiar por otra" onClick={() => setMode('swap')} />
+        <ThumbRow icon={<Icon name="open_with" size="lg" />} title="Recolocar" onClick={() => setMode('frame')} />
+        {!special && <ThumbRow icon={<Icon name="star" size="lg" />} title="Usar de portada" onClick={() => onCover(photo.fileId)} />}
         {page.template !== 'firsts' && (
-          <SheetRow
+          <ThumbRow
             icon={page.template === 'cover' || page.template === 'back' ? <Icon name="close" size="lg" /> : <Icon name="delete" size="lg" />}
             title={page.template === 'cover' ? 'Portada ilustrada, sin foto' : page.template === 'back' ? 'Contraportada sin foto' : 'Quitar del álbum'}
             sub={special ? undefined : 'Sigue en Recuerdos'}
@@ -120,20 +121,6 @@ export function PhotoSheet({
         )}
       </ul>
     </Sheet>
-  )
-}
-
-function SheetRow({ icon, title, sub, onClick }: { icon: React.ReactNode; title: string; sub?: string; onClick: () => void }) {
-  return (
-    <li>
-      <button className="grow" onClick={onClick}>
-        <span className="grow__icon">{icon}</span>
-        <span className="grow__main">
-          <span className="grow__title">{title}</span>
-          {sub && <span className="grow__sub">{sub}</span>}
-        </span>
-      </button>
-    </li>
   )
 }
 
@@ -235,8 +222,8 @@ export function SettingsSheet({ album, saved, onClose, onChange, onReset, onDele
         <Switch on={!!album.letters} onChange={(v) => onChange({ letters: v })} title="Cartas" sub="Las cerradas no entran nunca" />
       </ul>
       <ul className="group" style={{ marginTop: 'var(--s-5)' }}>
-        <SheetRow icon={<Icon name="photo_library" size="lg" />} title="Volver a la selección de la app" onClick={onReset} />
-        {saved && <SheetRow icon={<Icon name="delete" size="lg" />} title="Borrar el álbum" onClick={onDelete} />}
+        <ThumbRow icon={<Icon name="photo_library" size="lg" />} title="Volver a la selección de la app" onClick={onReset} />
+        {saved && <ThumbRow icon={<Icon name="delete" size="lg" />} title="Borrar el álbum" onClick={onDelete} />}
       </ul>
     </Sheet>
   )

@@ -14,7 +14,7 @@ export const AREAS: Area[] = ['social', 'lenguaje', 'cognitivo', 'movimiento']
 /** Los nombres de las áreas, cortos para la pantalla (los largos están en el contenido). */
 export const AREA_LABEL: Record<Area, string> = { social: 'Social y emocional', lenguaje: 'Habla y comunicación', cognitivo: 'Aprendizaje', movimiento: 'Movimiento' }
 
-export interface CheckpointItem {
+interface CheckpointItem {
   id: string
   area: Area
   text: string
@@ -49,7 +49,7 @@ export interface MotorWindow {
 
 export const CHECKPOINTS = development.checkpoints as Checkpoint[]
 export const SUGGESTIONS = development.suggestions as Suggestion[]
-export const MOTOR = development.motor as MotorWindow[]
+const MOTOR = development.motor as MotorWindow[]
 export const DEVELOPMENT_REVIEWED_AT = development.reviewedAt
 export const DEVELOPMENT_SOURCES = development.sources
 export const DEVELOPMENT_MEANING = development.meaning

@@ -3,7 +3,6 @@ import { ALL_SPECS, type CaptureSpec } from './types/registry'
 import type { RecordType } from './types'
 
 export { FOOD_FROM_MONTHS } from './types/food_try'
-export { MONTHLY_UNTIL_MONTHS } from './types/monthly'
 
 /** Cada cosa que se puede apuntar desde la hoja «+». */
 export type CaptureKind =

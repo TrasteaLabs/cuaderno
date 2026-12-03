@@ -12,7 +12,7 @@ import { AttachmentsEditor } from '../../../ui/photos'
 
 const STATUSES: ProcedureStatus[] = ['pendiente', 'en_curso', 'hecho', 'no_aplica']
 
-export function ProcedureForm({ draft, setData }: FormProps<'procedure'>) {
+function ProcedureForm({ draft, setData }: FormProps<'procedure'>) {
   return (
     <>
       {/* Con su etiqueta, como los demás títulos de formulario (014: antes, solo el ejemplo, sin nombre para el lector). */}

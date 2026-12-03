@@ -8,7 +8,7 @@ import { to } from '../../../domain/paths'
 import { measurementSpec } from '../../../domain/types/measurement'
 import { NumberField, TextField } from '../../../ui/fields'
 
-export function MeasurementForm({ draft, setDraft, setData }: FormProps<'measurement'>) {
+function MeasurementForm({ draft, setDraft, setData }: FormProps<'measurement'>) {
   const m = draft.measurement!
   return (
     <>

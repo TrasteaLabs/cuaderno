@@ -14,7 +14,7 @@ export interface SeedOptions {
 }
 
 /** Los nombres inventados del bebé de ejemplo, según su sexo. */
-export const SEED_NAMES = { f: 'Lucía', m: 'Hugo', none: 'Alex' } as const
+const SEED_NAMES = { f: 'Lucía', m: 'Hugo', none: 'Alex' } as const
 
 export function seedName(sex: SeedOptions['sex']): string {
   return SEED_NAMES[sex === undefined ? 'f' : (sex ?? 'none')]

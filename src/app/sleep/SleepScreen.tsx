@@ -4,11 +4,10 @@ import { useChild } from '../child'
 import { useLive } from '../services'
 import { useNav } from '../router'
 import { PageHead, Screen, Section, EmptyState } from '../../ui/Screen'
-import { GuideBlock, GuideSource } from '../guides/Guide'
+import { GuideBlock, GuideRow, GuideSource } from '../guides/Guide'
 import { HoursRange } from './HoursRange'
 import sleepContent from '../../content/sleep.json'
 import { articleForAge, CONSULTAR_SUENO, DORMIR_SEGURO, RUTINAS, SLEEP_AGE_ARTICLES } from '../../content/guides'
-import { readingMinutes } from '../../content/guides/model'
 import { addDays, diffDays, parseDate, today } from '../../domain/dates'
 import { sleepRhythm, type Range } from '../../domain/sleepRhythm'
 import { guideForAge } from './ageGuide'
@@ -17,8 +16,6 @@ import { statsRange, weeksRange } from '../../domain/sleepTrends'
 import { useSleepSheet } from './SleepSheet'
 import { to } from '../../domain/paths'
 import { TurtlePerch } from '../assistant/TurtlePerch'
-
-export { guideForAge }
 
 type Tab = TrendTab | 'guia'
 
@@ -207,20 +204,7 @@ function GuideTab({ guide, herTotal, name, born, months }: { guide: ReturnType<t
       <Section kicker="Guías de sueño">
         <ul className="list">
           {rows.map((a) => (
-            <li key={a.id}>
-              <button className="row" onClick={() => nav.push(to.guide(a.id))}>
-                <span className="guide-thumb guide-thumb--sleep" aria-hidden>
-                  {GUIDE_ICON[a.id] ?? <Icon name="nights_stay" size="lg" />}
-                </span>
-                <span className="row__main">
-                  <span className="row__title">{a.title}</span>
-                  <span className="row__sub">
-                    {a.summary} · {readingMinutes(a)} min
-                  </span>
-                </span>
-                <Icon name="chevron_right" size="md" className="faint" />
-              </button>
-            </li>
+            <GuideRow key={a.id} article={a} tone="sleep" thumb={GUIDE_ICON[a.id] ?? <Icon name="nights_stay" size="lg" />} onOpen={() => nav.push(to.guide(a.id))} />
           ))}
         </ul>
       </Section>

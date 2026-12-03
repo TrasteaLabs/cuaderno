@@ -11,7 +11,7 @@ import { medicationSpec } from '../../../domain/types/medication'
 import { TextArea } from '../../../ui/fields'
 
 /** Una medicina suelta (D45), o una de una visita al editarla desde su ficha. */
-export function MedicationForm({ draft, setData, setDraft }: FormProps<'medication'>) {
+function MedicationForm({ draft, setData, setDraft }: FormProps<'medication'>) {
   return (
     <>
       <MedicationFields

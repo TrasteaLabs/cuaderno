@@ -24,8 +24,8 @@ export const META_SYNC_PUSHED = 'sync_pushed_hlc'
 export const META_SYNC_SEQ = 'sync_seq'
 export const META_SYNC_APPLIED = 'sync_applied'
 /** Hasta dónde ha subido Android con la app cerrada (D67). */
-export const META_SYNC_PUSHED_BG = 'sync_pushed_bg_hlc'
-export const META_SYNC_SEQ_BG = 'sync_seq_bg'
+const META_SYNC_PUSHED_BG = 'sync_pushed_bg_hlc'
+const META_SYNC_SEQ_BG = 'sync_seq_bg'
 
 /**
  * Lo que sube Android con la app cerrada (D67) va en una serie de paquetes aparte, `<móvil>w-<n.º>`:
@@ -35,11 +35,11 @@ export const META_SYNC_SEQ_BG = 'sync_seq_bg'
 export const backgroundDevice = (device: string) => `${device}w`
 
 /** Por encima de este tamaño, los archivos se suben y se bajan por trozos (D42). */
-export const STREAM_MIN = 8 * 1024 * 1024
+const STREAM_MIN = 8 * 1024 * 1024
 /** Cada cuántos paquetes nuevos se escribe una foto del cuaderno entero (D42). */
-export const SNAPSHOT_EVERY = 100
+const SNAPSHOT_EVERY = 100
 /** Cuántos paquetes se bajan a la vez al ponerse al día (D65). */
-export const FETCH_CONCURRENCY = 6
+const FETCH_CONCURRENCY = 6
 
 const FOLDER_FILE = 'cuaderno.json'
 const CHECK_TEXT = 'cuaderno-de-la-familia'
@@ -142,12 +142,12 @@ export interface PeerInfo {
 }
 
 export const packageName = (device: string, seq: number) => `${device}-${String(seq).padStart(8, '0')}.cdc`
-export const snapshotName = (device: string, total: number) => `snap-${device}-${String(total).padStart(8, '0')}.cdc`
+const snapshotName = (device: string, total: number) => `snap-${device}-${String(total).padStart(8, '0')}.cdc`
 export const remoteMediaName = (f: Pick<FileMeta, 'id' | 'ext'>) => `${f.id}.${f.ext}`
 export const remoteThumbName = (id: string) => `${id}.thumb`
 
 /** Lee (o crea, si la carpeta está vacía) la ficha de la carpeta y comprueba la frase de paso. */
-export async function openFolder(remote: Remote, passphrase: string, device: string, iterations = DEFAULT_ITERATIONS, create = true): Promise<FolderInfo> {
+async function openFolder(remote: Remote, passphrase: string, device: string, iterations = DEFAULT_ITERATIONS, create = true): Promise<FolderInfo> {
   const root = await remote.list('raiz')
   const file = root.find((f) => f.name === FOLDER_FILE)
   if (!file && !create) throw new RemoteError('otro', 'No está la carpeta del cuaderno en Drive')

@@ -16,7 +16,7 @@ const FACT_KINDS: { value: FactKind; label: string }[] = [
   { value: 'otro', label: 'Otro' },
 ]
 
-export function HealthFactForm({ draft, setData, setDraft }: FormProps<'health_fact'>) {
+function HealthFactForm({ draft, setData, setDraft }: FormProps<'health_fact'>) {
   return (
     <>
       <ChoiceChips label="Qué es" options={FACT_KINDS} value={draft.data.kind} onChange={(kind) => kind && setData({ kind })} />

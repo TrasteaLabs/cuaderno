@@ -5,10 +5,10 @@ import { hasNativeMedia, heicToJpeg, transcodeVideo } from '../native/media'
 import { encodeImage, type Encoded } from './imageEncode'
 
 /** Calidad de archivo: suficiente para imprimir a página completa (ver DECISIONES D7). */
-export const ARCHIVE_MAX_SIDE = 2560
-export const ARCHIVE_QUALITY = 0.86
-export const THUMB_MAX_SIDE = 640
-export const THUMB_QUALITY = 0.8
+const ARCHIVE_MAX_SIDE = 2560
+const ARCHIVE_QUALITY = 0.86
+const THUMB_MAX_SIDE = 640
+const THUMB_QUALITY = 0.8
 
 const IMAGE_TYPES = /^image\/(jpeg|png|webp|gif|avif|bmp)$/
 const HEIC = (f: File) => /^image\/hei[cf]/.test(f.type) || /\.hei[cf]$/i.test(f.name)
@@ -55,7 +55,7 @@ function fitWithin(w: number, h: number, max: number) {
   return { w: Math.round(w * scale), h: Math.round(h * scale) }
 }
 
-export function extFrom(name: string, mime: string): string {
+function extFrom(name: string, mime: string): string {
   const fromName = /\.([a-z0-9]{1,8})$/i.exec(name)?.[1]
   if (fromName) return fromName.toLowerCase()
   const known: Record<string, string> = {

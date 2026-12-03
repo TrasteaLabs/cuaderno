@@ -51,7 +51,7 @@ export function firstVisual(e: AnyEntry, files: Map<string, FileMeta>): FileMeta
   return null
 }
 
-export function firstAudio(e: AnyEntry, files: Map<string, FileMeta>): FileMeta | null {
+function firstAudio(e: AnyEntry, files: Map<string, FileMeta>): FileMeta | null {
   for (const id of memoryFiles(e)) {
     const f = files.get(id)
     if (f && isAudio(f)) return f
@@ -77,7 +77,7 @@ export function memoryTitle(e: MemoryEntry): string {
  * Una pieza del mosaico de un mes o de Momentos: la foto manda y el texto va debajo
  * (nunca encima: el contraste no depende de la foto).
  */
-export function MemoryTile({ entry, files, birth, tall = false }: { entry: MemoryEntry; files: Map<string, FileMeta>; birth: string; tall?: boolean }) {
+function MemoryTile({ entry, files, birth, tall = false }: { entry: MemoryEntry; files: Map<string, FileMeta>; birth: string; tall?: boolean }) {
   const nav = useNav()
   const open = () => nav.push(to.entry(entry.id))
   const f = memoryFields(entry)

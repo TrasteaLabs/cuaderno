@@ -59,7 +59,7 @@ export type Block =
   /** Enlace a otra guía o a una pantalla de la app. */
   | { type: 'link'; label: string; to: Path; detail?: string }
 
-export interface ArticleSection {
+interface ArticleSection {
   id: string
   title: string
   blocks: Block[]
@@ -157,7 +157,7 @@ export function hoursFor(band: string) {
  * marca numerada. El renderizado recorre los bloques en el mismo orden, así que la numeración es la
  * de la primera aparición.
  */
-export function blockRefs(block: Block): string[][] {
+function blockRefs(block: Block): string[][] {
   const of = (s: Sentence) => [...new Set(pointsOf(s.from).flatMap((p) => p.sources))]
   switch (block.type) {
     case 'p':

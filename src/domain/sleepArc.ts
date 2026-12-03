@@ -23,7 +23,7 @@ const USUAL_MIN_DAYS = 4
 /** Una siesta de hoy «es» la habitual si empieza hasta esto antes o después de su rango. */
 const MATCH_MARGIN_MIN = 45
 
-export interface ArcItem {
+interface ArcItem {
   id: string
   kind: 'noche' | 'siesta'
   /** Milisegundos, recortados al arco. */
@@ -50,7 +50,7 @@ export interface UsualNap {
   perDay: { date: IsoDate; start: number | null; end: number | null }[]
 }
 
-export interface Expected {
+interface Expected {
   /** Dibujo: de su hora habitual de empezar a la de terminar (ms). */
   from: number
   to: number

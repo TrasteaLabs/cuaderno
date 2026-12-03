@@ -12,7 +12,7 @@ import type { ProcedureTemplate } from '../procedures'
  */
 
 /** De quién es una ficha: del Estado o de un territorio (el nivel municipal ya no existe, 019). */
-export type AidLevel = 'espana' | Region
+type AidLevel = 'espana' | Region
 
 /** Territorio histórico del País Vasco: el IRPF y sus deducciones son de cada Diputación Foral. */
 export const TERRITORIES = ['alava', 'bizkaia', 'gipuzkoa'] as const
@@ -84,7 +84,7 @@ export interface AidGuide {
 }
 
 /** Cómo se hace un trámite general en un territorio: lo que cambia respecto a la plantilla general. */
-export type ProcedureOverride = Partial<Pick<ProcedureTemplate, 'title' | 'when' | 'where' | 'documents' | 'notes' | 'url' | 'source' | 'deadlineDays'>>
+type ProcedureOverride = Partial<Pick<ProcedureTemplate, 'title' | 'when' | 'where' | 'documents' | 'notes' | 'url' | 'source' | 'deadlineDays'>>
 
 export interface AidNote {
   title: string

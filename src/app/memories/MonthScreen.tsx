@@ -162,7 +162,7 @@ function Changes({ n, coverFile, all, files }: { n: number; monthly: Entry<'mont
 }
 
 /** Dos fotos superpuestas; un deslizador (también con teclado y TalkBack) descubre la de después. */
-export function CompareSlider({ before, after, beforeLabel, afterLabel }: { before: FileMeta; after: FileMeta; beforeLabel: string; afterLabel: string }) {
+function CompareSlider({ before, after, beforeLabel, afterLabel }: { before: FileMeta; after: FileMeta; beforeLabel: string; afterLabel: string }) {
   const [pos, setPos] = useState(50)
   return (
     <div className="compare">

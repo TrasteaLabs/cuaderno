@@ -26,8 +26,8 @@ import './assistant.css'
  * sobre el descanso, pero lo forzado por `__demo.turtle` sigue mandando sobre él. Sin `state`, como siempre.
  */
 /** La burbuja sale con calma, 700 ms después de asentarse la pantalla, y se va sola a los 8 s (diseno.md). */
-export const BUBBLE_DELAY_MS = 700
-export const BUBBLE_STAY_MS = 8000
+const BUBBLE_DELAY_MS = 700
+const BUBBLE_STAY_MS = 8000
 
 const TITLES = '.section__kicker, .section__head, .tcard__title, .tl-month__head, .food-tried__note, .ficha-group__title'
 

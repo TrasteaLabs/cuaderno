@@ -25,7 +25,7 @@ import { vaccinesTool } from './vaccines'
  * resumen para el pediatra.
  */
 
-export type ChildRecord = Entry<'child'>
+type ChildRecord = Entry<'child'>
 
 export interface ToolContext {
   store: ReadStore
@@ -72,7 +72,7 @@ export const TOOLS: Tool[] = [
 ]
 
 /** Lo que se enseña mientras se ejecuta cada una (antes de tener su salida). */
-export const TOOL_STATUS: Record<string, string> = {
+const TOOL_STATUS: Record<string, string> = {
   list_records: 'Mirando el cuaderno',
   search_records: 'Buscando en el cuaderno',
   growth: 'Mirando sus medidas',

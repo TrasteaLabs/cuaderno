@@ -24,7 +24,7 @@ export function committedText(types: ProposalType[]): string {
 export const undoneText = (n: number) => (n === 1 ? 'Quitado del cuaderno: el de esta tarjeta' : `Quitados del cuaderno: los ${n} de esta tarjeta`)
 
 /** El aviso si «Deshacer» ya no encuentra la tarjeta (la conversación se vació): lo apuntado sigue. */
-export const NOTHING_UNDONE = 'No se ha quitado nada: lo apuntado sigue en el cuaderno, en el Diario.'
+const NOTHING_UNDONE = 'No se ha quitado nada: lo apuntado sigue en el cuaderno, en el Diario.'
 
 /** Adónde lleva cada cosa que no se apunta hablando, y con qué icono (diseno.md §7). */
 const GO: Record<RedirectKind, { icon: IconName; go: string }> = {

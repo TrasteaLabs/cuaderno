@@ -34,7 +34,7 @@ export type IsoDate = string
 /** Hora local `HH:MM`. */
 export type IsoTime = string
 /** Fecha y hora ISO completa (con zona). */
-export type IsoDateTime = string
+type IsoDateTime = string
 
 export interface IdValue {
   label: string
@@ -108,7 +108,7 @@ export interface Geo {
   lon: number
 }
 
-export interface NoteData extends MemoryFields {
+interface NoteData extends MemoryFields {
   title?: string
   text?: string
   /** Carta para que ella la lea de mayor. */
@@ -120,7 +120,7 @@ export interface NoteData extends MemoryFields {
   files: string[]
 }
 
-export interface MilestoneData extends MemoryFields {
+interface MilestoneData extends MemoryFields {
   title: string
   text?: string
   files: string[]
@@ -130,7 +130,7 @@ export interface MilestoneData extends MemoryFields {
   details?: IdValue[]
 }
 
-export interface MonthlyData extends MemoryFields {
+interface MonthlyData extends MemoryFields {
   /** Mes cumplido (1, 2, 3…). 0 = recién nacida. */
   month: number
   text?: string
@@ -143,7 +143,7 @@ export interface MonthlyData extends MemoryFields {
  * Su primer mes, día a día (U3-05): una foto cada día del 1 (el día que nace) al 30, para ver cómo le
  * cambia la cara. Un registro por día; si hay varias fotos, `coverFileId` dice cuál es la del día.
  */
-export interface DailyData extends MemoryFields {
+interface DailyData extends MemoryFields {
   /** Día de vida: 1 es el día que nace. */
   day: number
   text?: string
@@ -152,7 +152,7 @@ export interface DailyData extends MemoryFields {
 }
 
 /** Entrevista de cumpleaños (D32): las mismas preguntas cada año. */
-export interface InterviewData extends Pick<MemoryFields, 'author' | 'private'> {
+interface InterviewData extends Pick<MemoryFields, 'author' | 'private'> {
   /** Años que cumple. */
   age: number
   answers: { questionId: string; text?: string; audioFileId?: string | null }[]
@@ -212,7 +212,7 @@ export interface MedicationData {
 }
 
 /** Una toma dada (D45). Cuelga de su medicina. */
-export interface DoseData {
+interface DoseData {
   at: IsoDateTime
   /** La toma de la pauta que cubre (hora prevista). null: una toma fuera de pauta o «si hace falta». */
   slot?: IsoDateTime | null
@@ -239,7 +239,7 @@ export interface MeasurementData {
   note?: string
 }
 
-export interface VaccineData {
+interface VaccineData {
   /** Dosis del calendario que cubre (una vacuna combinada puede cubrir varias). */
   doseIds: string[]
   name: string
@@ -251,7 +251,7 @@ export interface VaccineData {
 
 export type FactKind = 'alergia' | 'intolerancia' | 'condicion' | 'otro'
 
-export interface HealthFactData {
+interface HealthFactData {
   kind: FactKind
   title: string
   status: 'activa' | 'resuelta'
@@ -268,7 +268,7 @@ export interface HealthFactData {
  */
 export type Reaction = 'ninguna' | 'algo' | 'diagnosticada' | 'leve' | 'moderada' | 'grave'
 
-export interface FoodTryData {
+interface FoodTryData {
   foodId: string
   /** Copia del nombre por si el alimento personalizado se borra. */
   foodName: string
@@ -280,7 +280,7 @@ export interface FoodTryData {
   files: string[]
 }
 
-export interface FoodData {
+interface FoodData {
   name: string
   group: string
   allergen?: string | null
@@ -329,7 +329,7 @@ export interface ProcedureData {
 
 export type DocumentCategory = 'identidad' | 'salud' | 'familia' | 'prestaciones' | 'otros'
 
-export interface DocumentData {
+interface DocumentData {
   title: string
   category: DocumentCategory
   number?: string
@@ -397,7 +397,7 @@ export interface AlbumData {
   coverStyle?: 'photo' | 'illustrated'
 }
 
-export interface ReminderData {
+interface ReminderData {
   title: string
   done: boolean
   text?: string
@@ -427,7 +427,7 @@ export interface QuestionData {
 }
 
 /** Un hecho de «Lo que sabe de vosotros» (005, H24): una línea corta que sale con cada pregunta. */
-export interface FamilyFactData {
+interface FamilyFactData {
   text: string
   author?: string
 }

@@ -9,7 +9,7 @@ import { vaccineSpec } from '../../../domain/types/vaccine'
 import { Fold, Folds, TextArea, TextField } from '../../../ui/fields'
 import { AttachmentsEditor } from '../../../ui/photos'
 
-export function VaccineForm({ draft, setData, setDraft, child }: FormProps<'vaccine'>) {
+function VaccineForm({ draft, setData, setDraft, child }: FormProps<'vaccine'>) {
   return (
     <>
       <VaccineDosePicker birth={child.data.birthDate} at={draft.date} value={{ name: draft.data.name, doseIds: draft.data.doseIds }} onChange={(v) => setData(v)} />

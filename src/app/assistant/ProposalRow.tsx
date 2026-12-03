@@ -15,7 +15,7 @@ export const PROPOSAL_ICON: Record<ProposalType, IconName> = {
 }
 
 /** El nombre de la fila para el lector de pantalla y las casillas: «Sueño: Siesta · 2 h». */
-export const rowName = (r: Row) => `${TYPE_LABEL[r.type]}: ${r.title}`
+const rowName = (r: Row) => `${TYPE_LABEL[r.type]}: ${r.title}`
 
 /**
  * Una fila de la tarjeta de apuntar (006 P3–P4; diseno.md §2–§4 y §6): la casilla delante, el icono de su tipo, el

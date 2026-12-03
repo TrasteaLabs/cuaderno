@@ -13,12 +13,6 @@ const MIN = 60_000
 export const FED = 'toma'
 export const wasFed = (w: SleepWake) => !!w.what?.includes(FED)
 
-/** De 21:00 a 05:59: lo que se abre por defecto en la noche (antes abría el modo noche, D20). */
-export function isNightTime(d = new Date()) {
-  const h = d.getHours()
-  return h >= 21 || h < 6
-}
-
 /** Redondea al minuto (las horas se apuntan en minutos; los segundos solo estorban al comparar). */
 export const floorMinute = (d: Date) => new Date(Math.floor(d.getTime() / MIN) * MIN)
 

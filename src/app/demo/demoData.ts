@@ -14,12 +14,12 @@ import type { ChildData, ProcedureStatus } from '../../domain/types'
 type Sex = ChildData['sex']
 
 /** El hermano o la gemela del cuaderno de prueba (017): del otro sexo, con su nombre inventado. */
-export function siblingOf(sex: Sex): { name: string; sex: Sex } {
+function siblingOf(sex: Sex): { name: string; sex: Sex } {
   return sex === 'm' ? { name: 'Lucía', sex: 'f' } : { name: 'Hugo', sex: 'm' }
 }
 
 /** Con hermanos, el pequeño nació unos diez meses después; los gemelos, el mismo día. */
-export const SIBLING_GAP_DAYS = 300
+const SIBLING_GAP_DAYS = 300
 
 /**
  * Datos de ejemplo del cuaderno de prueba (D13) y del entorno de desarrollo: una niña de unos

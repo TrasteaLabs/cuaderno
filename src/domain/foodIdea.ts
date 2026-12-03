@@ -63,7 +63,7 @@ function noticedAllergens(histories: Map<string, FoodHistory>): Set<string> {
 }
 
 /** Fecha en que probó por primera vez cada alimento (lo «nuevo»). */
-export function firstTries(tries: Entry<'food_try'>[]): IsoDate[] {
+function firstTries(tries: Entry<'food_try'>[]): IsoDate[] {
   const first = new Map<string, IsoDate>()
   for (const t of tries) {
     if (!t.date) continue

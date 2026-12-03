@@ -10,7 +10,7 @@ import { dictationOptions } from '../assistant/voiceSettings'
  */
 export type DictationAvailability = { state: 'ready' } | { state: 'no_language'; canDownload: boolean } | { state: 'unsupported' }
 export type DictationError = 'permission' | 'no_language' | 'no_speech' | 'cancelled' | 'failed'
-export interface DictationHandlers {
+interface DictationHandlers {
   partial(t: string): void
   final(t: string): void
   end(): void

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { awakeGaps, classifySleep, minutesWithinDay, sleepToday, awakeRangeNow, awakeIntervals, sleepConflict } from './sleep'
+import { classifySleep, sleepToday, awakeIntervals, sleepConflict } from './sleep'
 import type { Entry } from './types'
 import { sleepDays } from './sleepDay'
 
@@ -24,15 +24,6 @@ describe('sueño', () => {
     expect(d8.napMinutes).toBe(90)
     expect(d8.nightMinutes).toBe(570)
     expect(d8.totalMinutes).toBe(660)
-  })
-
-  it('reparte los minutos entre días naturales', () => {
-    expect(minutesWithinDay(s('2026-10-08T22:00', '2026-10-09T02:00').data, '2026-10-08')).toBe(120)
-  })
-
-  it('calcula el tiempo despierta entre sueños, ignorando huecos raros', () => {
-    const gaps = awakeGaps([s('2026-10-08T09:00', '2026-10-08T10:00'), s('2026-10-08T11:30', '2026-10-08T12:30'), s('2026-10-09T15:00', '2026-10-09T16:00')])
-    expect(gaps).toEqual([90])
   })
 })
 
@@ -80,24 +71,6 @@ describe('Sueño de hoy · anoche', () => {
 describe('Su rango despierta', () => {
   const mk = (id: string, s: Date, e: Date) => ({ id, type: 'sleep', data: { start: s.toISOString(), end: e.toISOString(), kind: 'siesta' } }) as Entry<'sleep'>
   const d = (day: number, h: number, m = 0) => new Date(2027, 2, day, h, m)
-
-  it('da el rango de sus días a esa hora y no inventa con pocos datos', () => {
-    const sessions: Entry<'sleep'>[] = []
-    // 6 días: despierta a las 7:00, siesta a las 8:40-9:30 (1 h 40) más o menos
-    for (let day = 2; day <= 7; day++) {
-      sessions.push(mk(`n${day}`, d(day - 1, 21), d(day, 7)))
-      sessions.push(mk(`s${day}`, d(day, 8, 30 + day * 2), d(day, 9, 30)))
-    }
-    const now = d(8, 8, 0)
-    const r = awakeRangeNow(sessions, d(8, 7, 0), 120, now)
-    expect(r).not.toBeNull()
-    expect(r!.lo).toBe(94)
-    expect(r!.hi).toBe(104)
-    // Antes de las 8 semanas, nada
-    expect(awakeRangeNow(sessions, d(8, 7, 0), 40, now)).toBeNull()
-    // Con solo 3 días, nada
-    expect(awakeRangeNow(sessions.slice(0, 6), d(8, 7, 0), 120, now)).toBeNull()
-  })
 
   it('descarta huecos de más de 8 h (falta apuntar algo)', () => {
     const s = [mk('a', d(1, 9), d(1, 10)), mk('b', d(1, 19), d(1, 20))]

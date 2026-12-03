@@ -115,7 +115,7 @@ type CaptionData = MemoryFields & { title?: string; text?: string; files: string
  * cada foto tiene «Proponer un pie» (007 P1): un solo bloque abierto a la vez y, tras «Usar», la marca de IA bajo su campo
  * mientras el texto sea el de la propuesta. La marca vive aquí, en el formulario: nunca en el registro.
  */
-export function CaptionsField({ files, value, onChange, entry, data }: { files: string[]; value: Record<string, string>; onChange: (v: Record<string, string>) => void; entry?: MemoryEntryInfo; data?: CaptionData }) {
+function CaptionsField({ files, value, onChange, entry, data }: { files: string[]; value: Record<string, string>; onChange: (v: Record<string, string>) => void; entry?: MemoryEntryInfo; data?: CaptionData }) {
   const { data: loaded } = useFiles(files)
   const child = useChild()
   const [openId, setOpenId] = useState<string | null>(null)

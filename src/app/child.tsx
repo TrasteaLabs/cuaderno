@@ -2,7 +2,6 @@ import { createContext, useContext, type ReactNode } from 'react'
 import type { Entry } from '../domain/types'
 import { listChildren, META_ACTIVE_CHILD, pickActive } from '../domain/children'
 import { useLive } from './services'
-import { gendered } from '../domain/gender'
 
 /** El niño activo y sus hermanos (017): lo puro (orden, el activo, el tope) está en `domain/children.ts`. */
 export { byCreation, listChildren, MAX_CHILDREN, META_ACTIVE_CHILD, pickActive, readActiveChild } from '../domain/children'
@@ -47,10 +46,4 @@ export function useChildrenLive(version = 0) {
 export function ChildProvider({ child, siblings, children }: { child: Entry<'child'>; siblings?: Siblings; children: ReactNode }) {
   const inner = <ChildContext.Provider value={child}>{children}</ChildContext.Provider>
   return siblings ? <SiblingsContext.Provider value={siblings}>{inner}</SiblingsContext.Provider> : inner
-}
-
-/** Los textos con marca de género (`gendered`, 016) dichos para el bebé activo: `const g = useGendered()`, `g('{ella|él|el bebé}')`. */
-export function useGendered(): (text: string) => string {
-  const sex = useChild().data.sex
-  return (text) => gendered(text, sex)
 }

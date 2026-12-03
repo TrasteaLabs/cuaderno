@@ -1,11 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/dm-serif-display/latin-400.css'
-import '@fontsource/dm-serif-display/latin-400-italic.css'
-// Las cartas y su voz (D82)
-import '@fontsource/newsreader/latin-400.css'
-import '@fontsource/newsreader/latin-400-italic.css'
-// Letra manuscrita de los álbumes (D34)
+// DM Serif Display y las cartas (Newsreader, D82), en ui/fonts.css. Letra manuscrita de los álbumes (D34)
 import '@fontsource-variable/caveat/wght.css'
 import './ui/fonts.css'
 import './ui/tokens.css'

@@ -15,7 +15,6 @@ import {
   monthLabel,
   monthOf,
   monthRange,
-  nextBirthday,
   onThisDay,
   togetherPicks,
   yearRange,
@@ -117,11 +116,6 @@ describe('Cartas cerradas y cumpleaños', () => {
     expect(isSealed(l, '2030-01-01')).toBe(true)
     expect(isSealed(l, '2044-10-26')).toBe(false)
     expect(isSealed({ ...l, data: { ...l.data, openedEarly: '2030-01-01T10:00:00Z' } } as AnyEntry, '2030-01-01')).toBe(false)
-  })
-
-  it('el próximo cumpleaños', () => {
-    expect(nextBirthday(BIRTH, '2027-10-20')).toEqual({ age: 1, date: '2027-10-26', days: 6 })
-    expect(nextBirthday(BIRTH, '2027-10-26')).toEqual({ age: 1, date: '2027-10-26', days: 0 })
   })
 
   it('propone la carta de su cumpleaños hasta que se escribe', () => {

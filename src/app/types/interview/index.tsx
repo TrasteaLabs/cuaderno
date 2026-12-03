@@ -11,7 +11,7 @@ import { TextArea } from '../../../ui/fields'
 import { AudioPlayer, Recorder, useFiles } from '../../../ui/photos'
 
 /** Entrevista de cumpleaños: cada pregunta con su respuesta escrita o grabada (D32). */
-export function InterviewForm({ draft, setData, setDraft, child }: FormProps<'interview'>) {
+function InterviewForm({ draft, setData, setDraft, child }: FormProps<'interview'>) {
   const age = draft.data.age
   const [recordingFor, setRecordingFor] = useState<string | null>(null)
   const answerOf = (id: string) => draft.data.answers.find((a) => a.questionId === id)

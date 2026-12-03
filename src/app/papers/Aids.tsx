@@ -19,7 +19,7 @@ import { Row } from '../../ui/rows'
 import { ContactRow } from './ContactsScreen'
 
 /** Cómo se llama el estado de un trámite cuando sigue una ayuda. */
-export const AID_STATUS_LABEL: Record<ProcedureStatus, string> = {
+const AID_STATUS_LABEL: Record<ProcedureStatus, string> = {
   pendiente: 'Por pedir',
   en_curso: 'Pedida',
   hecho: 'Ya está',
@@ -154,7 +154,7 @@ function AidRow({ a, p }: { a: AidGuide; p?: Entry<'procedure'> }) {
 }
 
 /** Cambiar el estado de un trámite que sigue una ayuda, de un toque. */
-export function AidStatusChips({ p }: { p: Entry<'procedure'> }) {
+function AidStatusChips({ p }: { p: Entry<'procedure'> }) {
   const { store } = useServices()
   async function setStatus(status: ProcedureStatus) {
     if (status === p.data.status) return

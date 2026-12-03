@@ -24,7 +24,7 @@ export function FoodPicker({ childId, value, onChange }: { childId: string; valu
   )
 }
 
-export function FoodSearchSheet({ open, onClose, childId, onPick }: { open: boolean; onClose: () => void; childId: string; onPick: (f: CatalogFood) => void }) {
+function FoodSearchSheet({ open, onClose, childId, onPick }: { open: boolean; onClose: () => void; childId: string; onPick: (f: CatalogFood) => void }) {
   const { store } = useServices()
   const [q, setQ] = useState('')
   const { data } = useLive(

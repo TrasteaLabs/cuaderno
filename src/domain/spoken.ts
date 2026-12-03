@@ -42,7 +42,7 @@ export type SpokenItem =
   | { kind: 'other'; what: RedirectKind; said: string }
 
 export type ProposalType = 'sleep' | 'food_try' | 'measurement' | 'word' | 'milestone' | 'note'
-export type ProblemCode = 'end_before_start' | 'too_long' | 'future' | 'before_birth' | 'out_of_range' | 'unknown_food' | 'ambiguous_food' | 'overlap' | 'repeated_word' | 'invalid'
+type ProblemCode = 'end_before_start' | 'too_long' | 'future' | 'before_birth' | 'out_of_range' | 'unknown_food' | 'ambiguous_food' | 'overlap' | 'repeated_word' | 'invalid'
 export interface ProposalRow {
   /** Estable dentro de la propuesta. */
   key: string

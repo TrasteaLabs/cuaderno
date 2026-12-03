@@ -10,7 +10,7 @@ import { readWidgetNotify } from './widgetPrefs'
  * su hora. `planTap` no inventa nada si ya no encaja con lo apuntado: lo dice en `skipped`. Lo usan la
  * app al abrirse y Android con la app cerrada (D67), sin pantalla.
  */
-export async function applyWidgetTaps(store: Store, child: Entry<'child'>, taps: WidgetTap[]): Promise<{ applied: WidgetTap[]; skipped: string[] }> {
+async function applyWidgetTaps(store: Store, child: Entry<'child'>, taps: WidgetTap[]): Promise<{ applied: WidgetTap[]; skipped: string[] }> {
   const applied: WidgetTap[] = []
   const skipped: string[] = []
   for (const tap of [...taps].sort((a, b) => a.at - b.at)) {

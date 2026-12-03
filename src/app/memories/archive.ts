@@ -43,7 +43,7 @@ const clean = (s: string, max = 70) => {
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 
 /** Qué entra en su archivo: lo suyo, salvo lo marcado «Solo para nosotros» y las cartas aún cerradas. */
-export function archiveRecords(records: AnyEntry[], day = today()): AnyEntry[] {
+function archiveRecords(records: AnyEntry[], day = today()): AnyEntry[] {
   return records.filter((r) => !(isMemory(r) && memoryFields(r).private) && !isSealed(r, day))
 }
 

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["index.html", "headless.html", "src/sw/sw.js", "scripts/*.mjs", ".claude/hooks/*.mjs"],
+  "project": ["src/**/*.{ts,tsx,js}", "scripts/**/*.mjs", ".claude/hooks/*.mjs", "*.ts"],
+  "ignoreDependencies": ["@fontsource-variable/google-sans-flex", "@fontsource/dm-serif-display", "@fontsource/newsreader", "material-symbols", "playwright-core"],
+  "ignoreBinaries": ["adb"],
+  "ignoreIssues": {
+    "src/store/backup/crypto.ts": ["exports", "types"],
+    "src/store/migrate.ts": ["exports", "types"]
+  }
+}

@@ -55,7 +55,7 @@ function blockText(b: Block, n: Map<string, number>): string[] {
   }
 }
 
-export function guideContent(a: Article) {
+function guideContent(a: Article) {
   const n = numbering(a)
   const sections = [
     ...(a.intro?.length ? [{ title: 'Lo esencial', blocks: a.intro }] : []),

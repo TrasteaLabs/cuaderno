@@ -12,7 +12,7 @@ export const DAYS_OPTIONS = [3, 5, 7, 10] as const
 const HOUR = 3600_000
 
 /** Primera toma. Sin hora («si hace falta» sin empezar), al principio del día. */
-export function medStart(m: Pick<Entry<'medication'>, 'date' | 'time'>): Date {
+function medStart(m: Pick<Entry<'medication'>, 'date' | 'time'>): Date {
   return combine(m.date!, m.time ?? '00:00')
 }
 

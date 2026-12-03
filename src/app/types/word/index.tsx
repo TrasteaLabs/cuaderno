@@ -13,10 +13,10 @@ import { findMeaning, findWord, wordDay, wordShown, wordsOfDay } from '../../../
 import { DateField, TextField } from '../../../ui/fields'
 
 /** «aba» ya está, del 14 mar. */
-export const repeatedText = (w: Entry<'word'>) => `«${w.data.word.trim()}» ya está, del ${wordDay(w)}`
+const repeatedText = (w: Entry<'word'>) => `«${w.data.word.trim()}» ya está, del ${wordDay(w)}`
 
 /** «agua» ya está como «aba», del 14 mar. */
-export const meaningText = (w: Entry<'word'>) => `«${wordShown(w.data)}» ya está como «${w.data.word.trim()}», del ${wordDay(w)}`
+const meaningText = (w: Entry<'word'>) => `«${wordShown(w.data)}» ya está como «${w.data.word.trim()}», del ${wordDay(w)}`
 
 /** Lo que se dice de la palabra escrita, si ya está: la misma (no se guarda otra vez) o la que quiere decir eso (se avisa). */
 export function wordNotice(words: Entry<'word'>[], text: string, except?: string): { repeated: Entry<'word'> | null; text: string | null } {
