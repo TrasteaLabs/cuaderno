@@ -2,6 +2,7 @@
 const VERSION = __VERSION__
 const FILES = __FILES__
 const CACHE = `cuaderno-${VERSION}`
+const PAGES = ['/acerca.html', '/privacidad.html']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -30,6 +31,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url)
   // Solo los archivos de la propia app; Google y todo lo demás van directos a la red.
   if (url.origin !== self.location.origin) return
+  // Las páginas sueltas (la presentación y la privacidad, las que enlaza Google) no son la app: van a la red tal cual.
+  if (req.mode === 'navigate' && PAGES.includes(url.pathname)) return
   if (req.mode === 'navigate') {
     // La página, siempre de la caché de esta versión: `caches.match` buscaría también en la anterior
     // (que se guarda para las pantallas abiertas) y la app se quedaría una versión por detrás.
