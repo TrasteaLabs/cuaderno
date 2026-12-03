@@ -22,6 +22,7 @@ Ninguno en construcción. El 022 (abrir) sigue abierto por lo que depende de qui
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
 - **Para más adelante (candidatos a encargo):**
+  - **Publicar en Play Store**, después de la mudanza: una variante sin el actualizador (Google no deja que una app de la tienda se actualice sola), el AAB, la ficha y los formularios (seguridad de los datos, app de salud), y la prueba cerrada de 12 personas durante 14 días que piden las cuentas personales. Por comprobar en la consola antes de planificar.
   - **Alarmas nuevas del asistente** (atragantamiento, caídas, quemaduras, intoxicaciones): hace falta investigación nueva con `contenido-con-fuentes`.
   - Enseñar las licencias de terceros dentro de la app (Acerca de).
   - **«Cinco años»** (D78): 15.000 registros, Papelera, kit de recuperación y sincronización más robusta.
