@@ -7,7 +7,18 @@ Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-no
 ## Encargo en curso
 Ninguno en construcción. El 022 (abrir) sigue abierto por lo que depende de quien mantiene la app (ver Pendiente).
 
-**2.19.0, estable publicada el 03/12/2026**: es la beta 12 (con el 023 dentro), en las releases de `TrasteaLabs/cuaderno`, y la web en `cuaderno.trastealabs.com`. La ficha de Cuaderno en la web del estudio ya está publicada, con su descarga. **2.19.1 a 2.19.3** (mismo día), para registrar el paquete en Play Console; la mudanza de la familia (copia nueva, Drive en la app nueva, el otro móvil con la web nueva); archivar el repo de antes y retirar la web de antes. Por probar en el móvil: abrir una foto grande y un PDF en la app nueva.
+**2.19.0, estable publicada el 03/12/2026**: es la beta 12 (con el 023 dentro), en las releases de `TrasteaLabs/cuaderno`, y la web en `cuaderno.trastealabs.com`. La ficha de Cuaderno en la web del estudio ya está publicada, con su descarga. **2.19.1 a 2.19.3** (mismo día), para que Google verificara la marca: la web tiene su página de presentación (`/acerca.html`, la página principal que ve Google), y esa y la de privacidad se dejan leer a los robots y se ven aunque la app web ya esté instalada (el service worker las deja pasar). La marca quedó verificada y publicada.
+
+## Qué hay hecho
+- **2.19.0** (022 y 023, publicada): traer una copia desde el alta (la mudanza, D108); la web pública en Cloudflare (`cuaderno.trastealabs.com`), que sale con cada estable (D109); licencias cerradas (`PERMISO-ADICIONAL.md`) y privacidad igual en el repo y la web; el código aligerado y `check:sobras` en el `check` (023).
+- **2.18.0** (021): identificador `com.trastealabs.cuaderno`; Ajustes › Actualizaciones, que se pone al día desde las releases de GitHub con betas opcionales (D107); publicación como Tiempo (`.github/workflows/`, `tools/publicar.sh`, `firma.sha256`); repo abierto (GPL-3.0, README, PRIVACY, SECURITY, CONTRIBUTING, TERCEROS) y nada de casa en el árbol (`src/casaFuera.test.ts`).
+- **2.17.0** (020): Drive con un proyecto de Google del estudio; la web entra sin secreto, con un permiso de una hora (D106).
+- **2.13.0 a 2.16.0** (016 a 019): niña, niño o sin decirlo (D102); varios hijos (D103); el calendario de vacunas de cada comunidad (D104); las ayudas y los trámites del Estado y de cada comunidad (D105).
+- La app: el día a día (Hoy, sueño, tomas, pañales), el Diario, Recuerdos y Álbumes (con PDF), su Ficha, Vacunas, Crecimiento, «Su desarrollo» con ideas de juego con fuente, trámites y ayudas, widget del sueño y la sincronización cifrada por Drive. El asistente (apagado de fábrica, con clave propia de Claude o Gemini) y la tortuga.
+- Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
+
+## Pendiente
+- **Del 022, con quien mantiene la app** (`abrir.md` y `mudanza.md`): probar Drive en la web pública con una cuenta de pruebas; registrar el paquete en Play Console; la mudanza de la familia (copia nueva, Drive en la app nueva, el otro móvil con la web nueva); archivar el repo de antes y retirar la web de antes. Por probar en el móvil: abrir una foto grande y un PDF en la app nueva.
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
 - **Para más adelante (candidatos a encargo):**
