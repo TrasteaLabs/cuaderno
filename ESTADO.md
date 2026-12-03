@@ -18,7 +18,7 @@ Ninguno en construcción. El 022 (abrir) sigue abierto por lo que depende de qui
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Pendiente
-- **Del 022, con quien mantiene la app** (`abrir.md` y `mudanza.md`): probar Drive en la web pública con una cuenta de pruebas; registrar el paquete en Play Console; la mudanza de la familia (copia nueva, Drive en la app nueva, el otro móvil con la web nueva); archivar el repo de antes y retirar la web de antes. Por probar en el móvil: abrir una foto grande y un PDF en la app nueva.
+- **Del 022, con quien mantiene la app** (`abrir.md` y `mudanza.md`): probar Drive en la web pública con una cuenta de pruebas; el paquete está registrado en Play Console con la huella de `firma.sha256` y «En revisión» desde el 03/12/2026 (si Google pide prueba de propiedad: `adi-registration.properties` en los recursos de la app y una beta firmada); la mudanza de la familia (copia nueva, Drive en la app nueva, el otro móvil con la web nueva); archivar el repo de antes y retirar la web de antes. Por probar en el móvil: abrir una foto grande y un PDF en la app nueva.
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
 - **Para más adelante (candidatos a encargo):**
