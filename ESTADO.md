@@ -1,13 +1,15 @@
 # Estado del proyecto
 
-Actualizado: 30/11/2026 (022, parte 1 entregada)
+Actualizado: 03/12/2026 (repo público abierto, primera beta; 023 en construcción)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-022-publica-y-mudanza · fase: entregado
+023-codigo-mas-ligero · fase: construcción
 
-Parte 1 (preparar) entregada: `docs/encargos/022-publica-y-mudanza/entrega.md`. Falta la parte 2 (abrir el repo, publicar y la mudanza), que lleva la sesión de encargo con quien mantiene la app delante, con las guías `abrir.md` y `mudanza.md` de esa carpeta.
+Antes de la primera estable, una revisión para simplificar, optimizar y quitar lo que no se usa, sin cambiar nada de lo que ve la familia: `docs/encargos/023-codigo-mas-ligero/plan.md`.
+
+Del 022 (abrir) ya está hecho: el repo público `TrasteaLabs/cuaderno` con un solo commit, los secretos y las reglas del repo, el proyecto de Google del estudio (cliente web y Android) y la primera beta, 2.19.0-beta.1, firmada con la clave de siempre. Falta: la estable 2.19.0 y la web (`cuaderno.trastealabs.com`), la verificación de marca de Google, la ficha en la web del estudio, Play Console y la mudanza de la familia.
 
 Es el último de siete para **hacer pública Cuaderno** (repo abierto en `TrasteaLabs`, para cualquier familia de España): 016 cualquier bebé, 017 varios hijos, 018 vacunas y 019 ayudas de todas las comunidades, 020 Drive bien hecho, 021 app abierta y 022 publicación.
 
