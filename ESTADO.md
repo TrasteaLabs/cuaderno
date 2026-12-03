@@ -1,20 +1,16 @@
 # Estado del proyecto
 
-Actualizado: 03/12/2026 (repo público abierto, primera beta; 023 entregado)
+Actualizado: 03/12/2026 (2.19.0, primera estable pública, y la web)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-023-codigo-mas-ligero · fase: entregado
+Ninguno en construcción. El 022 (abrir) sigue abierto por lo que depende de quien mantiene la app (ver Pendiente).
 
-Antes de la primera estable, el código se ha aligerado sin cambiar nada de lo que ve la familia: unas 330 líneas y 100 KB menos, y `check:sobras` (knip) en el `check`. Entrega: `docs/encargos/023-codigo-mas-ligero/entrega.md`. No deja nada pendiente de quien mantiene la app.
-
-Del 022 (abrir) ya está hecho: el repo público `TrasteaLabs/cuaderno` con un solo commit, los secretos y las reglas del repo, el proyecto de Google del estudio (cliente web y Android) y la primera beta, 2.19.0-beta.1, firmada con la clave de siempre. Falta: la estable 2.19.0 y la web (`cuaderno.trastealabs.com`), la verificación de marca de Google, la ficha en la web del estudio, Play Console y la mudanza de la familia.
-
-Es el último de siete para **hacer pública Cuaderno** (repo abierto en `TrasteaLabs`, para cualquier familia de España): 016 cualquier bebé, 017 varios hijos, 018 vacunas y 019 ayudas de todas las comunidades, 020 Drive bien hecho, 021 app abierta y 022 publicación.
+**2.19.0, estable publicada el 03/12/2026**: es la beta 12 (con el 023 dentro), en las releases de `TrasteaLabs/cuaderno`, y la web en `cuaderno.trastealabs.com`. La ficha de Cuaderno en la web del estudio ya está publicada, con su descarga.
 
 ## Qué hay hecho
-- **2.19.0** (022, parte 1, sin publicar): traer una copia desde el alta (la mudanza, D108); la web pública en Cloudflare (`cuaderno.trastealabs.com`), que sale con cada estable (D109); licencias cerradas (`PERMISO-ADICIONAL.md`) y privacidad igual en el repo y la web; el corte preparado (`corte.md`); la ficha de Cuaderno en la rama `cuaderno-022` de `../Web`.
+- **2.19.0** (022 y 023, publicada): traer una copia desde el alta (la mudanza, D108); la web pública en Cloudflare (`cuaderno.trastealabs.com`), que sale con cada estable (D109); licencias cerradas (`PERMISO-ADICIONAL.md`) y privacidad igual en el repo y la web; el código aligerado y `check:sobras` en el `check` (023).
 - **2.18.0** (021): identificador `com.trastealabs.cuaderno`; Ajustes › Actualizaciones, que se pone al día desde las releases de GitHub con betas opcionales (D107); publicación como Tiempo (`.github/workflows/`, `tools/publicar.sh`, `firma.sha256`); repo abierto (GPL-3.0, README, PRIVACY, SECURITY, CONTRIBUTING, TERCEROS) y nada de casa en el árbol (`src/casaFuera.test.ts`).
 - **2.17.0** (020): Drive con un proyecto de Google del estudio; la web entra sin secreto, con un permiso de una hora (D106).
 - **2.13.0 a 2.16.0** (016 a 019): niña, niño o sin decirlo (D102); varios hijos (D103); el calendario de vacunas de cada comunidad (D104); las ayudas y los trámites del Estado y de cada comunidad (D105).
@@ -22,7 +18,7 @@ Es el último de siete para **hacer pública Cuaderno** (repo abierto en `Traste
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Pendiente
-- **Para el 022, parte 2** (con quien mantiene la app): seguir `abrir.md` (clave fuera del PC, proyecto de Google, corte y repo `TrasteaLabs/cuaderno`, secretos, reactivar los flujos de GitHub, primera beta, estable y web, la ficha de `../Web`, Play Console) y después `mudanza.md` con la familia. Antes del paso 1 de la mudanza, mirar en el móvil de la familia que la app de antes deja guardar la copia en Descargas o Drive (el emulador no lo dejó probar).
+- **Del 022, con quien mantiene la app** (`abrir.md` y `mudanza.md`): probar Drive en la web pública con una cuenta de pruebas; enviar la verificación de marca de Google (con el logotipo); registrar el paquete en Play Console; la mudanza de la familia (copia nueva, Drive en la app nueva, el otro móvil con la web nueva); archivar el repo de antes y retirar la web de antes. Por probar en el móvil: abrir una foto grande y un PDF en la app nueva.
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
 - **Para más adelante (candidatos a encargo):**
