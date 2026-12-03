@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Actualizado: 03/12/2026 (repo público abierto, primera beta; 023 en construcción)
+Actualizado: 03/12/2026 (repo público abierto, primera beta; 023 entregado)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
 023-codigo-mas-ligero · fase: entregado
 
-Antes de la primera estable, una revisión para simplificar, optimizar y quitar lo que no se usa, sin cambiar nada de lo que ve la familia: `docs/encargos/023-codigo-mas-ligero/plan.md`.
+Antes de la primera estable, el código se ha aligerado sin cambiar nada de lo que ve la familia: unas 330 líneas y 100 KB menos, y `check:sobras` (knip) en el `check`. Entrega: `docs/encargos/023-codigo-mas-ligero/entrega.md`. No deja nada pendiente de quien mantiene la app.
 
 Del 022 (abrir) ya está hecho: el repo público `TrasteaLabs/cuaderno` con un solo commit, los secretos y las reglas del repo, el proyecto de Google del estudio (cliente web y Android) y la primera beta, 2.19.0-beta.1, firmada con la clave de siempre. Falta: la estable 2.19.0 y la web (`cuaderno.trastealabs.com`), la verificación de marca de Google, la ficha en la web del estudio, Play Console y la mudanza de la familia.
 
@@ -33,6 +33,7 @@ Es el último de siete para **hacer pública Cuaderno** (repo abierto en `Traste
   - Revisión del contenido de enero de 2027 (D77); entra «avanzar pronto a chafado» (`content/guides/feeding.ts:163`). En la anual de 2027-11, leer la AEP y la guía de la Junta de Andalucía sobre el juego.
   - «Lo puesto · 0 dosis» en Vacunas sin ninguna puesta; una siesta suelta de madrugada sin noche no sale en «Su día»; `check:textos` no cuenta los `row__sub` escritos a mano.
   - «Empezar de cero › Con datos» en «Cuaderno dev» no libera los archivos de la siembra anterior (solo afecta al cuaderno de prueba).
+  - Del 023: `formNote` de los alimentos y `points` de los alérgenos están en el contenido pero no se enseñan (enseñar o retirar); el icono `monitor_heart` ya no se usa (sale en el próximo `build:fonts`).
   - Ficheros con CRLF fuera de `src/`, `scripts/` y `.claude/hooks/`: se arreglan si se tocan.
   - Las cifras de Almacenamiento y el progreso de Papeles sin `Figure`; la tabla de Crecimiento con letra al 200 %; el eje de Tendencias del sueño.
 
