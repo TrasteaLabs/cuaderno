@@ -68,19 +68,11 @@ function Chart({ title, avg, usual, children, note }: { title: string; avg?: str
 export function TrendPanel({ tab, period }: { tab: TrendTab; period: Period }) {
   const axis: Axis = { labels: period.groups.map((g) => g.label) }
   const avgOf = (pick: (d: DayStats) => number | null) => mean(period.days.map(pick))
-  switch (tab) {
-    case 'resumen':
-      return <Summary period={period} axis={axis} avgOf={avgOf} />
-    case 'siestas':
-      return <Naps period={period} axis={axis} avgOf={avgOf} />
-    case 'despierta':
-      return <Awake period={period} axis={axis} avgOf={avgOf} />
-    case 'noche':
-      return <Night period={period} axis={axis} avgOf={avgOf} />
-    case 'tomas':
-      return <Feeds period={period} axis={axis} avgOf={avgOf} />
-  }
+  const Panel = PANELS[tab]
+  return <Panel period={period} axis={axis} avgOf={avgOf} />
 }
+
+const PANELS: Record<TrendTab, (p: PanelProps) => React.ReactNode> = { resumen: Summary, siestas: Naps, despierta: Awake, noche: Night, tomas: Feeds }
 
 type PanelProps = { period: Period; axis: Axis; avgOf: (pick: (d: DayStats) => number | null) => number | null }
 

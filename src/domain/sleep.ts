@@ -233,10 +233,7 @@ export function typicalRange(values: number[]): Range | null {
 }
 
 
-const hm = (ms: number) => {
-  const d = new Date(ms)
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
-}
+const hm = (ms: number) => toIsoTime(new Date(ms))
 
 /**
  * Lo que no puede ser al guardar un sueño (S9): horas que aún no han llegado, dos cronómetros en

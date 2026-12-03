@@ -8,6 +8,7 @@ import { readingMinutes } from '../../content/guides/model'
 import { ageAt } from '../../domain/age'
 import { today } from '../../domain/dates'
 import { to } from '../../domain/paths'
+import { GuideRow } from '../guides/Guide'
 
 const TOPIC_ICON: Record<string, ReactNode> = {
   'que-evitar': <Icon name="block" size="lg" />,
@@ -61,20 +62,7 @@ export function FeedingGuideScreen() {
       <Section kicker="Temas">
         <ul className="list">
           {FEEDING_TOPIC_ARTICLES.map((a) => (
-            <li key={a.id}>
-              <button className="row" onClick={() => nav.push(to.guide(a.id))}>
-                <span className="guide-thumb guide-thumb--food" aria-hidden>
-                  {TOPIC_ICON[a.id]}
-                </span>
-                <span className="row__main">
-                  <span className="row__title">{a.title}</span>
-                  <span className="row__sub">
-                    {a.summary} · {readingMinutes(a)} min
-                  </span>
-                </span>
-                <Icon name="chevron_right" size="md" className="faint" />
-              </button>
-            </li>
+            <GuideRow key={a.id} article={a} tone="food" thumb={TOPIC_ICON[a.id]} onOpen={() => nav.push(to.guide(a.id))} />
           ))}
         </ul>
       </Section>

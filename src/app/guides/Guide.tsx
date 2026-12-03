@@ -2,6 +2,27 @@ import { Icon } from '../../ui/icons/Icon'
 import { useId, useState, type ReactNode } from 'react'
 import { formatShortDate, formatSourceDate, today } from '../../domain/dates'
 import { isStale } from '../../domain/stale'
+import { readingMinutes, type Article } from '../../content/guides/model'
+
+/** La fila de una guía en una lista (Comer, Sueño): su miniatura, el título y «resumen · N min». */
+export function GuideRow({ article, thumb, tone, onOpen }: { article: Article; thumb: ReactNode; tone: 'food' | 'sleep'; onOpen: () => void }) {
+  return (
+    <li>
+      <button className="row" onClick={onOpen}>
+        <span className={`guide-thumb guide-thumb--${tone}`} aria-hidden>
+          {thumb}
+        </span>
+        <span className="row__main">
+          <span className="row__title">{article.title}</span>
+          <span className="row__sub">
+            {article.summary} · {readingMinutes(article)} min
+          </span>
+        </span>
+        <Icon name="chevron_right" size="md" className="faint" />
+      </button>
+    </li>
+  )
+}
 
 /**
  * Bloque «Guía general»: una nota de referencia junto a datos suyos (crecimiento, vacunas, papeles,

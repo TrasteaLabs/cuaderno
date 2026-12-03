@@ -1,4 +1,4 @@
-import { addDays, diffDays, today } from './dates'
+import { addDays, diffDays, today, toIsoTime } from './dates'
 import { asleepMinutes, classifySleep, openWake, sleepConflict, sleepToday, wakeCount } from './sleep'
 import { currentSleepDay } from './sleepEdit'
 import { dayArc, nightArc } from './sleepArc'
@@ -139,10 +139,7 @@ export function planTap(sessions: Entry<'sleep'>[], tap: WidgetTap, now = new Da
   return { kind: 'update', entry: running, data: { ...running.data, end, wakes: wakes.filter((w) => w !== open), kind: classifySleep(new Date(running.data.start), new Date(end)) } }
 }
 
-const hm = (ms: number) => {
-  const d = new Date(ms)
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
-}
+const hm = (ms: number) => toIsoTime(new Date(ms))
 
 /** «se ha dormido a las 14:05», para el aviso al pasar la cola al cuaderno. */
 export function describeTap(tap: WidgetTap): string {
