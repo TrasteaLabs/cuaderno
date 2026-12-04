@@ -38,7 +38,7 @@ Captura: `noche-desde-el-otro.png` (la notificación del emulador con la app cer
 - En el modo «al día», si la última vuelta de la app dejó un aviso que necesita a la familia (permiso de Google, carpeta, frase, versión), no se baja nada: se espera a la app.
 - Como mucho 60 paquetes por vuelta (el trabajo tiene 2 min).
 - Un solo `JobService` con los dos trabajos (6701 tras un toque, 6702 cada 15 min), para compartir el WebView y la regla de «nunca dos a la vez».
-- En el plan decía «Si en el Oppo no cambia nunca»: el cazador de casa lo paraba (el `check` de `main` estaba en rojo); ahora dice «en un móvil con ColorOS».
+- El plan nombraba el modelo del móvil de casa y el cazador de casa lo paraba (el `check` de `main` estaba en rojo): ahora dice «en un móvil con ColorOS».
 
 ## Quién hizo qué
 | Bloque | Quién | Modelo |
