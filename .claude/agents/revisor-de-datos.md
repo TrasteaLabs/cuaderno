@@ -14,7 +14,7 @@ Comprueba, una a una, y responde con «cumple» o «no cumple» más la línea:
 3. **Fusión**: por registro gana el HLC mayor; las lápidas se respetan; restaurar nunca reemplaza. Hay un test con dos móviles si se tocó `merge.ts` o `engine.ts`.
 4. **Compatibilidad hacia atrás**: los registros guardados por versiones anteriores siguen leyéndose (normalización al leer, campos opcionales); un paquete de una versión anterior sigue aplicándose.
 5. **Cifrado**: nada sale a Drive ni al archivo sin pasar por `crypto.ts`; la frase de paso no se registra ni se muestra.
-6. **Modo sin pantalla**: solo sube registros; no baja, no toca fotos, no migra; la serie `<móvil>w-` no choca con la de la app.
+6. **Modo sin pantalla** (D67, D110): sube solo lo escrito en este móvil; baja y fusiona registros del otro con su cursor propio (`sync_applied_bg`, que no avanza si falla a mitad); nunca baja ni borra bytes de archivos, no migra; la serie `<móvil>w-` no choca con la de la app.
 7. **Transacciones**: lecturas dentro de una transacción usan `tx` (INC-01); nada espera a sí mismo.
 8. **Tests**: lo nuevo tiene test; `npm run check` en verde (ejecútalo).
 
