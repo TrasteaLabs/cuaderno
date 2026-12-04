@@ -8,7 +8,8 @@ import { SleepWidget, sleepWidgetAvailable } from '../../native/sleepWidget'
 import { describeTap, type WidgetTap } from '../../domain/sleepWidget'
 import { applyAllWidgetTaps, currentWidgetSnapshot } from './widgetTaps'
 import type { Store } from '../../store/records'
-import type { Entry } from '../../domain/types'
+import type { Entry, RecordType } from '../../domain/types'
+import { listChildren } from '../../domain/children'
 import { readWidgetNotify } from './widgetPrefs'
 import { syncSleepReminders } from './reminders'
 import { to } from '../../domain/paths'
@@ -70,11 +71,13 @@ async function askPermissionOnce(store: Store, childId: string): Promise<boolean
 async function sync(store: Store, ctx: { child: Entry<'child'>; toast: ReturnType<typeof useFeedback>['toast']; nav: ReturnType<typeof useNav> }, drain: boolean) {
   const { child, toast, nav } = ctx
   const queue = drain ? await SleepWidget.queue() : null
-  // Con la app cerrada, Android pasó toques al cuaderno y los subió (D67): lo que se ve se vuelve a leer.
+  // Con la app cerrada, Android pasó toques al cuaderno y los subió (D67), o bajó lo del otro móvil (D110), que
+  // puede ser de cualquier tipo y de cualquier hijo: lo que se ve se vuelve a leer y los avisos se reprograman.
   if (queue?.background) {
     await store.init()
-    store.emit(['sleep'])
-    void syncSleepReminders(store, child)
+    const types = await store.db.query<{ type: RecordType }>('SELECT DISTINCT type FROM records')
+    store.emit([...types.map((t) => t.type), 'file'])
+    for (const c of await listChildren(store)) void syncSleepReminders(store, c)
   }
   // Cada toque, al niño de la foto que se veía al tocarlo (017), aunque ahora esté abierto otro. La foto nueva, la del
   // abierto: al cambiar de niño la app se monta de nuevo y el widget pasa a enseñarlo.
