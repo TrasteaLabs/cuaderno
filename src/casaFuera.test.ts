@@ -35,14 +35,9 @@ const ALLOWED: { files: (f: string) => boolean; text: string; why: string }[] = 
     why: 'la firma del estudio en Acerca de: quien hace la app, no la familia que la usa',
   },
   {
-    files: (f) => ['.claude/hooks/guard-sagrado.mjs', '.claude/hooks/guard-sagrado.test.mjs', 'CLAUDE.md', '.claude/rules/android-nativo.md', '.claude/skills/pruebas-en-movil/SKILL.md'].includes(f) || f.startsWith('docs/decisiones/'),
+    files: (f) => f.startsWith('docs/decisiones/'),
     text: 'com.alvaro.cuaderno',
-    why: 'la app de antes sigue instalada con datos reales hasta la mudanza (022): el hook y las reglas la protegen, y las decisiones cuentan el cambio de identificador',
-  },
-  {
-    files: (f) => f === '.claude/hooks/guard-sagrado.mjs',
-    text: '(?:alvaro|trastealabs)',
-    why: 'la misma protección, escrita como expresión regular para las dos apps',
+    why: 'las decisiones cuentan el cambio de identificador (D107, D108)',
   },
   {
     files: (f) => f === '.claude/hooks/guard-sagrado.test.mjs',
@@ -99,7 +94,8 @@ describe('Lo de casa fuera del repo (021)', { timeout: 60_000 }, () => {
     // La firma y el identificador viejo solo donde tienen su porqué.
     expect(leaks('src/app/settings/SettingsScreen.tsx', "<p>Hecho por Álvaro García · Córdoba</p>")).toEqual([])
     expect(leaks('src/app/settings/SettingsScreen.tsx', '<p>Hecho por Álvaro</p>')).toHaveLength(1)
-    expect(leaks('.claude/hooks/guard-sagrado.mjs', "const FAMILY = 'com.alvaro.cuaderno'")).toEqual([])
+    expect(leaks('docs/decisiones/versiones-y-metodo.md', 'la de antes (`com.alvaro.cuaderno`)')).toEqual([])
+    expect(leaks('.claude/hooks/guard-sagrado.mjs', "const FAMILY = 'com.alvaro.cuaderno'")).toHaveLength(1)
     expect(leaks('src/sync/x.ts', "const FAMILY = 'com.alvaro.cuaderno'")).toHaveLength(1)
     // Las huellas: sin tildes ni mayúsculas, una palabra entera, y una palabra cualquiera se caza si está en la lista.
     expect(HOME_WORDS).toHaveLength(6)

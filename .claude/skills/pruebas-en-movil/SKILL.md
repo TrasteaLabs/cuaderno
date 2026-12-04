@@ -14,7 +14,6 @@ Hay dos apps y conviven, cada una con sus datos:
 | App | Identificador | Nombre en el lanzador | Qué es |
 |---|---|---|---|
 | La de la familia | `com.trastealabs.cuaderno` | Cuaderno | APK firmada, con los datos reales y la sincronización por Drive |
-| La de antes | `com.alvaro.cuaderno` | Cuaderno | La de la familia hasta la mudanza (022), con los datos reales: igual de intocable |
 | La de desarrollo | `com.trastealabs.cuaderno.dev` | Cuaderno dev | APK de depuración, con datos de prueba y la nube falsa de `npm run dev` |
 
 Reglas, sin excepción:

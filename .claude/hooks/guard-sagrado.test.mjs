@@ -116,10 +116,9 @@ test('sin evento legible, o con lo que no le toca, deja pasar', () => {
   assert.equal(edit(MIGRATE, 'esto no está en el archivo', 'da igual'), PASS)
 })
 
-// Encargo 009 (H4, H5, H6): la app de la familia (com.alvaro.cuaderno) no se para, vacía ni desinstala desde la terminal;
-// «Cuaderno dev» (com.alvaro.cuaderno.dev) sí. Los comandos son solo texto: nunca se ejecuta adb.
-const FAMILY = 'com.alvaro.cuaderno'
-const NEW_FAMILY = 'com.trastealabs.cuaderno'
+// Encargo 009 (H4, H5, H6): la app de la familia no se para, vacía ni desinstala desde la terminal;
+// «Cuaderno dev» (la misma con «.dev») sí. Los comandos son solo texto: nunca se ejecuta adb.
+const FAMILY = 'com.trastealabs.cuaderno'
 const familyCommands = (app) => [
   `adb shell am force-stop ${app}`,
   `adb shell am kill ${app}`,
@@ -132,8 +131,6 @@ const familyCommands = (app) => [
 
 test('la app de la familia no se para, vacía ni desinstala desde la terminal', () => {
   for (const cmd of familyCommands(FAMILY)) assert.equal(shell(cmd), BLOCK, cmd)
-  // 021: la app nueva también, y la de antes sigue protegida hasta la mudanza.
-  for (const cmd of familyCommands(NEW_FAMILY)) assert.equal(shell(cmd), BLOCK, cmd)
   for (const cmd of familyCommands(FAMILY).slice(0, 5)) {
     assert.equal(shell(cmd.replace('adb ', 'adb -s 192.168.1.20:40123 ')), BLOCK, `con -s: ${cmd}`)
   }
@@ -162,6 +159,6 @@ test('«Cuaderno dev», instalar encima, abrir y mirar la app de la familia pasa
   assert.equal(shell(`adb shell pm list packages | grep ${FAMILY}`), PASS)
   assert.equal(shell(`adb shell am force-stop ${FAMILY}.dev && adb shell am start -n ${FAMILY}/.MainActivity`), PASS)
   assert.equal(shell(`adb shell run-as ${FAMILY}.dev rm -rf files`), PASS)
-  for (const cmd of familyCommands(`${NEW_FAMILY}.dev`)) assert.equal(shell(cmd), PASS, cmd)
-  assert.equal(shell(`adb shell am start -n ${NEW_FAMILY}/.MainActivity`), PASS)
+  // La app de antes (021) ya no está en el móvil: su identificador no se vigila.
+  assert.equal(shell('adb shell pm list packages com.otra.cuaderno'), PASS)
 })

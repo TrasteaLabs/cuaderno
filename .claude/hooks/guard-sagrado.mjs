@@ -4,8 +4,8 @@
 //  - cambios en migraciones ya publicadas (solo se añade al final de MIGRATIONS);
 //  - leer, copiar o editar la clave de firma, las contraseñas y las variables locales;
 //  - git push --force;
-//  - parar, vaciar o desinstalar la app de la familia (com.trastealabs.cuaderno, y com.alvaro.cuaderno, la de antes,
-//    con datos reales hasta la mudanza) desde la terminal; «Cuaderno dev» (.dev) sí.
+//  - parar, vaciar o desinstalar la app de la familia (com.trastealabs.cuaderno) desde la terminal;
+//    «Cuaderno dev» (.dev) sí.
 // Lo que bloquea lo explica por la salida de error, que Claude ve. Si el hook no arranca,
 // settings.json lleva onFailure: "block": la acción tampoco pasa. Pruebas en guard-sagrado.test.mjs.
 
@@ -32,9 +32,9 @@ const READS_OR_MOVES =
   /\b(cat|type|cp|copy|mv|move|rm|del|sed|awk|head|tail|less|more|grep|rg|strings|xxd|base64|curl|wget|scp|tee|keytool|openssl|Get-Content|Set-Content|Add-Content|Copy-Item|Move-Item|Remove-Item|Out-File)\b|>/i
 const SECRET_FILE = /\.(jks|keystore)$|\/\.cuaderno\/|\/\.gradle\/gradle\.properties$|\/\.env(\.[\w.-]+)?$/i
 const PROTECTED_SOURCE = /src[\\/]store[\\/](migrate|backup[\\/]crypto)\.ts/
-// Las dos apps con datos reales (021): la de antes, hasta la mudanza (022), y la nueva. Sus «.dev», no.
-const FAMILY_APP = /\bcom\.(?:alvaro|trastealabs)\.cuaderno(?![\w.-])/
-const RUN_AS_FAMILY = /\brun-as\s+com\.(?:alvaro|trastealabs)\.cuaderno(?![\w.-])/
+// La app con los datos reales. Su «.dev», no.
+const FAMILY_APP = /\bcom\.trastealabs\.cuaderno(?![\w.-])/
+const RUN_AS_FAMILY = /\brun-as\s+com\.trastealabs\.cuaderno(?![\w.-])/
 const SHELL_WRITE =
   /\b(sed|perl)\s+(-\w+\s+)*-i|\btee\b|Set-Content|Add-Content|Out-File|WriteAllText|writeFileSync|writeFile\(|\b(cp|mv|rm|Copy-Item|Move-Item|Remove-Item)\b|>{1,2}\s*["']?[^\s"'|;&]*(migrate|crypto)\.ts/i
 
@@ -126,7 +126,7 @@ if (tool === 'Bash' || tool === 'PowerShell') {
   if (PROTECTED_SOURCE.test(cmd) && SHELL_WRITE.test(cmd))
     block('migrate.ts y crypto.ts no se cambian desde la terminal: usa Edit, que este hook puede comprobar.')
   if (touchesFamilyApp(cmd))
-    block('Eso para, vacía o desinstala la app de la familia (com.trastealabs.cuaderno o la de antes, com.alvaro.cuaderno), con sus datos reales. Para probar, usa com.trastealabs.cuaderno.dev (Cuaderno dev).')
+    block('Eso para, vacía o desinstala la app de la familia (com.trastealabs.cuaderno), con sus datos reales. Para probar, usa com.trastealabs.cuaderno.dev (Cuaderno dev).')
   process.exit(0)
 }
 
