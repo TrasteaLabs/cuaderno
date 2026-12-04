@@ -78,6 +78,14 @@ public class SleepWidgetPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Con la sincronización conectada, mirar la carpeta cada 15 minutos con la app cerrada (D110); sin ella, no. */
+    @PluginMethod
+    public void catchUp(PluginCall call) {
+        if (call.getBoolean("on", false)) SleepSyncJob.scheduleCatchUp(getContext());
+        else SleepSyncJob.cancelCatchUp(getContext());
+        call.resolve();
+    }
+
     @PluginMethod
     public void update(PluginCall call) {
         JSObject snapshot = call.getObject("snapshot");
