@@ -34,7 +34,6 @@ La versión web vive en `https://cuaderno.trastealabs.com`, en Cloudflare como l
 - Lo que necesita en el repo (lo pone quien mantiene la app, el día de abrir): la variable `GOOGLE_WEB_CLIENT_ID` (el cliente web de Google, público), la variable `CLOUDFLARE_ACCOUNT_ID` y el secreto `CLOUDFLARE_API_TOKEN` (un token de la cuenta del estudio con permiso solo para editar Workers).
 - Si el trabajo `web` falla y el APK ya salió: se vuelve a lanzar ese trabajo desde la pestaña Actions («Re-run failed jobs»). A mano, con la cuenta del estudio y `.env.web.local` con el cliente web: `npm run deploy:cloudflare`.
 - Volver atrás: en el panel de Cloudflare, el Worker `cuaderno` › Deployments › desplegar la versión anterior.
-- Hasta la mudanza de la familia (022), su web de antes sigue en Firebase (`deploy:web`, proyecto de casa); no se publica en ella nada nuevo y se retira después.
 
 ## Si algo falla
 

@@ -1,5 +1,5 @@
-# Cabeceras de la web en Cloudflare (022): las mismas que la web de Firebase (firebase.json), que la familia usa hasta
-# la mudanza. La compilación web lo copia a dist-web/_headers; Cloudflare lo lee y no lo sirve.
+# Cabeceras de la web en Cloudflare (022). La compilación web lo copia a dist-web/_headers; Cloudflare lo lee y no lo
+# sirve. `npm run preview` saca de aquí la política de seguridad (vite.config.ts).
 # Lo que no lleva caché aquí (index.html, sw.js, el manifiesto) Cloudflare lo sirve con «max-age=0, must-revalidate»:
 # el navegador pregunta cada vez y el service worker ve enseguida la versión nueva.
 /*

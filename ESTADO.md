@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Actualizado: 04/12/2026 (2.19.3 publicada; la familia, en la app nueva)
+Actualizado: 04/12/2026 (2.19.3 publicada, 2.19.4 en beta; la familia, en la app nueva)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-Ninguno. El 022 (abrir) está hecho salvo retirar la web de antes (ver Pendiente).
+Ninguno. El 022 (abrir) está cerrado. **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `deploy:web`); la política de seguridad de la web sale solo de `web/_headers`.
 
 **2.19.0, estable publicada el 03/12/2026**: es la beta 12 (con el 023 dentro), en las releases de `TrasteaLabs/cuaderno`, y la web en `cuaderno.trastealabs.com`. La ficha de Cuaderno en la web del estudio ya está publicada, con su descarga. **2.19.1 a 2.19.3** (mismo día), para que Google verificara la marca: la web tiene su página de presentación (`/acerca.html`, la página principal que ve Google), y esa y la de privacidad se dejan leer a los robots y se ven aunque la app web ya esté instalada (el service worker las deja pasar). La marca quedó verificada y publicada.
 
@@ -18,7 +18,7 @@ Ninguno. El 022 (abrir) está hecho salvo retirar la web de antes (ver Pendiente
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Pendiente
-- **Del 022, lo último**: la familia ya usa la app nueva (mudanza hecha el 04/12/2026) y el repo de antes está borrado. Queda retirar la web de antes (la de Firebase) y, con la próxima versión, quitar del repo lo que la nombra (`firebase.json`, `deploy:web` de `package.json`, las menciones de `web/_headers` y `docs/ARQUITECTURA.md`; ojo con `src/csp.test.ts`). Por probar en el móvil: abrir una foto grande y un PDF en la app nueva.
+- **Del 022, por probar en el móvil**: abrir una foto grande y un PDF en la app nueva. Lo demás está hecho: la familia usa la app nueva desde el 04/12/2026, y ese día se borró el repo de antes, se retiró la web de antes y su carpeta de Drive fue a la papelera.
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
 - **Para más adelante (candidatos a encargo):**

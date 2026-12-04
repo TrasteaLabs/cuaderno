@@ -1,13 +1,12 @@
 {
   "name": "cuaderno",
   "private": true,
-  "version": "2.19.3",
+  "version": "2.19.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:web": "tsc -b && vite build --mode web --outDir dist-web --emptyOutDir",
-    "deploy:web": "npm run build:web && npx firebase-tools@14 deploy --only hosting",
     "deploy:cloudflare": "npm run build:web && npx --yes wrangler@4.163.0 deploy",
     "typecheck": "tsc -b",
     "lint": "node scripts/lint.mjs",

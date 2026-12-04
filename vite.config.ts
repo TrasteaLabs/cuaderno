@@ -226,8 +226,8 @@ export default defineConfig({
     // android/ cambia al compilar la APK y provocaría recargas.
     watch: { ignored: ['**/android/**'] },
   },
-  // `npm run preview` sirve la versión web con la misma política de seguridad que firebase.json.
-  preview: { headers: { 'Content-Security-Policy': JSON.parse(readFileSync(new URL('./firebase.json', import.meta.url), 'utf8')).hosting.headers[0].headers[0].value } },
+  // `npm run preview` sirve la versión web con la misma política de seguridad que la publicada (web/_headers).
+  preview: { headers: { 'Content-Security-Policy': readFileSync(new URL('./web/_headers', import.meta.url), 'utf8').match(/^ +Content-Security-Policy: (.+)$/m)![1] } },
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 1200,

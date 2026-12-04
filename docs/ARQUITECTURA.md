@@ -23,7 +23,7 @@
 
 No hay servidor propio, cuentas ni analítica. Los datos viven en el móvil y solo salen de él cuando lo pedís: una copia cifrada o la sincronización por vuestra carpeta de Drive, también cifrada (D39), y, si activáis el asistente en un móvil (D86), lo justo de cada pregunta hacia la API del proveedor elegido (ver «El asistente»).
 
-**Versión web (D39)**: el mismo código, compilado con `npm run build:web` y publicado en Cloudflare (`cuaderno.trastealabs.com`, `wrangler.jsonc`, con cada estable; 022; hasta la mudanza de la familia, también en su Firebase), es la app del iPhone, instalada en la pantalla de inicio. Usa sql.js e IndexedDB (como en desarrollo) y un service worker propio (`src/sw/`) para abrir sin conexión y actualizarse sola al publicar (D43). Lo nativo de Android (avisos, Face ID, PDF de álbumes, archivo) no está en la web.
+**Versión web (D39)**: el mismo código, compilado con `npm run build:web` y publicado en Cloudflare (`cuaderno.trastealabs.com`, `wrangler.jsonc`, con cada estable; 022), es la app del iPhone, instalada en la pantalla de inicio. Usa sql.js e IndexedDB (como en desarrollo) y un service worker propio (`src/sw/`) para abrir sin conexión y actualizarse sola al publicar (D43). Lo nativo de Android (avisos, Face ID, PDF de álbumes, archivo) no está en la web.
 
 ## Modelo de datos
 
@@ -105,7 +105,7 @@ Sobre esa fusión se construyen:
   - Se añade **bloqueo de la app** con huella o el PIN del móvil, que se activa al volver a la app tras un tiempo configurable.
 - **Lo que sale del móvil**: siempre cifrado de extremo a extremo con vuestra frase de paso. Los paquetes de copia y de sincronización no se pueden leer sin ella.
 - **Sin copia automática de Android** (`allowBackup=false`): la información médica no se sube a la nube de Google sin que lo decidáis.
-- **Internet, para Google Drive y, si se activa, para el asistente** (D39, D87): la APK tiene el permiso por la sincronización, y la versión web tiene una política de seguridad (`connect-src` de `web/_headers`, igual que la de `firebase.json`) que solo le deja hablar con Google y con las tres API de los proveedores (`api.anthropic.com`, `api.openai.com` y `generativelanguage.googleapis.com`, exactas y sin comodines; lo vigila `src/csp.test.ts`). Sin conectar la sincronización ni activar el asistente, no sale nada.
+- **Internet, para Google Drive y, si se activa, para el asistente** (D39, D87): la APK tiene el permiso por la sincronización, y la versión web tiene una política de seguridad (`connect-src` de `web/_headers`) que solo le deja hablar con Google y con las tres API de los proveedores (`api.anthropic.com`, `api.openai.com` y `generativelanguage.googleapis.com`, exactas y sin comodines; lo vigila `src/csp.test.ts`). Sin conectar la sincronización ni activar el asistente, no sale nada.
 - **Lo que sale por el asistente no va cifrado con la frase de paso** (C4, D86): va por TLS al proveedor, que lo lee. Por eso es lo mínimo (la pregunta, el nombre, la edad, los hechos y lo que piden las herramientas), nunca fotos ni los números de la Ficha (D92), y solo con el asistente activado en ese móvil.
 - **Recuperación**:
   - Si se pierde un móvil, el otro tiene todo.

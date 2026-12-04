@@ -3,14 +3,26 @@ import { describe, expect, it, vi } from 'vitest'
 import { PROVIDER_HOSTS } from './assistant/models'
 
 /**
- * La CSP de la web (`firebase.json`, H32): el asistente solo abre `connect-src` a las API de los tres proveedores,
+ * La CSP de la web (`web/_headers`, H32): el asistente solo abre `connect-src` a las API de los tres proveedores,
  * sin comodines, y no cambia nada más. Y el service worker no se mete en esas peticiones (ni las guarda en caché).
  */
 
-const firebase = JSON.parse(readFileSync(new URL('../firebase.json', import.meta.url), 'utf8')) as {
-  hosting: { headers: { source: string; headers: { key: string; value: string }[] }[] }
+/** Las cabeceras de un bloque de `web/_headers` (`/*` o `/assets/*`), sin los comentarios. */
+function block(path: string) {
+  const lines = readFileSync(new URL('../web/_headers', import.meta.url), 'utf8').split(/\r?\n/).filter((l) => !l.startsWith('#'))
+  const out = new Map<string, string>()
+  let inside = false
+  for (const l of lines) {
+    if (!l.startsWith(' ')) inside = l.trim() === path
+    else if (inside) {
+      const i = l.indexOf(':')
+      out.set(l.slice(0, i).trim(), l.slice(i + 1).trim())
+    }
+  }
+  return out
 }
-const csp = firebase.hosting.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy')!.value
+
+const csp = block('/*').get('Content-Security-Policy')!
 const directives = new Map(
   csp
     .split(';')
@@ -53,34 +65,23 @@ describe('La CSP de la web (H32)', () => {
     for (const [name, values] of Object.entries(BEFORE)) if (name !== 'connect-src') expect(directives.get(name)).toEqual(values)
   })
 
-  it('vite preview sirve la misma CSP (la lee de firebase.json)', () => {
-    expect(readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')).toMatch(/preview:.*firebase\.json.*hosting\.headers\[0\]\.headers\[0\]\.value/)
-    expect(firebase.hosting.headers[0].headers[0].key).toBe('Content-Security-Policy')
+  it('vite preview sirve la misma CSP (la lee de web/_headers)', () => {
+    const vite = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')
+    const pattern = /preview:.*web\/_headers.*match\((\/.+\/m)\)!\[1\]/.exec(vite)
+    expect(pattern).not.toBeNull()
+    const re = new RegExp(pattern![1].slice(1, -2), 'm')
+    expect(re.exec(readFileSync(new URL('../web/_headers', import.meta.url), 'utf8'))![1]).toBe(csp)
   })
 })
 
-describe('La web en Cloudflare lleva las mismas cabeceras (022)', () => {
-  /** Las cabeceras de un bloque de `web/_headers` (`/*` o `/assets/*`), sin los comentarios. */
-  function block(path: string) {
-    const lines = readFileSync(new URL('../web/_headers', import.meta.url), 'utf8').split(/\r?\n/).filter((l) => !l.startsWith('#'))
-    const out = new Map<string, string>()
-    let inside = false
-    for (const l of lines) {
-      if (!l.startsWith(' ')) inside = l.trim() === path
-      else if (inside) {
-        const i = l.indexOf(':')
-        out.set(l.slice(0, i).trim(), l.slice(i + 1).trim())
-      }
-    }
-    return out
-  }
-
-  it('cada cabecera de seguridad de firebase.json, con el mismo valor, en todas las direcciones', () => {
+describe('Las cabeceras de la web en Cloudflare (022)', () => {
+  it('las de seguridad, en todas las direcciones', () => {
     const all = block('/*')
-    const fb = firebase.hosting.headers.find((h) => h.source === '**')!.headers
-    expect(fb.length).toBeGreaterThan(4)
-    for (const { key, value } of fb) expect(all.get(key), key).toBe(value)
-    expect(all.get('Content-Security-Policy')).toBe(csp)
+    expect(all.get('X-Robots-Tag')).toBe('noindex, nofollow')
+    expect(all.get('Referrer-Policy')).toBe('no-referrer')
+    expect(all.get('X-Content-Type-Options')).toBe('nosniff')
+    expect(all.get('Permissions-Policy')).toBe('camera=(self), microphone=(self), geolocation=(self)')
+    expect(all.get('Strict-Transport-Security')).toMatch(/^max-age=\d+$/)
   })
 
   it('los ficheros con huella, en caché para siempre; el resto, como lo sirve Cloudflare (pregunta cada vez)', () => {
@@ -88,11 +89,10 @@ describe('La web en Cloudflare lleva las mismas cabeceras (022)', () => {
     expect(block('/*').has('Cache-Control')).toBe(false)
   })
 
-  it('solo la compilación web lo lleva, el service worker no lo guarda y Firebase no lo sube', () => {
+  it('solo la compilación web lo lleva y el service worker no lo guarda', () => {
     const vite = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8')
     expect(vite).toMatch(/env\.command === 'build' && env\.mode === 'web'/)
     expect(vite).toMatch(/f !== 'index\.html' && f !== '_headers'/)
-    expect(JSON.parse(readFileSync(new URL('../firebase.json', import.meta.url), 'utf8')).hosting.ignore).toContain('_headers')
     expect(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8')).toMatch(/"directory": "\.\/dist-web"/)
   })
 
