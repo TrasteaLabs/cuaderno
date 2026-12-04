@@ -139,7 +139,12 @@ public class SleepSyncJob extends JobService {
         try {
             JSONObject r = new JSONObject(result);
             // La de cada 15 minutos no se reintenta: ya viene la siguiente.
-            retry = "retry".equals(r.optString("state")) && p.getJobId() == JOB_ID;
+            String state = r.optString("state");
+            retry = "retry".equals(state) && p.getJobId() == JOB_ID;
+            // La de cada 15 minutos sigue a la sincronización (D110): si se perdió (la app se detuvo a la
+            // fuerza), un toque la vuelve a programar; sin sincronizar, se quita.
+            if ("sin-sincronizar".equals(state)) cancelCatchUp(this);
+            else if (!"sin-cuaderno".equals(state)) scheduleCatchUp(this);
             if (r.optInt("applied") > 0 || r.optInt("sent") > 0 || r.optInt("received") > 0) SleepWidget.markBackground(this);
         } catch (Exception ignored) {
             // Un resultado ilegible no se reintenta: la app lo hará al abrirse.

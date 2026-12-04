@@ -12,6 +12,8 @@ export interface HeadlessNative {
   /** La cola de toques del widget: `{ taps }`. */
   queue(): string
   ack(ids: string, snapshot: string): void
+  /** Si la app está delante (se ha abierto durante la vuelta, D110): entonces lo hace ella. */
+  visible?(): boolean
   /** Termina el trabajo; `result` se apunta en el registro de Android. */
   finish(result: string): void
 }

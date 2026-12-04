@@ -103,6 +103,17 @@ describe('la app sin pantalla (D67, D110)', { timeout: 30_000 }, () => {
     expect(await run(android.store, remote, 'al-dia')).toMatchObject({ state: 'ok', received: 1 })
   })
 
+  it('si la app se abre a mitad, se lo deja a ella', async () => {
+    const { remote, clock, android, iphone } = await family()
+    clock.advance(60_000)
+    await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Del iPhone', files: [] } })
+    await sync(iphone, remote)
+    const { native } = fakeNative()
+    native.visible = () => true
+    expect(await run(android.store, remote, 'al-dia', native)).toMatchObject({ state: 'espera-app', received: 0 })
+    expect(await android.store.list({ types: ['note'] })).toHaveLength(0)
+  })
+
   it('sin sincronizar, o si Google pide volver a entrar, no hace nada', async () => {
     const { remote, android } = await family()
     await android.store.setMeta(META_SYNC_BACKEND, null)

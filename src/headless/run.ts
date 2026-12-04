@@ -99,15 +99,18 @@ async function run(n: HeadlessNative, mode: HeadlessMode, deps: HeadlessDeps, do
   if (mode === 'al-dia') {
     const warning = await lastSyncError(store)
     if (warning) return { state: 'espera-app', error: warning }
-    pull = await pullInBackground({ store, remote, passphrase })
+    // Si la familia abre la app a mitad, se le deja a ella: nunca dos escritores bajando a la vez.
+    const appOpen = () => n.visible?.() ?? false
+    pull = await pullInBackground({ store, remote, passphrase, shouldStop: appOpen })
     done.received = pull.received
     // Lo del otro móvil, ya en el widget (aunque luego falle la subida).
     if (pull.received && child) n.ack('[]', JSON.stringify(await currentWidgetSnapshot(store, child)))
     // Otra carpeta: ni se sube; la app tiene que verla antes.
     if (pull.waiting === 'carpeta') return { state: 'espera-app', error: 'La carpeta de Drive no es la de siempre' }
+    if (pull.waiting === 'app' || appOpen()) return { state: 'espera-app', error: 'La app se ha abierto' }
   }
 
-  const pushed = await pushInBackground({ store, remote, passphrase, app: deps.app ?? __APP_VERSION__, author, pulled: pull?.pulled, folder: pull?.folder })
+  const pushed = await pushInBackground({ store, remote, passphrase, app: deps.app ?? __APP_VERSION__, author, folder: pull?.folder })
   done.sent = pushed.sent
   if (pull?.error) throw pull.error
   if (pull?.waiting === 'version') return { state: 'espera-app', error: 'El otro móvil tiene una versión más nueva de la app' }

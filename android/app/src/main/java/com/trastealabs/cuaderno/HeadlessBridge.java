@@ -205,6 +205,12 @@ final class HeadlessBridge {
         SleepWidget.render(ctx);
     }
 
+    /** La app se ha abierto durante la vuelta (D110): entonces la deja a ella. */
+    @JavascriptInterface
+    public boolean visible() {
+        return MainActivity.isVisible();
+    }
+
     @JavascriptInterface
     public void finish(String result) {
         synchronized (this) {

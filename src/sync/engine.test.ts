@@ -495,7 +495,7 @@ describe('con la app cerrada, Android baja lo del otro móvil (D110)', { timeout
     await sync(iphone, remote)
     const r = await pull(android, remote)
     expect(r.received).toBe(1)
-    expect(await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER, pulled: r.pulled, folder: r.folder })).toEqual({ sent: 0 })
+    expect(await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER, folder: r.folder })).toEqual({ sent: 0 })
     expect(ownPackages(remote, 'andr0010').some((n) => n.startsWith('andr0010w-'))).toBe(false)
     // Lo tocado después en el widget sí sube, solo.
     clock.advance(1000)
@@ -503,6 +503,41 @@ describe('con la app cerrada, Android baja lo del otro móvil (D110)', { timeout
     expect((await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })).sent).toBe(1)
     await sync(iphone, remote)
     expect(await notes(iphone.store)).toEqual(['Antes', 'Del iPhone', 'Desde el widget'])
+  })
+
+  it('si la subida no llegó a hacerse tras bajar una foto del otro, la siguiente vuelta no se queda esperando a la app', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    clock.advance(1000)
+    const photo = await addPhoto(iphone)
+    await inNote(iphone, photo.id)
+    await sync(iphone, remote)
+    // Una vuelta baja la ficha de la foto y Android la corta antes de subir.
+    expect((await pull(android, remote)).received).toBe(1)
+    // En la siguiente, lo tocado en el widget sube igual: la foto no es de este móvil.
+    clock.advance(1000)
+    await android.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Desde el widget', files: [] } })
+    const r = await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })
+    expect(r).toMatchObject({ sent: 1 })
+    await sync(iphone, remote)
+    expect(await notes(iphone.store)).toEqual(['Antes', 'Desde el widget', 'Fotos'])
+  })
+
+  it('si la app se abre mientras baja, no fusiona nada ni mueve el cursor: lo hace ella', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    clock.advance(1000)
+    await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Del iPhone', files: [] } })
+    await sync(iphone, remote)
+    expect(await pullInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER, shouldStop: () => true })).toMatchObject({ received: 0, waiting: 'app' })
+    expect(await notes(android.store)).toEqual(['Antes'])
+    expect(await android.store.getMeta('sync_applied_bg')).toBeNull()
+    expect((await pull(android, remote)).received).toBe(1)
+  })
+
+  it('sin nada nuevo, una sola petición a la carpeta', async () => {
+    const { remote, android } = await pair()
+    remote.calls.length = 0
+    expect(await pull(android, remote)).toMatchObject({ received: 0, packages: 0 })
+    expect(remote.calls).toEqual(['list cambios'])
   })
 
   it('si un paquete falla a medias, el cursor no lo pasa: se aplican los anteriores y el resto se pide la próxima vez', async () => {
@@ -566,7 +601,7 @@ describe('con la app cerrada, Android baja lo del otro móvil (D110)', { timeout
     expect(remote.calls.some((c) => c.includes('archivos'))).toBe(false)
     expect(await android.files.exists(mediaPath(photo.id, 'jpg'))).toBe(false)
     // Ni cuenta como foto nueva de este móvil: lo tocado en el widget sigue subiendo con la app cerrada.
-    expect(await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER, pulled: r.pulled })).toEqual({ sent: 0 })
+    expect(await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })).toEqual({ sent: 0 })
     await sync(android, remote)
     expect(await android.files.readBytes(mediaPath(photo.id, 'jpg'))).toEqual(new Uint8Array([5, 5, 5]))
     expect(await android.files.exists(thumbPath(photo.id))).toBe(true)

@@ -554,8 +554,6 @@ export interface BackgroundPushOptions {
   author?: string
   /** La ficha de la carpeta, si ya se ha leído al bajar (D110): ahorra dos peticiones. */
   folder?: FolderInfo
-  /** Lo que acaba de bajar `pullInBackground`: no se devuelve al otro móvil. */
-  pulled?: Map<string, string>
   /** Solo en los tests, para no esperar a PBKDF2. */
   iterations?: number
 }
@@ -575,12 +573,12 @@ export async function pushInBackground(o: BackgroundPushOptions): Promise<Backgr
   const pushedBg = (await store.getMeta(META_SYNC_PUSHED_BG)) ?? ''
   const since = pushed > pushedBg ? pushed : pushedBg
   const changes = await changesSince(store, since)
-  // Lo que acaba de llegar del otro móvil no es de este: ni se le devuelve ni cuenta como foto nueva.
-  const pulled = o.pulled ?? new Map<string, string>()
-  const records = changes.records.filter((r) => pulled.get(`r:${r.id}`) !== r.hlc)
-  if (changes.files.some((f) => pulled.get(`f:${f.id}`) !== f.hlc)) return { sent: 0, waiting: 'archivos' }
+  // Solo lo escrito en este móvil (D110): lo bajado del otro con la app cerrada, en esta vuelta o en una
+  // anterior que no llegó a subir, ni se le devuelve ni cuenta como foto nueva de aquí.
+  const records = changes.records.filter((r) => r.device === store.device)
+  if (changes.files.some((f) => f.device === store.device)) return { sent: 0, waiting: 'archivos' }
   let top = since
-  for (const h of [...changes.records.map((r) => r.hlc), ...changes.files.map((f) => f.hlc), ...pulled.values()]) if (h > top) top = h
+  for (const h of [...changes.records.map((r) => r.hlc), ...changes.files.map((f) => f.hlc)]) if (h > top) top = h
   if (!records.length) {
     if (top !== since) await store.setMeta(META_SYNC_PUSHED_BG, top)
     return { sent: 0 }
@@ -610,6 +608,8 @@ export interface BackgroundPullOptions {
   /** Como mucho cuántos paquetes por vuelta: el resto, en la siguiente (o la app). */
   limit?: number
   concurrency?: number
+  /** Justo antes de fusionar: si dice que sí (la app se ha abierto), no se fusiona nada y lo hace ella. */
+  shouldStop?: () => boolean
 }
 
 export interface BackgroundPull {
@@ -617,16 +617,14 @@ export interface BackgroundPull {
   received: number
   /** Paquetes aplicados en esta vuelta. */
   packages: number
-  /** Lo que ha llegado, para no devolverlo al subir (`pushInBackground`). */
-  pulled: Map<string, string>
-  /** La ficha de la carpeta, para la subida que va detrás. */
+  /** La ficha de la carpeta, para la subida que va detrás (solo si ha hecho falta leerla). */
   folder?: FolderInfo
   /**
    * Por qué no ha bajado nada y lo deja para la app: `sin-sincronizar`, la app aún no ha hecho su primera
    * vuelta; `carpeta`, la carpeta de Drive no es la de siempre (D41); `version`, el otro móvil tiene una
-   * versión más nueva.
+   * versión más nueva; `app`, la app se ha abierto mientras tanto.
    */
-  waiting?: 'sin-sincronizar' | 'carpeta' | 'version'
+  waiting?: 'sin-sincronizar' | 'carpeta' | 'version' | 'app'
   /**
    * Un paquete no ha llegado (sin conexión, Drive no respondió): lo anterior ya está fusionado, y ese y los
    * siguientes de su móvil se vuelven a pedir la próxima vez.
@@ -649,14 +647,9 @@ const BACKGROUND_LIMIT = 60
  */
 export async function pullInBackground(o: BackgroundPullOptions): Promise<BackgroundPull> {
   const { store, remote, passphrase } = o
-  const pulled = new Map<string, string>()
   // La primera vuelta (con su foto del cuaderno, D42) es siempre de la app.
   const appText = await store.getMeta(META_SYNC_APPLIED)
-  if (appText === null) return { received: 0, packages: 0, pulled, waiting: 'sin-sincronizar' }
-  const info = await openFolder(remote, passphrase, store.device, o.iterations, false)
-  // Otra carpeta (creada de nuevo desde el otro móvil): la app tiene que volver a subirlo todo antes.
-  const known = await store.getMeta(META_SYNC_FOLDER)
-  if (known !== null && known !== folderId(info)) return { received: 0, packages: 0, pulled, waiting: 'carpeta' }
+  if (appText === null) return { received: 0, packages: 0, waiting: 'sin-sincronizar' }
 
   const app = await readApplied(store)
   const mine = await readApplied(store, META_SYNC_APPLIED_BG)
@@ -665,14 +658,21 @@ export async function pullInBackground(o: BackgroundPullOptions): Promise<Backgr
   const all = pendingPackages(await remote.list('cambios'), store.device, cursor)
   // Por móvil y número: cortar la lista deja de cada móvil sus primeros paquetes seguidos.
   const incoming = all.slice(0, o.limit ?? BACKGROUND_LIMIT)
-  if (!incoming.length) return { received: 0, packages: 0, pulled, folder: info }
+  // Sin nada nuevo, una sola petición: la ficha de la carpeta (y su clave, cara de derivar) no hace falta.
+  if (!incoming.length) return { received: 0, packages: 0 }
+  const info = await openFolder(remote, passphrase, store.device, o.iterations, false)
+  // Otra carpeta (creada de nuevo desde el otro móvil): la app tiene que volver a subirlo todo antes.
+  const known = await store.getMeta(META_SYNC_FOLDER)
+  if (known !== null && known !== folderId(info)) return { received: 0, packages: 0, waiting: 'carpeta' }
   const { manifests, done, failure } = await fetchPackages(remote, passphrase, incoming, o.concurrency ?? FETCH_CONCURRENCY)
+  // Se ha abierto la app mientras se bajaba: que lo fusione ella, sin dos escritores a la vez.
+  if (o.shouldStop?.()) return { received: 0, packages: 0, folder: info, waiting: 'app' }
   let received = 0
-  if (manifests.length) received = (await mergeBatch(store, manifests, pulled)).received
+  if (manifests.length) received = (await mergeBatch(store, manifests, new Map())).received
   // Ya fusionado: solo ahora avanza el cursor.
   for (const pkg of done) mine[pkg.device] = Math.max(mine[pkg.device] ?? 0, pkg.seq)
   if (done.length) await store.setMeta(META_SYNC_APPLIED_BG, JSON.stringify(mine))
-  const result: BackgroundPull = { received, packages: done.length, pulled, folder: info }
+  const result: BackgroundPull = { received, packages: done.length, folder: info }
   if (failure instanceof SyncError && failure.code === 'version') return { ...result, waiting: 'version' }
   return failure ? { ...result, error: failure } : result
 }
