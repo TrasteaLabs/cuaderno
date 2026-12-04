@@ -5,7 +5,9 @@ Actualizado: 04/12/2026 (2.19.3 publicada, 2.19.4 en beta; la familia, en la app
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-**024 · El widget del sueño, al día con el otro móvil** (`docs/encargos/024-widget-al-dia/plan.md`). Fase: construcción. Con la app cerrada, el móvil baja lo del otro cada 15 min y repinta el widget.
+024-widget-al-dia · fase: construcción (bloque 1 de 4)
+
+**024 · El widget del sueño, al día con el otro móvil** (`docs/encargos/024-widget-al-dia/plan.md`). Con la app cerrada, el móvil baja lo del otro cada 15 min y repinta el widget.
 
 Antes: el 022 (abrir) está cerrado. **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `deploy:web`); la política de seguridad de la web sale solo de `web/_headers`.
 

@@ -4,7 +4,7 @@ import { META_PASSPHRASE } from '../store/backup/backup'
 import type { FileStore } from '../store/files'
 import type { Store } from '../store/records'
 import { accountEmail, completeWebLogin, forgetNativeToken, forgetWebToken, googleAvailable, nativeAccessToken, NOT_CONFIGURED, savedWebToken, silentTried, startWebLogin, syncBackend, type Backend, type WebTokens } from './auth'
-import { backgroundDevice, fetchRemoteFile, META_SYNC_APPLIED, META_SYNC_PUSHED, META_SYNC_SEQ, remoteMediaName, remoteThumbName, syncOnce, SyncError, type FolderInfo, type PeerInfo, type SyncProgress, type SyncResult } from './engine'
+import { backgroundDevice, fetchRemoteFile, folderId, META_SYNC_APPLIED, META_SYNC_APPLIED_BG, META_SYNC_FOLDER, META_SYNC_PUSHED, META_SYNC_SEQ, remoteMediaName, remoteThumbName, syncOnce, SyncError, type FolderInfo, type PeerInfo, type SyncProgress, type SyncResult } from './engine'
 import { decryptBytes } from '../store/backup/crypto'
 import { googleDriveRemote } from './googleDrive'
 import { devRemote, RemoteError, type Remote, type RemoteErrorCode } from './remote'
@@ -26,11 +26,6 @@ export const META_SYNC_ERROR = 'sync_last_error'
 export const META_KEEP_MONTHS = 'sync_keep_months'
 /** Lo último que ha llegado de cada uno de los otros móviles: cuándo lo subió y quién (D65). */
 const META_SYNC_PEERS = 'sync_peers'
-/**
- * Qué carpeta es la de este móvil (su `createdAt` y `createdBy`, 020). Si cambia (el otro móvil la ha creado de
- * nuevo), este vuelve a subir todo lo suyo: en la carpeta nueva solo está lo que tenía el otro.
- */
-const META_SYNC_FOLDER = 'sync_folder'
 /** Quién usa este móvil (el `META_AUTHOR` de los recuerdos): viaja en los paquetes. */
 const META_AUTHOR = 'author'
 
@@ -277,7 +272,7 @@ export class SyncService {
     // La escucha automática sigue: sin conexión no hace nada, y si se vuelve a conectar ya está.
     clearTimeout(this.timer)
     await this.running?.catch(() => undefined)
-    for (const k of [META_SYNC_BACKEND, META_SYNC_ACCOUNT, META_SYNC_REFRESH, META_SYNC_LAST, META_SYNC_ERROR, META_SYNC_PUSHED, META_SYNC_APPLIED, META_SYNC_PEERS, META_SYNC_FOLDER]) await this.store.setMeta(k, null)
+    for (const k of [META_SYNC_BACKEND, META_SYNC_ACCOUNT, META_SYNC_REFRESH, META_SYNC_LAST, META_SYNC_ERROR, META_SYNC_PUSHED, META_SYNC_APPLIED, META_SYNC_APPLIED_BG, META_SYNC_PEERS, META_SYNC_FOLDER]) await this.store.setMeta(k, null)
     forgetNativeToken()
     forgetWebToken()
     this.webTokens = null
@@ -378,10 +373,10 @@ export class SyncService {
       this.folder = { passphrase, info: result.folder }
       this.recreating = false
       // Una carpeta distinta de la de antes (creada de nuevo desde el otro móvil): todo lo de este vuelve a subir.
-      const folderId = `${result.folder.createdAt}|${result.folder.createdBy}`
+      const currentFolder = folderId(result.folder)
       const knownFolder = await this.store.getMeta(META_SYNC_FOLDER)
-      if (knownFolder !== folderId) {
-        await this.store.setMeta(META_SYNC_FOLDER, folderId)
+      if (knownFolder !== currentFolder) {
+        await this.store.setMeta(META_SYNC_FOLDER, currentFolder)
         if (knownFolder) await this.store.setMeta(META_SYNC_PUSHED, null)
       }
       for (const n of result.created) this.ownNames.add(n)

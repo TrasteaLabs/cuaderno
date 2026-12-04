@@ -26,6 +26,17 @@ export const META_SYNC_APPLIED = 'sync_applied'
 /** Hasta dónde ha subido Android con la app cerrada (D67). */
 const META_SYNC_PUSHED_BG = 'sync_pushed_bg_hlc'
 const META_SYNC_SEQ_BG = 'sync_seq_bg'
+/**
+ * Hasta qué paquete de cada móvil ha bajado Android con la app cerrada (D110). Es aparte del de la app
+ * (`sync_applied`), que no se toca: la app vuelve a bajar esos paquetes y hace lo que aquí no se hace
+ * (quitar los bytes de lo borrado en el otro móvil, traer las fotos).
+ */
+export const META_SYNC_APPLIED_BG = 'sync_applied_bg'
+/**
+ * Qué carpeta es la de este móvil (su `createdAt` y `createdBy`, 020). Si cambia (el otro móvil la ha creado de
+ * nuevo), este vuelve a subir todo lo suyo: en la carpeta nueva solo está lo que tenía el otro.
+ */
+export const META_SYNC_FOLDER = 'sync_folder'
 
 /**
  * Lo que sube Android con la app cerrada (D67) va en una serie de paquetes aparte, `<móvil>w-<n.º>`:
@@ -170,9 +181,9 @@ async function openFolder(remote: Remote, passphrase: string, device: string, it
   return info
 }
 
-async function readApplied(store: Store): Promise<Record<string, number>> {
+async function readApplied(store: Store, key = META_SYNC_APPLIED): Promise<Record<string, number>> {
   try {
-    return JSON.parse((await store.getMeta(META_SYNC_APPLIED)) ?? '{}') as Record<string, number>
+    return JSON.parse((await store.getMeta(key)) ?? '{}') as Record<string, number>
   } catch {
     return {}
   }
@@ -222,7 +233,6 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
   const applied = await readApplied(store)
   const pulled = new Map<string, string>()
   let ownSeq = Number((await store.getMeta(META_SYNC_SEQ)) ?? 0)
-  const packages: { file: RemoteFile; device: string; seq: number }[] = []
   const snapshots: { file: RemoteFile; device: string; total: number }[] = []
   const seenNames = new Set<string>()
   for (const file of listing) {
@@ -234,9 +244,7 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
       continue
     }
     const m = PACKAGE.exec(file.name)
-    if (!m) continue
-    packages.push({ file, device: m[1], seq: Number(m[2]) })
-    if (m[1] === store.device) ownSeq = Math.max(ownSeq, Number(m[2]))
+    if (m && m[1] === store.device) ownSeq = Math.max(ownSeq, Number(m[2]))
   }
   snapshots.sort((a, b) => b.total - a.total)
 
@@ -255,48 +263,19 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
   // Todos los paquetes pendientes a la vez (D65): se bajan en paralelo y se aplican juntos, en una sola
   // fusión, así lo del otro móvil aparece de golpe y no cambio a cambio.
   // Lo que subió este mismo móvil con la app cerrada (D67) ya está aquí: no se vuelve a bajar.
-  const incoming = packages.filter((p) => p.device !== store.device && p.device !== backgroundDevice(store.device) && p.seq > (applied[p.device] ?? 0))
-  incoming.sort((a, b) => (a.device === b.device ? a.seq - b.seq : a.device < b.device ? -1 : 1))
+  const incoming = pendingPackages(listing, store.device, applied)
   let n = 0
   const label = incoming.length === 1 ? 'Trayendo 1 cambio del otro móvil…' : `Trayendo ${incoming.length} cambios del otro móvil…`
   if (incoming.length) o.onProgress?.({ label, done: 0, total: incoming.length })
-  const fetched = await mapLimit(incoming, o.concurrency ?? FETCH_CONCURRENCY, async (pkg) => {
-    const manifest = await decodePackage(await decryptBytes(await remote.get('cambios', pkg.file), passphrase))
-    o.onProgress?.({ label, done: ++n, total: incoming.length })
-    return manifest
-  })
-  // De cada móvil, solo los paquetes seguidos que han llegado bien: si falla uno, los siguientes se
-  // vuelven a pedir la próxima vez. Un paquete de una versión más nueva no se salta: se queda sin aplicar
-  // hasta actualizar la app.
-  let failure: unknown = null
-  const blocked = new Set<string>()
-  const done: { device: string; seq: number }[] = []
-  incoming.forEach((pkg, i) => {
-    if (blocked.has(pkg.device)) return
-    const r = fetched[i]
-    const err = 'error' in r ? r.error : r.value.schema > SCHEMA_VERSION ? new SyncError('version', 'El otro móvil tiene una versión más nueva de la app: actualiza esta') : null
-    if (err) {
-      failure ??= err
-      blocked.add(pkg.device)
-      return
-    }
-    batch.push((r as { value: PackageManifest }).value)
-    done.push(pkg)
-  })
+  const { manifests, done, failure } = await fetchPackages(remote, passphrase, incoming, o.concurrency ?? FETCH_CONCURRENCY, () =>
+    o.onProgress?.({ label, done: ++n, total: incoming.length }),
+  )
+  batch.push(...manifests)
 
   if (batch.length) {
-    // Si un registro cambió varias veces, basta con su última versión.
-    const records = new Map<string, Entry>()
-    const metas = new Map<string, FileMeta>()
-    for (const m of batch) {
-      for (const r of m.records) if (!records.has(r.id) || records.get(r.id)!.hlc < r.hlc) records.set(r.id, r)
-      for (const f of m.files) if (!metas.has(f.id) || metas.get(f.id)!.hlc < f.hlc) metas.set(f.id, f)
-    }
-    const merged = await mergeInto(store, [...records.values()], [...metas.values()])
-    result.received += merged.applied
-    for (const r of records.values()) pulled.set(`r:${r.id}`, r.hlc)
-    for (const f of metas.values()) {
-      pulled.set(`f:${f.id}`, f.hlc)
+    const { received, metas } = await mergeBatch(store, batch, pulled)
+    result.received += received
+    for (const f of metas) {
       // Lo quitado en el otro móvil se borra también aquí (D36).
       if (f.deletedAt) {
         await files.remove(mediaPath(f.id, f.ext))
@@ -417,6 +396,70 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
   return result
 }
 
+type Incoming = { file: RemoteFile; device: string; seq: number }
+
+/**
+ * Baja en paralelo los paquetes pendientes (ordenados por móvil y número) y se queda, de cada móvil, con
+ * los seguidos que han llegado bien: si falla uno, los siguientes se vuelven a pedir la próxima vez. Un
+ * paquete de una versión más nueva no se salta: se queda sin aplicar hasta actualizar la app (D65).
+ */
+async function fetchPackages(remote: Remote, passphrase: string, incoming: Incoming[], concurrency: number, onFetched?: () => void) {
+  const fetched = await mapLimit(incoming, concurrency, async (pkg) => {
+    const manifest = await decodePackage(await decryptBytes(await remote.get('cambios', pkg.file), passphrase))
+    onFetched?.()
+    return manifest
+  })
+  let failure: unknown = null
+  const blocked = new Set<string>()
+  const manifests: PackageManifest[] = []
+  const done: { device: string; seq: number }[] = []
+  incoming.forEach((pkg, i) => {
+    if (blocked.has(pkg.device)) return
+    const r = fetched[i]
+    const err = 'error' in r ? r.error : r.value.schema > SCHEMA_VERSION ? new SyncError('version', 'El otro móvil tiene una versión más nueva de la app: actualiza esta') : null
+    if (err) {
+      failure ??= err
+      blocked.add(pkg.device)
+      return
+    }
+    manifests.push((r as { value: PackageManifest }).value)
+    done.push(pkg)
+  })
+  return { manifests, done, failure }
+}
+
+/**
+ * Fusiona de una vez lo bajado (D65): si un registro cambió varias veces, basta con su última versión.
+ * Apunta en `pulled` la marca de cada registro y archivo que ha llegado, para no devolverlo al subir.
+ */
+async function mergeBatch(store: Store, batch: PackageManifest[], pulled: Map<string, string>) {
+  const records = new Map<string, Entry>()
+  const metas = new Map<string, FileMeta>()
+  for (const m of batch) {
+    for (const r of m.records) if (!records.has(r.id) || records.get(r.id)!.hlc < r.hlc) records.set(r.id, r)
+    for (const f of m.files) if (!metas.has(f.id) || metas.get(f.id)!.hlc < f.hlc) metas.set(f.id, f)
+  }
+  const merged = await mergeInto(store, [...records.values()], [...metas.values()])
+  for (const r of records.values()) pulled.set(`r:${r.id}`, r.hlc)
+  for (const f of metas.values()) pulled.set(`f:${f.id}`, f.hlc)
+  return { received: merged.applied, metas: [...metas.values()] }
+}
+
+/** Los paquetes de la lista que son de otros móviles y aún no se han aplicado aquí, por móvil y número. */
+function pendingPackages(listing: RemoteFile[], device: string, applied: Record<string, number>): Incoming[] {
+  const seen = new Set<string>()
+  const out: Incoming[] = []
+  for (const file of listing) {
+    if (seen.has(file.name)) continue
+    seen.add(file.name)
+    const m = PACKAGE.exec(file.name)
+    if (!m || m[1] === device || m[1] === backgroundDevice(device)) continue
+    const seq = Number(m[2])
+    if (seq > (applied[m[1]] ?? 0)) out.push({ file, device: m[1], seq })
+  }
+  return out.sort((a, b) => (a.device === b.device ? a.seq - b.seq : a.device < b.device ? -1 : 1))
+}
+
 /** `fn` sobre cada elemento, como mucho `limit` a la vez, sin parar en el primer error. */
 async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<({ value: R } | { error: unknown })[]> {
   const out: ({ value: R } | { error: unknown })[] = new Array(items.length)
@@ -509,6 +552,10 @@ export interface BackgroundPushOptions {
   passphrase: string
   app?: string
   author?: string
+  /** La ficha de la carpeta, si ya se ha leído al bajar (D110): ahorra dos peticiones. */
+  folder?: FolderInfo
+  /** Lo que acaba de bajar `pullInBackground`: no se devuelve al otro móvil. */
+  pulled?: Map<string, string>
   /** Solo en los tests, para no esperar a PBKDF2. */
   iterations?: number
 }
@@ -528,9 +575,17 @@ export async function pushInBackground(o: BackgroundPushOptions): Promise<Backgr
   const pushedBg = (await store.getMeta(META_SYNC_PUSHED_BG)) ?? ''
   const since = pushed > pushedBg ? pushed : pushedBg
   const changes = await changesSince(store, since)
-  if (changes.files.length) return { sent: 0, waiting: 'archivos' }
-  if (!changes.records.length) return { sent: 0 }
-  const info = await openFolder(remote, passphrase, store.device, o.iterations, false)
+  // Lo que acaba de llegar del otro móvil no es de este: ni se le devuelve ni cuenta como foto nueva.
+  const pulled = o.pulled ?? new Map<string, string>()
+  const records = changes.records.filter((r) => pulled.get(`r:${r.id}`) !== r.hlc)
+  if (changes.files.some((f) => pulled.get(`f:${f.id}`) !== f.hlc)) return { sent: 0, waiting: 'archivos' }
+  let top = since
+  for (const h of [...changes.records.map((r) => r.hlc), ...changes.files.map((f) => f.hlc), ...pulled.values()]) if (h > top) top = h
+  if (!records.length) {
+    if (top !== since) await store.setMeta(META_SYNC_PUSHED_BG, top)
+    return { sent: 0 }
+  }
+  const info = o.folder ?? (await openFolder(remote, passphrase, store.device, o.iterations, false))
   const device = backgroundDevice(store.device)
   let seq = Number((await store.getMeta(META_SYNC_SEQ_BG)) ?? 0)
   for (const f of await remote.list('cambios')) {
@@ -538,10 +593,89 @@ export async function pushInBackground(o: BackgroundPushOptions): Promise<Backgr
     if (m && m[1] === device) seq = Math.max(seq, Number(m[2]))
   }
   seq++
-  const manifest: PackageManifest = { format: 1, kind: 'cambios', app: o.app ?? '', schema: SCHEMA_VERSION, device, ...(o.author ? { author: o.author } : {}), seq, createdAt: new Date().toISOString(), records: changes.records, files: [] }
+  const manifest: PackageManifest = { format: 1, kind: 'cambios', app: o.app ?? '', schema: SCHEMA_VERSION, device, ...(o.author ? { author: o.author } : {}), seq, createdAt: new Date().toISOString(), records, files: [] }
   const name = packageName(device, seq)
   await remote.put('cambios', name, await encryptBytes(await encodePackage(manifest), passphrase, base64ToBytes(info.salt), info.iterations))
   await store.setMeta(META_SYNC_SEQ_BG, String(seq))
-  await store.setMeta(META_SYNC_PUSHED_BG, changes.records.reduce((top, r) => (r.hlc > top ? r.hlc : top), since))
-  return { sent: changes.records.length, name }
+  await store.setMeta(META_SYNC_PUSHED_BG, top)
+  return { sent: records.length, name }
 }
+
+export interface BackgroundPullOptions {
+  store: Store
+  remote: Remote
+  passphrase: string
+  /** Solo en los tests, para no esperar a PBKDF2. */
+  iterations?: number
+  /** Como mucho cuántos paquetes por vuelta: el resto, en la siguiente (o la app). */
+  limit?: number
+  concurrency?: number
+}
+
+export interface BackgroundPull {
+  /** Registros nuevos o más recientes que han entrado en el cuaderno. */
+  received: number
+  /** Paquetes aplicados en esta vuelta. */
+  packages: number
+  /** Lo que ha llegado, para no devolverlo al subir (`pushInBackground`). */
+  pulled: Map<string, string>
+  /** La ficha de la carpeta, para la subida que va detrás. */
+  folder?: FolderInfo
+  /**
+   * Por qué no ha bajado nada y lo deja para la app: `sin-sincronizar`, la app aún no ha hecho su primera
+   * vuelta; `carpeta`, la carpeta de Drive no es la de siempre (D41); `version`, el otro móvil tiene una
+   * versión más nueva.
+   */
+  waiting?: 'sin-sincronizar' | 'carpeta' | 'version'
+  /**
+   * Un paquete no ha llegado (sin conexión, Drive no respondió): lo anterior ya está fusionado, y ese y los
+   * siguientes de su móvil se vuelven a pedir la próxima vez.
+   */
+  error?: unknown
+}
+
+/** Cuántos paquetes baja como mucho una vuelta con la app cerrada (Android le da unos minutos). */
+const BACKGROUND_LIMIT = 60
+
+/**
+ * Pone al día este móvil con la app cerrada (D110): baja los paquetes nuevos de los otros móviles y los
+ * fusiona en el cuaderno, como `syncOnce`, para que el widget del sueño enseñe lo apuntado en el otro.
+ *
+ * Solo registros y fichas de archivos: nunca baja ni borra bytes. Lleva su propio cursor
+ * (`sync_applied_bg`) y no mueve el de la app, así que la app, al abrirse, vuelve a bajar esos paquetes
+ * (la fusión los deja igual) y hace lo demás: trae las fotos nuevas y quita los bytes de lo borrado en el
+ * otro móvil (D36). El cursor solo avanza tras fusionar, y de cada móvil solo por los paquetes seguidos que
+ * han llegado bien.
+ */
+export async function pullInBackground(o: BackgroundPullOptions): Promise<BackgroundPull> {
+  const { store, remote, passphrase } = o
+  const pulled = new Map<string, string>()
+  // La primera vuelta (con su foto del cuaderno, D42) es siempre de la app.
+  const appText = await store.getMeta(META_SYNC_APPLIED)
+  if (appText === null) return { received: 0, packages: 0, pulled, waiting: 'sin-sincronizar' }
+  const info = await openFolder(remote, passphrase, store.device, o.iterations, false)
+  // Otra carpeta (creada de nuevo desde el otro móvil): la app tiene que volver a subirlo todo antes.
+  const known = await store.getMeta(META_SYNC_FOLDER)
+  if (known !== null && known !== folderId(info)) return { received: 0, packages: 0, pulled, waiting: 'carpeta' }
+
+  const app = await readApplied(store)
+  const mine = await readApplied(store, META_SYNC_APPLIED_BG)
+  const cursor: Record<string, number> = { ...app }
+  for (const [device, seq] of Object.entries(mine)) cursor[device] = Math.max(cursor[device] ?? 0, seq)
+  const all = pendingPackages(await remote.list('cambios'), store.device, cursor)
+  // Por móvil y número: cortar la lista deja de cada móvil sus primeros paquetes seguidos.
+  const incoming = all.slice(0, o.limit ?? BACKGROUND_LIMIT)
+  if (!incoming.length) return { received: 0, packages: 0, pulled, folder: info }
+  const { manifests, done, failure } = await fetchPackages(remote, passphrase, incoming, o.concurrency ?? FETCH_CONCURRENCY)
+  let received = 0
+  if (manifests.length) received = (await mergeBatch(store, manifests, pulled)).received
+  // Ya fusionado: solo ahora avanza el cursor.
+  for (const pkg of done) mine[pkg.device] = Math.max(mine[pkg.device] ?? 0, pkg.seq)
+  if (done.length) await store.setMeta(META_SYNC_APPLIED_BG, JSON.stringify(mine))
+  const result: BackgroundPull = { received, packages: done.length, pulled, folder: info }
+  if (failure instanceof SyncError && failure.code === 'version') return { ...result, waiting: 'version' }
+  return failure ? { ...result, error: failure } : result
+}
+
+/** Así se reconoce la carpeta de Drive: si cambia, la creó de nuevo otro móvil (D41). */
+export const folderId = (info: FolderInfo) => `${info.createdAt}|${info.createdBy}`
