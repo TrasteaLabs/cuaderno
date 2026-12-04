@@ -1,15 +1,15 @@
 # Estado del proyecto
 
-Actualizado: 04/12/2026 (2.19.3 publicada, 2.19.4 en beta; la familia, en la app nueva)
+Actualizado: 04/12/2026 (2.19.3 publicada, 2.20.0 en beta; la familia, en la app nueva)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-024-widget-al-dia · fase: revisión
+024-widget-al-dia · fase: entregado
 
-**024 · El widget del sueño, al día con el otro móvil** (`docs/encargos/024-widget-al-dia/plan.md`). Con la app cerrada, el móvil baja lo del otro cada 15 min y repinta el widget.
+**024 · El widget del sueño, al día con el otro móvil**, entregado (`docs/encargos/024-widget-al-dia/entrega.md`), en la **2.20.0** (beta). Con la sincronización conectada, el Android mira Drive cada 15 min con la app cerrada, baja lo del otro móvil (solo registros) y repinta el widget (D110). Probado en el emulador, también corriendo solo sin forzarlo.
 
-Antes: el 022 (abrir) está cerrado. **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `deploy:web`); la política de seguridad de la web sale solo de `web/_headers`.
+Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `deploy:web`); la política de seguridad de la web sale solo de `web/_headers`.
 
 **2.19.0, estable publicada el 03/12/2026**: es la beta 12 (con el 023 dentro), en las releases de `TrasteaLabs/cuaderno`, y la web en `cuaderno.trastealabs.com`. La ficha de Cuaderno en la web del estudio ya está publicada, con su descarga. **2.19.1 a 2.19.3** (mismo día), para que Google verificara la marca: la web tiene su página de presentación (`/acerca.html`, la página principal que ve Google), y esa y la de privacidad se dejan leer a los robots y se ven aunque la app web ya esté instalada (el service worker las deja pasar). La marca quedó verificada y publicada.
 
@@ -22,6 +22,7 @@ Antes: el 022 (abrir) está cerrado. **2.19.4** (beta): sin la web de antes en e
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Pendiente
+- **Del 024**: tres líneas de `.claude/` dicen aún que el modo sin pantalla «nunca baja» (`rules/datos-sagrados.md:16`, `rules/android-nativo.md:15`, `agents/revisor-de-datos.md:17`); el texto nuevo, en la entrega. Por probar en el móvil con la versión publicada: con la app cerrada, que la otra persona apunte un sueño y el widget cambie en un rato (si en ColorOS no cambia nunca, Ajustes › Batería › actividad en segundo plano).
 - **Del 022, por probar en el móvil**: abrir una foto grande y un PDF en la app nueva. Lo demás está hecho: la familia usa la app nueva desde el 04/12/2026, y ese día se borró el repo de antes, se retiró la web de antes, su carpeta de Drive fue a la papelera y la app de antes se desinstaló del móvil. `CLAUDE.md`, las reglas y `guard-sagrado` ya solo protegen la app nueva.
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
@@ -35,7 +36,7 @@ Antes: el 022 (abrir) está cerrado. **2.19.4** (beta): sin la web de antes en e
   - «Lo puesto · 0 dosis» en Vacunas sin ninguna puesta; una siesta suelta de madrugada sin noche no sale en «Su día»; `check:textos` no cuenta los `row__sub` escritos a mano.
   - «Empezar de cero › Con datos» en «Cuaderno dev» no libera los archivos de la siembra anterior (solo afecta al cuaderno de prueba).
   - Del 023: `formNote` de los alimentos y `points` de los alérgenos están en el contenido pero no se enseñan (enseñar o retirar); el icono `monitor_heart` ya no se usa (sale en el próximo `build:fonts`).
-  - Dos tests de interfaz rozan su espera de 5 s con la máquina cargada (`EntryProposalCard.test` «Apuntar 3», que falló una vez en GitHub el 04/12/2026, y `ProposalCorrect.test` «guardar allí»): darles margen con el próximo cambio de código.
+  - Dos tests de interfaz rozan su espera de 5 s con la máquina cargada (`EntryProposalCard.test` «Apuntar 3», que falló una vez en GitHub el 04/12/2026, y `ProposalCorrect.test` «guardar allí», que el 04/12/2026 falló con 20 s de espera: no es solo margen, hay que ver qué lo frena).
   - Ficheros con CRLF fuera de `src/`, `scripts/` y `.claude/hooks/`: se arreglan si se tocan.
   - Las cifras de Almacenamiento y el progreso de Papeles sin `Figure`; la tabla de Crecimiento con letra al 200 %; el eje de Tendencias del sueño.
 
