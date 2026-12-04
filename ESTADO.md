@@ -5,7 +5,9 @@ Actualizado: 04/12/2026 (2.19.3 publicada, 2.19.4 en beta; la familia, en la app
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-Ninguno. El 022 (abrir) está cerrado. **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `deploy:web`); la política de seguridad de la web sale solo de `web/_headers`.
+**024 · El widget del sueño, al día con el otro móvil** (`docs/encargos/024-widget-al-dia/plan.md`). Fase: construcción. Con la app cerrada, el móvil baja lo del otro cada 15 min y repinta el widget.
+
+Antes: el 022 (abrir) está cerrado. **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `deploy:web`); la política de seguridad de la web sale solo de `web/_headers`.
 
 **2.19.0, estable publicada el 03/12/2026**: es la beta 12 (con el 023 dentro), en las releases de `TrasteaLabs/cuaderno`, y la web en `cuaderno.trastealabs.com`. La ficha de Cuaderno en la web del estudio ya está publicada, con su descarga. **2.19.1 a 2.19.3** (mismo día), para que Google verificara la marca: la web tiene su página de presentación (`/acerca.html`, la página principal que ve Google), y esa y la de privacidad se dejan leer a los robots y se ven aunque la app web ya esté instalada (el service worker las deja pasar). La marca quedó verificada y publicada.
 
