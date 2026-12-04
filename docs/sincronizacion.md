@@ -10,7 +10,7 @@ Cuaderno no tiene servidor propio. Cada versión que compiláis necesita un proy
 - Todo lo que entra en la carpeta va cifrado con la frase de paso de la familia, así que Google solo ve archivos ilegibles.
 - La carpeta tiene tres partes, `Cuaderno/` (con `cuaderno.json`), `Cuaderno/cambios/` y `Cuaderno/archivos/`.
 - Con la APK de Android, el móvil guarda todo, también las fotos. Con la versión web, guarda las miniaturas y trae cada foto al abrirla.
-- Se sincroniza al abrir la app, al volver a ella y unos segundos después de apuntar algo.
+- Se sincroniza al abrir la app, al volver a ella y unos segundos después de apuntar algo. En Android, con la sincronización conectada, además se mira la carpeta cada 15 minutos aunque la app esté cerrada (D110): baja los registros nuevos y repinta el widget; las fotos las trae la app al abrirse.
 - La app pide a Google un único permiso, `drive.file`, que solo le deja ver los archivos que ella misma ha creado. No ve el resto de vuestro Drive.
 
 ## Sin identificador, la app funciona igual

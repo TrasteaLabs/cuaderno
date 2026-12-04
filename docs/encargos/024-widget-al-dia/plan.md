@@ -58,4 +58,4 @@ Ninguna.
 
 ## Del usuario
 - Nada durante la construcción.
-- Después, en su app publicada (cuando salga la versión): con la app cerrada, que la otra persona apunte un sueño y ver que el widget cambia en un rato (hasta ~15 min). Si en el Oppo no cambia nunca, mirar en Ajustes de ColorOS › Batería que Cuaderno tenga permitida la actividad en segundo plano.
+- Después, en su app publicada (cuando salga la versión): con la app cerrada, que la otra persona apunte un sueño y ver que el widget cambia en un rato (hasta ~15 min). Si en un móvil con ColorOS no cambia nunca, mirar en Ajustes de ColorOS › Batería que Cuaderno tenga permitida la actividad en segundo plano.

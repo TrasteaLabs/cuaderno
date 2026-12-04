@@ -24,14 +24,24 @@ import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 /**
- * Sincronizar con la app cerrada (D67): tras tocar el widget o la notificación del sueño, en cuanto hay
- * conexión, Android abre `headless.html` en un WebView sin pantalla. Esa
- * página es la propia app: pasa los toques al cuaderno y sube lo nuevo a la carpeta de Drive. Si la app
- * está delante, no hace nada: lo hace ella.
+ * Sincronizar con la app cerrada. Android abre `headless.html` en un WebView sin pantalla; esa página es
+ * la propia app (src/headless/run.ts). Dos trabajos:
+ *
+ * - Tras tocar el widget o la notificación del sueño (D67), en cuanto hay conexión: pasa los toques al
+ *   cuaderno y sube lo nuevo a la carpeta de Drive.
+ * - Cada 15 minutos con la sincronización conectada (D110): además baja lo apuntado en el otro móvil y
+ *   vuelve a pintar el widget. Android no garantiza el plazo: en reposo lo retrasa.
+ *
+ * Si la app está delante, no hace nada: lo hace ella. Nunca hay dos WebViews sin pantalla a la vez: un
+ * toque que llega con otro trabajo en marcha va detrás; una vuelta de las de 15 minutos se salta.
  */
 public class SleepSyncJob extends JobService {
     private static final String TAG = "CuadernoSync";
     private static final int JOB_ID = 6701;
+    /** El de cada 15 minutos (D110). */
+    static final int CATCH_UP_JOB_ID = 6702;
+    /** El mínimo de Android para un trabajo periódico. */
+    private static final long CATCH_UP_EVERY_MS = 15 * 60_000L;
     /** Unos segundos, como la app tras un cambio: dos toques seguidos van juntos. */
     private static final long DELAY_MS = 3_000L;
     private static final long TIMEOUT_MS = 2 * 60_000L;
@@ -63,13 +73,39 @@ public class SleepSyncJob extends JobService {
         js.schedule(job);
     }
 
+    /**
+     * Con la sincronización conectada (D110): programa la vuelta de cada 15 minutos, que sobrevive a un
+     * reinicio. Si ya está programada no se toca, para no volver a empezar a contar en cada arranque.
+     */
+    static void scheduleCatchUp(Context ctx) {
+        JobScheduler js = ctx.getSystemService(JobScheduler.class);
+        if (js == null || js.getPendingJob(CATCH_UP_JOB_ID) != null) return;
+        JobInfo job = new JobInfo.Builder(CATCH_UP_JOB_ID, new ComponentName(ctx, SleepSyncJob.class))
+            .setPeriodic(CATCH_UP_EVERY_MS)
+            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+            .setPersisted(true)
+            .build();
+        js.schedule(job);
+    }
+
+    /** Al desconectar la sincronización: ya no se mira la carpeta con la app cerrada. */
+    static void cancelCatchUp(Context ctx) {
+        JobScheduler js = ctx.getSystemService(JobScheduler.class);
+        if (js != null) js.cancel(CATCH_UP_JOB_ID);
+    }
+
     @Override
     public boolean onStartJob(JobParameters p) {
         if (MainActivity.isVisible() || !HeadlessBridge.dbFile(this).exists()) return false;
+        if (params != null || SleepWidget.isBackgroundBusy()) {
+            // Ya hay una vuelta sin pantalla: un toque va detrás (al terminar esa); la de 15 minutos se salta.
+            if (p.getJobId() == JOB_ID) again = true;
+            return false;
+        }
         params = p;
         SleepWidget.setBackgroundBusy(true);
         try {
-            start();
+            start(p.getJobId() == CATCH_UP_JOB_ID);
         } catch (Exception e) {
             // Sin WebView (se está actualizando): se reintenta más tarde.
             Log.w(TAG, "No se pudo abrir la página sin pantalla", e);
@@ -82,7 +118,7 @@ public class SleepSyncJob extends JobService {
     }
 
     @SuppressLint("SetJavaScriptEnabled")
-    private void start() {
+    private void start(boolean catchUp) {
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
@@ -90,7 +126,7 @@ public class SleepSyncJob extends JobService {
         web.addJavascriptInterface(bridge, "CuadernoNative");
         String dev = devServer();
         if (dev == null) web.setWebViewClient(new AssetsClient());
-        web.loadUrl((dev != null ? dev : ORIGIN) + "/headless.html");
+        web.loadUrl((dev != null ? dev : ORIGIN) + "/headless.html" + (catchUp ? "?modo=al-dia" : ""));
     }
 
     private void finish(String result) {
@@ -102,8 +138,14 @@ public class SleepSyncJob extends JobService {
         boolean retry = false;
         try {
             JSONObject r = new JSONObject(result);
-            retry = "retry".equals(r.optString("state"));
-            if (r.optInt("applied") > 0 || r.optInt("sent") > 0) SleepWidget.markBackground(this);
+            // La de cada 15 minutos no se reintenta: ya viene la siguiente.
+            String state = r.optString("state");
+            retry = "retry".equals(state) && p.getJobId() == JOB_ID;
+            // La de cada 15 minutos sigue a la sincronización (D110): si se perdió (la app se detuvo a la
+            // fuerza), un toque la vuelve a programar; sin sincronizar, se quita.
+            if ("sin-sincronizar".equals(state)) cancelCatchUp(this);
+            else if (!"sin-cuaderno".equals(state)) scheduleCatchUp(this);
+            if (r.optInt("applied") > 0 || r.optInt("sent") > 0 || r.optInt("received") > 0) SleepWidget.markBackground(this);
         } catch (Exception ignored) {
             // Un resultado ilegible no se reintenta: la app lo hará al abrirse.
         }
@@ -121,11 +163,17 @@ public class SleepSyncJob extends JobService {
 
     @Override
     public boolean onStopJob(JobParameters p) {
+        if (params == null || params.getJobId() != p.getJobId()) return false;
         main.removeCallbacks(timeout);
         params = null;
         cleanup();
         SleepWidget.setBackgroundBusy(false);
-        return true;
+        if (again) {
+            again = false;
+            schedule(this);
+        }
+        // Un toque cortado se repite; la de cada 15 minutos sigue con su plazo.
+        return p.getJobId() == JOB_ID;
     }
 
     private void cleanup() {

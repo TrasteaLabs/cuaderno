@@ -15,6 +15,8 @@ interface SleepWidgetNative {
   ack(o: { ids: string[]; snapshot: WidgetSnapshot }): Promise<void>
   /** Pone la foto nueva (la cola sigue igual). */
   update(o: { snapshot: WidgetSnapshot }): Promise<void>
+  /** Programa (`on`) o quita la vuelta de cada 15 minutos con la app cerrada (D110). */
+  catchUp(o: { on: boolean }): Promise<void>
   addListener(event: 'queued', fn: () => void): Promise<PluginListenerHandle>
 }
 
@@ -22,3 +24,19 @@ export const SleepWidget = registerPlugin<SleepWidgetNative>('SleepWidget')
 
 /** Solo existe en la app de Android: en la web (el iPhone) no hay widget ni notificación fija. */
 export const sleepWidgetAvailable = () => Capacitor.getPlatform() === 'android'
+
+/**
+ * Con la sincronización conectada, Android mira la carpeta cada 15 minutos con la app cerrada y pone el
+ * widget al día con lo del otro móvil (D110); al desconectarla, deja de hacerlo. Sigue el estado de la
+ * sincronización mientras la app está abierta. Devuelve cómo dejar de seguirlo.
+ */
+export function keepWidgetCaughtUp(sync: { getStatus(): { backend: unknown }; subscribe(fn: (s: { backend: unknown }) => void): () => void }, native: Pick<SleepWidgetNative, 'catchUp'> = SleepWidget): () => void {
+  let last: boolean | null = null
+  const apply = (on: boolean) => {
+    if (on === last) return
+    last = on
+    native.catchUp({ on }).catch(console.error)
+  }
+  apply(!!sync.getStatus().backend)
+  return sync.subscribe((s) => apply(!!s.backend))
+}

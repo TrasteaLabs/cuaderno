@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { appUpdater } from '../update/useUpdate'
 import { updaterAvailable } from '../native/updater'
+import { keepWidgetCaughtUp, sleepWidgetAvailable } from '../native/sleepWidget'
 import { FeedbackProvider, useFeedback } from '../ui/feedback'
 import { ChildProvider, META_ACTIVE_CHILD, useChildrenLive } from './child'
 import { Onboarding } from './screens/Onboarding'
@@ -41,11 +42,14 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false
+    let stopCatchUp: (() => void) | undefined
     setServices(null)
     bootstrap(notebook).then((sv) => {
       if (cancelled) return
       setServices(sv)
       sv.sync?.start()
+      // Con la sincronización conectada, el widget se pone al día con la app cerrada (D110). Solo el cuaderno real.
+      if (sv.sync && sleepWidgetAvailable()) stopCatchUp = keepWidgetCaughtUp(sv.sync)
       // ¿Hay una versión nueva en GitHub? Solo en Android, como mucho una vez al día y si no lo han apagado (021, D107).
       if (updaterAvailable()) void appUpdater().checkIfDue()
       // Orden de archivos (D36), sin hacer esperar al arranque.
@@ -79,6 +83,7 @@ export function App() {
     })
     return () => {
       cancelled = true
+      stopCatchUp?.()
       void bootstrap(notebook).then((sv) => sv.sync?.stop(), () => undefined)
     }
   }, [notebook])

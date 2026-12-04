@@ -140,3 +140,4 @@ Cada decisión tiene un estado:
 - [D107. La app se actualiza desde GitHub: betas en cada cambio y estable que promociona la beta · Tomada (30/11/2026)](decisiones/versiones-y-metodo.md)
 - [D108. La mudanza va por la copia cifrada, y el alta sabe traerla · Tomada (30/11/2026)](decisiones/datos-y-sincronizacion.md)
 - [D109. La web pública, en Cloudflare, sale con cada estable · Tomada (30/11/2026)](decisiones/versiones-y-metodo.md)
+- [D110. Con la app cerrada, el móvil baja lo del otro cada 15 min · Tomada (04/12/2026)](decisiones/datos-y-sincronizacion.md)

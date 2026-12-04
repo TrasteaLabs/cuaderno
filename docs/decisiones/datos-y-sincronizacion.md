@@ -236,13 +236,13 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
   - Cada toque programa un trabajo (`SleepSyncJob`, JobScheduler) para **3 s después**, y solo con conexión. Varios toques seguidos van juntos; uno que llega mientras se sube otro va en una vuelta nueva al terminar, sin cortar la que está en marcha. Si la app está delante, no hace nada: lo hace ella.
   - **Sin «Deshacer» en el widget ni en la notificación** (pedido por la familia el 23/10/2026): al principio el trabajo esperaba 5 min a que caducara, porque deshacer un toque ya subido no se puede desde Android. La familia prefiere que llegue enseguida; un toque equivocado se corrige en la app, en Sueño de hoy.
   - El trabajo abre `headless.html`, servida desde la APK con el mismo origen que la app. La página pasa los toques al cuaderno (`applyWidgetTaps`, lo mismo que hace la app al abrirse), pone la foto nueva al widget y sube lo pendiente con `pushInBackground`.
-  - **Solo sube registros**: si hay fotos o documentos nuevos sin subir, espera a la app (que sube las fotos antes que sus registros, D41). Nunca baja nada ni borra archivos (D36): eso es de la app.
+  - **Solo sube registros**: si hay fotos o documentos nuevos sin subir, espera a la app (que sube las fotos antes que sus registros, D41). Nunca baja nada ni borra archivos (D36): eso es de la app. *Matizada por D110: ahora sí baja registros, nunca archivos.*
   - **Una serie de paquetes aparte**, `<móvil>w-<n.º>.cdc`: la app puede estar sincronizando a la vez desde segundo plano y su numeración nunca choca. Al abrirse, la app no se baja su propio paquete y vuelve a enviar esos registros en su serie; al otro móvil le llegan repetidos y la fusión los deja igual.
   - **La base de datos** se abre con SQLCipher sin cifrar, la misma biblioteca y versión que el plugin de la app: dos copias distintas de SQLite en un proceso pueden estropear el archivo al bloquearlo. Si el esquema no coincide (la app se ha actualizado y aún no se ha abierto), no hace nada: las migraciones son siempre de la app.
   - **Google**: el token se pide sin preguntar nada. Si Google pide volver a entrar, se espera a la app.
   - Sin conexión o si Google no responde, Android lo reintenta más tarde. Al volver a la app, si se escribió algo con ella cerrada, se vuelve a leer el cuaderno y se reprograman los avisos de sueño.
 - **Privacidad**: no cambia nada. Sale lo mismo, cifrado, a la misma carpeta y solo con la sincronización conectada; solo cambia cuándo.
-- **Límites**: con el móvil en reposo, Android puede retrasar el trabajo un rato más (y ColorOS, si no tiene permiso para segundo plano). Con la app cerrada no se baja lo de la otra persona: el widget lo ve al abrir la app.
+- **Límites**: con el móvil en reposo, Android puede retrasar el trabajo un rato más (y ColorOS, si no tiene permiso para segundo plano). Con la app cerrada no se baja lo de la otra persona: el widget lo ve al abrir la app. *Matizada por D110: el modo sin pantalla ya baja registros cada 15 min.*
 - **Probado** en el emulador (Android 16) con la nube de desarrollo: con la app en segundo plano y cerrada del todo, «Deshacer» antes de que corra, la app delante y la página cargando desde la APK; el otro móvil (simulado en el navegador) recibe la siesta con la hora del toque y sabe que es de Papá. Tests de `pushInBackground`. Falta en el móvil de pruebas con Drive de verdad.
 
 ---
@@ -275,3 +275,25 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
 - **El alta trae una copia**: «¿Tenéis una copia de su cuaderno? Traerla», bajo «Traerlo de Drive», abre la misma hoja de Ajustes › Copia de seguridad sin crear antes un niño (antes había que inventarse uno). Al llegar el niño, la app pasa sola a Hoy; `active_child` queda sin fijar y se elige el primer niño (`pickActive`). La copia no lleva `meta`: lo que es de cada móvil (frase de paso, Drive, asistente, avisos, apariencia, quién apunta) se vuelve a poner. La comunidad sí viaja: es del niño (`vaccinePlan`), y un cuaderno sin ese dato es Andalucía (`regionOf`).
 - **Cómo se comprueba**: `src/store/backup/fixtures/copia-2.12.0.cuaderno`, hecha con el código de la 2.12.0 y datos inventados, se restaura entera en `mudanza.test.ts` (registros por tipo con sus lápidas y cada archivo por su SHA-256; dos veces no duplica; sobre un cuaderno con cosas, las conserva; después, por Drive a la web) y en el alta (`Onboarding.test.tsx`).
 - **Lo que no**: leer la carpeta de Drive de la app antigua, cambiar el formato de la copia y llevar los ajustes del móvil en la copia.
+
+---
+
+## D110. Con la app cerrada, el móvil baja lo del otro cada 15 min · Tomada (04/12/2026)
+
+- **Contexto**: con la app cerrada, el widget del sueño solo se enteraba de lo que apuntaba el otro móvil al abrir la app (el límite que dejaron D65 y D67). La familia quiere el widget al día con lo que apunta la otra persona.
+- **Opciones valoradas**:
+  - **Al instante**: exigiría un servidor que avise a cada móvil (push). Cuaderno no tiene servidores: fuera por privacidad y por D2.
+  - **Sondear más a menudo, o un servicio en primer plano con una notificación fija**: gasta batería y molesta a cambio de poco. Descartado.
+  - **Cada 15 minutos, con la propia app sin pantalla (elegida)**: el mínimo que permite Android para un trabajo periódico.
+- **Qué se decidió**: con la sincronización conectada, el móvil Android mira la carpeta cifrada cada 15 minutos aunque la app esté cerrada, baja lo nuevo de los otros móviles, repinta el widget y sube lo que tuviera pendiente. Matiza D67: el modo sin pantalla ya baja registros; sigue sin bajar fotos ni documentos y sin migrar.
+- **Cómo funciona**:
+  - `pullInBackground` (`src/sync/engine.ts`) baja los paquetes nuevos y los fusiona por HLC, con lápidas. Solo registros y fichas de archivos: nunca baja ni borra bytes (D36). Lleva su propio cursor en `meta` (`sync_applied_bg`); el de la app (`sync_applied`) no se toca, así que la app al abrirse vuelve a bajar esos paquetes (la fusión los deja igual) y hace lo demás: traer las fotos nuevas y quitar los bytes de lo borrado en el otro. El cursor solo avanza tras fusionar y, de cada móvil, solo por los paquetes seguidos que llegaron bien. Como mucho 60 paquetes por vuelta.
+  - No hace nada si la app aún no ha hecho su primera vuelta, si la carpeta de Drive no es la de siempre (`sync_folder`) o ante un paquete de una versión más nueva.
+  - `src/headless/run.ts` tiene dos modos: `toques` (D67: pasa los toques del widget y sube) y `al-dia` (`headless.html?modo=al-dia`): además baja y repinta el widget con `currentWidgetSnapshot`. Si la última vuelta de la app dejó un aviso que necesita a la familia (permiso de Google, carpeta, frase, versión), espera a la app y no baja nada.
+  - `SleepSyncJob` lleva ahora dos trabajos de JobScheduler: el de D67, tras un toque, y uno periódico (`CATCH_UP_JOB_ID` 6702) cada 15 min, con red y persistente (sobrevive a un reinicio). Lo programa la app al arrancar si la sincronización está conectada y lo quita al desconectarla. Si la app está delante no hace nada; nunca hay dos WebViews sin pantalla a la vez (un toque que llega con otro trabajo en marcha va detrás; una vuelta de 15 min se salta).
+  - La subida sin pantalla solo manda lo escrito en este móvil (su `device`): lo bajado del otro no se le devuelve, ni cuenta como foto nueva de aquí, aunque una vuelta anterior no llegara a subir.
+  - Si la familia abre la app mientras baja, no se fusiona nada y lo hace ella: nunca dos escritores bajando a la vez.
+  - Cada vuelta sin pantalla (también la de un toque) vuelve a programar la de 15 min si se perdió (detener la app a la fuerza la borra) y la quita si ya no hay sincronización.
+  - Al terminar, si entró algo, la misma marca de D67: la app al volver relee el cuaderno entero y reprograma los avisos de sueño de cada hijo.
+- **Privacidad**: no sale nada nuevo del móvil. Se lee la misma carpeta cifrada de Drive, más a menudo con la app cerrada. Lo tocado en el widget sigue subiendo como en D67.
+- **Límites**: Android no garantiza el plazo: en reposo (Doze) y en ColorOS sin permiso de segundo plano se retrasa. No es instantáneo. No cambia nada en el iPhone ni en la web.

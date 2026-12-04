@@ -3,7 +3,7 @@ import { memoryStore, manualClock } from '../test/memoryStore'
 import { memoryFileStore, mediaPath, thumbPath } from '../store/files'
 import { decryptBytes, encryptBytes } from '../store/backup/crypto'
 import { ENTRY_MANIFEST, writePackEnd, writePackEntry, writePackStart } from '../store/backup/pack'
-import { encryptedSize, fetchRemoteFile, packageName, pushInBackground, syncOnce, SyncError, type FolderInfo } from './engine'
+import { encryptedSize, fetchRemoteFile, folderId, packageName, pullInBackground, pushInBackground, syncOnce, SyncError, type FolderInfo } from './engine'
 import { memoryRemote, RemoteError } from './remote'
 import type { Store } from '../store/records'
 import { base64ToBytes } from '../store/files'
@@ -433,5 +433,234 @@ describe('sincronización por la carpeta de Drive (D39)', { timeout: 30_000 }, (
     await android.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Nota', files: [] } })
     await expect(pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })).rejects.toBeInstanceOf(RemoteError)
     expect(remote.dirs.get('raiz')?.size ?? 0).toBe(0)
+  })
+})
+
+describe('con la app cerrada, Android baja lo del otro móvil (D110)', { timeout: 30_000 }, () => {
+  const pull = (d: Dev, remote: ReturnType<typeof memoryRemote>, extra: { limit?: number } = {}) =>
+    pullInBackground({ store: d.store, remote, passphrase: PASS, iterations: ITER, ...extra })
+
+  /** Los dos móviles ya sincronizados una vez, como cuando la app lleva tiempo conectada. */
+  async function pair() {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const android = await device('andr0010', true, clock)
+    const iphone = await device('ipho0010', false, clock)
+    await android.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Antes', files: [] } })
+    await sync(android, remote)
+    await sync(iphone, remote)
+    return { remote, clock, android, iphone }
+  }
+
+  /** Cada registro y ficha de archivo, con su marca: dos cuadernos iguales dan lo mismo. */
+  async function state(s: Store) {
+    const records = (await s.list({ includeDeleted: true })).map((e) => `${e.id}@${e.hlc}`).sort()
+    const files = (await s.listFiles(true)).map((f) => `${f.id}@${f.hlc}`).sort()
+    return { records, files }
+  }
+
+  const ownPackages = (remote: ReturnType<typeof memoryRemote>, device: string) => [...remote.dirs.get('cambios')!.keys()].filter((n) => n.startsWith(`${device}-`) || n.startsWith(`${device}w-`))
+
+  it('llega lo apuntado en el otro móvil, y la app al abrirse queda igual que si lo hubiera bajado ella', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    clock.advance(1000)
+    const sleep = await iphone.store.create({ type: 'sleep', date: '2026-10-21', data: { kind: 'siesta', start: '2026-10-21T10:00:00.000Z', end: null } })
+    await sync(iphone, remote)
+
+    const r = await pull(android, remote)
+    expect(r).toMatchObject({ received: 1, packages: 1 })
+    expect(r.waiting).toBeUndefined()
+    expect((await android.store.get(sleep.id))?.hlc).toBe(sleep.hlc)
+    // La app no se ha enterado: su cursor sigue donde estaba.
+    expect(JSON.parse((await android.store.getMeta('sync_applied'))!).ipho0010).toBeUndefined()
+    // Otra vuelta no vuelve a bajar nada.
+    remote.calls.length = 0
+    expect(await pull(android, remote)).toMatchObject({ received: 0, packages: 0 })
+    expect(remote.calls.some((c) => c.startsWith('get cambios/ipho'))).toBe(false)
+
+    // Al abrir la app: vuelve a bajar ese paquete (no entra nada nuevo) y no le devuelve nada al otro.
+    const before = ownPackages(remote, 'andr0010')
+    const opened = await sync(android, remote)
+    expect(opened.received).toBe(0)
+    expect(opened.sent).toBe(0)
+    expect(ownPackages(remote, 'andr0010')).toEqual(before)
+    expect(await state(android.store)).toEqual(await state(iphone.store))
+    expect((await sync(iphone, remote)).received).toBe(0)
+  })
+
+  it('lo que sube después con la app cerrada no devuelve lo que acaba de bajar', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    clock.advance(1000)
+    await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Del iPhone', files: [] } })
+    await sync(iphone, remote)
+    const r = await pull(android, remote)
+    expect(r.received).toBe(1)
+    expect(await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER, folder: r.folder })).toEqual({ sent: 0 })
+    expect(ownPackages(remote, 'andr0010').some((n) => n.startsWith('andr0010w-'))).toBe(false)
+    // Lo tocado después en el widget sí sube, solo.
+    clock.advance(1000)
+    await android.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Desde el widget', files: [] } })
+    expect((await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })).sent).toBe(1)
+    await sync(iphone, remote)
+    expect(await notes(iphone.store)).toEqual(['Antes', 'Del iPhone', 'Desde el widget'])
+  })
+
+  it('si la subida no llegó a hacerse tras bajar una foto del otro, la siguiente vuelta no se queda esperando a la app', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    clock.advance(1000)
+    const photo = await addPhoto(iphone)
+    await inNote(iphone, photo.id)
+    await sync(iphone, remote)
+    // Una vuelta baja la ficha de la foto y Android la corta antes de subir.
+    expect((await pull(android, remote)).received).toBe(1)
+    // En la siguiente, lo tocado en el widget sube igual: la foto no es de este móvil.
+    clock.advance(1000)
+    await android.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Desde el widget', files: [] } })
+    const r = await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })
+    expect(r).toMatchObject({ sent: 1 })
+    await sync(iphone, remote)
+    expect(await notes(iphone.store)).toEqual(['Antes', 'Desde el widget', 'Fotos'])
+  })
+
+  it('si la app se abre mientras baja, no fusiona nada ni mueve el cursor: lo hace ella', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    clock.advance(1000)
+    await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Del iPhone', files: [] } })
+    await sync(iphone, remote)
+    expect(await pullInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER, shouldStop: () => true })).toMatchObject({ received: 0, waiting: 'app' })
+    expect(await notes(android.store)).toEqual(['Antes'])
+    expect(await android.store.getMeta('sync_applied_bg')).toBeNull()
+    expect((await pull(android, remote)).received).toBe(1)
+  })
+
+  it('sin nada nuevo, una sola petición a la carpeta', async () => {
+    const { remote, android } = await pair()
+    remote.calls.length = 0
+    expect(await pull(android, remote)).toMatchObject({ received: 0, packages: 0 })
+    expect(remote.calls).toEqual(['list cambios'])
+  })
+
+  it('si un paquete falla a medias, el cursor no lo pasa: se aplican los anteriores y el resto se pide la próxima vez', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    for (const text of ['A', 'B', 'C']) {
+      clock.advance(1000)
+      await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text, files: [] } })
+      await sync(iphone, remote)
+    }
+    const get = remote.get.bind(remote)
+    remote.get = async (dir, file) => {
+      if (file.name === packageName('ipho0010', 2)) throw new RemoteError('red', 'Sin conexión')
+      return get(dir, file)
+    }
+    const r = await pull(android, remote)
+    expect(r.packages).toBe(1)
+    expect(r.error).toBeInstanceOf(RemoteError)
+    expect(await notes(android.store)).toEqual(['A', 'Antes'])
+    expect(JSON.parse((await android.store.getMeta('sync_applied_bg'))!)).toEqual({ ipho0010: 1 })
+    remote.get = get
+    expect(await pull(android, remote)).toMatchObject({ packages: 2, received: 2 })
+    expect(await notes(android.store)).toEqual(['A', 'Antes', 'B', 'C'])
+  })
+
+  it('como mucho unos cuantos paquetes por vuelta, el resto en la siguiente', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    for (const text of ['A', 'B', 'C']) {
+      clock.advance(1000)
+      await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text, files: [] } })
+      await sync(iphone, remote)
+    }
+    expect(await pull(android, remote, { limit: 2 })).toMatchObject({ packages: 2 })
+    expect(await notes(android.store)).toEqual(['A', 'Antes', 'B'])
+    expect(await pull(android, remote, { limit: 2 })).toMatchObject({ packages: 1 })
+    expect(await notes(android.store)).toEqual(['A', 'Antes', 'B', 'C'])
+  })
+
+  it('lo borrado en el otro llega como lápida', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    const [antes] = await iphone.store.list({ types: ['note'] })
+    clock.advance(1000)
+    await iphone.store.remove(antes.id)
+    await sync(iphone, remote)
+    expect((await pull(android, remote)).received).toBe(1)
+    expect(await notes(android.store)).toEqual([])
+    expect((await android.store.list({ types: ['note'], includeDeleted: true }))[0].deletedAt).not.toBeNull()
+  })
+
+  it('un registro con una foto entra sin la foto, y la app la trae al abrirse', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    clock.advance(1000)
+    const photo = await addPhoto(iphone, new Uint8Array([5, 5, 5]))
+    await inNote(iphone, photo.id)
+    await sync(iphone, remote)
+    remote.calls.length = 0
+    const r = await pull(android, remote)
+    expect(r.received).toBe(1)
+    expect(await notes(android.store)).toEqual(['Antes', 'Fotos'])
+    expect((await android.store.listFiles()).map((f) => f.id)).toEqual([photo.id])
+    // Sin pantalla no se baja ningún archivo.
+    expect(remote.calls.some((c) => c.includes('archivos'))).toBe(false)
+    expect(await android.files.exists(mediaPath(photo.id, 'jpg'))).toBe(false)
+    // Ni cuenta como foto nueva de este móvil: lo tocado en el widget sigue subiendo con la app cerrada.
+    expect(await pushInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })).toEqual({ sent: 0 })
+    await sync(android, remote)
+    expect(await android.files.readBytes(mediaPath(photo.id, 'jpg'))).toEqual(new Uint8Array([5, 5, 5]))
+    expect(await android.files.exists(thumbPath(photo.id))).toBe(true)
+  })
+
+  it('una foto quitada en el otro: sin pantalla no se tocan sus bytes; la app los quita al abrirse (D36)', async () => {
+    const { remote, clock, android, iphone } = await pair()
+    const photo = await addPhoto(android)
+    const note = await inNote(android, photo.id)
+    await sync(android, remote)
+    await sync(iphone, remote)
+    clock.advance(1000)
+    await iphone.store.remove(note.id)
+    await iphone.store.removeFile(photo.id)
+    await sync(iphone, remote)
+
+    await pull(android, remote)
+    expect((await android.store.listFiles(true)).find((f) => f.id === photo.id)?.deletedAt).not.toBeNull()
+    expect(await android.files.exists(mediaPath(photo.id, 'jpg'))).toBe(true)
+    await sync(android, remote)
+    expect(await android.files.exists(mediaPath(photo.id, 'jpg'))).toBe(false)
+    expect(await android.files.exists(thumbPath(photo.id))).toBe(false)
+  })
+
+  it('no hace nada si la app aún no ha sincronizado, si la carpeta es otra o si el otro tiene una versión más nueva', async () => {
+    const remote = memoryRemote()
+    const fresh = await device('andr0011', true)
+    remote.calls.length = 0
+    expect(await pullInBackground({ store: fresh.store, remote, passphrase: PASS, iterations: ITER })).toMatchObject({ received: 0, waiting: 'sin-sincronizar' })
+    expect(remote.calls).toEqual([])
+
+    const { remote: r2, android, iphone, clock } = await pair()
+    clock.advance(1000)
+    await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Nueva', files: [] } })
+    await sync(iphone, r2)
+    await android.store.setMeta('sync_folder', 'otra|carpeta')
+    expect(await pull(android, r2)).toMatchObject({ received: 0, waiting: 'carpeta' })
+    expect(await notes(android.store)).toEqual(['Antes'])
+
+    await android.store.setMeta('sync_folder', null)
+    const info = JSON.parse(new TextDecoder().decode(r2.dirs.get('raiz')!.get('cuaderno.json')!)) as FolderInfo
+    await android.store.setMeta('sync_folder', folderId(info))
+    // Un paquete de una versión más nueva delante: se queda sin aplicar, y lo de ese móvil con él.
+    const parts: Uint8Array[] = []
+    const out = { write: async (b: Uint8Array) => void parts.push(b) }
+    await writePackStart(out)
+    await writePackEntry(out, ENTRY_MANIFEST, 'manifest.json', new TextEncoder().encode(JSON.stringify({ format: 1, kind: 'cambios', schema: 999, device: 'zzzz0001', seq: 1, records: [], files: [] })))
+    await writePackEnd(out)
+    const plain = new Uint8Array(parts.reduce((s, p) => s + p.length, 0))
+    let off = 0
+    for (const p of parts) {
+      plain.set(p, off)
+      off += p.length
+    }
+    r2.dirs.get('cambios')!.set(packageName('zzzz0001', 1), await encryptBytes(plain, PASS, base64ToBytes(info.salt), ITER))
+    const r = await pull(android, r2)
+    expect(r.waiting).toBe('version')
+    // Lo del iPhone sí entra; lo del móvil más nuevo, no.
+    expect(await notes(android.store)).toEqual(['Antes', 'Nueva'])
+    expect(JSON.parse((await android.store.getMeta('sync_applied_bg'))!).zzzz0001).toBeUndefined()
   })
 })

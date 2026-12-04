@@ -60,6 +60,8 @@
         <!--
           Con la app cerrada (D67): tras tocar el widget o la notificación del sueño, y cuando ya no se
           puede deshacer, la propia app sin pantalla pasa el toque al cuaderno y lo sube cifrado a Drive.
+          Y (D110) cada 15 minutos, con la sincronización conectada: baja lo nuevo del otro móvil y
+          repinta el widget del sueño.
         -->
         <service
             android:name=".SleepSyncJob"
