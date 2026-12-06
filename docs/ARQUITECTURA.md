@@ -209,5 +209,5 @@ src/
   content/    guías con fuentes (JSON)
   native/     puentes a los plugins propios
 android/      proyecto Android (Capacitor) + plugins Java propios
-docs/         producto, arquitectura, decisiones, tareas, investigación
+docs/         producto, arquitectura, decisiones, encargos, investigación
 ```
