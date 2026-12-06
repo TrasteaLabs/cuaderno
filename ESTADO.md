@@ -22,7 +22,7 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Pendiente
-- **Del 024**: tres líneas de `.claude/` dicen aún que el modo sin pantalla «nunca baja» (`rules/datos-sagrados.md:16`, `rules/android-nativo.md:15`, `agents/revisor-de-datos.md:17`); el texto nuevo, en la entrega. Por probar en el móvil con la versión publicada: con la app cerrada, que la otra persona apunte un sueño y el widget cambie en un rato (si en ColorOS no cambia nunca, Ajustes › Batería › actividad en segundo plano).
+- **Del 024, por probar en el móvil** con la versión publicada: con la app cerrada, que la otra persona apunte un sueño y el widget cambie en un rato (si en ColorOS no cambia nunca, Ajustes › Batería › actividad en segundo plano).
 - **Del 022, por probar en el móvil**: abrir una foto grande y un PDF en la app nueva. Lo demás está hecho: la familia usa la app nueva desde el 04/12/2026, y ese día se borró el repo de antes, se retiró la web de antes, su carpeta de Drive fue a la papelera y la app de antes se desinstaló del móvil. `CLAUDE.md`, las reglas y `guard-sagrado` ya solo protegen la app nueva.
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
