@@ -107,3 +107,24 @@ describe('El formulario con ?propuesta= (006 P4)', () => {
     expect(saved).not.toHaveBeenCalled()
   })
 })
+
+/**
+ * Un vídeo grande tarda más de un minuto en prepararse: si se guardaba antes, el momento quedaba sin él y parecía
+ * que no se había subido.
+ */
+describe('El formulario con un archivo a medio preparar', () => {
+  it('no guarda y dice por qué; al terminar, guarda', async () => {
+    const photos = await import('../../ui/photos')
+    const spy = vi.spyOn(photos, 'isImporting').mockReturnValue(true)
+    const ctx = await testServices({ ageDays: 60 })
+    renderScreen(<EditorScreen />, ctx, { params: { type: 'measurement' } })
+    fireEvent.change(await screen.findByLabelText('Peso'), { target: { value: '5,2' } })
+    fireEvent.submit(document.querySelector('form.editor')!)
+    expect(await screen.findByRole('alert')).toHaveTextContent('Aún se está preparando un archivo')
+    expect((await changesSince(ctx.services.store)).records.filter((r) => r.type === 'measurement')).toHaveLength(0)
+    spy.mockReturnValue(false)
+    fireEvent.submit(document.querySelector('form.editor')!)
+    await screen.findByText('Guardado')
+    spy.mockRestore()
+  })
+})

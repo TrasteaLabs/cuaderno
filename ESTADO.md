@@ -11,7 +11,7 @@ Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-no
 
 **024 · El widget del sueño, al día con el otro móvil**, entregado (`docs/encargos/024-widget-al-dia/entrega.md`), en la **2.20.0** (beta). Con la sincronización conectada, el Android mira Drive cada 15 min con la app cerrada, baja lo del otro móvil (solo registros) y repinta el widget (D110). Probado en el emulador, también corriendo solo sin forzarlo.
 
-**10/12/2026, en la beta de la 2.20.0:** los vídeos vuelven a poder añadirse en Android. El selector de archivos se vaciaba nada más elegir y el WebView actual le quitaba al vídeo el permiso de lectura mientras esperaba su fragmento; ahora se vacía antes de abrir (`src/ui/filePicker.ts`, también al traer una copia). Probado en el emulador con un vídeo corto; el 4K largo quedó sin probar.
+**10/12/2026, en la beta de la 2.20.0:** los vídeos vuelven a poder añadirse en Android. El selector de archivos se vaciaba nada más elegir y el WebView actual le quitaba al vídeo el permiso de lectura mientras esperaba su fragmento; ahora se vacía antes de abrir (`src/ui/filePicker.ts`, también al traer una copia). Probado en el emulador con un vídeo corto. Después, mirado en el móvil de pruebas con un 4K de minuto y medio (626 MB): se guarda, pero copiarlo a la app tarda unos 80 s (8 MB/s, por trozos en base64) y el cuadro se quedaba gris sin cifra; si se pulsaba «Guardar» antes, el momento se guardaba sin él. Ahora el cuadro cuenta de 0 a 100 desde la copia y «Guardar» espera con un aviso. La espera sigue siendo la misma.
 
 Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `deploy:web`); la política de seguridad de la web sale solo de `web/_headers`.
 
@@ -29,7 +29,8 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 - [oppo] Con la 2.20.0 y la app cerrada, que la otra persona apunte un sueño y mira si el widget cambia en un rato. Si en ColorOS no cambia nunca, mira Ajustes › Batería › actividad en segundo plano · 024 · 2026-12-04
 - [oppo] En la app nueva, abre una foto grande y un PDF · 022 · 2026-12-04
 - [oppo] Con la 2.21.0, mira un par de días lo que propone el sueño («Próxima siesta en…», la hora del widget). ¿Cuadra con lo que hace el bebé? · Sí / A veces / No · recomiendo Sí · 025 · 2026-12-10
-- [oppo] Actualiza a la última beta (Ajustes › Actualizaciones) y añade un vídeo a un momento, uno corto y uno de más de un minuto. ¿Se guardan? (sí / no, y qué dice) · vídeos · 2026-12-10
+- [oppo] Actualiza a la última beta y añade un vídeo largo a un momento: el cuadro cuenta hasta 100 (más de un minuto en un 4K largo) y después se guarda. ¿Va? · Sí / No · recomiendo Sí · vídeos · 2026-12-10
+- [decidir] Añadir un vídeo 4K largo tarda más de un minuto porque se copia entero a la app. ¿Lo acelero con una copia nativa (cambio en Android, con prueba en el emulador)? · Sí / Así vale · recomiendo Sí · vídeos · 2026-12-10
 
 ## Pendiente
 - Del 022, lo demás está hecho: la familia usa la app nueva desde el 04/12/2026, y ese día se borró el repo de antes, se retiró la web de antes, su carpeta de Drive fue a la papelera y la app de antes se desinstaló del móvil. `CLAUDE.md`, las reglas y `guard-sagrado` ya solo protegen la app nueva.
@@ -47,7 +48,7 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
   - Del 023: `formNote` de los alimentos y `points` de los alérgenos están en el contenido pero no se enseñan (enseñar o retirar); el icono `monitor_heart` ya no se usa (sale en el próximo `build:fonts`).
   - Dos tests de interfaz rozan su espera de 5 s con la máquina cargada (`EntryProposalCard.test` «Apuntar 3», que falló una vez en GitHub el 04/12/2026, y `ProposalCorrect.test` «guardar allí», que el 04/12/2026 falló con 20 s de espera: no es solo margen, hay que ver qué lo frena).
   - Ficheros con CRLF fuera de `src/`, `scripts/` y `.claude/hooks/`: se arreglan si se tocan.
-  - Del 025: el formulario de edición del sueño dice «Se guardará como siesta» por la hora aunque la app lo lea como parte de la noche; el resumen de un registro suelto y el asistente sobre un registro suelto enseñan lo guardado.
+  - Del 025: el resumen de un registro suelto y el asistente sobre un registro suelto enseñan la noche o siesta guardada, no la leída (la frase «Se guardará como siesta» del formulario ya se quitó).
   - Las cifras de Almacenamiento y el progreso de Papeles sin `Figure`; la tabla de Crecimiento con letra al 200 %; el eje de Tendencias del sueño.
 
 ## Decisiones que siguen vigentes

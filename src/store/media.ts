@@ -19,6 +19,17 @@ export interface Clip {
   end: number
 }
 
+/** De cada 100 de la espera de un vídeo en el móvil, lo que se va en copiarlo a la app; el resto, en convertirlo. */
+export const COPY_SHARE = 75
+
+/** El avance de un vídeo en una sola cuenta de 0 a 100: primero la copia, después la conversión. */
+export function videoProgress(onProgress: ((p: number) => void) | undefined) {
+  return {
+    copy: onProgress && ((done: number) => onProgress(done * COPY_SHARE)),
+    convert: onProgress && ((p: number) => onProgress(COPY_SHARE + (p * (100 - COPY_SHARE)) / 100)),
+  }
+}
+
 export interface ImportOptions {
   /** Solo para vídeos: el trozo que se guarda. */
   clip?: Clip | null
@@ -195,8 +206,11 @@ export async function importFile(store: Store, files: FileStore, file: File, opt
       // En el móvil (U2-04, U2-07): a 1080p y solo el fragmento elegido.
       const tmp = `tmp/${id}.${ext}`
       try {
-        await files.writeBlob(tmp, file)
-        return await storeVideo(store, files, (await files.nativeUri(tmp))!, { name: file.name, takenAt }, clip, opts.onProgress, id)
+        // Copiarlo a la app es casi toda la espera (un 4K de minuto y medio, más de un minuto): se cuenta también.
+        const progress = videoProgress(opts.onProgress)
+        progress.copy?.(0)
+        await files.writeBlob(tmp, file, progress.copy)
+        return await storeVideo(store, files, (await files.nativeUri(tmp))!, { name: file.name, takenAt }, clip, progress.convert, id)
       } catch (e) {
         console.error(e)
         if (clip) throw new Error('No se pudo recortar el vídeo', { cause: e })

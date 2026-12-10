@@ -7,7 +7,7 @@ import { icon } from '../shared'
 import { sleepView } from './view'
 import { addDays, combine, today, toIsoDate, toIsoTime } from '../../../domain/dates'
 import { draftBase, entryDraft } from '../../../domain/draft'
-import { classifySleep, sleepConflict, wakeCount } from '../../../domain/sleep'
+import { sleepConflict, wakeCount } from '../../../domain/sleep'
 import { FED, placeClock, wakesProblem, withFed } from '../../../domain/sleepEdit'
 import type { SleepData, SleepWake } from '../../../domain/types'
 import { sleepSpec } from '../../../domain/types/sleep'
@@ -22,8 +22,6 @@ function SleepForm({ draft, setData }: FormProps<'sleep'>) {
   const end = s.end ? new Date(s.end) : null
   const setStart = (date: string, time: string) => setData({ start: combine(date, time).toISOString() })
   const setEnd = (date: string, time: string) => setData({ end: date && time ? combine(date, time).toISOString() : null })
-  // Noche o siesta lo decide la app por las horas (D20): aquí solo se informa.
-  const kind = classifySleep(start, end)
   return (
     <>
       <div className="field-row">
@@ -40,9 +38,6 @@ function SleepForm({ draft, setData }: FormProps<'sleep'>) {
           <TimeField label="a las" value={toIsoTime(end)} onChange={(t) => setEnd(toIsoDate(end), t)} />
         </div>
       )}
-      <p className="field__hint" style={{ marginTop: -4 }}>
-        Se guardará como <strong>{kind === 'noche' ? 'sueño de noche' : 'siesta'}</strong>.
-      </p>
       <NightWakes s={s} setData={setData} />
       <ChoiceChips
         label="Cómo se durmió (opcional)"

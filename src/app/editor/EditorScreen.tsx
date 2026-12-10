@@ -15,6 +15,7 @@ import { purgeUnusedIn } from '../storage/storage'
 import { to } from '../../domain/paths'
 import { moduleOf } from '../types/registry'
 import { onSaved, takeDraft } from './handoff'
+import { isImporting } from '../../ui/photos'
 
 /**
  * Crear (`/nuevo/:type`) o editar (`/editar/:id`) un registro. Con `?propuesta=<clave>` (006 P4, «Corregir» en la
@@ -97,6 +98,11 @@ export function EditorScreen() {
 
   async function save() {
     if (!state || saving) return
+    // Con un vídeo a medio preparar se guardaría sin él, y parecería que no se ha subido.
+    if (isImporting()) {
+      setError('Aún se está preparando un archivo. Esperad a que termine y guardad.')
+      return
+    }
     // Lo mínimo, y lo que su tipo compruebe con el almacén (que un sueño no choque con otro).
     let err = validate(state.draft)
     if (!err && editor?.check) err = await editor.check(state.draft, { store, child, existing: state.existing })

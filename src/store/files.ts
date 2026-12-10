@@ -12,7 +12,8 @@ const AppFiles = registerPlugin<{ readRange(o: { path: string; offset: number; l
 export interface FileStore {
   write(path: string, bytes: Uint8Array): Promise<void>
   /** Escribe un Blob grande (un vídeo) leyéndolo por trozos, sin cargarlo entero en memoria. */
-  writeBlob(path: string, blob: Blob): Promise<void>
+  /** `onProgress` va de 0 a 1 mientras se escribe: un vídeo de cientos de MB tarda más de un minuto. */
+  writeBlob(path: string, blob: Blob, onProgress?: (done: number) => void): Promise<void>
   readBytes(path: string): Promise<Uint8Array>
   /** URL para `<img src>`. */
   url(path: string, mime: string): Promise<string>
@@ -78,12 +79,13 @@ export function capacitorFileStore(root = ''): FileStore & { clearAll(): Promise
         else await Filesystem.appendFile({ path: at(path), data, directory })
       }
     },
-    async writeBlob(path, blob) {
+    async writeBlob(path, blob, onProgress) {
       if (blob.size === 0) return this.write(path, new Uint8Array())
       for (let offset = 0; offset < blob.size; offset += CHUNK) {
         const data = bytesToBase64(new Uint8Array(await blob.slice(offset, offset + CHUNK).arrayBuffer()))
         if (offset === 0) await Filesystem.writeFile({ path: at(path), data, directory, recursive: true })
         else await Filesystem.appendFile({ path: at(path), data, directory })
+        onProgress?.(Math.min(1, (offset + CHUNK) / blob.size))
       }
     },
     async readBytes(path) {
@@ -193,8 +195,9 @@ export function memoryFileStore(): FileStore & { files: Map<string, Uint8Array> 
     async write(path, bytes) {
       files.set(path, bytes)
     },
-    async writeBlob(path, blob) {
+    async writeBlob(path, blob, onProgress) {
       files.set(path, new Uint8Array(await blob.arrayBuffer()))
+      onProgress?.(1)
     },
     async readBytes(path) {
       const b = files.get(path)

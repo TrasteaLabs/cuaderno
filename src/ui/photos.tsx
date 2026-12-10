@@ -429,6 +429,11 @@ export function Recorder({ onRecorded, onCancel }: { onRecorded: (f: FileMeta) =
   )
 }
 
+/** Archivos que algún formulario está preparando ahora: un vídeo grande tarda más de un minuto. */
+let importing = 0
+/** Mientras se prepara un archivo no se guarda el formulario: se guardaría sin él. */
+export const isImporting = () => importing > 0
+
 /**
  * Editor de adjuntos de un formulario: añadir desde cámara o galería/archivos, quitar.
  * Guarda los archivos al elegirlos; si el formulario se descarta, el editor los borra al salir y
@@ -487,6 +492,7 @@ export function AttachmentsEditor({
   async function importAll(items: { file: File; clip?: Clip | null }[]) {
     if (!items.length) return
     setBusy((b) => b + items.length)
+    importing += items.length
     const added: FileMeta[] = []
     // De una en una: decodificar varias fotos grandes a la vez dispara la memoria.
     for (const { file: f, clip } of items) {
@@ -498,6 +504,7 @@ export function AttachmentsEditor({
       }
       setProgress(null)
       setBusy((b) => b - 1)
+      importing -= 1
     }
     if (added.length) {
       onChange([...valueRef.current, ...added.map((a) => a.id)])
@@ -540,7 +547,11 @@ export function AttachmentsEditor({
           })}
           {Array.from({ length: busy }, (_, i) => (
             <div key={`busy-${i}`} className="attach-grid__item skeleton">
-              {i === 0 && progress != null && <span className="attach-grid__progress">{progress} %</span>}
+              {i === 0 && progress != null && (
+                <span className="attach-grid__progress" role="status" aria-label={`Preparando el vídeo, ${progress} %`}>
+                  {progress} %
+                </span>
+              )}
             </div>
           ))}
         </div>
