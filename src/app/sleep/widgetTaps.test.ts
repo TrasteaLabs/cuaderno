@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { twoSiblings } from '../../test/siblings'
 import { memoryStore } from '../../test/memoryStore'
 import { applyAllWidgetTaps, currentWidgetSnapshot, tapsByChild } from './widgetTaps'
 import type { WidgetTap } from '../../domain/sleepWidget'
+import { sleepProfile, sleepsAsOf } from '../../dev/sleepProfiles'
+import { addDays, toIsoDate } from '../../domain/dates'
 
 /**
  * El widget con hermanos (017): su foto lleva el id (y el nombre) del niño que enseña, cada toque va al niño de la
@@ -50,5 +52,31 @@ describe('El widget con hermanos', () => {
     expect(groups).toHaveLength(1)
     expect(groups[0].child).toMatchObject({ id: 'a' })
     expect(groups[0].taps.map((t) => t.child ?? null)).toEqual(['a', null])
+  })
+})
+
+describe('El widget, tras tocar «Se ha despertado» (D111)', () => {
+  afterEach(() => vi.useRealTimers())
+
+  it('con la siesta en marcha no lleva hora siguiente; al despertarla, la foto nueva trae lo que viene', async () => {
+    const p = sleepProfile('diez-meses')
+    const nap = p.sleeps.find((s) => s.truth === 'siesta' && toIsoDate(s.start) === p.today)!
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(nap.start.getTime() + 20 * 60_000))
+    const store = await memoryStore()
+    const id = crypto.randomUUID()
+    const child = await store.create({ id, type: 'child', childId: id, date: '2026-01-01', data: { name: 'Lucía', sex: 'f', born: true, birthDate: addDays(p.today, -p.ageDays), ids: [], vaccinePlan: 'andalucia', photoFileId: null } })
+    for (const e of sleepsAsOf(p, new Date(), id)) await store.create({ type: 'sleep', childId: id, date: e.date, time: e.time, data: e.data })
+    const asleep = await currentWidgetSnapshot(store, child)
+    expect(asleep.sleep).not.toBeNull()
+    expect(asleep.expected).toEqual([])
+
+    vi.setSystemTime(nap.end)
+    await applyAllWidgetTaps(store, [{ id: 'w', action: 'wake', at: nap.end.getTime(), child: id }])
+    const awake = await currentWidgetSnapshot(store, child)
+    expect(awake.sleep).toBeNull()
+    expect(awake.expected).toHaveLength(1)
+    expect(awake.expected[0].kind).toBe('siesta')
+    expect(awake.expected[0].lo).toBeGreaterThan(nap.end.getTime())
   })
 })

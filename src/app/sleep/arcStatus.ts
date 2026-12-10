@@ -26,6 +26,9 @@ function countdownText(lo: number, hi: number): string {
   return `${keep(durShort(lo))} – ${keep(durShort(hi))}`
 }
 
+/** Sin partir «1 h 15» al cambiar de línea (con la letra grande, la línea se parte por el guion). */
+const nbsp = (t: string) => t.replace(/ /g, ' ')
+
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 export function arcStatus({ arc, running, awakeSince, isToday, now }: { arc: Arc; running: Entry<'sleep'> | null; awakeSince: Date | null; isToday: boolean; now: Date }): ArcStatus {
@@ -53,7 +56,7 @@ export function arcStatus({ arc, running, awakeSince, isToday, now }: { arc: Arc
   }
   const next = nextSleep(arc, now)
   // De dónde sale (D111): lo que suele aguantar sin dormir a esa hora, estos días. En neutro (D102).
-  if (next && arc.proposal) return { label: next.kind === 'siesta' ? 'Próxima siesta en' : 'Noche en', big: countdownText(next.lo, next.hi), small: `suele aguantar ${durRange(arc.proposal.awake)} sin dormir` }
+  if (next && arc.proposal) return { label: next.kind === 'siesta' ? 'Próxima siesta en' : 'Noche en', big: countdownText(next.lo, next.hi), small: `suele aguantar ${durRange(arc.proposal.awake).split(' – ').map(nbsp).join(' – ')} sin dormir` }
   if (awakeSince) return { label: 'Lleva sin dormir', big: formatDuration((now.getTime() - awakeSince.getTime()) / 60000), small: `desde las ${clock(awakeSince)}` }
   return { label: 'Sueño de hoy', big: null, small: 'Aún no hay nada apuntado' }
 }
