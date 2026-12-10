@@ -5,8 +5,8 @@ import { useSvgTextScale } from '../../ui/svgScale'
 
 /**
  * El arco de «Sueño de hoy» (S9, D30), al estilo de Napper: 270° abiertos por abajo.
- * - Día: de que se levanta (sol) a que se acuesta (luna). Siestas en arena; las de estos días,
- *   sombreadas.
+ * - Día: de que se levanta (sol) a que se acuesta (luna). Siestas en arena; lo que viene (D111),
+ *   sombreado: entre qué horas se dormiría si aguanta lo que suele, lo mismo que dice la cuenta atrás.
  * - Noche: de que se acuesta a que se levanta, con la medianoche marcada y los despertares
  *   como huecos.
  * Cada franja lleva su hora de inicio y de fin en sus extremos, cuando caben.
@@ -127,7 +127,7 @@ export function SleepArc({
     want.sort((a, b) => Number(!!b.inside) - Number(!!a.inside))
     for (const e of arc.expected) {
       want.push({ t: e.from, text: clock(e.from), sides: [-1], ghost: true })
-      want.push({ t: Math.min(e.to, arc.end), text: clock(e.to), sides: [1], ghost: true })
+      if (clock(e.to) !== clock(e.from)) want.push({ t: Math.min(e.to, arc.end), text: clock(e.to), sides: [1], ghost: true })
     }
     // «Medianoche», centrada en su línea y solo si no pisa ninguna hora.
     if (midnight && midnight > arc.start && midnight < arc.end) want.push({ t: midnight + toH(10 * 6.6) / 2 + pad, text: 'Medianoche', sides: [-1], note: true })

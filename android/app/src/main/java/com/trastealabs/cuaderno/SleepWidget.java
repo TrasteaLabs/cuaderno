@@ -63,8 +63,6 @@ final class SleepWidget {
     private static final String NOTIF_TAG = "sueno";
     private static final int NOTIF_ID = 1;
     private static final long MIN = 60_000L;
-    /** Una siesta habitual se da por hecha si se durmió hasta esto antes de su rango (D30). */
-    private static final long MATCH_MARGIN_MS = 45 * MIN;
     private static final Object LOCK = new Object();
     private static final String K_BACKGROUND = "background";
     /** La app sin pantalla está pasando la cola (D67): mientras, la app no la toca. */
@@ -293,8 +291,9 @@ final class SleepWidget {
             }
         }
 
-        // Lo que suele venir: la primera siesta (o la noche) cuyo rango no ha pasado ni se ha hecho ya.
-        if (s.mode == Mode.AWAKE) {
+        // Lo que viene (D111): una sola propuesta, la del último despertar de la foto. Si desde entonces se ha
+        // tocado «Se ha dormido», ya no vale (sale de otro despertar): nada hasta que la app pinte la nueva.
+        if (s.mode == Mode.AWAKE && sleepTaps.isEmpty()) {
             JSONArray expected = snap.optJSONArray("expected");
             for (int i = 0; expected != null && i < expected.length(); i++) {
                 JSONObject e = expected.optJSONObject(i);
@@ -302,9 +301,6 @@ final class SleepWidget {
                 long lo = e.optLong("lo");
                 long hi = e.optLong("hi");
                 if (hi < now) continue;
-                boolean done = false;
-                for (long t : sleepTaps) if (t >= lo - MATCH_MARGIN_MS) done = true;
-                if (done) continue;
                 s.nextKind = e.optString("kind", "siesta");
                 s.nextLo = lo;
                 s.nextHi = hi;

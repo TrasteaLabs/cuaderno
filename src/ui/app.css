@@ -2527,6 +2527,9 @@ button.stepper__value .icon {
   gap: var(--s-1);
   font-size: var(--fs-label-m);
   color: var(--night-ink-2);
+  /* «suele aguantar 1 h 15 – 1 h 35 sin dormir» cabe en dos líneas parejas dentro de su alto (40 px = 2 × 16). */
+  line-height: var(--lh-label-m);
+  text-wrap: balance;
 }
 
 /* Se ve de 40 px y se toca en 48, solo en vertical (zona táctil de 48). */

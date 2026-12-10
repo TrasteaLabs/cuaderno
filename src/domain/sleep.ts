@@ -1,6 +1,7 @@
 import { toIsoDate, toIsoTime } from './dates'
 import type { Entry, IsoDate, SleepData } from './types'
 import type { Store } from '../store/records'
+import { readSleeps } from './sleepKinds'
 
 /**
  * Noche o siesta, sin preguntar (D20). Regla sencilla y explicable:
@@ -71,7 +72,8 @@ export interface SleepToday {
 }
 
 /** Resumen del sueño del día para la pantalla Hoy. */
-export function sleepToday(sessions: Entry<'sleep'>[], day: IsoDate, now = new Date()): SleepToday {
+export function sleepToday(all: Entry<'sleep'>[], day: IsoDate, now = new Date()): SleepToday {
+  const sessions = readSleeps(all)
   const [y, m, d] = day.split('-').map(Number)
   const dayStart = new Date(y, m - 1, d).getTime()
   const dayEnd = new Date(y, m - 1, d + 1).getTime()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dayArc, nextSleep, nightArc, usualNaps } from './sleepArc'
+import { dayArc, nextSleep, nightArc } from './sleepArc'
 import { toIsoDate } from './dates'
 import type { Entry, SleepWake } from './types'
 
@@ -18,23 +18,8 @@ function day(d: number, naps: [number, number, number][] = [[9, 0, 45], [12, 0, 
 }
 const week = (last: number, naps?: [number, number, number][]) => Array.from({ length: 7 }, (_, i) => day(last - i, naps)).flat()
 
-describe('Sus siestas habituales', () => {
-  it('agrupa por la hora a la que empiezan y pide 4 días de 7', () => {
-    const u = usualNaps(week(19), iso(20), AGE)
-    expect(u).toHaveLength(2)
-    expect(u[0]).toMatchObject({ start: { lo: 540, hi: 540 }, end: 585, days: 7 })
-    expect(u[1]).toMatchObject({ start: { lo: 720, hi: 720 }, end: 810 })
-  })
-
-  it('no da ninguna antes de las 8 semanas ni con solo 3 días', () => {
-    expect(usualNaps(week(19), iso(20), 40)).toEqual([])
-    const three = [day(19), day(18), day(17)].flat()
-    expect(usualNaps(three, iso(20), AGE)).toEqual([])
-  })
-})
-
 describe('El arco del día', () => {
-  it('va de que se levanta a su hora habitual de acostarse y espera las siestas que faltan', () => {
+  it('va de que se levanta a su hora habitual de acostarse y sombrea lo que viene, por el rato despierta (D111)', () => {
     const today = [mk(at(19, 20, 30), at(20, 7, 10), 'noche'), mk(at(20, 9, 5), at(20, 9, 50), 'siesta')]
     const arc = dayArc([...week(19), ...today], iso(20), AGE, at(20, 10, 30))
     expect(arc.start).toBe(at(20, 7, 10).getTime())
@@ -42,9 +27,9 @@ describe('El arco del día', () => {
     expect(arc.end).toBe(at(20, 20, 30).getTime())
     expect(arc.endKnown).toBe(false)
     expect(arc.items.map((i) => i.kind)).toEqual(['siesta'])
-    // La de las 9 ya está hecha; queda la de las 12.
-    expect(arc.expected).toHaveLength(1)
-    expect(arc.expected[0].from).toBe(at(20, 12).getTime())
+    // Estos días, de las 9:45 a las 12:00 despierta (2 h 15): despierta desde las 9:50, a las 12:05.
+    expect(arc.proposal).toMatchObject({ kind: 'siesta', since: at(20, 9, 50).getTime(), awake: { lo: 135, hi: 135 } })
+    expect(arc.expected).toEqual([{ from: at(20, 12, 5).getTime(), to: at(20, 12, 5).getTime(), startLo: at(20, 12, 5).getTime(), startHi: at(20, 12, 5).getTime() }])
     expect(arc.usualBed).not.toBeNull()
   })
 
@@ -63,10 +48,10 @@ describe('El arco del día', () => {
   })
 })
 
-describe('La cuenta atrás (D30)', () => {
-  it('da un rango hasta su siguiente siesta habitual', () => {
+describe('La cuenta atrás (D30, D111)', () => {
+  it('da un rango hasta su siguiente siesta, por lo que suele aguantar despierta', () => {
     const naps = week(19).filter((s) => s.data.kind === 'noche')
-    // Siesta de mediodía a las 11:40, 12:00 y 12:20 según el día.
+    // Se levanta a las 7:00 y se duerme a las 11:40, 12:00 o 12:20 según el día.
     for (let d = 13; d <= 19; d++) naps.push(mk(at(d, 11, 40 + (d % 3) * 20), at(d, 13, 20), 'siesta'))
     const arc = dayArc([...naps, mk(at(19, 20, 30), at(20, 7), 'noche')], iso(20), AGE, at(20, 11))
     const n = nextSleep(arc, at(20, 11))!
@@ -124,27 +109,5 @@ describe('La noche de un día pasado', () => {
   it('el día dice cuál es su noche', () => {
     const arc = dayArc(week(19), iso(17), AGE, at(20, 10))
     expect(arc.evening && new Date(arc.evening.data.start).getTime()).toBe(at(17, 20, 30).getTime())
-  })
-})
-
-describe('El detalle de una siesta habitual (Su ritmo, S11)', () => {
-  it('da cuándo termina, cuánto dura, cuánto estuvo despierta antes y cada día', () => {
-    const u = usualNaps(week(19), iso(20), AGE)
-    const [first, second] = u
-    expect(first.endRange).toMatchObject({ lo: 585, hi: 585 })
-    expect(first.duration).toMatchObject({ lo: 45, hi: 45 })
-    // Se levanta a las 7:00 y la primera siesta es a las 9:00: 2 h despierta.
-    expect(first.awakeBefore).toMatchObject({ lo: 120, hi: 120 })
-    // De 9:45 a 12:00.
-    expect(second.awakeBefore).toMatchObject({ lo: 135, hi: 135 })
-    expect(first.perDay).toHaveLength(7)
-    expect(first.perDay[6]).toEqual({ date: iso(19), start: 540, end: 585 })
-  })
-
-  it('marca los días en que no hubo esa siesta', () => {
-    const naps = week(19).filter((s) => !(s.data.kind === 'siesta' && s.data.start.startsWith(toIsoDate(at(16, 12))) && new Date(s.data.start).getHours() === 12))
-    const second = usualNaps(naps, iso(20), AGE)[1]
-    expect(second.days).toBe(6)
-    expect(second.perDay.find((d) => d.date === iso(16))).toEqual({ date: iso(16), start: null, end: null })
   })
 })

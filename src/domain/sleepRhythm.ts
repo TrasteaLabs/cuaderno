@@ -4,6 +4,7 @@ import { allWakesTimed, asleepMinutes, awakeIntervals, RANGE_MIN_AGE_DAYS, sleep
 
 export { typicalRange, type Range }
 import type { Entry, IsoDate } from './types'
+import { readSleeps } from './sleepKinds'
 
 /**
  * «Su ritmo» (S4–S6, D19 y D21): describe lo que ha pasado en sus días, nunca lo que «toca».
@@ -101,7 +102,8 @@ function segmentOf(s: Entry<'sleep'>, a: number, b: number, gaps: Segment['gaps'
  * la medianoche sale en dos filas, cada una con su trozo. No se suma ni se cambia nada: el
  * registro sigue siendo uno y su duración, la del sueño entero.
  */
-export function calendarDay(sessions: Entry<'sleep'>[], date: IsoDate, now = new Date()): StripRow {
+export function calendarDay(all: Entry<'sleep'>[], date: IsoDate, now = new Date()): StripRow {
+  const sessions = readSleeps(all)
   const nowMs = now.getTime()
   const [y, m, d] = date.split('-').map(Number)
   const from = new Date(y, m - 1, d).getTime()
@@ -121,7 +123,8 @@ export function calendarDay(sessions: Entry<'sleep'>[], date: IsoDate, now = new
 }
 
 /** Un día de su ritmo. */
-export function rhythmDay(sessions: Entry<'sleep'>[], date: IsoDate, ageMonths: number, now = new Date()): RhythmDay {
+export function rhythmDay(all: Entry<'sleep'>[], date: IsoDate, ageMonths: number, now = new Date()): RhythmDay {
+  const sessions = readSleeps(all)
   const nowMs = now.getTime()
   const { from, to, midnight } = windowOf(date)
   const inside = sessions.filter((s) => startMs(s) < to && endMs(s, nowMs) > from).sort((a, b) => startMs(a) - startMs(b))
@@ -140,8 +143,9 @@ export function rhythmDay(sessions: Entry<'sleep'>[], date: IsoDate, ageMonths: 
   // Lo dormido de verdad (D100): sin los despertares y sin contar dos veces lo que se pisa.
   const total = asleepMinutes(inside.map((x) => x.data), from, Math.min(to, nowMs), now)
 
-  // La noche: los sueños de noche que empezaron entre las 18:00 y las 06:00.
-  const nights = inside.filter((s) => s.data.kind === 'noche' && startMs(s) >= from && startMs(s) < from + 12 * H)
+  // La noche: los sueños de noche que empezaron entre las 18:00 y el mediodía (D111: el último trozo puede empezar pasadas
+  // las 06:00, y se despierta al terminar ese).
+  const nights = inside.filter((s) => s.data.kind === 'noche' && startMs(s) >= from && startMs(s) < from + 18 * H)
   let night: RhythmDay['night'] = null
   if (nights.length && nights.every((s) => s.data.end)) {
     const first = nights[0]
@@ -236,7 +240,8 @@ const SLOTS: AwakeSlot[] = ['levantarse', 'mediodia', 'tarde', 'antes-noche']
  * Su ritmo de los últimos 7 días; si no hay bastante, de los últimos 14. Cada cifra solo sale
  * con 5 noches o 5 días completos detrás (D19: solo con datos suficientes).
  */
-export function sleepRhythm(sessions: Entry<'sleep'>[], today: IsoDate, ageDays: number, now = new Date()): RhythmResult {
+export function sleepRhythm(all: Entry<'sleep'>[], today: IsoDate, ageDays: number, now = new Date()): RhythmResult {
+  const sessions = readSleeps(all)
   if (ageDays < RANGE_MIN_AGE_DAYS) return { ok: false, reason: 'edad' }
   const ageMonths = ageDays / 30.44
   const compute = (period: number): Rhythm => {

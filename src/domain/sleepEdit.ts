@@ -1,6 +1,7 @@
 import { addDays, toIsoDate } from './dates'
 import { classifySleep, openWake } from './sleep'
 import type { Entry, IsoDate, SleepData, SleepWake } from './types'
+import { readSleeps } from './sleepKinds'
 
 /**
  * Apuntar el sueño en el sitio (D52): cada toque abre la hoja con la hora puesta en «ahora» para
@@ -95,7 +96,8 @@ const startMs = (s: Entry<'sleep'>) => ms(s.data.start)
  * se despierta a la mañana siguiente, y la noche es la del día en que la acostaron. Con la noche
  * en marcha a las 03:00 del lunes, el día es el domingo; ya levantada, el lunes.
  */
-export function currentSleepDay(sessions: Entry<'sleep'>[], now = new Date()): IsoDate {
+export function currentSleepDay(all: Entry<'sleep'>[], now = new Date()): IsoDate {
+  const sessions = readSleeps(all)
   const day = toIsoDate(now)
   const running = sessions.find((s) => !s.data.end)
   if (running && running.data.kind === 'noche') return nightEve(new Date(running.data.start))

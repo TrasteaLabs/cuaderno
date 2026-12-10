@@ -65,7 +65,7 @@ export function SleepBlock({ sessions, day, ageDays }: { sessions: Entry<'sleep'
         {dawn && !asleep && <span className="sleep-day__dawn" onAnimationEnd={() => setDawn(false)} />}
       </div>
       <button className="sleep-day__open" onClick={() => nav.push(to.sleepToday())}>
-        <SleepArc arc={arc} now={now} size="mini" label={nightRunning ? 'La noche en curso' : `Hoy, ${naps} ${naps === 1 ? 'siesta' : 'siestas'} apuntadas${arc.expected.length ? ' y las de estos días sombreadas' : ''}`} />
+        <SleepArc arc={arc} now={now} size="mini" label={nightRunning ? 'La noche en curso' : `Hoy, ${naps} ${naps === 1 ? 'siesta' : 'siestas'} apuntadas${arc.proposal ? (arc.proposal.kind === 'siesta' ? ' y la próxima sombreada' : ' y la noche sombreada') : ''}`} />
         <span className="sleep-day__status">
           <span className="sleep-day__label">{status.label}</span>
           {status.big && <span className={`sleep-day__big ${status.big.includes('–') ? 'is-long' : ''}`}>{keep(status.big)}</span>}
