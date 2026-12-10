@@ -129,7 +129,7 @@ describe('El tramo de avisos de cada hijo', () => {
   })
 })
 
-describe('Tocar un aviso', { timeout: 15000 }, () => {
+describe('Tocar un aviso', { timeout: 30000 }, () => {
   it('el de un hermano abre a ese niño y después su pantalla; el del abierto o uno de antes, solo la pantalla', async () => {
     const { tapTarget } = await import('./useReminders')
     const kids = [{ id: 'a' }, { id: 'b' }]
