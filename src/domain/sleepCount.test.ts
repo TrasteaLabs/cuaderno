@@ -74,17 +74,19 @@ describe('la cuenta de «dormida» (D100)', () => {
     expect(dayStats(list, iso(20), 30, at(25, 12)).nightSleep).toBe(490)
   })
 
+  // D111: un trozo de la mañana es de la noche si la separa un despertar corto (45 min o menos); antes valían 2 h, y
+  // con un bebé de semanas se comían la primera siesta. El que empieza antes de las 06:00 es noche siempre.
   it('un trozo de noche que empieza pasadas las 06:00 sigue siendo noche, no una siesta', () => {
     const list = [
       mk(at(19, 21), at(20, 7), 'noche'),
       mk(at(20, 21), at(20, 23, 30), 'noche'),
-      mk(at(21, 0, 15), at(21, 5), 'noche'),
-      mk(at(21, 6, 15), at(21, 8), 'noche'),
+      mk(at(21, 0, 15), at(21, 6), 'noche'),
+      mk(at(21, 6, 30), at(21, 8), 'siesta'),
       mk(at(21, 11), at(21, 12), 'siesta'),
     ]
     const d = sleepDayDetail(list, iso(20), 30, at(25, 12))
     expect(d.nights.map((n) => n.id)).toEqual([list[1].id, list[2].id, list[3].id])
-    expect(d.totals.nightMinutes).toBe(150 + 285 + 105)
+    expect(d.totals.nightMinutes).toBe(150 + 345 + 90)
     const next = sleepDayDetail(list, iso(21), 31, at(25, 12))
     expect(next.wokeAt).toBe(at(21, 8).getTime())
     expect(next.totals.napCount).toBe(1)

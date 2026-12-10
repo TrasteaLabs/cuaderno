@@ -3,6 +3,7 @@ import { asleepMinutes } from './sleep'
 import { sleepDayDetail } from './sleepDay'
 import { wasFed } from './sleepEdit'
 import type { Entry, IsoDate } from './types'
+import { readSleeps } from './sleepKinds'
 
 /**
  * Tendencias y estadísticas (D54), como las de Napper, con sus datos y nada más: cada día, las
@@ -90,7 +91,8 @@ export function dayStats(sessions: Entry<'sleep'>[], date: IsoDate, ageDays: num
 }
 
 /** Los días de `from` a `to` (incluidos), sin pasar de hoy ni de antes de nacer. */
-export function statsRange(sessions: Entry<'sleep'>[], from: IsoDate, to: IsoDate, birthDate: IsoDate, now = new Date()): DayStats[] {
+export function statsRange(all: Entry<'sleep'>[], from: IsoDate, to: IsoDate, birthDate: IsoDate, now = new Date()): DayStats[] {
+  const sessions = readSleeps(all)
   const out: DayStats[] = []
   const last = to > toIsoDate(now) ? toIsoDate(now) : to
   for (let d = from < birthDate ? birthDate : from; d <= last; d = addDays(d, 1)) {

@@ -2,7 +2,7 @@ import { formatDuration } from '../../domain/dates'
 import { openWake, sleepMinutes, wakeCount } from '../../domain/sleep'
 import { nextSleep, type Arc } from '../../domain/sleepArc'
 import type { Entry } from '../../domain/types'
-import { durShort, round5 } from './format'
+import { durRange, durShort, round5 } from './format'
 
 /** Lo que va en el centro del arco: una etiqueta, una cifra grande y una línea pequeña. */
 export interface ArcStatus {
@@ -52,7 +52,8 @@ export function arcStatus({ arc, running, awakeSince, isToday, now }: { arc: Arc
     return { label: running.data.kind === 'noche' ? 'Noche en curso' : 'Durmiendo', big: formatDuration(sleepMinutes(running.data, now)), small: `desde las ${clock(running.data.start)}` }
   }
   const next = nextSleep(arc, now)
-  if (next) return { label: next.kind === 'siesta' ? 'Próxima siesta en' : 'Noche en', big: countdownText(next.lo, next.hi), small: 'según sus últimos 7 días' }
+  // De dónde sale (D111): lo que suele aguantar sin dormir a esa hora, estos días. En neutro (D102).
+  if (next && arc.proposal) return { label: next.kind === 'siesta' ? 'Próxima siesta en' : 'Noche en', big: countdownText(next.lo, next.hi), small: `suele aguantar ${durRange(arc.proposal.awake)} sin dormir` }
   if (awakeSince) return { label: 'Lleva sin dormir', big: formatDuration((now.getTime() - awakeSince.getTime()) / 60000), small: `desde las ${clock(awakeSince)}` }
   return { label: 'Sueño de hoy', big: null, small: 'Aún no hay nada apuntado' }
 }

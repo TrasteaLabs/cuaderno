@@ -3,6 +3,7 @@ import { asleepMinutes, classifySleep, openWake, sleepConflict, sleepToday, wake
 import { currentSleepDay } from './sleepEdit'
 import { dayArc, nightArc } from './sleepArc'
 import type { Entry, SleepData } from './types'
+import { readSleeps } from './sleepKinds'
 
 /**
  * El sueño a la vista (D51): el widget de la pantalla de inicio y la notificación fija.
@@ -45,7 +46,7 @@ export interface WidgetSnapshot {
   sleep: { start: number; kind: SleepData['kind']; wakes: number; openWake: number | null } | null
   /** Despierta desde (el último sueño que terminó), si se sabe. */
   awakeSince: number | null
-  /** Las siestas y la noche que suelen venir hoy (D30): rangos de la hora de empezar, en ms. */
+  /** Lo que viene (D111): una siesta o la noche, con el rango de la hora de dormirse, en ms. Vacío si no se sabe. */
   expected: { kind: SleepData['kind']; lo: number; hi: number }[]
   /** El resumen del día para el widget ancho (D52): siestas ya terminadas y la noche que acabó esta mañana. */
   day?: { naps: number; napMinutes: number; lastNight: { minutes: number; wakes: number } | null }
@@ -58,19 +59,17 @@ export interface WidgetSnapshot {
 /** Los sueños que hacen falta para la foto: los de sus últimas dos semanas largas (como el modo noche). */
 export const snapshotFrom = (now = new Date()) => addDays(today(now), -16)
 
-export function widgetSnapshot(sessions: Entry<'sleep'>[], child: Entry<'child'>, notify: WidgetNotify, now = new Date()): WidgetSnapshot {
+export function widgetSnapshot(all: Entry<'sleep'>[], child: Entry<'child'>, notify: WidgetNotify, now = new Date()): WidgetSnapshot {
+  const sessions = readSleeps(all)
   const born = child.data.born !== false
   const base: WidgetSnapshot = { v: 1, born, notify, sleep: null, awakeSince: null, expected: [], at: now.getTime() }
   if (!born) return base
   const day = today(now)
   const t = sleepToday(sessions, day, now)
-  const nowMs = now.getTime()
-  // Lo que suele venir va también con un sueño en marcha: si se despierta desde el widget, Android
-  // ya sabe cuál es la siguiente sin esperar a la app. El arco ya quita la siesta que está haciendo.
+  // Lo que viene (D111): lo mismo que la cuenta atrás y lo sombreado. Con un sueño en marcha no va nada, porque depende
+  // de cuándo se despierte; tras un toque en el widget, el modo sin pantalla repinta la foto con la hora nueva.
   const arc = dayArc(sessions, day, diffDays(child.data.birthDate, day), now)
-  const expected: WidgetSnapshot['expected'] = arc.expected.map((e) => ({ kind: classifySleep(new Date(e.startLo)), lo: e.startLo, hi: e.startHi }))
-  if (arc.usualBed) expected.push({ kind: 'noche', lo: arc.usualBed.lo, hi: arc.usualBed.hi })
-  const upcoming = expected.filter((e) => e.hi >= nowMs).sort((a, b) => a.lo - b.lo)
+  const upcoming: WidgetSnapshot['expected'] = arc.proposal ? [{ kind: arc.proposal.kind, lo: arc.proposal.lo, hi: arc.proposal.hi }] : []
   // El día del resumen es el de ahora: con la noche en marcha de madrugada, el de ayer (D52).
   const summaryDay = currentSleepDay(sessions, now)
   const summaryArc = dayArc(sessions, summaryDay, diffDays(child.data.birthDate, day), now)
@@ -89,7 +88,7 @@ export function widgetSnapshot(sessions: Entry<'sleep'>[], child: Entry<'child'>
   if (t.running) {
     const d = t.running.data
     const open = openWake(d)
-    return { ...base, day: dayInfo, sleep: { start: new Date(d.start).getTime(), kind: d.kind, wakes: wakeCount(d) ?? 0, openWake: open ? new Date(open.start).getTime() : null }, expected: d.kind === 'noche' ? [] : upcoming }
+    return { ...base, day: dayInfo, sleep: { start: new Date(d.start).getTime(), kind: d.kind, wakes: wakeCount(d) ?? 0, openWake: open ? new Date(open.start).getTime() : null }, expected: [] }
   }
   return { ...base, day: dayInfo, awakeSince: t.awakeSince ? t.awakeSince.getTime() : null, expected: upcoming }
 }

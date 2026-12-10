@@ -1,3 +1,4 @@
+import { sleepKinds } from '../../domain/sleepKinds'
 import { Icon } from '../../ui/icons/Icon'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useChild } from '../child'
@@ -108,6 +109,8 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
   )
   const sessions = data ?? []
   const entry = 'id' in step ? (sessions.find((s) => s.id === step.id) ?? null) : null
+  // Noche o siesta como la llaman las demás pantallas (D111); lo que se guarda sigue saliendo de `entry`, sin tocar.
+  const shownKind = entry ? (sleepKinds(sessions).get(entry.id) ?? entry.data.kind) : null
 
   async function save(e: Entry<'sleep'>, next: SleepData, message: string) {
     const prev = e.data
@@ -132,7 +135,7 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
       case 'past':
         return 'Un sueño pasado'
       case 'detail':
-        return entry!.data.kind === 'noche' ? 'La noche' : 'La siesta'
+        return shownKind === 'noche' ? 'La noche' : 'La siesta'
       case 'end':
         return entry!.data.kind === 'noche' ? 'Se ha levantado' : 'Se ha despertado'
       case 'wake':

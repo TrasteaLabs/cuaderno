@@ -8,6 +8,7 @@
  *   await __demo.proposal('avisos')   // la tarjeta de apuntar (006 P3) en cada caso de la maqueta
  *   await __demo.dictation('escuchando')   // el dictado (006 P5) con el reconocedor de mentira
  *   await __demo.newborn(); await __demo.sleep('olvidada'); __demo.toast()   // el sueño y los avisos (013)
+ *   await __demo.sleepProfile('dos-meses')   // dos semanas de sueño de un niño tipo, hasta ahora (025, D111)
  *   await __demo.region('galicia')   // el calendario de vacunas, las ayudas y los trámites de otra comunidad (018, 019)
  *   __demo.update('hay-nueva')   // Ajustes › Actualizaciones en cada estado (021), también en la web
  */
@@ -19,9 +20,10 @@ import { classifySleep, runningSleep, sleepPlacement } from '../domain/sleep'
 import { CATALOG, customFoods } from '../domain/food'
 import { buildProposal, type SpokenItem } from '../domain/spoken'
 import { to, type Path } from '../domain/paths'
-import { today } from '../domain/dates'
+import { addDays, today } from '../domain/dates'
 import type { Entry } from '../domain/types'
 import { readActiveChild } from '../domain/children'
+import { sleepProfile, sleepsAsOf, type SleepProfileName } from './sleepProfiles'
 import { activate, setEnabled } from '../assistant/settings'
 import { forceBubble, forceTurtle, notifyAssistantChanged, type ForcedTurtle } from '../app/assistant/AssistantContext'
 import { BUBBLE_IDS } from '../app/assistant/bubbleRules'
@@ -294,6 +296,20 @@ export function createDemo(deps: DemoDeps) {
         const t = new Date()
         await store.update<'sleep'>(running.id, { data: { ...running.data, end: t.toISOString(), kind: classifySleep(new Date(running.data.start), t) } })
       }
+    },
+    /**
+     * Dos semanas de sueño de un niño tipo, hasta ahora (025, D111; `sleepProfiles.ts`): `dos-meses`, `cinco-meses`,
+     * `diez-meses` o `ano-y-medio`. Quita el sueño apuntado del bebé abierto en el cuaderno de prueba, le pone la edad del
+     * perfil y apunta lo inventado como lo apuntaría la familia (noche o siesta por la hora, D20).
+     */
+    async sleepProfile(name: SleepProfileName) {
+      const { store } = demoOnly()
+      const child = (await readActiveChild(store)) ?? undefined
+      if (!child) throw new Error('__demo.sleepProfile: el cuaderno de prueba no tiene bebé (await __seed())')
+      const p = sleepProfile(name, { today: today() })
+      for (const e of await store.list<'sleep'>({ types: ['sleep'], childId: child.id })) await store.remove(e.id)
+      await store.update<'child'>(child.id, { data: { ...child.data, born: true, birthDate: addDays(p.today, -p.ageDays) } })
+      for (const e of sleepsAsOf(p, new Date(), child.id)) await store.create({ type: 'sleep', childId: child.id, date: e.date, time: e.time, data: e.data })
     },
     /**
      * El bebé del cuaderno de prueba como niña (`'f'`), niño (`'m'`) o sin decirlo (`null`, 016): cambia su sexo y,

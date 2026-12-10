@@ -4,6 +4,7 @@ import { dayArc, morningNight } from './sleepArc'
 import { wasFed } from './sleepEdit'
 import { sleepIssues, type SleepIssue } from './sleepCheck'
 import type { Entry, IsoDate } from './types'
+import { readSleeps } from './sleepKinds'
 
 /**
  * Un día de sueño en detalle (D53), para la lista y el resumen del explorador del día, como en
@@ -73,7 +74,8 @@ function nightPieces(sessions: Entry<'sleep'>[], first: Entry<'sleep'> | null, d
   return sessions.filter((s) => s.data.kind === 'noche' && ms(s.data.start) >= bed && ms(s.data.start) <= limit).sort((a, b) => ms(a.data.start) - ms(b.data.start))
 }
 
-export function sleepDayDetail(sessions: Entry<'sleep'>[], date: IsoDate, ageDays: number, now = new Date()): SleepDayDetail {
+export function sleepDayDetail(raw: Entry<'sleep'>[], date: IsoDate, ageDays: number, now = new Date()): SleepDayDetail {
+  const sessions = readSleeps(raw)
   const nowMs = now.getTime()
   const arc = dayArc(sessions, date, ageDays, now)
   const byId = new Map(sessions.map((s) => [s.id, s]))
@@ -154,7 +156,8 @@ export function sleepDayDetail(sessions: Entry<'sleep'>[], date: IsoDate, ageDay
  * Cuántas siestas ha hecho estos días (los 7 anteriores con el día entero apuntado: se sabe cuándo
  * se levantó y cuándo se acostó). Es lo suyo, no una referencia; pide al menos 3 días.
  */
-export function usualNapCount(sessions: Entry<'sleep'>[], date: IsoDate, ageDays: number, now = new Date()): Range | null {
+export function usualNapCount(all: Entry<'sleep'>[], date: IsoDate, ageDays: number, now = new Date()): Range | null {
+  const sessions = readSleeps(all)
   const counts: number[] = []
   for (let i = 1; i <= 7; i++) {
     const d = sleepDayDetail(sessions, addDays(date, -i), ageDays - i, now)
@@ -168,7 +171,8 @@ export function usualNapCount(sessions: Entry<'sleep'>[], date: IsoDate, ageDays
  * que la fila y la pantalla que abre digan lo mismo. Un sueño que no cae en ningún día (horas raras) va al día en que
  * empezó, contando desde las 07:00, para que ninguno desaparezca del Diario. Solo días con algún registro.
  */
-export function sleepDays(sessions: Entry<'sleep'>[], now = new Date()): DaySleep[] {
+export function sleepDays(all: Entry<'sleep'>[], now = new Date()): DaySleep[] {
+  const sessions = readSleeps(all)
   const byDate = new Map<IsoDate, Entry<'sleep'>[]>()
   const candidates = new Set<IsoDate>()
   for (const s of sessions) {
@@ -176,8 +180,8 @@ export function sleepDays(sessions: Entry<'sleep'>[], now = new Date()): DaySlee
     const key = toIsoDate(start)
     byDate.set(key, [...(byDate.get(key) ?? []), s])
     candidates.add(key)
-    // Una noche que empieza de madrugada puede ser la de la víspera.
-    if (s.data.kind === 'noche' && start.getHours() < 6) candidates.add(addDays(key, -1))
+    // Una noche que empieza de madrugada (o un trozo suyo por la mañana, D111) puede ser la de la víspera.
+    if (s.data.kind === 'noche' && start.getHours() < 12) candidates.add(addDays(key, -1))
   }
   const assigned = new Set<string>()
   const out = new Map<IsoDate, DaySleep>()

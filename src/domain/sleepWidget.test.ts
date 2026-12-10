@@ -29,14 +29,20 @@ describe('La foto para el widget', () => {
     expect(s.expected).toEqual([])
   })
 
-  it('despierta: desde cuándo y las siestas que suelen venir, como rangos de hora', () => {
+  it('despierta: desde cuándo y lo que viene, como rango de hora (lo mismo que la cuenta atrás, D111)', () => {
     const today = [mk(at(19, 20, 30), at(20, 7), 'noche'), mk(at(20, 9, 5), at(20, 9, 50), 'siesta')]
     const s = widgetSnapshot([...week(19), ...today], child(120), 'asleep', at(20, 10, 30))
     expect(s.sleep).toBeNull()
     expect(s.awakeSince).toBe(at(20, 9, 50).getTime())
-    expect(s.expected[0]).toEqual({ kind: 'siesta', lo: at(20, 12).getTime(), hi: at(20, 12).getTime() })
-    expect(s.expected.at(-1)?.kind).toBe('noche')
+    // Estos días, 2 h 15 despierta tras la siesta de la mañana.
+    expect(s.expected).toEqual([{ kind: 'siesta', lo: at(20, 12, 5).getTime(), hi: at(20, 12, 5).getTime() }])
     expect(s.notify).toBe('asleep')
+  })
+
+  it('tras la última siesta, lo que viene es la noche', () => {
+    const today = [mk(at(19, 20, 30), at(20, 7), 'noche'), mk(at(20, 9), at(20, 9, 45), 'siesta'), mk(at(20, 12), at(20, 13, 30), 'siesta')]
+    const s = widgetSnapshot([...week(19), ...today], child(120), 'always', at(20, 15))
+    expect(s.expected).toEqual([{ kind: 'noche', lo: at(20, 20, 30).getTime(), hi: at(20, 20, 30).getTime() }])
   })
 
   it('lleva el resumen del día para el widget ancho: siestas terminadas y la noche de esta mañana (D52)', () => {
@@ -45,10 +51,10 @@ describe('La foto para el widget', () => {
     expect(s.day).toEqual({ naps: 1, napMinutes: 45, lastNight: { minutes: 600, wakes: 1 } })
   })
 
-  it('con una siesta en marcha ya lleva lo que viene después, sin la que está haciendo', () => {
+  it('con una siesta en marcha no lleva hora siguiente: depende de cuándo se despierte (D111)', () => {
     const today = [mk(at(19, 20, 30), at(20, 7), 'noche'), mk(at(20, 9, 5), null, 'siesta')]
     const s = widgetSnapshot([...week(19), ...today], child(120), 'always', at(20, 9, 30))
-    expect(s.expected[0]).toEqual({ kind: 'siesta', lo: at(20, 12).getTime(), hi: at(20, 12).getTime() })
+    expect(s.expected).toEqual([])
   })
 
   it('antes de las 8 semanas no hay previsión (D30)', () => {
