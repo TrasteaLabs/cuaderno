@@ -1,8 +1,62 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
 
-/** Plugin propio `AppFiles` (Java): lee un trozo de un archivo de la app (D42). */
-const AppFiles = registerPlugin<{ readRange(o: { path: string; offset: number; length: number }): Promise<{ data: string }> }>('AppFiles')
+/** Lo que el plugin `AppFiles` ofrece para escribir un archivo grande en bytes. */
+export interface ByteWriter {
+  beginWrite(o: { path: string }): Promise<void>
+  /** Con `abort`, quita lo que hubiera a medias. Si no, comprueba que han llegado `size` bytes. */
+  endWrite(o: { size?: number; abort?: boolean }): Promise<void>
+}
+
+/** Plugin propio `AppFiles` (Java): lee un trozo de un archivo de la app (D42) y escribe uno grande en bytes. */
+const AppFiles = registerPlugin<ByteWriter & { readRange(o: { path: string; offset: number; length: number }): Promise<{ data: string }> }>('AppFiles')
+
+/** El canal `cuadernoBytes` que pone `AppFiles` en el WebView: recibe bytes y contesta `ok:<total>` o `error:<porqué>`. */
+export interface ByteChannel {
+  postMessage(bytes: ArrayBuffer): void
+  onmessage: ((e: { data: string }) => void) | null
+}
+
+const FAST_CHUNK = 8 * 1024 * 1024
+/** Lo que se espera a que el móvil conteste a un trozo antes de darlo por perdido. */
+const ACK_MS = 30_000
+/** El plugin escribe un archivo cada vez: los que coinciden (un vídeo de la cámara va también a la galería) esperan. */
+let fastTurn: Promise<unknown> = Promise.resolve()
+
+/**
+ * Escribe un Blob grande pasando los bytes tal cual por el canal, sin base64 ni el puente (un vídeo de 600 MB
+ * tardaba más de un minuto). Si algo falla, no deja nada a medias y lanza el error: quien llama escribe como siempre.
+ */
+export function writeBlobFast(channel: ByteChannel, writer: ByteWriter, path: string, blob: Blob, onProgress?: (done: number) => void, chunk = FAST_CHUNK, ackMs = ACK_MS): Promise<void> {
+  const run = async () => {
+    await writer.beginWrite({ path })
+    try {
+      for (let offset = 0; offset < blob.size; offset += chunk) {
+        const bytes = await blob.slice(offset, offset + chunk).arrayBuffer()
+        const sent = offset + bytes.byteLength
+        const ack = await new Promise<string>((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error('El móvil no contesta al escribir el archivo')), ackMs)
+          channel.onmessage = (e) => {
+            clearTimeout(timer)
+            resolve(String(e.data))
+          }
+          channel.postMessage(bytes)
+        })
+        if (ack !== `ok:${sent}`) throw new Error(`No se pudo escribir el archivo (${ack})`)
+        onProgress?.(sent / blob.size)
+      }
+      await writer.endWrite({ size: blob.size })
+    } catch (e) {
+      await writer.endWrite({ abort: true }).catch(() => undefined)
+      throw e
+    } finally {
+      channel.onmessage = null
+    }
+  }
+  const mine = fastTurn.then(run, run)
+  fastTurn = mine.catch(() => undefined)
+  return mine
+}
 
 /**
  * Contenido de los archivos (fotos, miniaturas, PDFs) en el almacenamiento privado de la app.
@@ -81,6 +135,15 @@ export function capacitorFileStore(root = ''): FileStore & { clearAll(): Promise
     },
     async writeBlob(path, blob, onProgress) {
       if (blob.size === 0) return this.write(path, new Uint8Array())
+      // En Android, lo grande va en bytes por su canal; si no lo hay o falla, por trozos en base64, como siempre.
+      const channel = native ? (globalThis as { cuadernoBytes?: ByteChannel }).cuadernoBytes : undefined
+      if (channel && blob.size >= CHUNK) {
+        try {
+          return await writeBlobFast(channel, AppFiles, at(path), blob, onProgress)
+        } catch (e) {
+          console.error(e)
+        }
+      }
       for (let offset = 0; offset < blob.size; offset += CHUNK) {
         const data = bytesToBase64(new Uint8Array(await blob.slice(offset, offset + CHUNK).arrayBuffer()))
         if (offset === 0) await Filesystem.writeFile({ path: at(path), data, directory, recursive: true })
