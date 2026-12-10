@@ -4,6 +4,7 @@ interface MediaNative {
   transcode(o: { src: string; dest: string; thumb: string; startMs?: number; endMs?: number }): Promise<{ size: number; width?: number; height?: number; thumb?: boolean }>
   toJpeg(o: { src: string; dest: string; thumb: string; maxSide: number; quality: number }): Promise<{ size: number; width: number; height: number }>
   saveToGallery(o: { src: string; name: string; mime: string }): Promise<void>
+  picked(o: { name: string; size: number }): Promise<{ uri?: string }>
   addListener(event: 'progress', cb: (p: { progress: number }) => void): Promise<PluginListenerHandle>
 }
 
@@ -19,6 +20,19 @@ export async function transcodeVideo(o: { src: string; dest: string; thumb: stri
     return await Media.transcode(o)
   } finally {
     await sub?.remove()
+  }
+}
+
+/**
+ * La URI de un archivo recién elegido en el selector del móvil, para leerlo donde está sin copiarlo a la app
+ * (solo vale como origen de `transcodeVideo`). Null en el navegador, o si el móvil no lo encuentra.
+ */
+export async function pickedUri(file: { name: string; size: number }): Promise<string | null> {
+  if (!hasNativeMedia()) return null
+  try {
+    return (await Media.picked({ name: file.name, size: file.size })).uri ?? null
+  } catch {
+    return null
   }
 }
 

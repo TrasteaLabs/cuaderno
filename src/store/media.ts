@@ -1,7 +1,7 @@
 import type { FileMeta } from '../domain/types'
 import { mediaPath, thumbPath, type FileStore } from './files'
 import type { Store } from './records'
-import { hasNativeMedia, heicToJpeg, transcodeVideo } from '../native/media'
+import { hasNativeMedia, heicToJpeg, pickedUri, transcodeVideo } from '../native/media'
 import { encodeImage, type Encoded } from './imageEncode'
 
 /** Calidad de archivo: suficiente para imprimir a página completa (ver DECISIONES D7). */
@@ -203,7 +203,17 @@ export async function importFile(store: Store, files: FileStore, file: File, opt
     const length = clip ? clip.end - clip.start : (probe?.duration ?? 0)
     if (length > VIDEO_MAX_SECONDS + 0.9) throw new MediaTooLongError(length)
     if (hasNativeMedia()) {
-      // En el móvil (U2-04, U2-07): a 1080p y solo el fragmento elegido.
+      // En el móvil (U2-04, U2-07): a 1080p y solo el fragmento elegido. Si es uno recién elegido en el selector, se
+      // convierte leyéndolo donde está: copiarlo antes entero a la app era casi toda la espera.
+      const direct = await pickedUri(file)
+      if (direct) {
+        try {
+          return await storeVideo(store, files, direct, { name: file.name, takenAt }, clip, opts.onProgress, id)
+        } catch (e) {
+          // Si no se deja leer así, se copia y se convierte, como siempre.
+          console.error(e)
+        }
+      }
       const tmp = `tmp/${id}.${ext}`
       try {
         // Copiarlo a la app es casi toda la espera (un 4K de minuto y medio, más de un minuto): se cuenta también.

@@ -47,7 +47,8 @@ import java.io.OutputStream;
  * - toJpeg: pasa una foto HEIC/HEIF a JPEG con el tamaño de archivo de la app, y su miniatura.
  * - saveToGallery: deja en la galería (Imágenes/Cuaderno o Películas/Cuaderno) lo que se hace con la
  *   cámara desde la app, para que nunca dependa solo de ella (D36). Desde Android 10 no pide permiso.
- * Las rutas llegan como URI file:// de la carpeta de la app.
+ * Las rutas llegan como URI file:// de la carpeta de la app. El vídeo de origen puede ser también uno recién
+ * elegido en el selector (content://, `picked`): se lee donde está, sin copiarlo antes a la app.
  */
 @UnstableApi
 @CapacitorPlugin(name = "Media")
@@ -58,6 +59,19 @@ public class MediaPlugin extends Plugin {
     private static final int THUMB_SIDE = 640;
 
     private Transformer running;
+
+    /** La URI de un archivo recién elegido en el selector, por su nombre y su tamaño; sin `uri` si no se encuentra. */
+    @PluginMethod
+    public void picked(PluginCall call) {
+        String name = call.getString("name");
+        long size = call.getData().optLong("size", -1);
+        new Thread(() -> {
+            Uri uri = size > 0 ? PickClient.find(getContext(), name, size) : null;
+            JSObject r = new JSObject();
+            if (uri != null) r.put("uri", uri.toString());
+            call.resolve(r);
+        }).start();
+    }
 
     @PluginMethod
     public void transcode(PluginCall call) {
@@ -71,10 +85,12 @@ public class MediaPlugin extends Plugin {
             call.reject("Faltan datos para preparar el vídeo");
             return;
         }
-        File in = fileOf(src);
+        // De la carpeta de la app, o uno recién elegido en el selector (y solo esos).
+        boolean direct = !src.startsWith("file:") && !src.startsWith("/");
+        Uri srcUri = direct ? Uri.parse(src) : Uri.fromFile(fileOf(src));
         File out = fileOf(dest);
         File thumbOut = fileOf(thumb);
-        if (!in.exists()) {
+        if (direct ? !PickClient.has(srcUri) : !fileOf(src).exists()) {
             call.reject("No se encuentra el vídeo");
             return;
         }
@@ -83,7 +99,7 @@ public class MediaPlugin extends Plugin {
         int w = 0, h = 0;
         MediaMetadataRetriever mmr = new MediaMetadataRetriever();
         try {
-            mmr.setDataSource(in.getAbsolutePath());
+            mmr.setDataSource(getContext(), srcUri);
             w = parse(mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
             h = parse(mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
             int rot = parse(mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION));
@@ -101,7 +117,7 @@ public class MediaPlugin extends Plugin {
             }
         }
 
-        MediaItem.Builder item = new MediaItem.Builder().setUri(Uri.fromFile(in));
+        MediaItem.Builder item = new MediaItem.Builder().setUri(srcUri);
         if (startMs > 0 || endMs != null) {
             MediaItem.ClippingConfiguration.Builder clip = new MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs);
             if (endMs != null) clip.setEndPositionMs(endMs);

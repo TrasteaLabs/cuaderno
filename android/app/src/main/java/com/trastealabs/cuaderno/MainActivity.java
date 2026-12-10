@@ -46,5 +46,7 @@ public class MainActivity extends BridgeActivity {
         // La compilación `perf` (encargo 001) no es depurable, pero su WebView se abre a CDP para medirla. Va
         // después de super.onCreate: Capacitor fija la depuración del WebView al crear el puente.
         if ("perf".equals(BuildConfig.BUILD_TYPE)) WebView.setWebContentsDebuggingEnabled(true);
+        // El selector de archivos de Capacitor, que además recuerda lo elegido: un vídeo se convierte sin copiarlo antes.
+        bridge.getWebView().setWebChromeClient(new PickClient(bridge));
     }
 }
