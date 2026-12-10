@@ -1,3 +1,4 @@
+import { openPicker } from '../../ui/filePicker'
 import { Icon } from '../../ui/icons/Icon'
 import { useRef, useState } from 'react'
 import { useChild } from '../child'
@@ -70,7 +71,7 @@ export function PhotoChoiceScreen() {
           </button>
         </li>
         <li>
-          <button className="row hub__row cat-memory" onClick={() => pick.current?.click()} disabled={busy}>
+          <button className="row hub__row cat-memory" onClick={() => openPicker(pick.current)} disabled={busy}>
             <span className="cat-icon">
               <Icon name="photo_library" size="lg" />
             </span>

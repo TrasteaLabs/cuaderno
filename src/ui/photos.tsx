@@ -8,6 +8,7 @@ import { useFeedback } from './feedback'
 import { CropSheet } from './CropSheet'
 import { VideoTrimSheet } from './VideoTrimSheet'
 import { saveToGallery } from '../native/media'
+import { openPicker } from './filePicker'
 
 /**
  * Lo ya leído de las fotos, en memoria (D63): la dirección de cada archivo, sus datos y qué imágenes ya
@@ -511,6 +512,8 @@ export function AttachmentsEditor({
     })
   }
 
+  // Con algo a medio importar no se vacía el selector: lo que aún no se ha leído se quedaría sin permiso.
+  const open = (input: HTMLInputElement | null) => (busy > 0 || trimming.length > 0 ? input?.click() : openPicker(input))
   const pickAccept = media ? 'image/*,video/*' : accept
   return (
     <div className="field">
@@ -545,18 +548,18 @@ export function AttachmentsEditor({
       {/* Cómo añadir, en una sola fila (D49): antes eran casillas cuadradas que ocupaban dos filas. */}
       <div className="attach-actions" role="group" aria-labelledby={labelId}>
         {allowCamera && (
-          <button type="button" className="attach-grid__add" onClick={() => camRef.current?.click()}>
+          <button type="button" className="attach-grid__add" onClick={() => open(camRef.current)}>
             <Icon name="photo_camera" size="lg" />
             <span>Cámara</span>
           </button>
         )}
         {media && allowCamera && (
-          <button type="button" className="attach-grid__add" onClick={() => vidRef.current?.click()}>
+          <button type="button" className="attach-grid__add" onClick={() => open(vidRef.current)}>
             <Icon name="videocam" size="lg" />
             <span>Vídeo</span>
           </button>
         )}
-        <button type="button" className="attach-grid__add" onClick={() => pickRef.current?.click()}>
+        <button type="button" className="attach-grid__add" onClick={() => open(pickRef.current)}>
           {pickAccept.includes('pdf') ? <Icon name="add" size="lg" /> : <Icon name="image" size="lg" />}
           <span>{pickAccept.includes('pdf') ? 'Archivo' : 'Galería'}</span>
         </button>
@@ -605,9 +608,9 @@ export function AttachmentsEditor({
           ))}
         </div>
       )}
-      <input ref={pickRef} type="file" accept={pickAccept} multiple hidden onChange={(e) => void add(e.target.files).finally(() => (e.target.value = ''))} />
-      <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void add(e.target.files, true).finally(() => (e.target.value = ''))} />
-      {media && <input ref={vidRef} type="file" accept="video/*" capture="environment" hidden onChange={(e) => void add(e.target.files, true).finally(() => (e.target.value = ''))} />}
+      <input ref={pickRef} type="file" accept={pickAccept} multiple hidden onChange={(e) => void add(e.target.files)} />
+      <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void add(e.target.files, true)} />
+      {media && <input ref={vidRef} type="file" accept="video/*" capture="environment" hidden onChange={(e) => void add(e.target.files, true)} />}
     </div>
   )
 }

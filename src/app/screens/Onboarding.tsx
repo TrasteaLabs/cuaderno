@@ -12,6 +12,7 @@ import { HomeField } from '../HomeField'
 import { inheritedHome, inheritedTerritory, type PlanId, type Territory } from '../../domain/region'
 import { RestoreSheet } from '../settings/BackupScreen'
 import { useFeedback } from '../../ui/feedback'
+import { openPicker } from '../../ui/filePicker'
 
 /**
  * Primer arranque. En un móvil nuevo de la familia (un iPhone con la web, D39) lo normal es traer su
@@ -127,7 +128,7 @@ function FromBackup() {
   }
   return (
     <>
-      <button ref={back} className="link-btn onboarding__switch" onClick={() => pick.current?.click()}>
+      <button ref={back} className="link-btn onboarding__switch" onClick={() => openPicker(pick.current)}>
         ¿Tenéis una copia de su cuaderno? Traerla
       </button>
       <input
@@ -136,7 +137,6 @@ function FromBackup() {
         hidden
         onChange={(e) => {
           const f = e.target.files?.[0]
-          e.target.value = ''
           if (f) setFile(f)
         }}
       />

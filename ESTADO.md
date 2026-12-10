@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Actualizado: 04/12/2026 (2.19.3 publicada, 2.20.0 en beta; la familia, en la app nueva)
+Actualizado: 10/12/2026 (2.19.3 publicada, 2.20.0 en beta; la familia, en la app nueva)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
@@ -8,6 +8,8 @@ Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-no
 024-widget-al-dia · fase: entregado
 
 **024 · El widget del sueño, al día con el otro móvil**, entregado (`docs/encargos/024-widget-al-dia/entrega.md`), en la **2.20.0** (beta). Con la sincronización conectada, el Android mira Drive cada 15 min con la app cerrada, baja lo del otro móvil (solo registros) y repinta el widget (D110). Probado en el emulador, también corriendo solo sin forzarlo.
+
+**10/12/2026, en la beta de la 2.20.0:** los vídeos vuelven a poder añadirse en Android. El selector de archivos se vaciaba nada más elegir y el WebView actual le quitaba al vídeo el permiso de lectura mientras esperaba su fragmento; ahora se vacía antes de abrir (`src/ui/filePicker.ts`, también al traer una copia). Probado en el emulador con un vídeo corto; el 4K largo quedó sin probar.
 
 Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `deploy:web`); la política de seguridad de la web sale solo de `web/_headers`.
 
@@ -24,11 +26,14 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 ## Del usuario
 - [oppo] Con la 2.20.0 y la app cerrada, que la otra persona apunte un sueño y mira si el widget cambia en un rato. Si en ColorOS no cambia nunca, mira Ajustes › Batería › actividad en segundo plano · 024 · 2026-12-04
 - [oppo] En la app nueva, abre una foto grande y un PDF · 022 · 2026-12-04
+- [oppo] Actualiza a la última beta (Ajustes › Actualizaciones) y añade un vídeo a un momento, uno corto y uno de más de un minuto. ¿Se guardan? (sí / no, y qué dice) · vídeos · 2026-12-10
+- [decidir] Las siestas que propone «Sueño de hoy» no son fiables con un bebé pequeño (detalle en Pendiente). ¿Se rehace con un encargo, se esconden hasta entonces o se deja? · sueño · 2026-12-10
 
 ## Pendiente
 - Del 022, lo demás está hecho: la familia usa la app nueva desde el 04/12/2026, y ese día se borró el repo de antes, se retiró la web de antes, su carpeta de Drive fue a la papelera y la app de antes se desinstaló del móvil. `CLAUDE.md`, las reglas y `guard-sagrado` ya solo protegen la app nueva.
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
+- **El sueño que propone la app (revisado el 10/12/2026, sin tocar el código).** Con dos semanas inventadas de un bebé de dos meses: (1) `usualNaps` (`src/domain/sleepArc.ts`) agrupa las siestas encadenando las que empiezan a menos de 75 min, y con horas que se mueven cada día las junta todas en una sola «siesta habitual» (de 09:00 a 15:51), de ahí «Próxima siesta en 1 h – 7 h 50»; (2) en cuanto hay una siesta hoy, la da por hecha y pasa a «Noche en 6–10 h» a media mañana; (3) mira solo el reloj, no cuánto lleva despierta; (4) noche o siesta se decide por hora fija (de 19:00 a 04:59, `classifySleep`), así que un trozo de noche que empieza a las 05:30 es «siesta» y una siesta larga a las 19:30 es «noche»: su ritmo sale con dormirse 19:30–23:00 y despertarse 05:30–06:30. Propuesta: estimar por el rato despierta según la hora del día (ya se calcula en `awakeIntervals`), callar si el rango es ancho y decidir la noche por sus propias noches. Cambia D30: va por encargo.
 - **Para más adelante (candidatos a encargo):**
   - **Publicar en Play Store**, después de la mudanza: una variante sin el actualizador (Google no deja que una app de la tienda se actualice sola), el AAB, la ficha y los formularios (seguridad de los datos, app de salud), y la prueba cerrada de 12 personas durante 14 días que piden las cuentas personales. Por comprobar en la consola antes de planificar.
   - **Alarmas nuevas del asistente** (atragantamiento, caídas, quemaduras, intoxicaciones): hace falta investigación nueva con `contenido-con-fuentes`.

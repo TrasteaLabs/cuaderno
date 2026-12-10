@@ -17,6 +17,7 @@ import { META_SYNC_PUSHED } from '../../sync/engine'
 import { backupSource } from '../../sync/service'
 import { sinceText, useSyncStatus } from './SyncScreen'
 import { to } from '../../domain/paths'
+import { openPicker } from '../../ui/filePicker'
 import './settings.css'
 
 /** Ajustes → Copia de seguridad (U4-03): hacer copia, traer datos de otra, la frase de paso y lo que ocupa. */
@@ -88,7 +89,7 @@ export function BackupScreen() {
         <button className={`btn ${synced ? 'btn--secondary' : 'btn--primary'} btn--block`} disabled={!!busy} onClick={() => void doBackup()}>
           <Icon name="cloud_upload" size="md" /> {synced ? 'Hacer una copia completa y guardarla' : 'Hacer copia y guardarla'}
         </button>
-        <button className="btn btn--secondary btn--block" style={{ marginTop: 10 }} disabled={!!busy} onClick={() => pickRef.current?.click()}>
+        <button className="btn btn--secondary btn--block" style={{ marginTop: 10 }} disabled={!!busy} onClick={() => openPicker(pickRef.current)}>
           <Icon name="download" size="md" /> Traer datos de una copia
         </button>
         <p className="field__hint">No borra nada: une la copia con lo de este móvil.</p>
@@ -98,7 +99,6 @@ export function BackupScreen() {
           hidden
           onChange={(e) => {
             const f = e.target.files?.[0]
-            e.target.value = ''
             if (f) setRestoreFile(f)
           }}
         />
