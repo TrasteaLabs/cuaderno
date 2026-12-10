@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Actualizado: 10/12/2026 (2.19.3 publicada, 2.20.0 en beta; la familia, en la app nueva)
+Actualizado: 10/12/2026 (2.19.3 publicada, 2.21.0 en beta; la familia, en la app nueva)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-025-sueno-coherente · fase: revisión
+025-sueno-coherente · fase: entregado
 
-**025 · El sueño que propone la app, coherente** (`docs/encargos/025-sueno-coherente/plan.md`), aprobado el 10/12/2026: la próxima siesta por el rato que lleva despierta, callar si el rango es ancho, y noche y siesta decididas mirando el día (D111, que cambia en parte D20, D30 y D51).
+**025 · El sueño que propone la app, coherente**, entregado (`docs/encargos/025-sueno-coherente/entrega.md`), en la **2.21.0** (beta). Lo que propone sale del rato que lleva sin dormir («Próxima siesta en 60–80 min», «suele aguantar… sin dormir»), calla si no lo sabe, y el arco, la cuenta atrás, el widget y la notificación dicen la misma hora. Noche y siesta se deciden al leer mirando el día, sin tocar lo guardado (D111, que cambia en parte D20, D30 y D51).
 
 **024 · El widget del sueño, al día con el otro móvil**, entregado (`docs/encargos/024-widget-al-dia/entrega.md`), en la **2.20.0** (beta). Con la sincronización conectada, el Android mira Drive cada 15 min con la app cerrada, baja lo del otro móvil (solo registros) y repinta el widget (D110). Probado en el emulador, también corriendo solo sin forzarlo.
 
@@ -28,13 +28,13 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 ## Del usuario
 - [oppo] Con la 2.20.0 y la app cerrada, que la otra persona apunte un sueño y mira si el widget cambia en un rato. Si en ColorOS no cambia nunca, mira Ajustes › Batería › actividad en segundo plano · 024 · 2026-12-04
 - [oppo] En la app nueva, abre una foto grande y un PDF · 022 · 2026-12-04
+- [oppo] Con la 2.21.0, mira un par de días lo que propone el sueño («Próxima siesta en…», la hora del widget). ¿Cuadra con lo que hace el bebé? · Sí / A veces / No · recomiendo Sí · 025 · 2026-12-10
 - [oppo] Actualiza a la última beta (Ajustes › Actualizaciones) y añade un vídeo a un momento, uno corto y uno de más de un minuto. ¿Se guardan? (sí / no, y qué dice) · vídeos · 2026-12-10
 
 ## Pendiente
 - Del 022, lo demás está hecho: la familia usa la app nueva desde el 04/12/2026, y ese día se borró el repo de antes, se retiró la web de antes, su carpeta de Drive fue a la papelera y la app de antes se desinstaló del móvil. `CLAUDE.md`, las reglas y `guard-sagrado` ya solo protegen la app nueva.
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
 - **Enero de 2027: revisar las ayudas y los trámites de cada territorio** (40 filas en `src/content/REVISION.md`; lo no verificado, en `docs/investigacion/ayudas-comunidades/README.md`).
-- **El sueño que propone la app (revisado el 10/12/2026, sin tocar el código).** Con dos semanas inventadas de un bebé de dos meses: (1) `usualNaps` (`src/domain/sleepArc.ts`) agrupa las siestas encadenando las que empiezan a menos de 75 min, y con horas que se mueven cada día las junta todas en una sola «siesta habitual» (de 09:00 a 15:51), de ahí «Próxima siesta en 1 h – 7 h 50»; (2) en cuanto hay una siesta hoy, la da por hecha y pasa a «Noche en 6–10 h» a media mañana; (3) mira solo el reloj, no cuánto lleva despierta; (4) noche o siesta se decide por hora fija (de 19:00 a 04:59, `classifySleep`), así que un trozo de noche que empieza a las 05:30 es «siesta» y una siesta larga a las 19:30 es «noche»: su ritmo sale con dormirse 19:30–23:00 y despertarse 05:30–06:30. Se arregla en el encargo 025.
 - **Para más adelante (candidatos a encargo):**
   - **Publicar en Play Store**, después de la mudanza: una variante sin el actualizador (Google no deja que una app de la tienda se actualice sola), el AAB, la ficha y los formularios (seguridad de los datos, app de salud), y la prueba cerrada de 12 personas durante 14 días que piden las cuentas personales. Por comprobar en la consola antes de planificar.
   - **Alarmas nuevas del asistente** (atragantamiento, caídas, quemaduras, intoxicaciones): hace falta investigación nueva con `contenido-con-fuentes`.
@@ -47,6 +47,7 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
   - Del 023: `formNote` de los alimentos y `points` de los alérgenos están en el contenido pero no se enseñan (enseñar o retirar); el icono `monitor_heart` ya no se usa (sale en el próximo `build:fonts`).
   - Dos tests de interfaz rozan su espera de 5 s con la máquina cargada (`EntryProposalCard.test` «Apuntar 3», que falló una vez en GitHub el 04/12/2026, y `ProposalCorrect.test` «guardar allí», que el 04/12/2026 falló con 20 s de espera: no es solo margen, hay que ver qué lo frena).
   - Ficheros con CRLF fuera de `src/`, `scripts/` y `.claude/hooks/`: se arreglan si se tocan.
+  - Del 025: el formulario de edición del sueño dice «Se guardará como siesta» por la hora aunque la app lo lea como parte de la noche; el resumen de un registro suelto y el asistente sobre un registro suelto enseñan lo guardado.
   - Las cifras de Almacenamiento y el progreso de Papeles sin `Figure`; la tabla de Crecimiento con letra al 200 %; el eje de Tendencias del sueño.
 
 ## Decisiones que siguen vigentes
