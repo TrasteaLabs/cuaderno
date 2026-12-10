@@ -97,7 +97,7 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
   const stepId = 'id' in step ? step.id : null
   const { data } = useLive(
     async ({ store }) => {
-      const recent = await store.list<'sleep'>({ types: ['sleep'], childId: child.id, from: addDays(today(), -3) })
+      const recent = await store.list<'sleep'>({ types: ['sleep'], childId: child.id, from: addDays(today(), -4) })
       const asked = stepId && !recent.some((s) => s.id === stepId) ? await store.get<'sleep'>(stepId) : null
       if (!asked?.date || asked.deletedAt) return recent
       // Con los de su alrededor, para que al corregirlo no choque con la siesta de al lado.

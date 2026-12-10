@@ -58,11 +58,12 @@ export function sleepKinds(sessions: Entry<'sleep'>[]): Map<string, SleepData['k
     .sort((x, y) => x.a - y.a)
   const night = list.map((s, i) => {
     if (s.b == null) return s.stored === 'noche'
-    const next = list[i + 1]
-    if (next && hourOf(s.a) >= NIGHT_FROM_H && next.a - s.b > MISSING_H * H) return classifySleep(new Date(s.a), new Date(s.b)) === 'noche'
     const h = hourOf(s.a)
     const m = nightMidnight(s.a)
     if ((h >= CORE_FROM_H || h < CORE_UNTIL_H) && s.a < m + CORE_UNTIL_H * H && s.b > m) return true
+    // Lo que no toca la madrugada y tiene detrás un hueco sin apuntar: la regla de la hora.
+    const next = list[i + 1]
+    if (next && h >= NIGHT_FROM_H && next.a - s.b > MISSING_H * H) return classifySleep(new Date(s.a), new Date(s.b)) === 'noche'
     return h >= NIGHT_FROM_H && (s.b >= m - (24 - BED_REACH_H) * H || s.b - s.a >= BED_LONG_H * H)
   })
   // Los trozos: hacia delante (hasta el mediodía) y hacia atrás (desde las 18:00), mientras el despertar sea corto.

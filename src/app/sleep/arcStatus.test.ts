@@ -60,11 +60,11 @@ describe('El centro del arco', () => {
   it('despierta, lo que viene: cuánto falta y de dónde sale (D111)', () => {
     const now = at(20, 10, 30)
     const sleeps = [...week(19), mk(at(19, 20, 30), at(20, 7, 10), 'noche'), mk(at(20, 9, 5), at(20, 9, 50), 'siesta')]
-    expect(arcStatus({ arc: dayArc(sleeps, iso(20), 120, now), running: null, awakeSince: at(20, 9, 50), isToday: true, now })).toEqual({ label: 'Próxima siesta en', big: '1 h 35', small: 'suele aguantar 2 h 15 sin dormir' })
+    expect(arcStatus({ arc: dayArc(sleeps, iso(20), 120, now), running: null, awakeSince: at(20, 9, 50), isToday: true, now })).toEqual({ label: 'Próxima siesta en', big: '1 h 35', small: 'suele aguantar 2 h 15 sin dormir' })
     // Tras la última siesta, la noche.
     const later = at(20, 15)
     const done = [...sleeps, mk(at(20, 12), at(20, 13, 30), 'siesta')]
-    expect(arcStatus({ arc: dayArc(done, iso(20), 120, later), running: null, awakeSince: at(20, 13, 30), isToday: true, now: later })).toEqual({ label: 'Noche en', big: '5 h 30', small: 'suele aguantar 7 h sin dormir' })
+    expect(arcStatus({ arc: dayArc(done, iso(20), 120, later), running: null, awakeSince: at(20, 13, 30), isToday: true, now: later })).toEqual({ label: 'Noche en', big: '5 h 30', small: 'suele aguantar 7 h sin dormir' })
   })
 
   it('si no lo sabe (unos días a las 11:00 y otros a las 14:30), no propone: dice lo que lleva sin dormir', () => {

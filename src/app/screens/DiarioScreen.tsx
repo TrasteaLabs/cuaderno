@@ -4,6 +4,7 @@ import { useChild } from '../child'
 import { useLive, useServices } from '../services'
 import { addDays, addMonths, formatCompactDate, formatMonthYear, MONTHS, today } from '../../domain/dates'
 import type { IsoDate } from '../../domain/types'
+import { readSleeps } from '../../domain/sleepKinds'
 import { useNav } from '../router'
 import { buildTimeline } from '../timeline/buildTimeline'
 import { TimelineMonths } from '../timeline/TimelineMonths'
@@ -80,7 +81,9 @@ export function DiarioScreen() {
       const entries = [...top.slice(0, limit), ...kids]
       const more = top.length > limit
       // Sin el sueño, ni se consulta.
-      const sleep = hideSleep ? [] : await store.list<'sleep'>({ types: ['sleep'], childId: child.id, from: more ? top[limit - 1].date ?? undefined : undefined })
+      // Con la víspera del día más antiguo, para que su madrugada se lea con su noche (D111); después, solo los de la página.
+      const from = more ? (top[limit - 1].date ?? undefined) : undefined
+      const sleep = hideSleep ? [] : readSleeps(await store.list<'sleep'>({ types: ['sleep'], childId: child.id, from: from && addDays(from, -1) })).filter((s) => !from || (s.date ?? '') >= from)
       return { entries, more, sleep, future, limit }
     },
     [child.id, limit, hideSleep],

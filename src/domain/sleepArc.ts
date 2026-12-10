@@ -203,8 +203,8 @@ export function morningNight(all: Entry<'sleep'>[], date: IsoDate, now: number) 
     sessions
       .filter((s) => s.data.kind === 'noche' && startMs(s) < midnight + 6 * H && endMs(s, now) >= midnight)
       .sort((a, b) => startMs(b) - startMs(a))[0] ?? null
-  // La noche en trozos (013, D100): un trozo de noche que empieza a menos de 2 h del anterior, antes del mediodía,
-  // sigue siendo la noche aunque empiece pasadas las 06:00 (21–23:30, 00:15–05:00 y 06:15–08:00: se levanta a las 08:00).
+  // La noche en trozos (013, D100): entre los ya leídos como noche (D111), el que empieza a menos de 2 h del anterior,
+  // antes del mediodía, sigue siendo la misma noche (21–23:30, 00:15–05:00 y 05:30–08:00: se levanta a las 08:00).
   while (last) {
     const prev: Entry<'sleep'> = last
     const end = endMs(prev, now)

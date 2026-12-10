@@ -4,7 +4,7 @@ import type { Entry, IsoDate, SleepWake } from '../domain/types'
 
 /**
  * Sueños inventados de cuatro niños tipo (encargo 025), con semilla fija: los tests de coherencia del sueño y
- * `window.__demo.sleep(…)` los usan para ver lo que propone la app sin datos de nadie. Cada sueño lleva lo que es de
+ * `window.__demo.sleepProfile(…)` los usan para ver lo que propone la app sin datos de nadie. Cada sueño lleva lo que es de
  * verdad (`truth`: noche o siesta, como lo diría quien lo mira), y cada día su hora de levantarse y de acostarse.
  *
  * - `dos-meses`: sin horas fijas, ratos despierta de 60–100 min, siestas de 30–110 min, una siesta al caer la tarde y

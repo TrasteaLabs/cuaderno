@@ -37,6 +37,8 @@ describe('Noche o siesta, mirando el día (D111)', () => {
 
   it('si después falta algo por apuntar, el de la tarde-noche usa la regla de la hora', () => {
     expect(kinds([mk(at(10, 21, 30), at(10, 22, 50)), mk(at(11, 9), at(11, 10))])).toEqual(['noche', 'siesta'])
+    // Pero lo que toca la madrugada es noche, aunque después falte la siesta de la mañana.
+    expect(kinds([mk(at(10, 18, 40), at(11, 6, 30)), mk(at(11, 15), at(11, 16))])).toEqual(['noche', 'siesta'])
   })
 
   it('un sueño en marcha conserva el suyo y sirve de ancla para el trozo de antes', () => {
