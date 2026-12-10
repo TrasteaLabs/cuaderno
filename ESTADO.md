@@ -5,7 +5,7 @@ Actualizado: 10/12/2026 (2.19.3 publicada, 2.20.0 en beta; la familia, en la app
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-025-sueno-coherente · fase: construcción (bloque 5 de 5)
+025-sueno-coherente · fase: revisión
 
 **025 · El sueño que propone la app, coherente** (`docs/encargos/025-sueno-coherente/plan.md`), aprobado el 10/12/2026: la próxima siesta por el rato que lleva despierta, callar si el rango es ancho, y noche y siesta decididas mirando el día (D111, que cambia en parte D20, D30 y D51).
 
