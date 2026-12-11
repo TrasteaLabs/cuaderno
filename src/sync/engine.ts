@@ -386,6 +386,7 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
   // 4. Los originales (y lo que hay que bajar o retirar). Lo apuntado ya está en la carpeta: si se corta la
   // red o caduca el permiso, lo que queda se cuenta como pendiente y va en la vuelta siguiente, sin dar la
   // vuelta por fallida. Lo que necesita a la familia (sin permiso, Drive lleno, sin carpeta) sí se dice.
+  let cut = false
   for (let i = 0; i < originals.length; i++) {
     try {
       await runJob(originals[i])
@@ -395,14 +396,16 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
       console.error(e)
       if (code === 'red' || code === 'caducado') {
         result.pending += originals.length - i
+        cut = true
         break
       }
       result.pending++
     }
   }
 
-  // 5. Liberar espacio (D40): solo lo que ya está entero en la carpeta y tiene su miniatura aquí.
-  if (o.freeSpace) {
+  // 5. Liberar espacio (D40): solo lo que ya está entero en la carpeta y tiene su miniatura aquí. Con la red
+  // cortada, en la vuelta siguiente: volver a listar fallaría y se perdería el resultado de esta.
+  if (o.freeSpace && !cut) {
     // Se vuelve a listar: incluye lo que se acaba de subir.
     const stored = new Map((await remote.list('archivos')).map((f) => [f.name, f]))
     for (const f of all) {

@@ -412,6 +412,37 @@ describe('se recupera sola de un corte (026)', { timeout: 30_000 }, () => {
     await after(300_000, 6)
   })
 
+  it('un original que falla siempre se reintenta unas pocas veces, no cada 5 min para siempre', async () => {
+    const { remote, store, sync } = await running()
+    let tries = 0
+    const put = remote.put.bind(remote)
+    remote.put = async (dir, name, bytes) => {
+      if (name.endsWith('.jpg')) {
+        tries++
+        throw new RemoteError('otro', 'No lo quiere')
+      }
+      return put(dir, name, bytes)
+    }
+    const id = crypto.randomUUID()
+    await sync.files.write(mediaPath(id, 'jpg'), new Uint8Array([1, 2, 3]))
+    await sync.files.write(thumbPath(id), new Uint8Array([9]))
+    await store.addFile({ id, mime: 'image/jpeg', name: 'x.jpg', ext: 'jpg', size: 3, width: 10, height: 10, hasThumb: true, takenAt: null })
+    await store.create({ type: 'note', date: '2026-11-30', data: { text: 'Con foto', files: [id] } })
+    await vi.advanceTimersByTimeAsync(3_000)
+    await until(() => tries === 1 && !sync.getStatus().running)
+    // Lo apuntado ha llegado; el original, pendiente y sin aviso.
+    expect(remote.dirs.get('cambios')!.size).toBe(1)
+    expect(sync.getStatus().error).toBeNull()
+    for (const ms of [5_000, 15_000, 60_000, 300_000, 300_000, 300_000]) {
+      const before = tries
+      await vi.advanceTimersByTimeAsync(ms)
+      await until(() => tries === before + 1 && !sync.getStatus().running)
+    }
+    await vi.advanceTimersByTimeAsync(30 * 60_000)
+    await new Promise((r) => realTimeout(r, 200))
+    expect(tries).toBe(7)
+  })
+
   it('al volver la conexión, envía enseguida', async () => {
     const { remote, cut, store, sync } = await running()
     cut.code = 'red'

@@ -36,6 +36,8 @@ function fakeDrive() {
   let ids = 0
   const log: string[] = []
   let fault: (method: string, url: URL, init: RequestInit) => Fault = () => null
+  /** Como un navegador que no deja leer `Range` (CORS): los 308 llegan sin ella. */
+  const opts = { hideRange: false }
 
   const create = (name: string, parent: string, bytes: Uint8Array, folder = false) => {
     const f = { id: `f${++ids}`, name, parent, folder, bytes }
@@ -69,11 +71,16 @@ function fakeDrive() {
         if (!files.some((f) => f.id === url.pathname)) files.push({ id: url.pathname, name: s.name, parent: s.parent, folder: false, bytes: s.got })
         return new Response('{"id":"x"}', { status: 200 })
       }
-      return new Response(null, { status: 308, headers: s.have ? { Range: `bytes=0-${s.have - 1}` } : {} })
+      return new Response(null, { status: 308, headers: s.have && !opts.hideRange ? { Range: `bytes=0-${s.have - 1}` } : {} })
     }
     if (url.pathname === '/drive/v3/files' && method === 'GET') {
       const found = query(url.searchParams.get('q') ?? '')
       return Response.json({ files: found.map((f) => ({ id: f.id, name: f.name, size: String(f.bytes.length) })) })
+    }
+    const got = /^\/drive\/v3\/files\/([^/]+)$/.exec(url.pathname)
+    if (got && method === 'GET' && url.searchParams.get('alt') === 'media') {
+      const f = files.find((x) => x.id === got[1])
+      return f ? new Response(f.bytes as BodyInit) : new Response(null, { status: 404 })
     }
     if (url.pathname === '/drive/v3/files' && method === 'POST') {
       const meta = JSON.parse(String(init.body)) as { name: string; parents: string[] }
@@ -113,6 +120,7 @@ function fakeDrive() {
   return {
     files,
     sessions,
+    opts,
     log,
     fetch: fetchStub,
     setFault(fn: typeof fault) {
@@ -162,6 +170,39 @@ describe('Google Drive aguanta los cortes (026)', () => {
     drive.setFault((method, url) => (method === 'POST' && url.searchParams.get('uploadType') === 'multipart' && n++ < 2 ? 'antes' : null))
     await r.put('archivos', 'foto.jpg', new Uint8Array([7, 7]))
     expect(drive.named('foto.jpg')).toHaveLength(1)
+  })
+
+  it('un paquete de otra pestaña con el mismo nombre y tamaño no se toma por el propio', async () => {
+    const r = remote()
+    await r.list('cambios')
+    const parent = drive.files.find((f) => f.folder && f.name === 'cambios')!.id
+    drive.files.push({ id: 'otra', name: 'aaaa-00000003.cdc', parent, folder: false, bytes: new Uint8Array([9, 9, 9]) })
+    let first = true
+    drive.setFault((method, url) => {
+      if (method === 'POST' && url.searchParams.get('uploadType') === 'multipart' && first) {
+        first = false
+        return 'antes'
+      }
+      return null
+    })
+    await r.put('cambios', 'aaaa-00000003.cdc', new Uint8Array([1, 2, 3]))
+    expect(drive.named('aaaa-00000003.cdc').map((f) => [...f.bytes])).toEqual([
+      [9, 9, 9],
+      [1, 2, 3],
+    ])
+  })
+
+  it('un límite de Google (429) al crear se espera y se reintenta: no es «sin conexión»', async () => {
+    const r = remote()
+    let n = 0
+    const real = drive.fetch
+    vi.stubGlobal('fetch', async (input: RequestInfo | URL, init: RequestInit = {}) => {
+      const url = new URL(String(input))
+      if ((init.method ?? 'GET') === 'POST' && url.searchParams.get('uploadType') === 'multipart' && n++ < 3) return new Response(null, { status: 429 })
+      return real(input, init)
+    })
+    await r.put('cambios', 'aaaa-00000004.cdc', new Uint8Array([4]))
+    expect(drive.named('aaaa-00000004.cdc')).toHaveLength(1)
   })
 
   it('sin conexión de verdad, «red» y nada creado', async () => {
@@ -216,6 +257,32 @@ describe('Google Drive aguanta los cortes (026)', () => {
     await r.putStream('archivos', 'video2.mp4', video.length, producer(video))
     expect(drive.named('video2.mp4')).toHaveLength(1)
     expect(same(drive.named('video2.mp4')[0].bytes, video)).toBe(true)
+  })
+
+  it('si el navegador no deja leer `Range`, un vídeo grande sube igual, entero y una vez', async () => {
+    drive.opts.hideRange = true
+    const video = bigBytes(20 * 1024 * 1024)
+    await remote().putStream('archivos', 'video4.mp4', video.length, producer(video))
+    expect(drive.named('video4.mp4')).toHaveLength(1)
+    expect(same(drive.named('video4.mp4')[0].bytes, video)).toBe(true)
+    // Cada parte, una sola vez.
+    expect(drive.log.filter((l) => l.startsWith('PUT sesion bytes ') && !l.includes('*'))).toHaveLength(3)
+  })
+
+  it('sin `Range` legible y con una parte cortada antes de llegar, se reenvía esa parte y queda entero una vez', async () => {
+    drive.opts.hideRange = true
+    const video = bigBytes(9 * 1024 * 1024)
+    let cut = false
+    drive.setFault((_m, url, init) => {
+      if (!cut && url.host === 'upload.test' && (init.headers as Record<string, string>)['Content-Range']?.startsWith(`bytes ${8 * 1024 * 1024}-`)) {
+        cut = true
+        return 'antes'
+      }
+      return null
+    })
+    await remote().putStream('archivos', 'video5.mp4', video.length, producer(video))
+    expect(drive.named('video5.mp4')).toHaveLength(1)
+    expect(same(drive.named('video5.mp4')[0].bytes, video)).toBe(true)
   })
 
   it('una parte que no llega tras unos intentos: «red», y no queda nada a medias en la carpeta', async () => {

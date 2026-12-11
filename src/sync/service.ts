@@ -91,6 +91,8 @@ const PEEK_MS = 10_000
  */
 const RETRY_MS = [5_000, 15_000, 60_000, 5 * 60_000]
 /** Fallos que se arreglan solos: se reintentan. Los demás necesitan a la familia y esperan a que haga algo. */
+/** Reintentos seguidos por archivos pendientes, con la app a la vista (5 s, 15 s, 1 min, 5 min, 5 min, 5 min). */
+const PENDING_RETRIES = 6
 const RECOVERABLE: string[] = ['red', 'otro']
 /** Con una renovación del permiso pendiente, cada cuánto se mira si la página ya está tranquila (D112). */
 const QUIET_MS = 2_000
@@ -211,6 +213,8 @@ export class SyncService {
     // Mientras terminaba la vuelta pueden haber abierto algo: se vuelve a mirar justo antes de salir.
     if (!may() || silentTried()) return this.wantRenew(false)
     await this.store.db.flush?.()
+    // Y otra vez tras guardar: en ese rato puede haber empezado una vuelta o haberse abierto algo.
+    if (!may() || silentTried() || this.status.running) return this.wantRenew(false)
     this.renewWanted = false
     startWebLogin({ silent: true, loginHint: this.status.account })
     return true
@@ -446,9 +450,14 @@ export class SyncService {
       if (first) this.store.emit(['child'])
       if (result.downloaded || result.freed) this.store.emit(['file'])
       this.set({ running: false, checking: false, progress: null, lastAt: now, error: null, last: result, peers, unsent: unsent || result.pending > 0 })
-      // Algún archivo no ha subido o bajado (D112): otra vuelta dentro de un rato, cada vez más espaciada.
-      if (result.pending > 0) this.retryLater()
-      else this.failures = 0
+      // Algún archivo no ha subido o bajado (D112): otra vuelta dentro de un rato, cada vez más espaciada, y
+      // solo unas cuantas (un vídeo que falla siempre no se sube entero cada 5 min para siempre: vuelve a
+      // intentarse al volver a la app, con la red o con el próximo cambio). Si ya va otra por lo apuntado
+      // mientras tanto, esa no se retrasa: reintentará lo pendiente.
+      if (result.pending > 0) {
+        if (unsent) this.failures++
+        else this.retryLater(true)
+      } else this.failures = 0
       return result
     } catch (e) {
       console.error(e)
@@ -464,10 +473,14 @@ export class SyncService {
     }
   }
 
-  /** Programa el siguiente reintento (D112): 5 s, 15 s, 1 min y después cada 5 min, solo con la app a la vista. */
-  private retryLater() {
+  /**
+   * Programa el siguiente reintento (D112): 5 s, 15 s, 1 min y después cada 5 min, solo con la app a la vista.
+   * `pendingOnly` (la vuelta fue bien, pero quedan archivos): como mucho `PENDING_RETRIES` seguidos.
+   */
+  private retryLater(pendingOnly = false) {
     this.failures++
     if (!this.stopAuto) return
+    if (pendingOnly && this.failures > PENDING_RETRIES) return
     if (document.visibilityState !== 'visible' || !navigator.onLine) {
       this.retryDue = true
       return
@@ -607,6 +620,8 @@ export class SyncService {
       const fromOther = names.filter((n) => !this.ownNames.has(n) && !n.startsWith(`${this.store.device}-`) && !n.startsWith(`${backgroundDevice(this.store.device)}-`))
       if (!first && fromOther.length) void this.sync()
     } catch (e) {
+      // El permiso de la web caducó con la app a la vista y sin apuntar nada: se renueva solo (D112), si se puede.
+      if (errorOf(e).code === 'caducado' && this.mayRenewLater()) void this.renewSilently()
       // Sin conexión: se vuelve a mirar en el siguiente turno.
       console.warn(e)
     }

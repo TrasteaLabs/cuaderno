@@ -23,11 +23,16 @@ export type TokenSource = (force?: boolean) => Promise<string>
 const q = (s: string) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
-/** El siguiente byte que espera una subida por partes, según su `Range: bytes=0-<último>` (sin él, nada guardado). */
-function nextByte(res: Response): number {
+/**
+ * El siguiente byte que espera una subida por partes, según su `Range: bytes=0-<último>`. Sin la cabecera, null:
+ * puede ser que no haya nada guardado o que el navegador no la deje leer (CORS), y no se distingue.
+ */
+function nextByte(res: Response): number | null {
   const m = /bytes=0-(\d+)/.exec(res.headers.get('Range') ?? '')
-  return m ? Number(m[1]) + 1 : 0
+  return m ? Number(m[1]) + 1 : null
 }
+
+const sameBytes = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((v, i) => v === b[i])
 
 /** Hasta dónde ha guardado Drive una subida por partes: el siguiente byte que espera, o `size` si ya está entera. */
 async function uploadedSoFar(session: string, size: number): Promise<number> {
@@ -38,7 +43,12 @@ async function uploadedSoFar(session: string, size: number): Promise<number> {
     throw new RemoteError('red', 'Sin conexión con Google Drive')
   }
   if (res.ok) return size
-  if (res.status === 308) return nextByte(res)
+  // Sin `Range` no se sabe hasta dónde llegó: se deja para la vuelta siguiente, que empieza de cero.
+  if (res.status === 308) {
+    const next = nextByte(res)
+    if (next === null) throw new RemoteError('red', 'Google Drive no dice hasta dónde llegó la subida')
+    return next
+  }
   if (res.status >= 500 || res.status === 429) throw new RemoteError('red', 'Google Drive no responde')
   throw new RemoteError('otro', `Google Drive ha respondido ${res.status} al preguntar por la subida`)
 }
@@ -73,10 +83,12 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
     const body = await res.text().catch(() => '')
     if (res.status === 403 && /storageQuotaExceeded/.test(body)) throw new RemoteError('lleno', 'Google Drive está lleno')
     const retry = res.status === 429 || res.status >= 500 || (res.status === 403 && /rateLimitExceeded|userRateLimitExceeded/.test(body))
-    if (retry && once) throw new RemoteError('red', `Google Drive no responde (${res.status})`)
+    // Un 5xx a una creación puede haberla hecho igual: lo reintenta `put`, que antes mira. Un límite de Google
+    // (429, `rateLimitExceeded`) no ha creado nada: se espera y se reintenta aquí, como siempre.
+    if (retry && once && res.status >= 500) throw new RemoteError('red', `Google Drive no responde (${res.status})`)
     if (retry && attempt < 4) {
       await pause(1000 * 2 ** attempt + Math.random() * 500)
-      return call(url, init, attempt + 1, renewed)
+      return call(url, init, attempt + 1, renewed, once)
     }
     if (res.status === 403) throw new RemoteError('auth', 'Google Drive no da permiso a la app')
     throw new RemoteError('otro', `Google Drive ha respondido ${res.status}`)
@@ -174,7 +186,9 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
         // La sesión ya está autorizada por su dirección: no lleva token. Un corte da `null`.
         const res: Response | null = await fetch(session, { method: 'PUT', headers: { 'Content-Range': `bytes ${sent + from}-${sent + len - 1}/${size}` }, body: buf.slice(from, len) as BodyInit }).catch(() => null)
         let next: number | null = null
-        if (res && (res.ok || res.status === 308)) next = res.ok ? size : nextByte(res)
+        // Un 308 sin `Range` legible a una parte que no es la última: como antes de 026, la parte ha llegado entera.
+        // En la última, solo cuenta el 200 (Drive crea el archivo al tener todos los bytes).
+        if (res && (res.ok || res.status === 308)) next = res.ok ? size : (nextByte(res) ?? (sent + len < size ? sent + len : null))
         else if (res && !(res.status >= 500 || res.status === 429)) throw new RemoteError(res.status === 403 ? 'lleno' : 'otro', `Google Drive ha respondido ${res.status} a una parte de la subida`)
         // Lo guardado llega hasta el final de esta parte: la siguiente.
         if (next !== null && next >= sent + len) break
@@ -235,8 +249,10 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
         } catch (e) {
           if (!(e instanceof RemoteError && e.code === 'red') || attempt >= 2) throw e
           await pause(1000 * (attempt + 1))
+          // Mismo nombre y tamaño; en `cambios`, además el mismo contenido (otra pestaña del mismo móvil puede
+          // haber subido su número con otra cosa dentro). En `archivos` el nombre ya es el id del archivo.
           const there = await this.find(dir, name)
-          if (there && there.size === bytes.length) return
+          if (there && there.size === bytes.length && (dir !== 'cambios' || sameBytes(await this.get(dir, there), bytes))) return
         }
       }
     },

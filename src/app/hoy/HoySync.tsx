@@ -65,7 +65,7 @@ export function HoySyncIcon({ badge }: { badge: SyncBadgeInfo }) {
 export function HoySyncNote({ badge }: { badge: SyncBadgeInfo }) {
   const nav = useNav()
   return (
-    <div className="hoy-sync-note">
+    <div className="hoy-sync-note" role="status">
       {badge.text && (
         <button type="button" className={`hoy-sync-note__btn hoy-sync--${badge.tone}`} onClick={() => nav.push(to.sync)}>
           <span className="hoy-sync-note__text">

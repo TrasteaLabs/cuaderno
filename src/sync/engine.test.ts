@@ -723,6 +723,29 @@ describe('sincronización fiable (026)', { timeout: 30_000 }, () => {
     expect(await fetchRemoteFile(remote, PASS, iphone.files, photo)).toBe(true)
   })
 
+  it('si la red se corta en los originales, la vuelta no se da por fallida aunque toque liberar espacio', async () => {
+    const remote = memoryRemote()
+    const a = await device('andr0265', true)
+    const photo = await addPhoto(a)
+    await inNote(a, photo.id)
+    // Al cortarse, nada más de la carpeta responde (tampoco la lista para liberar espacio).
+    let down = false
+    const put = remote.put.bind(remote)
+    const list = remote.list.bind(remote)
+    remote.put = async (dir, name, bytes) => {
+      if (name === `${photo.id}.jpg`) down = true
+      if (down) throw new RemoteError('red', 'Se ha cortado')
+      return put(dir, name, bytes)
+    }
+    remote.list = async (dir) => {
+      if (down) throw new RemoteError('red', 'Se ha cortado')
+      return list(dir)
+    }
+    const r = await syncOnce({ store: a.store, files: a.files, remote, passphrase: PASS, keepOriginal: false, freeSpace: true, iterations: ITER })
+    expect(r).toMatchObject({ sent: 1, pending: 1, freed: 0 })
+    expect(await a.files.exists(mediaPath(photo.id, 'jpg'))).toBe(true)
+  })
+
   it('el orden de subida: miniaturas, después lo apuntado y al final los originales', async () => {
     const remote = memoryRemote()
     const a = await device('andr0262', true)

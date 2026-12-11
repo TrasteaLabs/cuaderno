@@ -229,6 +229,7 @@ function useWave(file: FileMeta): number[] | null {
  */
 export function AudioPlayer({ file, label }: { file: FileMeta; label?: string }) {
   const { files } = useServices()
+  const { toast } = useFeedback()
   const ref = useRef<HTMLAudioElement | null>(null)
   const trackRef = useRef<HTMLSpanElement>(null)
   const [playing, setPlaying] = useState(false)
@@ -237,9 +238,18 @@ export function AudioPlayer({ file, label }: { file: FileMeta; label?: string })
   const d = useMediaDuration(file)
   const wave = useWave(file)
   useEffect(() => () => ref.current?.pause(), [])
-  async function audio() {
+  /** El reproductor; null si la grabación aún no ha llegado del otro móvil (D112), con su aviso. */
+  async function audio(): Promise<HTMLAudioElement | null> {
     if (!ref.current) {
-      const a = new Audio(await files.url(mediaPath(file.id, file.ext), file.mime))
+      let url: string
+      try {
+        url = await files.url(mediaPath(file.id, file.ext), file.mime)
+      } catch (e) {
+        if (!(e instanceof NotHereYet)) throw e
+        toast(notHereText('Esta grabación'))
+        return null
+      }
+      const a = new Audio(url)
       a.onended = () => {
         setPlaying(false)
         setPos(0)
@@ -252,6 +262,7 @@ export function AudioPlayer({ file, label }: { file: FileMeta; label?: string })
   }
   async function toggle() {
     const a = await audio()
+    if (!a) return
     if (playing) {
       a.pause()
       setPlaying(false)
@@ -266,7 +277,7 @@ export function AudioPlayer({ file, label }: { file: FileMeta; label?: string })
     setPos(t)
     setTouched(true)
     const a = await audio()
-    a.currentTime = t
+    if (a) a.currentTime = t
   }
   const seekAt = (clientX: number) => {
     const r = trackRef.current?.getBoundingClientRect()
@@ -310,8 +321,11 @@ export function AudioPlayer({ file, label }: { file: FileMeta; label?: string })
   )
 }
 
+/** Lo que se dice si un archivo aún no está en este móvil (D112): sin red puede estar ya en Drive. `what`: «Este documento». */
+export const notHereText = (what: string) => (navigator.onLine ? `${what} aún no ha llegado del otro móvil` : `Sin conexión, ${what.toLowerCase()} se abrirá cuando vuelva la red`)
+
 /** Lo que se dice si un documento no se puede abrir. */
-export const openFileError = (e: unknown) => (e instanceof NotHereYet ? 'Este documento aún no ha llegado del otro móvil' : 'No hay ninguna app para abrir este archivo')
+export const openFileError = (e: unknown) => (e instanceof NotHereYet ? notHereText('Este documento') : 'No hay ninguna app para abrir este archivo')
 
 /** Abre el visor del sistema (PDF) o comparte; en web abre en pestaña. */
 export async function openFile(services: ReturnType<typeof useServices>, file: FileMeta) {

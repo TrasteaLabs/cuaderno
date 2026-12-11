@@ -5,7 +5,7 @@ import { useNav } from '../router'
 import { Screen } from '../../ui/Screen'
 import { Sheet } from '../../ui/Sheet'
 import { useFeedback } from '../../ui/feedback'
-import { formatClock, mediaDuration, Photo, useMediaDuration, useFileUrl } from '../../ui/photos'
+import { formatClock, mediaDuration, notHereText, Photo, useMediaDuration, useFileUrl } from '../../ui/photos'
 import { VideoTrimSheet } from '../../ui/VideoTrimSheet'
 import { formatShortDate } from '../../domain/dates'
 import { TYPE_LABEL } from '../../domain/kinds'
@@ -17,6 +17,7 @@ import { memoryTitle } from '../memories/parts'
 import { DriveSpace } from './DriveSpace'
 import { dropFile, formatBytes, kindOf, loadUsage, purgeFile, shrunkSize, swapFile, unusedFiles, type FileKind } from './storage'
 import { to } from '../../domain/paths'
+import { NotHereYet } from '../../store/files'
 
 const KINDS: { k: FileKind | 'all'; label: string }[] = [
   { k: 'all', label: 'Todo' },
@@ -228,7 +229,14 @@ export function StorageScreen() {
             nav.push(e.type === 'album' ? to.album(e.id) : e.type === 'child' ? to.profile : to.entry(e.id))
           }}
           onTrim={async () => {
-            const url = await services.files.url(`media/${open.id}.${open.ext}`, open.mime)
+            let url: string
+            try {
+              url = await services.files.url(`media/${open.id}.${open.ext}`, open.mime)
+            } catch (e) {
+              if (!(e instanceof NotHereYet)) throw e
+              toast(notHereText('Este vídeo'))
+              return
+            }
             setTrim({ file: open, url })
             setOpen(null)
           }}
