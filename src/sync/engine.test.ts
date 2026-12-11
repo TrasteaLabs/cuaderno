@@ -664,3 +664,115 @@ describe('con la app cerrada, Android baja lo del otro móvil (D110)', { timeout
     expect(JSON.parse((await android.store.getMeta('sync_applied_bg'))!).zzzz0001).toBeUndefined()
   })
 })
+
+/** Un paquete de cambios hecho a mano, cifrado como los de la app. */
+async function rawPackage(m: { device: string; seq: number; records: unknown[] }, salt = new Uint8Array(16)) {
+  const parts: Uint8Array[] = []
+  const out = { write: async (b: Uint8Array) => void parts.push(b) }
+  await writePackStart(out)
+  await writePackEntry(out, ENTRY_MANIFEST, 'manifest.json', new TextEncoder().encode(JSON.stringify({ format: 1, kind: 'cambios', app: '', schema: 1, createdAt: '2026-10-21T10:00:00.000Z', files: [], ...m })))
+  await writePackEnd(out)
+  const plain = new Uint8Array(parts.reduce((s, p) => s + p.length, 0))
+  let off = 0
+  for (const p of parts) {
+    plain.set(p, off)
+    off += p.length
+  }
+  return encryptBytes(plain, PASS, salt, ITER)
+}
+
+/**
+ * La nube con un archivo repetido en `cambios/`: dos con el mismo nombre (y contenido distinto), como cuando
+ * Drive crea dos al reintentar una subida o dos pestañas de la web suben el mismo número.
+ */
+function withDuplicate(remote: ReturnType<typeof memoryRemote>, name: string, bytes: Uint8Array) {
+  const list = remote.list.bind(remote)
+  const get = remote.get.bind(remote)
+  remote.list = async (dir) => [...(await list(dir)), ...(dir === 'cambios' ? [{ id: 'repetido', name, size: bytes.length }] : [])]
+  remote.get = async (dir, file) => (file.id === 'repetido' ? bytes : get(dir, file))
+}
+
+describe('sincronización fiable (026)', { timeout: 30_000 }, () => {
+  it.fails('lo apuntado sube aunque el original de una foto no pueda subir: queda pendiente y llega con su miniatura', async () => {
+    const remote = memoryRemote()
+    const android = await device('andr0261', true)
+    const iphone = await device('ipho0261', false)
+    const photo = await addPhoto(android)
+    await android.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Con foto', files: [photo.id] } })
+    const put = remote.put.bind(remote)
+    remote.put = async (dir, name, bytes) => {
+      if (name === `${photo.id}.jpg`) throw new RemoteError('red', 'Se ha cortado')
+      return put(dir, name, bytes)
+    }
+    const r = await sync(android, remote)
+    expect(r.sent).toBe(1)
+    expect(r.pending).toBe(1)
+    expect(remote.dirs.get('archivos')!.has(`${photo.id}.thumb`)).toBe(true)
+    expect(remote.dirs.get('archivos')!.has(`${photo.id}.jpg`)).toBe(false)
+
+    // El otro móvil recibe la nota y la miniatura; el original, cuando llegue.
+    await sync(iphone, remote)
+    expect(await notes(iphone.store)).toEqual(['Con foto'])
+    expect(await iphone.files.exists(thumbPath(photo.id))).toBe(true)
+    expect(await fetchRemoteFile(remote, PASS, iphone.files, photo)).toBe(false)
+
+    // La vuelta siguiente sube el original sin volver a mandar la nota.
+    remote.put = put
+    const r2 = await sync(android, remote)
+    expect(r2).toMatchObject({ sent: 0, uploaded: 1, pending: 0 })
+    expect(await fetchRemoteFile(remote, PASS, iphone.files, photo)).toBe(true)
+  })
+
+  it.fails('el orden de subida: miniaturas, después lo apuntado y al final los originales', async () => {
+    const remote = memoryRemote()
+    const a = await device('andr0262', true)
+    const photo = await addPhoto(a)
+    await inNote(a, photo.id)
+    await sync(a, remote)
+    const puts = remote.calls.filter((c) => c.startsWith('put cambios/') || c.startsWith('put archivos/'))
+    expect(puts).toEqual([`put archivos/${photo.id}.thumb`, `put cambios/${packageName('andr0262', 1)}`, `put archivos/${photo.id}.jpg`])
+  })
+
+  it.fails('dos paquetes con el mismo nombre y contenido distinto: se fusionan los dos', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa0263', true)
+    const b = await device('bbbb0263', true)
+    const uno = await a.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Uno', files: [] } })
+    await sync(a, remote)
+    // Otra pestaña del mismo móvil sube su número 1 con otra cosa dentro.
+    const dos = { ...uno, id: crypto.randomUUID(), data: { text: 'Dos', files: [] } }
+    withDuplicate(remote, packageName('aaaa0263', 1), await rawPackage({ device: 'aaaa0263', seq: 1, records: [dos] }))
+    await sync(b, remote)
+    expect(await notes(b.store)).toEqual(['Dos', 'Uno'])
+  })
+
+  it.fails('con la app cerrada también se fusionan los dos, y el cursor no pasa un nombre si falla uno de ellos', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const android = await device('andr0264', true, clock)
+    const iphone = await device('ipho0264', false, clock)
+    await android.store.create({ type: 'note', date: '2026-10-20', data: { text: 'Antes', files: [] } })
+    await sync(android, remote)
+    await sync(iphone, remote)
+    clock.advance(1000)
+    const uno = await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Uno', files: [] } })
+    await sync(iphone, remote)
+    const dos = { ...uno, id: crypto.randomUUID(), data: { text: 'Dos', files: [] } }
+    const name = packageName('ipho0264', 1)
+    expect(remote.dirs.get('cambios')!.has(name)).toBe(true)
+    withDuplicate(remote, name, await rawPackage({ device: 'ipho0264', seq: 1, records: [dos] }))
+
+    // El repetido no llega: lo demás entra, pero ese número se vuelve a pedir.
+    const get = remote.get.bind(remote)
+    remote.get = async (dir, file) => {
+      if (file.id === 'repetido') throw new RemoteError('red', 'Sin conexión')
+      return get(dir, file)
+    }
+    await pullInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })
+    expect(JSON.parse((await android.store.getMeta('sync_applied_bg')) ?? '{}').ipho0264 ?? 0).toBe(0)
+    remote.get = get
+    await pullInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })
+    expect(await notes(android.store)).toEqual(['Antes', 'Dos', 'Uno'])
+    expect(JSON.parse((await android.store.getMeta('sync_applied_bg'))!).ipho0264).toBe(1)
+  })
+})

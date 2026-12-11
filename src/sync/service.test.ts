@@ -10,7 +10,7 @@ import { memoryFileStore } from '../store/files'
 import { META_PASSPHRASE } from '../store/backup/backup'
 import { memoryRemote, RemoteError, type Remote } from './remote'
 import { canLeavePage, pageIsQuiet, META_SYNC_BACKEND, META_SYNC_ERROR, META_SYNC_REFRESH, SyncService } from './service'
-import { captureWebLogin, completeWebLogin, savedWebToken, WEB_TOKEN_KEY, webLoginUrl } from './auth'
+import { captureWebLogin, completeWebLogin, savedWebToken, silentTried, startWebLogin, WEB_TOKEN_KEY, webLoginUrl, webNav } from './auth'
 
 const PASS = 'frase de la familia'
 
@@ -316,5 +316,225 @@ describe('salir a Google solo donde no se pierde nada (020)', () => {
     expect(pageIsQuiet('#/')).toBe(false)
     field.remove()
     expect(pageIsQuiet('#/')).toBe(true)
+  })
+})
+
+// ── 026: se recupera sola ──────────────────────────────────────────────────
+
+/** Esperar con el reloj de verdad (el de los tests está parado): PBKDF2 y el almacén no van con el falso. */
+const realTimeout = globalThis.setTimeout
+async function until(ok: () => boolean | Promise<boolean>, ms = 4_000) {
+  const end = performance.now() + ms
+  while (!(await ok())) {
+    if (performance.now() > end) throw new Error('No ha llegado a pasar')
+    await new Promise((r) => realTimeout(r, 20))
+  }
+}
+
+let visibility: DocumentVisibilityState = 'visible'
+function setVisible(v: DocumentVisibilityState) {
+  visibility = v
+  document.dispatchEvent(new Event('visibilitychange'))
+}
+
+describe('se recupera sola de un corte (026)', { timeout: 30_000 }, () => {
+  const started: SyncService[] = []
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+    vi.setSystemTime(new Date('2026-12-11T10:00:00Z'))
+    visibility = 'visible'
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility })
+  })
+  afterEach(() => {
+    for (const s of started.splice(0)) s.stop()
+  })
+
+  /** Un móvil conectado con la sincronización en marcha y una nube que se puede cortar. */
+  async function running() {
+    const remote = memoryRemote()
+    const cut = { code: null as null | 'red' | 'lleno', hits: 0 }
+    const put = remote.put.bind(remote)
+    remote.put = async (dir, name, bytes) => {
+      if (cut.code) {
+        cut.hits++
+        throw new RemoteError(cut.code, 'Corte')
+      }
+      return put(dir, name, bytes)
+    }
+    // Con permiso de Google para rato: aquí no se va a renovar.
+    localStorage.setItem(WEB_TOKEN_KEY, JSON.stringify({ accessToken: 'vale', expiresAt: Date.now() + 24 * 3600_000 }))
+    const { store, sync } = await phone(() => remote)
+    await sync.init()
+    sync.start()
+    started.push(sync)
+    const puts = () => remote.calls.filter((c) => c.startsWith('put')).length
+    return { remote, cut, store, sync, puts }
+  }
+
+  it.fails('tras un fallo de red, lo vuelve a intentar sola unos segundos después', async () => {
+    const { remote, cut, store, sync } = await running()
+    cut.code = 'red'
+    await note(store, 'uno')
+    await vi.advanceTimersByTimeAsync(3_000)
+    await until(() => sync.getStatus().error?.code === 'red')
+    cut.code = null
+    await vi.advanceTimersByTimeAsync(6_000)
+    await until(() => remote.dirs.get('cambios')!.size === 1 && !sync.getStatus().unsent, 2_000)
+    expect(sync.getStatus().error).toBeNull()
+  })
+
+  it.fails('al volver la conexión, envía enseguida', async () => {
+    const { remote, cut, store, sync } = await running()
+    cut.code = 'red'
+    await note(store, 'uno')
+    await vi.advanceTimersByTimeAsync(3_000)
+    await until(() => sync.getStatus().error?.code === 'red')
+    cut.code = null
+    window.dispatchEvent(new Event('online'))
+    await until(() => remote.dirs.get('cambios')!.size === 1, 2_000)
+  })
+
+  it.fails('al volver a la app tras un fallo, una vuelta aunque la anterior sea de hace un momento', async () => {
+    const { remote, cut, store, sync } = await running()
+    cut.code = 'red'
+    await note(store, 'uno')
+    await vi.advanceTimersByTimeAsync(3_000)
+    await until(() => sync.getStatus().error?.code === 'red')
+    // Al salir se intenta subir lo pendiente (D65), y tampoco hay red.
+    const hits = cut.hits
+    setVisible('hidden')
+    await until(() => cut.hits > hits && !sync.getStatus().running)
+    cut.code = null
+    setVisible('visible')
+    await vi.advanceTimersByTimeAsync(1_000)
+    await until(() => remote.dirs.get('cambios')!.size === 1, 2_000)
+  })
+
+  it('con la app oculta no reintenta, y con un fallo que necesita a la familia, tampoco', async () => {
+    const { cut, store, sync, puts } = await running()
+    cut.code = 'red'
+    await note(store, 'uno')
+    await vi.advanceTimersByTimeAsync(3_000)
+    await until(() => sync.getStatus().error?.code === 'red')
+    // Al salir de la app se intenta subir lo pendiente una vez (D65); después, nada hasta volver.
+    const hits = cut.hits
+    setVisible('hidden')
+    await until(() => cut.hits > hits && !sync.getStatus().running)
+    const hidden = puts()
+    await vi.advanceTimersByTimeAsync(30 * 60_000)
+    expect(puts()).toBe(hidden)
+
+    setVisible('visible')
+    cut.code = 'lleno'
+    await vi.advanceTimersByTimeAsync(1_000)
+    await until(() => sync.getStatus().error?.code === 'lleno')
+    const full = puts()
+    await vi.advanceTimersByTimeAsync(30 * 60_000)
+    expect(puts()).toBe(full)
+  })
+})
+
+describe('el permiso de la web se renueva sin avisar (026)', { timeout: 30_000 }, () => {
+  const started: SyncService[] = []
+  let go: ReturnType<typeof vi.fn>
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+    vi.setSystemTime(new Date('2026-12-11T10:00:00Z'))
+    visibility = 'visible'
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility })
+    go = vi.fn()
+    webNav.go = go as unknown as (url: string) => void
+  })
+  afterEach(() => {
+    for (const s of started.splice(0)) s.stop()
+    document.body.replaceChildren()
+  })
+
+  const silentCalls = () => go.mock.calls.filter(([url]) => new URL(String(url), 'https://x.test').searchParams.get('prompt') === 'none').length
+
+  /** Un móvil conectado con un permiso que dura `minutes` más. */
+  async function connected(minutes: number) {
+    const remote = memoryRemote()
+    const token = { good: 'uno' as string | null }
+    localStorage.setItem(WEB_TOKEN_KEY, JSON.stringify({ accessToken: 'uno', expiresAt: Date.now() + minutes * 60_000 }))
+    const { store, sync } = await phone(guarded(remote, () => token.good))
+    await sync.init()
+    started.push(sync)
+    return { remote, token, store, sync }
+  }
+
+  it.fails('caduca con una hoja abierta: sin aviso mientras espera, y se renueva en cuanto la página queda tranquila', async () => {
+    const { remote, token, store, sync } = await connected(60)
+    await note(store, 'antes')
+    await sync.sync()
+    sync.start()
+    vi.setSystemTime(new Date('2026-12-11T11:01:00Z'))
+    token.good = null
+    const sheet = document.createElement('div')
+    sheet.setAttribute('role', 'dialog')
+    document.body.append(sheet)
+    await note(store, 'durante')
+    await sync.sync()
+    expect(sync.getStatus().error).toBeNull()
+    expect(sync.getStatus().unsent).toBe(true)
+    expect(silentCalls()).toBe(0)
+
+    sheet.remove()
+    await vi.advanceTimersByTimeAsync(10_000)
+    await until(() => silentCalls() === 1, 2_000)
+
+    // Google vuelve con otro permiso: lo apuntado sube sin tocar nada.
+    sync.stop()
+    token.good = 'dos'
+    backFromGoogle({ access_token: 'dos', expires_in: '3600', scope: DRIVE, state: 'r1' }, { state: 'r1', silent: true })
+    const again = new SyncService(store, memoryFileStore(), false, guarded(remote, () => token.good))
+    await again.init()
+    await again.sync()
+    expect(again.getStatus()).toMatchObject({ error: null, unsent: false })
+  })
+
+  it.fails('solo pide volver a conectar cuando Google dice que no, y lo vuelve a intentar pasado un rato, nunca seguido', async () => {
+    const { remote, token, store } = await connected(60)
+    vi.setSystemTime(new Date('2026-12-11T11:01:00Z'))
+    token.good = null
+    startWebLogin({ silent: true })
+    backFromGoogle({ error: 'interaction_required', state: 'r2' }, { state: 'r2', silent: true })
+    const again = new SyncService(store, memoryFileStore(), false, guarded(remote, () => token.good))
+    await again.init()
+    started.push(again)
+    expect(again.getStatus().error?.code).toBe('caducado')
+    again.start()
+    setVisible('hidden')
+    setVisible('visible')
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(silentCalls()).toBe(1)
+
+    vi.setSystemTime(new Date('2026-12-11T11:12:00Z'))
+    setVisible('hidden')
+    setVisible('visible')
+    await until(() => silentCalls() === 2, 2_000)
+  })
+
+  it.fails('al volver a la app con poco margen, se renueva antes de que caduque', async () => {
+    const { sync } = await connected(30)
+    sync.start()
+    setVisible('hidden')
+    setVisible('visible')
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(silentCalls()).toBe(0)
+
+    vi.setSystemTime(new Date('2026-12-11T10:25:00Z'))
+    setVisible('hidden')
+    setVisible('visible')
+    await until(() => silentCalls() === 1, 2_000)
+  })
+
+  it.fails('un intento silencioso cada 10 min como mucho', () => {
+    startWebLogin({ silent: true })
+    expect(silentTried()).toBe(true)
+    vi.setSystemTime(new Date('2026-12-11T10:09:00Z'))
+    expect(silentTried()).toBe(true)
+    vi.setSystemTime(new Date('2026-12-11T10:11:00Z'))
+    expect(silentTried()).toBe(false)
   })
 })

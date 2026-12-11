@@ -112,6 +112,9 @@ export function webLoginUrl(o: { state: string; silent: boolean; loginHint?: str
   return `${dev ? DEV_AUTH_URL : AUTH_URL}?${params}`
 }
 
+/** Cómo sale la página hacia Google: en los tests no se navega de verdad. */
+export const webNav = { go: (url: string) => location.assign(url) }
+
 /**
  * Va a Google y vuelve (la respuesta la recoge `completeWebLogin`). `silent`: sin enseñar nada, solo para
  * renovar; se intenta una vez por apertura (`silentTried`).
@@ -123,7 +126,7 @@ export function startWebLogin(o: { silent?: boolean; loginHint?: string | null }
   // En esta pestaña (sessionStorage): dos pestañas que van a Google a la vez no se pisan la respuesta.
   storage('session')?.setItem(PENDING_KEY, JSON.stringify({ state, hash: location.hash, silent }))
   if (silent) storage('session')?.setItem(SILENT_KEY, '1')
-  location.assign(webLoginUrl({ state, silent, loginHint: o.loginHint, redirectUri: redirectUri() }))
+  webNav.go(webLoginUrl({ state, silent, loginHint: o.loginHint, redirectUri: redirectUri() }))
 }
 
 export function silentTried(): boolean {
