@@ -5,7 +5,7 @@ Actualizado: 11/12/2026 (027 en construcción, 026 entregado; 2.19.3 publicada, 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-027-carpeta-ligera · fase: construcción (bloque 6 de 6)
+027-carpeta-ligera · fase: revisión
 
 **026 · Sincronización fiable y discreta**, entregado (`docs/encargos/026-sincronizacion-fiable/entrega.md`), en la beta de la 2.21.0. Lo apuntado llega solo: reintentos tras un corte y al volver la red, el permiso de la web se renueva antes de caducar sin avisar, lo apuntado sube antes que los archivos grandes (el otro móvil ve la miniatura hasta que llega el original), y en Hoy el estado es un icono junto a la fecha que no mueve la pantalla (D112). Sin probar aún contra el Drive de verdad la subida por partes de un vídeo grande. Detrás va el **027 · La carpeta de Drive, ligera** (`docs/encargos/027-carpeta-ligera/plan.md`), aprobado el mismo día y en construcción desde el 11/12/2026.
 
