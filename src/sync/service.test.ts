@@ -53,9 +53,14 @@ function backFromGoogle(fragment: Record<string, string>, pending: { state: stri
 
 const DRIVE = 'https://www.googleapis.com/auth/drive.file'
 
+/** Las idas a Google de cada test (en jsdom no se navega). */
+let leftTo: string[] = []
+
 beforeEach(() => {
   localStorage.clear()
   sessionStorage.clear()
+  leftTo = []
+  webNav.go = (url) => void leftTo.push(url)
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-11-30T10:00:00Z'))
 })
@@ -118,7 +123,7 @@ describe('el permiso de la web, sin secreto (020)', { timeout: 30_000 }, () => {
     expect(await store.getMeta(META_SYNC_REFRESH)).toBeNull()
   })
 
-  it('con el permiso caducado: «caducado», lo local intacto, y lo pendiente sube al volver a tener permiso', async () => {
+  it('con el permiso caducado: sin aviso mientras se puede renovar solo, lo local intacto, y lo pendiente sube al volver a tener permiso', async () => {
     const remote = memoryRemote()
     let good: string | null = 'uno'
     localStorage.setItem(WEB_TOKEN_KEY, JSON.stringify({ accessToken: 'uno', expiresAt: Date.now() + 3600_000 }))
@@ -132,10 +137,14 @@ describe('el permiso de la web, sin secreto (020)', { timeout: 30_000 }, () => {
     good = null
     await note(store, 'durante')
     expect(await sync.sync()).toBeNull()
-    expect(sync.getStatus().error?.code).toBe('caducado')
+    // Google aún no ha dicho que no: no es un aviso, es algo que falta enviar (D112).
+    expect(sync.getStatus().error).toBeNull()
     expect(sync.getStatus().unsent).toBe(true)
     expect(await notes(store)).toEqual(['antes', 'durante'])
     const before = [...remote.dirs.get('cambios')!.keys()]
+    // Con la página tranquila, va a renovarlo sin preguntar.
+    await until(() => leftTo.length === 1)
+    expect(leftTo[0]).toMatch(/prompt=none/)
 
     // Google da otro (al volver a la app o con «Volver a conectar»): lo apuntado mientras tanto sube, una vez.
     good = 'dos'
@@ -483,7 +492,7 @@ describe('el permiso de la web se renueva sin avisar (026)', { timeout: 30_000 }
     return { remote, token, store, sync }
   }
 
-  it.fails('caduca con una hoja abierta: sin aviso mientras espera, y se renueva en cuanto la página queda tranquila', async () => {
+  it('caduca con una hoja abierta: sin aviso mientras espera, y se renueva en cuanto la página queda tranquila', async () => {
     const { remote, token, store, sync } = await connected(60)
     await note(store, 'antes')
     await sync.sync()
@@ -513,7 +522,7 @@ describe('el permiso de la web se renueva sin avisar (026)', { timeout: 30_000 }
     expect(again.getStatus()).toMatchObject({ error: null, unsent: false })
   })
 
-  it.fails('solo pide volver a conectar cuando Google dice que no, y lo vuelve a intentar pasado un rato, nunca seguido', async () => {
+  it('solo pide volver a conectar cuando Google dice que no, y lo vuelve a intentar pasado un rato, nunca seguido', async () => {
     const { remote, token, store } = await connected(60)
     vi.setSystemTime(new Date('2026-12-11T11:01:00Z'))
     token.good = null
@@ -535,7 +544,7 @@ describe('el permiso de la web se renueva sin avisar (026)', { timeout: 30_000 }
     await until(() => silentCalls() === 2, 2_000)
   })
 
-  it.fails('al volver a la app con poco margen, se renueva antes de que caduque', async () => {
+  it('al volver a la app con poco margen, se renueva antes de que caduque', async () => {
     const { sync } = await connected(30)
     sync.start()
     setVisible('hidden')
@@ -549,7 +558,7 @@ describe('el permiso de la web se renueva sin avisar (026)', { timeout: 30_000 }
     await until(() => silentCalls() === 1, 2_000)
   })
 
-  it.fails('un intento silencioso cada 10 min como mucho', () => {
+  it('un intento silencioso cada 10 min como mucho', () => {
     startWebLogin({ silent: true })
     expect(silentTried()).toBe(true)
     vi.setSystemTime(new Date('2026-12-11T10:09:00Z'))

@@ -3,7 +3,7 @@ import type { FileMeta } from '../domain/types'
 import { META_PASSPHRASE } from '../store/backup/backup'
 import { NotHereYet, THUMB_STANDIN, type FileStore } from '../store/files'
 import type { Store } from '../store/records'
-import { accountEmail, completeWebLogin, forgetNativeToken, forgetWebToken, googleAvailable, nativeAccessToken, NOT_CONFIGURED, savedWebToken, silentTried, startWebLogin, syncBackend, type Backend, type WebTokens } from './auth'
+import { accountEmail, completeWebLogin, forgetNativeToken, forgetWebToken, googleAvailable, nativeAccessToken, NOT_CONFIGURED, RENEW_BEFORE_MS, savedWebToken, silentTried, startWebLogin, syncBackend, type Backend, type WebTokens } from './auth'
 import { backgroundDevice, fetchRemoteFile, folderId, META_SYNC_APPLIED, META_SYNC_APPLIED_BG, META_SYNC_FOLDER, META_SYNC_PUSHED, META_SYNC_SEQ, remoteMediaName, remoteThumbName, syncOnce, SyncError, type FolderInfo, type PeerInfo, type SyncProgress, type SyncResult } from './engine'
 import { decryptBytes } from '../store/backup/crypto'
 import { googleDriveRemote } from './googleDrive'
@@ -92,6 +92,8 @@ const PEEK_MS = 10_000
 const RETRY_MS = [5_000, 15_000, 60_000, 5 * 60_000]
 /** Fallos que se arreglan solos: se reintentan. Los demás necesitan a la familia y esperan a que haga algo. */
 const RECOVERABLE: string[] = ['red', 'otro']
+/** Con una renovación del permiso pendiente, cada cuánto se mira si la página ya está tranquila (D112). */
+const QUIET_MS = 2_000
 
 function errorOf(e: unknown): { code: SyncErrorCode; message: string } {
   if (e instanceof RemoteError || e instanceof SyncError) return { code: e.code, message: e.message }
@@ -127,6 +129,9 @@ export class SyncService {
   private failures = 0
   /** Toca reintentar, pero la app estaba oculta o sin conexión: se hace al volver. */
   private retryDue = false
+  /** Hay que renovar el permiso de la web en cuanto se pueda salir de la página (D112). */
+  private renewWanted = false
+  private quietTimer: ReturnType<typeof setTimeout> | undefined
   private peekTimer: ReturnType<typeof setTimeout> | undefined
   /** Lo que ha creado este móvil en la carpeta: al mirar si hay algo nuevo, no cuenta. */
   private ownNames = new Set<string>()
@@ -161,7 +166,7 @@ export class SyncService {
     try {
       const done = completeWebLogin()
       if (!done) {
-        // Al abrir: si el permiso ha caducado, se pide otro sin preguntar (una vez por apertura).
+        // Al abrir: si el permiso ha caducado o le queda poco, se pide otro sin preguntar (D112).
         await this.renewSilently()
         return
       }
@@ -187,20 +192,55 @@ export class SyncService {
   }
 
   /**
-   * En la web, con la carpeta conectada y el permiso caducado: va a Google a por otro sin preguntar
-   * (`prompt=none`) y vuelve. Solo una vez por apertura, a la vista, con conexión y fuera de un formulario;
-   * lo escrito queda guardado antes de salir. Devuelve si ha salido de la página.
+   * En la web, con la carpeta conectada y el permiso caducado o a punto (menos de 10 min): va a Google a por otro
+   * sin preguntar (`prompt=none`) y vuelve. Como mucho una vez cada 10 min, a la vista, con conexión y con la
+   * página tranquila; lo escrito queda guardado antes de salir. Si la página no está tranquila (una hoja abierta,
+   * el cursor en un campo), lo deja pendiente y lo hace en cuanto lo esté (D112). Devuelve si ha salido de la página.
    */
   private async renewSilently(): Promise<boolean> {
-    if (Capacitor.isNativePlatform() || !this.status.backend || this.webToken()) return false
+    const current = Capacitor.isNativePlatform() || !this.status.backend ? null : this.webToken()
+    if (Capacitor.isNativePlatform() || !this.status.backend || (current && current.expiresAt - Date.now() > RENEW_BEFORE_MS) || this.status.error?.code === 'auth' || !googleAvailable()) {
+      this.renewWanted = false
+      return false
+    }
+    // Ya se intentó hace poco: queda pendiente para cuando pasen los 10 min.
+    if (silentTried()) return this.wantRenew(false)
     const may = () => document.visibilityState === 'visible' && navigator.onLine && pageIsQuiet(location.hash)
-    if (!googleAvailable() || silentTried() || !may()) return false
+    if (!may()) return this.wantRenew(false)
     await this.running?.catch(() => undefined)
     // Mientras terminaba la vuelta pueden haber abierto algo: se vuelve a mirar justo antes de salir.
-    if (!may()) return false
+    if (!may() || silentTried()) return this.wantRenew(false)
     await this.store.db.flush?.()
+    this.renewWanted = false
     startWebLogin({ silent: true, loginHint: this.status.account })
     return true
+  }
+
+  /** Queda una renovación por hacer: se mira cada 2 s si la página está tranquila (y han pasado los 10 min). */
+  private wantRenew<T>(value: T): T {
+    this.renewWanted = true
+    if (this.quietTimer === undefined && this.stopAuto) {
+      const tick = () => {
+        this.quietTimer = undefined
+        if (!this.renewWanted || !this.stopAuto) return
+        void this.renewSilently()
+          .catch(() => false)
+          .then((left) => {
+            if (!left && this.renewWanted && this.stopAuto && this.quietTimer === undefined) this.quietTimer = setTimeout(tick, QUIET_MS)
+          })
+      }
+      this.quietTimer = setTimeout(tick, QUIET_MS)
+    }
+    return value
+  }
+
+  /**
+   * El permiso de la web ha caducado y Google aún no ha dicho que no: la app todavía puede renovarlo sola, así que no
+   * es un aviso, sino algo que falta enviar (D112). Si Google ya dijo que no (`caducado` tras la vuelta sin preguntar)
+   * o lo han retirado (`auth`), sí hay que avisar.
+   */
+  private mayRenewLater(): boolean {
+    return !Capacitor.isNativePlatform() && !!this.status.backend && googleAvailable() && this.status.error?.code !== 'auth' && this.status.error?.code !== 'caducado'
   }
 
   getStatus(): SyncStatus {
@@ -413,6 +453,11 @@ export class SyncService {
     } catch (e) {
       console.error(e)
       this.set({ running: false, checking: false, progress: null, unsent: await this.hasUnsent().catch(() => this.status.unsent) })
+      // El permiso de la web caducó en uso y aún se puede renovar solo: sin aviso; lo pendiente sube al renovarlo.
+      if (errorOf(e).code === 'caducado' && this.mayRenewLater()) {
+        void this.renewSilently()
+        return null
+      }
       await this.fail(e)
       if (RECOVERABLE.includes(errorOf(e).code)) this.retryLater()
       return null
@@ -486,8 +531,10 @@ export class SyncService {
         // Si hay una vuelta en marcha, al terminar mira si queda algo y lo sube sin esperar.
         return
       }
-      // Al volver a la app con el permiso de la web caducado, primero se renueva (sale a Google y vuelve).
-      if (this.status.backend && !Capacitor.isNativePlatform() && !this.webToken()) {
+      // Al volver a la app con el permiso de la web caducado o a punto de caducar, primero se renueva (sale a Google y
+      // vuelve). Si no se puede salir ahora, la vuelta va igual: lo que no suba, sube al renovarlo.
+      const token = this.status.backend && !Capacitor.isNativePlatform() ? this.webToken() : undefined
+      if (token === null || (token && token.expiresAt - Date.now() <= RENEW_BEFORE_MS)) {
         void this.renewSilently()
           .catch(() => false)
           .then((left) => {
@@ -521,7 +568,9 @@ export class SyncService {
       window.removeEventListener('online', onOnline)
       clearTimeout(this.timer)
       clearTimeout(this.peekTimer)
+      clearTimeout(this.quietTimer)
       this.peekTimer = undefined
+      this.quietTimer = undefined
     }
     if (this.status.backend) {
       this.set({ checking: true })
