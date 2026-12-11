@@ -77,7 +77,7 @@ const COMPACT_LIMIT = 30
  * Desde que la carpeta dice `format: 2` hasta que se manda nada a la papelera (D113): una app antigua que ya tenía
  * leída la ficha de la carpeta solo se entera al volver a abrirse.
  */
-const COMPACT_GRACE_MS = 24 * 60 * 60_000
+const COMPACT_GRACE_MS = 7 * 24 * 60 * 60_000
 /** El formato de la carpeta que entiende esta versión: 2 = se compacta (D113). */
 const FOLDER_FORMAT = 2
 
@@ -305,18 +305,25 @@ async function round(o: SyncOptions): Promise<SyncResult> {
   const saved = await readJson<Cursor>(store, META_SYNC_CURSOR)
   const cursor: Cursor | null = saved && saved.folder === folderId(info) ? saved : null
   const full = !cursor || !cursor.full || !(now - Date.parse(cursor.full) < FULL_EVERY_MS)
-  const listDir = (dir: 'cambios' | 'archivos', since: string | undefined) => (full || !since ? remote.list(dir) : remote.listSince(dir, minus(since, OVERLAP_MS)))
+  // El repaso entero de los archivos va siempre con la lista entera de `archivos` (también tras una vuelta con pendientes).
+  let fullFiles = full || !cursor.files
+  const listDir = (dir: 'cambios' | 'archivos', since: string | undefined, whole = full) => (whole || !since ? remote.list(dir) : remote.listSince(dir, minus(since, OVERLAP_MS)))
 
   // 1. Bajar los paquetes nuevos de los demás móviles.
   o.onProgress?.({ label: 'Buscando cambios…', done: 0, total: 0 })
   // La lista de archivos se pide ya, a la vez que los paquetes: hace falta en el paso 2.
-  const archivos = listDir('archivos', cursor?.archivos)
+  let archivos = listDir('archivos', cursor?.archivos, fullFiles)
   archivos.catch(() => undefined)
   const listing = await listDir('cambios', cursor?.cambios)
-  const firstTime = (await store.getMeta(META_SYNC_APPLIED)) === null
-  const applied = await readApplied(store)
+  // Otra carpeta (la primera vez, o creada de nuevo, D41): lo bajado y la numeración de la anterior no valen aquí. Cada
+  // móvil empieza su numeración donde la dejó en esta carpeta, así que nadie ve un hueco al principio (D113).
+  const knownFolder = await store.getMeta(META_SYNC_FOLDER)
+  const newFolder = knownFolder !== folderId(info)
+  const firstTime = newFolder || (await store.getMeta(META_SYNC_APPLIED)) === null
+  const applied = newFolder ? {} : await readApplied(store)
   const pulled = new Map<string, string>()
-  let ownSeq = Number((await store.getMeta(META_SYNC_SEQ)) ?? 0)
+  let ownSeq = newFolder ? 0 : Number((await store.getMeta(META_SYNC_SEQ)) ?? 0)
+  let ownBgSeq = 0
   // Las fotos del cuaderno: las que había y las nuevas; con la lista entera, solo las que siguen ahí.
   const known = (await readJson<Record<string, SnapshotInfo>>(store, META_SYNC_SNAPSHOTS)) ?? {}
   const snaps: Record<string, SnapshotInfo> = full ? {} : { ...known }
@@ -330,6 +337,7 @@ async function round(o: SyncOptions): Promise<SyncResult> {
     }
     const m = PACKAGE.exec(file.name)
     if (m && m[1] === own) ownSeq = Math.max(ownSeq, Number(m[2]))
+    if (m && m[1] === ownBg) ownBgSeq = Math.max(ownBgSeq, Number(m[2]))
   }
   const snapNames = () => Object.keys(snaps).sort(byTotal)
 
@@ -363,7 +371,7 @@ async function round(o: SyncOptions): Promise<SyncResult> {
   // En una carpeta que se compacta, con la lista entera, se mira qué incluyen las dos fotos más completas (las que se
   // conservan, D113): todo lo que ha ido a la papelera está dentro de las dos. Así se sabe también de un móvil cuyos
   // paquetes se compactaron sin que este llegara a verlos.
-  if (full && info.format >= FOLDER_FORMAT) for (const n of snapNames().slice(0, 2)) if (!snaps[n].vector && SNAPSHOT.exec(n)![1] !== own) await fetchSnapshot(n)
+  if (full) for (const n of snapNames().slice(0, 2)) if (!snaps[n].vector) await fetchSnapshot(n)
   const claimed = () => {
     const out: Record<string, number> = {}
     for (const s of Object.values(snaps)) for (const [d, seq] of Object.entries(s.vector ?? {})) out[d] = Math.max(out[d] ?? 0, seq)
@@ -393,7 +401,7 @@ async function round(o: SyncOptions): Promise<SyncResult> {
     for (const g of gaps) {
       if (!g.after) continue
       const at = g.after.file.createdTime
-      if (!at || !applied[g.device] || now - Date.parse(at) >= HOLE_WAIT_MS) {
+      if (!at || now - Date.parse(at) >= HOLE_WAIT_MS) {
         console.warn(`Faltan paquetes de ${g.device} (${g.next}–${g.after.seq - 1}) y ninguna foto los incluye: se saltan`)
         applied[g.device] = g.after.seq - 1
         progressed = true
@@ -406,6 +414,16 @@ async function round(o: SyncOptions): Promise<SyncResult> {
   // fusión, así lo del otro móvil aparece de golpe y no cambio a cambio.
   // Lo que subió este mismo móvil con la app cerrada (D67) ya está aquí: no se vuelve a bajar.
   const { incoming } = planPackages(listing, own, applied)
+  // Tras cargar una foto, las copias con el mismo nombre (026) que incluye van igual: la foto solo tiene una de ellas.
+  const loadedSnapshot = batch.some((m) => m.kind === 'foto')
+  if (loadedSnapshot) {
+    const count = new Map<string, number>()
+    for (const f of listing) count.set(f.name, (count.get(f.name) ?? 0) + 1)
+    for (const file of listing) {
+      const m = PACKAGE.exec(file.name)
+      if (m && (count.get(file.name) ?? 0) > 1 && m[1] !== own && m[1] !== ownBg && Number(m[2]) <= (applied[m[1]] ?? 0) && !incoming.some((x) => x.file === file)) incoming.push({ file, device: m[1], seq: Number(m[2]) })
+    }
+  }
   let n = 0
   const label = incoming.length === 1 ? 'Trayendo 1 cambio del otro móvil…' : `Trayendo ${incoming.length} cambios del otro móvil…`
   if (incoming.length) o.onProgress?.({ label, done: 0, total: incoming.length })
@@ -442,8 +460,12 @@ async function round(o: SyncOptions): Promise<SyncResult> {
   // 2. Archivos: qué falta subir, bajar o retirar (027). Van en dos tandas (D112): las miniaturas antes que los
   // cambios, y los originales después. Así lo apuntado nunca espera a un vídeo, y el otro móvil recibe cada
   // recuerdo ya con su miniatura; el original llega detrás.
+  // Con una foto cargada llegan las fichas de todo el cuaderno: se repasan contra la lista entera, no una a una.
+  if (loadedSnapshot && !fullFiles) {
+    fullFiles = true
+    archivos = remote.list('archivos')
+  }
   const remoteList = await archivos
-  const fullFiles = full || !cursor?.files
   const filesMark = await store.maxHlc()
   const { thumbs, originals, all, remoteFiles } = await fileJobs({ store, files, remote, keep, full: fullFiles, remoteList, since: cursor?.files ?? '', merged })
   const total = thumbs.length + originals.length
@@ -475,6 +497,15 @@ async function round(o: SyncOptions): Promise<SyncResult> {
     }
   }
 
+  // La numeración propia nunca baja de lo que dicen las fotos: los paquetes de este móvil pueden haber ido a la
+  // papelera (D113). En otra carpeta, también la serie de la app cerrada empieza donde la dejó allí.
+  ownSeq = Math.max(ownSeq, claimed()[own] ?? 0)
+  if (newFolder) {
+    await store.setMeta(META_SYNC_SEQ_BG, String(Math.max(ownBgSeq, claimed()[ownBg] ?? 0)))
+    // En una carpeta creada de nuevo, todo lo de este móvil vuelve a subir (D41).
+    if (knownFolder) await store.setMeta(META_SYNC_PUSHED, null)
+  }
+
   // 3. Subir los cambios de este móvil (sin devolver lo que acaba de llegar).
   const since = (await store.getMeta(META_SYNC_PUSHED)) ?? ''
   const changes = await store.changedSince(since)
@@ -490,7 +521,7 @@ async function round(o: SyncOptions): Promise<SyncResult> {
     result.created.push(packageName(own, seq))
     await store.setMeta(META_SYNC_SEQ, String(seq))
     result.sent = records.length
-  }
+  } else if (newFolder) await store.setMeta(META_SYNC_SEQ, String(ownSeq))
   if (top !== since) await store.setMeta(META_SYNC_PUSHED, top)
 
   // Cada tantos paquetes, una foto del cuaderno entero (D42), para que un móvil nuevo o uno atrasado no tenga que
@@ -571,6 +602,7 @@ async function round(o: SyncOptions): Promise<SyncResult> {
     files: result.pending > 0 ? '' : filesMark,
   }
   await store.setMeta(META_SYNC_CURSOR, JSON.stringify(next))
+  await store.setMeta(META_SYNC_FOLDER, folderId(info))
   return result
 }
 
@@ -657,17 +689,25 @@ function uuidsIn(data: unknown, out = new Set<string>()): Set<string> {
 async function compact(a: { store: Store; remote: Remote; passphrase: string; info: FolderInfo; snaps: Record<string, SnapshotInfo> }): Promise<FolderInfo> {
   const { store, remote, passphrase, snaps } = a
   let info = a.info
-  const pending = await readJson<{ name: string; size: number; tries?: number }>(store, META_SYNC_COMPACT)
+  const pending = await readJson<{ name: string; size: number; tries?: number; verified?: boolean }>(store, META_SYNC_COMPACT)
   const stop = () => store.setMeta(META_SYNC_COMPACT, null)
   if (!pending) return info
   if (info.format < FOLDER_FORMAT || !info.compactAfter) {
-    // La primera vez: la carpeta dice que se compacta, conservando todo lo demás (su sal, su comprobación y su fecha de
-    // creación, para que nadie crea que es otra).
-    info = { ...info, format: FOLDER_FORMAT, compactAfter: new Date(Date.now() + COMPACT_GRACE_MS).toISOString() }
-    await remote.put('raiz', FOLDER_FILE, new TextEncoder().encode(JSON.stringify(info, null, 2)))
-    return info
+    // La ficha que se tenía puede ser vieja: se vuelve a leer antes de escribirla.
+    const file = await remote.find('raiz', FOLDER_FILE)
+    if (!file) return info
+    const fresh = JSON.parse(new TextDecoder().decode(await remote.get('raiz', file))) as FolderInfo
+    if (folderId(fresh) !== folderId(info)) return stop().then(() => info)
+    if (fresh.format >= FOLDER_FORMAT && fresh.compactAfter) info = fresh
+    else {
+      // La primera vez: la carpeta dice que se compacta, conservando todo lo demás (su sal, su comprobación y su fecha
+      // de creación, para que nadie crea que es otra).
+      info = { ...fresh, format: FOLDER_FORMAT, compactAfter: new Date(Date.now() + COMPACT_GRACE_MS).toISOString() }
+      await remote.put('raiz', FOLDER_FILE, new TextEncoder().encode(JSON.stringify(info, null, 2)))
+      return info
+    }
   }
-  if (Date.now() < Date.parse(info.compactAfter)) return info
+  if (!info.compactAfter || Date.now() < Date.parse(info.compactAfter)) return info
 
   const listing = await remote.list('cambios')
   const mine = listing.find((f) => f.name === pending.name)
@@ -683,6 +723,20 @@ async function compact(a: { store: Store; remote: Remote; passphrase: string; in
   if (mine.size !== pending.size || listing.filter((f) => f.name === pending.name).length > 1) {
     await stop()
     return info
+  }
+  // Y se lee de vuelta una vez: se descifra entera y dice lo mismo que se escribió.
+  if (!pending.verified) {
+    try {
+      const m = await decodePackage(await decryptBytes(await remote.get('cambios', mine), passphrase))
+      const written = snaps[pending.name]?.vector
+      if (written && JSON.stringify(m.vector ?? {}) !== JSON.stringify(written)) throw new Error('La foto no dice lo que se escribió')
+      snaps[pending.name] = { file: mine, vector: m.vector ?? {} }
+      await store.setMeta(META_SYNC_COMPACT, JSON.stringify({ ...pending, verified: true }))
+    } catch (e) {
+      console.error(e)
+      await stop()
+      return info
+    }
   }
   // Lo que incluye cada foto: lo sabido, o bajándola (y así se comprueba que se puede leer entera).
   const vectorOf = async (name: string): Promise<Record<string, number> | null> => {

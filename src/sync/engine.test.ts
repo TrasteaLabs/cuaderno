@@ -870,8 +870,8 @@ describe('la carpeta de Drive, ligera (027, D113)', { timeout: 60_000 }, () => {
     expect([now.salt, now.check, now.iterations]).toEqual([before.salt, before.check, before.iterations])
     expect(cambios(remote)).toContain(packageName('aaaa', 1))
 
-    // Pasada la espera, A va mandando lo viejo a la papelera, poco a poco.
-    later(25 * 60 * 60_000)
+    // Pasada la espera (una semana), A va mandando lo viejo a la papelera, poco a poco.
+    later(8 * 24 * 60 * 60_000)
     for (let i = 15; i < 30; i++) {
       await write(a, `A${i}`)
       await run(a, remote)
@@ -918,20 +918,22 @@ describe('la carpeta de Drive, ligera (027, D113)', { timeout: 60_000 }, () => {
     }
     await write(b, 'B1, sin bajar en A')
     await run(b, remote, { snapshotEvery: 1e9 })
-    later(25 * 60 * 60_000)
-    const get = remote.get.bind(remote)
-    // A no consigue bajarlo, así que sus fotos no lo incluyen.
-    remote.get = async (dir, file) => {
-      if (file.name === packageName('bbbb', 2)) throw new RemoteError('otro', 'No responde')
-      return get(dir, file)
-    }
+    // Pasada la espera, sin pedir a A la lista entera (que lo vería).
+    const folder = folderOf(remote)
+    remote.dirs.get('raiz')!.set('cuaderno.json', new TextEncoder().encode(JSON.stringify({ ...folder, compactAfter: '2026-01-01T00:00:00.000Z' })))
+    // A no lo ve en sus listas cortas, así que sus fotos no lo incluyen; al compactar sí está en la lista entera.
+    const since = remote.listSince.bind(remote)
+    remote.listSince = async (dir, t) => (await since(dir, t)).filter((f) => f.name !== packageName('bbbb', 2))
+    const removed = () => remote.calls.filter((c) => c.startsWith('remove cambios/')).length
     for (let i = 12; i < 24; i++) {
       await write(a, `A${i}`)
-      await run(a, remote).catch(() => undefined)
+      await run(a, remote)
       later(60_000)
     }
+    expect(removed()).toBeGreaterThan(5)
+    expect(cambios(remote)).not.toContain(packageName('bbbb', 1))
     expect(cambios(remote)).toContain(packageName('bbbb', 2))
-    remote.get = get
+    remote.listSince = since
     const c = await device('cccc', false, clock)
     await run(c, remote)
     expect(await notes(c.store)).toContain('B1, sin bajar en A')
@@ -1058,6 +1060,29 @@ describe('la carpeta de Drive, ligera (027, D113)', { timeout: 60_000 }, () => {
     await run(b, remote)
     expect(await b.files.readBytes(mediaPath(photo.id, 'jpg'))).toEqual(new Uint8Array([5, 5, 5]))
     expect(listFiles).not.toHaveBeenCalled()
+  })
+
+  it('tras una vuelta con un archivo pendiente, la siguiente repasa contra la lista entera y no vuelve a subir lo que ya está', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    for (let i = 0; i < 3; i++) await inNote(a, (await addPhoto(a)).id)
+    await run(a, remote)
+    later(30 * 60_000)
+    const late = await addPhoto(a)
+    await inNote(a, late.id)
+    const put = remote.put.bind(remote)
+    remote.put = async (dir, name, bytes) => {
+      if (name === `${late.id}.jpg`) throw new RemoteError('otro', 'Falla')
+      return put(dir, name, bytes)
+    }
+    expect((await run(a, remote)).pending).toBe(1)
+    remote.put = put
+    later(60_000)
+    remote.calls.length = 0
+    const r = await run(a, remote)
+    expect(r.pending).toBe(0)
+    expect(remote.calls).toContain('list archivos')
+    expect(remote.calls.filter((c) => c.startsWith('put archivos/'))).toEqual([`put archivos/${late.id}.jpg`])
   })
 
   it('con la app cerrada, si a un móvil le falta un paquete no lo salta: lo deja para la app', async () => {
