@@ -453,6 +453,9 @@ async function fetchPackages(remote: Remote, passphrase: string, incoming: Incom
     if (err) {
       failure ??= err
       blocked.add(pkg.device)
+      // Si era uno de dos archivos con el mismo nombre (026), ese número tampoco cuenta como bajado: el que falta
+      // se vuelve a pedir. Van seguidos, así que basta con mirar los últimos.
+      while (done.length && done[done.length - 1].device === pkg.device && done[done.length - 1].seq === pkg.seq) done.pop()
       return
     }
     manifests.push((r as { value: PackageManifest }).value)
@@ -478,13 +481,14 @@ async function mergeBatch(store: Store, batch: PackageManifest[], pulled: Map<st
   return { received: merged.applied, metas: [...metas.values()] }
 }
 
-/** Los paquetes de la lista que son de otros móviles y aún no se han aplicado aquí, por móvil y número. */
+/**
+ * Los paquetes de la lista que son de otros móviles y aún no se han aplicado aquí, por móvil y número. Si hay
+ * dos archivos con el mismo nombre (Drive creó otro al reintentar, o dos pestañas subieron el mismo número), van
+ * los dos: la fusión deja igual lo repetido y, si llevan cosas distintas, no se pierde ninguna (026).
+ */
 function pendingPackages(listing: RemoteFile[], device: string, applied: Record<string, number>): Incoming[] {
-  const seen = new Set<string>()
   const out: Incoming[] = []
   for (const file of listing) {
-    if (seen.has(file.name)) continue
-    seen.add(file.name)
     const m = PACKAGE.exec(file.name)
     if (!m || m[1] === device || m[1] === backgroundDevice(device)) continue
     const seq = Number(m[2])
@@ -689,8 +693,11 @@ export async function pullInBackground(o: BackgroundPullOptions): Promise<Backgr
   const cursor: Record<string, number> = { ...app }
   for (const [device, seq] of Object.entries(mine)) cursor[device] = Math.max(cursor[device] ?? 0, seq)
   const all = pendingPackages(await remote.list('cambios'), store.device, cursor)
-  // Por móvil y número: cortar la lista deja de cada móvil sus primeros paquetes seguidos.
-  const incoming = all.slice(0, o.limit ?? BACKGROUND_LIMIT)
+  // Por móvil y número: cortar la lista deja de cada móvil sus primeros paquetes seguidos. Dos archivos con el mismo
+  // nombre van juntos: si no, el cursor pasaría ese número con uno sin bajar.
+  let cut = Math.min(all.length, o.limit ?? BACKGROUND_LIMIT)
+  while (cut > 0 && cut < all.length && all[cut].device === all[cut - 1].device && all[cut].seq === all[cut - 1].seq) cut++
+  const incoming = all.slice(0, cut)
   // Sin nada nuevo, una sola petición: la ficha de la carpeta (y su clave, cara de derivar) no hace falta.
   if (!incoming.length) return { received: 0, packages: 0 }
   const info = await openFolder(remote, passphrase, store.device, o.iterations, false)

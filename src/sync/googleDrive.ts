@@ -21,36 +21,61 @@ const PART = 8 * 1024 * 1024
 export type TokenSource = (force?: boolean) => Promise<string>
 
 const q = (s: string) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+
+/** El siguiente byte que espera una subida por partes, según su `Range: bytes=0-<último>` (sin él, nada guardado). */
+function nextByte(res: Response): number {
+  const m = /bytes=0-(\d+)/.exec(res.headers.get('Range') ?? '')
+  return m ? Number(m[1]) + 1 : 0
+}
+
+/** Hasta dónde ha guardado Drive una subida por partes: el siguiente byte que espera, o `size` si ya está entera. */
+async function uploadedSoFar(session: string, size: number): Promise<number> {
+  let res: Response
+  try {
+    res = await fetch(session, { method: 'PUT', headers: { 'Content-Range': `bytes */${size}` } })
+  } catch {
+    throw new RemoteError('red', 'Sin conexión con Google Drive')
+  }
+  if (res.ok) return size
+  if (res.status === 308) return nextByte(res)
+  if (res.status >= 500 || res.status === 429) throw new RemoteError('red', 'Google Drive no responde')
+  throw new RemoteError('otro', `Google Drive ha respondido ${res.status} al preguntar por la subida`)
+}
 
 /**
  * `canCreateRoot`: si puede crear la carpeta del cuaderno cuando no está. Solo un móvil que aún no ha sincronizado
  * (o que lo pide con «Crear la carpeta de nuevo»); los demás paran con `carpeta` en vez de empezar una a medias.
  */
-export function googleDriveRemote(token: TokenSource, label = 'Google Drive', canCreateRoot: () => boolean = () => true): Remote {
+export function googleDriveRemote(token: TokenSource, label = 'Google Drive', canCreateRoot: () => boolean = () => true, pause: (ms: number) => Promise<void> = sleep): Remote {
   const folders = new Map<RemoteDir, Promise<string>>()
 
-  async function call(url: string, init: RequestInit = {}, attempt = 0, renewed = false): Promise<Response> {
+  /**
+   * Una petición a Drive, con sus reintentos. `once`: sin reintentar por su cuenta si se corta o Drive no responde
+   * (`red`): una subida que crea un archivo se reintenta en `put`, que antes mira si ya se creó (026).
+   */
+  async function call(url: string, init: RequestInit = {}, attempt = 0, renewed = false, once = false): Promise<Response> {
     let res: Response
     try {
       res = await fetch(url, { ...init, headers: { ...(init.headers as Record<string, string>), Authorization: `Bearer ${await token(renewed)}` } })
     } catch (e) {
       if (e instanceof RemoteError) throw e
-      if (attempt < 2) {
-        await sleep(1000 * (attempt + 1))
+      if (attempt < 2 && !once) {
+        await pause(1000 * (attempt + 1))
         return call(url, init, attempt + 1, renewed)
       }
       throw new RemoteError('red', 'Sin conexión con Google Drive')
     }
     if (res.ok) return res
-    if (res.status === 401 && !renewed) return call(url, init, attempt, true)
+    if (res.status === 401 && !renewed) return call(url, init, attempt, true, once)
     // Con un permiso recién dado y aun así 401: lo han retirado desde la cuenta de Google.
     if (res.status === 401) throw new RemoteError('auth', 'Google pide volver a conectar la cuenta')
     const body = await res.text().catch(() => '')
     if (res.status === 403 && /storageQuotaExceeded/.test(body)) throw new RemoteError('lleno', 'Google Drive está lleno')
     const retry = res.status === 429 || res.status >= 500 || (res.status === 403 && /rateLimitExceeded|userRateLimitExceeded/.test(body))
+    if (retry && once) throw new RemoteError('red', `Google Drive no responde (${res.status})`)
     if (retry && attempt < 4) {
-      await sleep(1000 * 2 ** attempt + Math.random() * 500)
+      await pause(1000 * 2 ** attempt + Math.random() * 500)
       return call(url, init, attempt + 1, renewed)
     }
     if (res.status === 403) throw new RemoteError('auth', 'Google Drive no da permiso a la app')
@@ -101,7 +126,8 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
     return p
   }
 
-  async function upload(parent: string, name: string, bytes: Uint8Array, existing?: string) {
+  /** Sube `bytes` (crea el archivo o, con `existing`, sustituye su contenido). `once`: sin reintentos propios. */
+  async function upload(parent: string, name: string, bytes: Uint8Array, existing?: string, once = false) {
     const meta = existing ? {} : { name, parents: [parent], mimeType: BIN }
     const target = existing ? `${UPLOAD}/files/${existing}` : `${UPLOAD}/files`
     const method = existing ? 'PATCH' : 'POST'
@@ -112,17 +138,77 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
         bytes as BlobPart,
         `\r\n--${boundary}--`,
       ])
-      await call(`${target}?uploadType=multipart&fields=id`, { method, headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body })
+      await call(`${target}?uploadType=multipart&fields=id`, { method, headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body }, 0, false, once)
       return
     }
+    const session = await openSession(target, method, meta, bytes.length)
+    await sendResumable(session, bytes.length, (send) => send(bytes))
+  }
+
+  /** Abre una subida por partes. Abrirla no crea nada en Drive: se puede reintentar sin miedo. */
+  async function openSession(target: string, method: string, meta: object, size: number): Promise<string> {
     const start = await call(`${target}?uploadType=resumable&fields=id`, {
       method,
-      headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': BIN, 'X-Upload-Content-Length': String(bytes.length) },
+      headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': BIN, 'X-Upload-Content-Length': String(size) },
       body: JSON.stringify(meta),
     })
     const session = start.headers.get('Location')
     if (!session) throw new RemoteError('otro', 'Google Drive no ha abierto la subida')
-    await call(session, { method: 'PUT', headers: { 'Content-Type': BIN }, body: bytes as BodyInit })
+    return session
+  }
+
+  /**
+   * Envía por partes de 8 MB lo que `produce` va entregando (D42). Si una parte se corta o Drive no responde, se
+   * pregunta a la sesión hasta dónde llegó (`bytes *\/total`, que contesta 308 con `Range`) y se sigue desde ahí,
+   * unas pocas veces (026). La sesión no se guarda: si la vuelta muere, la próxima empieza de cero.
+   */
+  async function sendResumable(session: string, size: number, produce: (send: (bytes: Uint8Array) => Promise<void>) => Promise<void>) {
+    let buf = new Uint8Array(Math.min(PART, size))
+    let len = 0
+    /** Lo que Drive ya tiene antes de lo que hay en `buf`. */
+    let sent = 0
+    const flush = async () => {
+      /** Desde dónde de `buf` falta por enviar. */
+      let from = 0
+      for (let tries = 0; ; ) {
+        // La sesión ya está autorizada por su dirección: no lleva token. Un corte da `null`.
+        const res: Response | null = await fetch(session, { method: 'PUT', headers: { 'Content-Range': `bytes ${sent + from}-${sent + len - 1}/${size}` }, body: buf.slice(from, len) as BodyInit }).catch(() => null)
+        let next: number | null = null
+        if (res && (res.ok || res.status === 308)) next = res.ok ? size : nextByte(res)
+        else if (res && !(res.status >= 500 || res.status === 429)) throw new RemoteError(res.status === 403 ? 'lleno' : 'otro', `Google Drive ha respondido ${res.status} a una parte de la subida`)
+        // Lo guardado llega hasta el final de esta parte: la siguiente.
+        if (next !== null && next >= sent + len) break
+        if (++tries > 3) throw new RemoteError('red', 'Sin conexión con Google Drive')
+        if (next === null) {
+          await pause(1000 * 2 ** (tries - 1))
+          next = await uploadedSoFar(session, size).catch((e: unknown) => {
+            if (e instanceof RemoteError && e.code === 'red') return null
+            throw e
+          })
+          if (next === null) continue
+          if (next >= sent + len) break
+        }
+        // Drive tiene menos de lo enviado: lo que falta, otra vez. Si dice que tiene menos que antes de esta parte,
+        // la subida ya no cuadra y se empieza de cero en la vuelta siguiente.
+        if (next < sent) throw new RemoteError('otro', 'Google Drive ha perdido parte de la subida')
+        from = next - sent
+      }
+      sent += len
+      len = 0
+    }
+    await produce(async (bytes) => {
+      let off = 0
+      while (off < bytes.length) {
+        if (len === buf.length) await flush()
+        const n = Math.min(buf.length - len, bytes.length - off)
+        buf.set(bytes.subarray(off, off + n), len)
+        len += n
+        off += n
+      }
+    })
+    if (sent + len !== size) throw new RemoteError('otro', 'El tamaño de la subida no cuadra')
+    await flush()
+    buf = new Uint8Array(0)
   }
 
   return {
@@ -140,7 +226,19 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
       const parent = await folder(dir)
       // Solo los de la raíz se sustituyen; en `cambios` y `archivos` cada nombre se escribe una vez.
       const existing = dir === 'raiz' ? (await this.find(dir, name))?.id : undefined
-      await upload(parent, name, bytes, existing)
+      if (existing) return upload(parent, name, bytes, existing)
+      // Crear: si la respuesta se pierde, Drive puede haberlo creado igual. Antes de reintentar se mira si ya está
+      // (con el mismo tamaño): así no quedan dos archivos con el mismo nombre (026).
+      for (let attempt = 0; ; attempt++) {
+        try {
+          return await upload(parent, name, bytes, undefined, true)
+        } catch (e) {
+          if (!(e instanceof RemoteError && e.code === 'red') || attempt >= 2) throw e
+          await pause(1000 * (attempt + 1))
+          const there = await this.find(dir, name)
+          if (there && there.size === bytes.length) return
+        }
+      }
     },
     async peek(cursor) {
       // Cursor: fecha de creación (del servidor) de lo último visto y los nombres creados en ese instante.
@@ -171,43 +269,8 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
     },
     async putStream(dir, name, size, produce) {
       const parent = await folder(dir)
-      const start = await call(`${UPLOAD}/files?uploadType=resumable&fields=id`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Type': BIN, 'X-Upload-Content-Length': String(size) },
-        body: JSON.stringify({ name, parents: [parent], mimeType: BIN }),
-      })
-      const session = start.headers.get('Location')
-      if (!session) throw new RemoteError('otro', 'Google Drive no ha abierto la subida')
-      let buf = new Uint8Array(PART)
-      let len = 0
-      let sent = 0
-      const flush = async (last: boolean) => {
-        const end = sent + len - 1
-        let res: Response
-        try {
-          // La sesión ya está autorizada por su dirección: no lleva token.
-          res = await fetch(session, { method: 'PUT', headers: { 'Content-Range': `bytes ${sent}-${end}/${size}` }, body: buf.slice(0, len) as BodyInit })
-        } catch {
-          throw new RemoteError('red', 'Sin conexión con Google Drive')
-        }
-        // 308: Drive ha recibido la parte y espera la siguiente.
-        if (!(last ? res.ok : res.status === 308)) throw new RemoteError(res.status === 403 ? 'lleno' : 'otro', `Google Drive ha respondido ${res.status} a una parte de la subida`)
-        sent += len
-        len = 0
-      }
-      await produce(async (bytes) => {
-        let off = 0
-        while (off < bytes.length) {
-          if (len === PART) await flush(false)
-          const n = Math.min(PART - len, bytes.length - off)
-          buf.set(bytes.subarray(off, off + n), len)
-          len += n
-          off += n
-        }
-      })
-      if (sent + len !== size) throw new RemoteError('otro', 'El tamaño de la subida no cuadra')
-      await flush(true)
-      buf = new Uint8Array(0)
+      const session = await openSession(`${UPLOAD}/files`, 'POST', { name, parents: [parent], mimeType: BIN }, size)
+      await sendResumable(session, size, produce)
     },
     async rootState() {
       const live = await listQuery(`${rootQuery()} and trashed = false`, 'id,name')

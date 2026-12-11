@@ -22,7 +22,10 @@ export interface Remote {
   /** Un archivo por su nombre (sin listar la carpeta entera). */
   find(dir: RemoteDir, name: string): Promise<RemoteFile | null>
   get(dir: RemoteDir, file: RemoteFile): Promise<Uint8Array>
-  /** Crea el archivo. Si ya hay uno con ese nombre, lo sustituye. */
+  /**
+   * Crea el archivo. En la raíz, si ya hay uno con ese nombre, lo sustituye; en `cambios` y `archivos` cada nombre
+   * se escribe una vez, y un reintento tras un corte no lo crea dos veces (026).
+   */
   put(dir: RemoteDir, name: string, bytes: Uint8Array): Promise<void>
   /** A la papelera de la nube (Drive la vacía sola a los 30 días). */
   remove(dir: RemoteDir, file: RemoteFile): Promise<void>
@@ -34,8 +37,9 @@ export interface Remote {
   /** Un trozo de un archivo (D42): para bajar un vídeo grande sin tenerlo entero en memoria. */
   getRange(dir: RemoteDir, file: RemoteFile, offset: number, length: number): Promise<Uint8Array>
   /**
-   * Sube un archivo de `size` bytes que `produce` va entregando por trozos (D42). Si algo falla, no queda
-   * nada a medias en la carpeta: se vuelve a subir entero la próxima vez.
+   * Sube un archivo de `size` bytes que `produce` va entregando por trozos (D42). Una parte que se corta se
+   * reanuda donde llegó (026); si aun así falla, no queda nada a medias en la carpeta y se vuelve a subir entero
+   * la próxima vez.
    */
   putStream(dir: RemoteDir, name: string, size: number, produce: (send: (bytes: Uint8Array) => Promise<void>) => Promise<void>): Promise<void>
   /**

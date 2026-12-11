@@ -733,7 +733,7 @@ describe('sincronización fiable (026)', { timeout: 30_000 }, () => {
     expect(puts).toEqual([`put archivos/${photo.id}.thumb`, `put cambios/${packageName('andr0262', 1)}`, `put archivos/${photo.id}.jpg`])
   })
 
-  it.fails('dos paquetes con el mismo nombre y contenido distinto: se fusionan los dos', async () => {
+  it('dos paquetes con el mismo nombre y contenido distinto: se fusionan los dos', async () => {
     const remote = memoryRemote()
     const a = await device('aaaa0263', true)
     const b = await device('bbbb0263', true)
@@ -746,7 +746,7 @@ describe('sincronización fiable (026)', { timeout: 30_000 }, () => {
     expect(await notes(b.store)).toEqual(['Dos', 'Uno'])
   })
 
-  it.fails('con la app cerrada también se fusionan los dos, y el cursor no pasa un nombre si falla uno de ellos', async () => {
+  it('con la app cerrada también se fusionan los dos, y el cursor no pasa un nombre si falla uno de ellos', async () => {
     const remote = memoryRemote()
     const clock = manualClock()
     const android = await device('andr0264', true, clock)
@@ -774,5 +774,20 @@ describe('sincronización fiable (026)', { timeout: 30_000 }, () => {
     await pullInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER })
     expect(await notes(android.store)).toEqual(['Antes', 'Dos', 'Uno'])
     expect(JSON.parse((await android.store.getMeta('sync_applied_bg'))!).ipho0264).toBe(1)
+  })
+
+  it('con un tope de paquetes por vuelta, dos con el mismo nombre no se separan', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const android = await device('andr0265', true, clock)
+    const iphone = await device('ipho0265', false, clock)
+    await sync(android, remote)
+    await sync(iphone, remote)
+    clock.advance(1000)
+    const uno = await iphone.store.create({ type: 'note', date: '2026-10-21', data: { text: 'Uno', files: [] } })
+    await sync(iphone, remote)
+    withDuplicate(remote, packageName('ipho0265', 1), await rawPackage({ device: 'ipho0265', seq: 1, records: [{ ...uno, id: crypto.randomUUID(), data: { text: 'Dos', files: [] } }] }))
+    expect(await pullInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER, limit: 1 })).toMatchObject({ packages: 2 })
+    expect(await notes(android.store)).toEqual(['Dos', 'Uno'])
   })
 })
