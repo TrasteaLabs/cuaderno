@@ -294,7 +294,9 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
   await store.setMeta(META_SYNC_APPLIED, JSON.stringify(applied))
   if (failure) throw failure
 
-  // 2. Archivos: subir lo que falta, bajar lo que falta y retirar lo quitado.
+  // 2. Archivos: qué falta subir, bajar o retirar. Van en dos tandas (D112): las miniaturas antes que los
+  // cambios, y los originales después. Así lo apuntado nunca espera a un vídeo, y el otro móvil recibe cada
+  // recuerdo ya con su miniatura; el original llega detrás.
   const remoteFiles = new Map((await archivos).map((f) => [f.name, f]))
   const all = await store.listFiles(true)
   // Solo se sube lo que usa algún registro: lo elegido en un formulario que aún no se ha guardado (o
@@ -303,14 +305,15 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
     (await store.list({ includeDeleted: true })).map((r) => r.data),
     new Set(all.map((f) => f.id)),
   )
-  type Job = { kind: 'up' | 'down' | 'remove'; name: string; path: string }
-  const jobs: Job[] = []
+  const thumbs: FileJob[] = []
+  const originals: FileJob[] = []
   for (const f of all) {
     const media = { name: remoteMediaName(f), path: mediaPath(f.id, f.ext) }
     const thumb = { name: remoteThumbName(f.id), path: thumbPath(f.id) }
     const parts = f.hasThumb ? [media, thumb] : [media]
     for (const p of parts) {
       const there = remoteFiles.has(p.name)
+      const jobs = p === thumb ? thumbs : originals
       if (f.deletedAt) {
         if (there) jobs.push({ kind: 'remove', ...p })
         continue
@@ -320,31 +323,36 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
       else if (!here && there && (p === thumb || keep(f))) jobs.push({ kind: 'down', ...p })
     }
   }
-  n = 0
-  for (const job of jobs) {
-    o.onProgress?.({ label: job.kind === 'up' ? 'Subiendo fotos y documentos…' : job.kind === 'down' ? 'Trayendo fotos y documentos…' : 'Ordenando la carpeta…', done: n++, total: jobs.length })
+  const total = thumbs.length + originals.length
+  let step = 0
+  const runJob = async (job: FileJob) => {
+    o.onProgress?.({ label: job.kind === 'up' ? 'Subiendo fotos y documentos…' : job.kind === 'down' ? 'Trayendo fotos y documentos…' : 'Ordenando la carpeta…', done: step++, total })
+    if (job.kind === 'up') {
+      await uploadFile(remote, files, job.path, job.name, passphrase, salt, iterations, o.streamMin)
+      result.uploaded++
+      result.created.push(job.name)
+    } else if (job.kind === 'down') {
+      await downloadFile(remote, remoteFiles.get(job.name)!, passphrase, files, job.path, o.streamMin)
+      result.downloaded++
+    } else {
+      await remote.remove('archivos', remoteFiles.get(job.name)!)
+    }
+  }
+
+  // 2a. Las miniaturas. Un archivo que falla no para el resto: se reintenta en la siguiente vuelta. Lo que
+  // para todo (sin permiso, Drive lleno, sin conexión, sin carpeta) para la vuelta y se dice: sin red, el
+  // paquete tampoco subiría.
+  for (const job of thumbs) {
     try {
-      if (job.kind === 'up') {
-        await uploadFile(remote, files, job.path, job.name, passphrase, salt, iterations, o.streamMin)
-        result.uploaded++
-        result.created.push(job.name)
-      } else if (job.kind === 'down') {
-        await downloadFile(remote, remoteFiles.get(job.name)!, passphrase, files, job.path, o.streamMin)
-        result.downloaded++
-      } else {
-        await remote.remove('archivos', remoteFiles.get(job.name)!)
-      }
+      await runJob(job)
     } catch (e) {
-      // Un archivo que falla no para el resto: se reintenta en la siguiente vuelta.
-      // Lo que para todo (sin permiso, Drive lleno, sin conexión, sin carpeta) para la vuelta y se dice.
-      if (['auth', 'caducado', 'carpeta', 'papelera', 'lleno', 'red'].includes(String((e as { code?: string }).code))) throw e
+      if (STOPS_ALL.includes(codeOf(e))) throw e
       console.error(e)
       result.pending++
     }
   }
 
-  // 3. Subir los cambios de este móvil (sin devolver lo que acaba de llegar). Después de los archivos:
-  // así el otro móvil recibe cada recuerdo con sus fotos ya en la carpeta.
+  // 3. Subir los cambios de este móvil (sin devolver lo que acaba de llegar).
   const since = (await store.getMeta(META_SYNC_PUSHED)) ?? ''
   const changes = await changesSince(store, since)
   const records = changes.records.filter((r) => pulled.get(`r:${r.id}`) !== r.hlc)
@@ -365,17 +373,35 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
   // Compactar (D42): cada tantos paquetes, una foto del cuaderno entero, para que un móvil nuevo no tenga
   // que bajarlos todos. Los paquetes se quedan: son la historia.
   const vector: Record<string, number> = { ...applied, [store.device]: Number((await store.getMeta(META_SYNC_SEQ)) ?? 0) || ownSeq }
-  const total = Object.values(vector).reduce((a, b) => a + b, 0)
-  if (total - (snapshots[0]?.total ?? 0) >= (o.snapshotEvery ?? SNAPSHOT_EVERY)) {
+  const packages = Object.values(vector).reduce((a, b) => a + b, 0)
+  if (packages - (snapshots[0]?.total ?? 0) >= (o.snapshotEvery ?? SNAPSHOT_EVERY)) {
     o.onProgress?.({ label: 'Ordenando la carpeta…', done: 0, total: 0 })
     const everything = await changesSince(store, '')
     const manifest: PackageManifest = { format: 1, kind: 'foto', vector, app: o.app ?? '', schema: SCHEMA_VERSION, device: store.device, seq: vector[store.device], createdAt: new Date().toISOString(), records: everything.records, files: everything.files }
-    const name = snapshotName(store.device, total)
+    const name = snapshotName(store.device, packages)
     await remote.put('cambios', name, await encryptBytes(await encodePackage(manifest), passphrase, salt, iterations))
     result.created.push(name)
   }
 
-  // 4. Liberar espacio (D40): solo lo que ya está entero en la carpeta y tiene su miniatura aquí.
+  // 4. Los originales (y lo que hay que bajar o retirar). Lo apuntado ya está en la carpeta: si se corta la
+  // red o caduca el permiso, lo que queda se cuenta como pendiente y va en la vuelta siguiente, sin dar la
+  // vuelta por fallida. Lo que necesita a la familia (sin permiso, Drive lleno, sin carpeta) sí se dice.
+  for (let i = 0; i < originals.length; i++) {
+    try {
+      await runJob(originals[i])
+    } catch (e) {
+      const code = codeOf(e)
+      if (NEEDS_FAMILY.includes(code)) throw e
+      console.error(e)
+      if (code === 'red' || code === 'caducado') {
+        result.pending += originals.length - i
+        break
+      }
+      result.pending++
+    }
+  }
+
+  // 5. Liberar espacio (D40): solo lo que ya está entero en la carpeta y tiene su miniatura aquí.
   if (o.freeSpace) {
     // Se vuelve a listar: incluye lo que se acaba de subir.
     const stored = new Map((await remote.list('archivos')).map((f) => [f.name, f]))
@@ -397,6 +423,13 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
 }
 
 type Incoming = { file: RemoteFile; device: string; seq: number }
+type FileJob = { kind: 'up' | 'down' | 'remove'; name: string; path: string }
+
+/** Fallos de la nube que necesitan a la familia: no se arreglan reintentando. */
+const NEEDS_FAMILY = ['auth', 'carpeta', 'papelera', 'lleno']
+/** Lo que para la vuelta entera si pasa antes de subir lo apuntado. */
+const STOPS_ALL = [...NEEDS_FAMILY, 'caducado', 'red']
+const codeOf = (e: unknown) => String((e as { code?: string })?.code)
 
 /**
  * Baja en paralelo los paquetes pendientes (ordenados por móvil y número) y se queda, de cada móvil, con
@@ -558,7 +591,7 @@ export interface BackgroundPushOptions {
   iterations?: number
 }
 
-/** `waiting`: hay fotos o documentos nuevos; se queda todo para la app, que los sube antes (D41). */
+/** `waiting`: hay fotos o documentos nuevos; se queda todo para la app, que sube antes sus miniaturas (D112). */
 export type BackgroundPush = { sent: number; name?: string; waiting?: 'archivos' }
 
 /**

@@ -305,3 +305,14 @@ export function memoryFileStore(): FileStore & { files: Map<string, Uint8Array> 
     },
   }
 }
+
+/** Marca de la dirección de una miniatura que hace de foto grande mientras no está el original (D112). */
+export const THUMB_STANDIN = '#miniatura'
+
+/** El original aún no está ni aquí ni en la carpeta (el otro móvil aún no lo ha subido, o no hay conexión). */
+export class NotHereYet extends Error {
+  constructor() {
+    super('Aún no ha llegado del otro móvil')
+    this.name = 'NotHereYet'
+  }
+}

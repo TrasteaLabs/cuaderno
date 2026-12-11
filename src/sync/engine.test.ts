@@ -693,7 +693,7 @@ function withDuplicate(remote: ReturnType<typeof memoryRemote>, name: string, by
 }
 
 describe('sincronización fiable (026)', { timeout: 30_000 }, () => {
-  it.fails('lo apuntado sube aunque el original de una foto no pueda subir: queda pendiente y llega con su miniatura', async () => {
+  it('lo apuntado sube aunque el original de una foto no pueda subir: queda pendiente y llega con su miniatura', async () => {
     const remote = memoryRemote()
     const android = await device('andr0261', true)
     const iphone = await device('ipho0261', false)
@@ -723,7 +723,7 @@ describe('sincronización fiable (026)', { timeout: 30_000 }, () => {
     expect(await fetchRemoteFile(remote, PASS, iphone.files, photo)).toBe(true)
   })
 
-  it.fails('el orden de subida: miniaturas, después lo apuntado y al final los originales', async () => {
+  it('el orden de subida: miniaturas, después lo apuntado y al final los originales', async () => {
     const remote = memoryRemote()
     const a = await device('andr0262', true)
     const photo = await addPhoto(a)

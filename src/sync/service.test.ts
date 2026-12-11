@@ -6,10 +6,10 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { memoryStore } from '../test/memoryStore'
-import { memoryFileStore } from '../store/files'
+import { mediaPath, memoryFileStore, NotHereYet, thumbPath, THUMB_STANDIN } from '../store/files'
 import { META_PASSPHRASE } from '../store/backup/backup'
 import { memoryRemote, RemoteError, type Remote } from './remote'
-import { canLeavePage, pageIsQuiet, META_SYNC_BACKEND, META_SYNC_ERROR, META_SYNC_REFRESH, SyncService } from './service'
+import { canLeavePage, pageIsQuiet, META_SYNC_BACKEND, META_SYNC_ERROR, META_SYNC_REFRESH, SyncService, withRemoteFiles } from './service'
 import { captureWebLogin, completeWebLogin, savedWebToken, silentTried, startWebLogin, WEB_TOKEN_KEY, webLoginUrl, webNav } from './auth'
 
 const PASS = 'frase de la familia'
@@ -536,5 +536,46 @@ describe('el permiso de la web se renueva sin avisar (026)', { timeout: 30_000 }
     expect(silentTried()).toBe(true)
     vi.setSystemTime(new Date('2026-12-11T10:11:00Z'))
     expect(silentTried()).toBe(false)
+  })
+})
+
+describe('mientras el original no ha llegado (026)', { timeout: 30_000 }, () => {
+  it('una foto se ve con su miniatura (sin quedarse con ella), un vídeo no da error y, al llegar, el original', async () => {
+    const remote = memoryRemote()
+    const a = await phone(() => remote)
+    await a.sync.init()
+    const add = async (ext: string, mime: string) => {
+      const id = crypto.randomUUID()
+      await a.sync.files.write(mediaPath(id, ext), new Uint8Array([1, 2, 3]))
+      await a.sync.files.write(thumbPath(id), new Uint8Array([9]))
+      return a.store.addFile({ id, mime, name: `x.${ext}`, ext, size: 3, width: 10, height: 10, hasThumb: true, takenAt: null })
+    }
+    const photo = await add('jpg', 'image/jpeg')
+    const video = await add('mp4', 'video/mp4')
+    await a.store.create({ type: 'note', date: '2026-12-11', data: { text: 'Con foto y vídeo', files: [photo.id, video.id] } })
+    const put = remote.put.bind(remote)
+    remote.put = async (dir, name, bytes) => {
+      if (name === `${photo.id}.jpg` || name === `${video.id}.mp4`) throw new RemoteError('red', 'Se ha cortado')
+      return put(dir, name, bytes)
+    }
+    await a.sync.sync()
+    expect(a.sync.getStatus().error).toBeNull()
+
+    const bStore = await memoryStore('movilb')
+    await bStore.setMeta(META_PASSPHRASE, PASS)
+    await bStore.setMeta(META_SYNC_BACKEND, 'dev')
+    const b = new SyncService(bStore, memoryFileStore(), false, () => remote)
+    await b.init()
+    await b.sync()
+    expect(await notes(bStore)).toEqual(['Con foto y vídeo'])
+    const files = withRemoteFiles(b.files, () => b)
+    const standIn = await files.url(mediaPath(photo.id, 'jpg'), 'image/jpeg')
+    expect(standIn).toBe(`mem://${thumbPath(photo.id)}${THUMB_STANDIN}`)
+    await expect(files.url(mediaPath(video.id, 'mp4'), 'video/mp4')).rejects.toBeInstanceOf(NotHereYet)
+
+    remote.put = put
+    await a.sync.sync()
+    expect(await files.url(mediaPath(photo.id, 'jpg'), 'image/jpeg')).toBe(`mem://${mediaPath(photo.id, 'jpg')}`)
+    expect(await files.url(mediaPath(video.id, 'mp4'), 'video/mp4')).toBe(`mem://${mediaPath(video.id, 'mp4')}`)
   })
 })

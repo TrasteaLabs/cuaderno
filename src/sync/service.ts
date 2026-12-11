@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core'
 import type { FileMeta } from '../domain/types'
 import { META_PASSPHRASE } from '../store/backup/backup'
-import type { FileStore } from '../store/files'
+import { NotHereYet, THUMB_STANDIN, type FileStore } from '../store/files'
 import type { Store } from '../store/records'
 import { accountEmail, completeWebLogin, forgetNativeToken, forgetWebToken, googleAvailable, nativeAccessToken, NOT_CONFIGURED, savedWebToken, silentTried, startWebLogin, syncBackend, type Backend, type WebTokens } from './auth'
 import { backgroundDevice, fetchRemoteFile, folderId, META_SYNC_APPLIED, META_SYNC_APPLIED_BG, META_SYNC_FOLDER, META_SYNC_PUSHED, META_SYNC_SEQ, remoteMediaName, remoteThumbName, syncOnce, SyncError, type FolderInfo, type PeerInfo, type SyncProgress, type SyncResult } from './engine'
@@ -581,9 +581,14 @@ export function withRemoteFiles<F extends FileStore>(files: F, sync: () => SyncS
     },
     async url(path: string, mime: string) {
       await ensure(path)
-      // Sin conexión, una foto que solo está en Drive se ve con su miniatura.
       const m = MEDIA.exec(path)
-      if (m && !(await files.exists(path)) && (await files.exists(`thumbs/${m[1]}.jpg`))) return files.url(`thumbs/${m[1]}.jpg`, 'image/jpeg')
+      if (m && !(await files.exists(path))) {
+        // Sin conexión, o mientras el original aún no ha subido desde el otro móvil (D112), una foto se ve con su
+        // miniatura. Va marcada para que no se guarde como la grande: al volver a abrirla, ya con el original, se ve
+        // la de verdad. Un vídeo o un documento no tienen con qué sustituirse: se dice que aún no está.
+        if (mime.startsWith('image/') && (await files.exists(`thumbs/${m[1]}.jpg`))) return `${await files.url(`thumbs/${m[1]}.jpg`, 'image/jpeg')}${THUMB_STANDIN}`
+        if (!mime.startsWith('image/')) throw new NotHereYet()
+      }
       return files.url(path, mime)
     },
     // Compartir, el archivo ZIP o aligerar un vídeo leen el archivo desde Android: tiene que estar aquí.

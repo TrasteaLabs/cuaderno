@@ -2,7 +2,7 @@ import { Icon } from './icons/Icon'
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { useLive, useServices } from '../app/services'
 import type { FileMeta } from '../domain/types'
-import { mediaPath, thumbPath } from '../store/files'
+import { mediaPath, NotHereYet, thumbPath, THUMB_STANDIN } from '../store/files'
 import { importFile, isAudio, isImage, isVideo, MediaTooLongError, type Clip } from '../store/media'
 import { useFeedback } from './feedback'
 import { CropSheet } from './CropSheet'
@@ -41,7 +41,8 @@ export function useFileUrl(file: FileMeta | null | undefined, full = false): str
     setUrl(null)
     files.url(src.path, src.mime).then(
       (u) => {
-        urlCache.set(src.path, u)
+        // La miniatura que hace de grande mientras falta el original (D112) no se guarda: la próxima vez, el original.
+        if (!u.endsWith(THUMB_STANDIN)) urlCache.set(src.path, u)
         if (!cancelled) setUrl(u)
       },
       () => undefined,
@@ -77,7 +78,7 @@ export async function prefetchPhotos(services: ReturnType<typeof useServices>, i
       const src = sourceOf(f, images.length === 1)
       if (!src) return
       const url = urlCache.get(src.path) ?? (await services.files.url(src.path, src.mime))
-      urlCache.set(src.path, url)
+      if (!url.endsWith(THUMB_STANDIN)) urlCache.set(src.path, url)
       if (decoded.has(url)) return
       const img = new Image()
       img.src = url
@@ -309,10 +310,15 @@ export function AudioPlayer({ file, label }: { file: FileMeta; label?: string })
   )
 }
 
+/** Lo que se dice si un documento no se puede abrir. */
+export const openFileError = (e: unknown) => (e instanceof NotHereYet ? 'Este documento aún no ha llegado del otro móvil' : 'No hay ninguna app para abrir este archivo')
+
 /** Abre el visor del sistema (PDF) o comparte; en web abre en pestaña. */
 export async function openFile(services: ReturnType<typeof useServices>, file: FileMeta) {
   const path = mediaPath(file.id, file.ext)
+  // Si no está aquí, se trae de la carpeta; si tampoco está allí, aún no ha llegado del otro móvil (D112).
   const uri = await services.files.nativeUri(path)
+  if (!(await services.files.exists(path))) throw new NotHereYet()
   if (uri) {
     const { FileOpener } = await import('@capacitor-community/file-opener')
     await FileOpener.open({ filePath: uri, contentType: file.mime, openWithDefault: true })
