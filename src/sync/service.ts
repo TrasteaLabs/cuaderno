@@ -4,7 +4,7 @@ import { META_PASSPHRASE } from '../store/backup/backup'
 import { NotHereYet, THUMB_STANDIN, type FileStore } from '../store/files'
 import type { Store } from '../store/records'
 import { accountEmail, completeWebLogin, forgetNativeToken, forgetWebToken, googleAvailable, nativeAccessToken, NOT_CONFIGURED, RENEW_BEFORE_MS, savedWebToken, silentTried, startWebLogin, syncBackend, type Backend, type WebTokens } from './auth'
-import { backgroundDevice, fetchRemoteFile, folderId, META_SYNC_APPLIED, META_SYNC_APPLIED_BG, META_SYNC_FOLDER, META_SYNC_PUSHED, META_SYNC_SEQ, remoteMediaName, remoteThumbName, syncOnce, SyncError, type FolderInfo, type PeerInfo, type SyncProgress, type SyncResult } from './engine'
+import { backgroundDevice, fetchRemoteFile, folderId, META_SYNC_APPLIED, META_SYNC_APPLIED_BG, META_SYNC_COMPACT, META_SYNC_CURSOR, META_SYNC_FOLDER, META_SYNC_SNAPSHOTS, META_SYNC_PUSHED, META_SYNC_SEQ, remoteMediaName, remoteThumbName, syncOnce, SyncError, type FolderInfo, type PeerInfo, type SyncProgress, type SyncResult } from './engine'
 import { decryptBytes } from '../store/backup/crypto'
 import { googleDriveRemote } from './googleDrive'
 import { devRemote, RemoteError, type Remote, type RemoteErrorCode } from './remote'
@@ -331,7 +331,7 @@ export class SyncService {
     // La escucha automática sigue: sin conexión no hace nada, y si se vuelve a conectar ya está.
     clearTimeout(this.timer)
     await this.running?.catch(() => undefined)
-    for (const k of [META_SYNC_BACKEND, META_SYNC_ACCOUNT, META_SYNC_REFRESH, META_SYNC_LAST, META_SYNC_ERROR, META_SYNC_PUSHED, META_SYNC_APPLIED, META_SYNC_APPLIED_BG, META_SYNC_PEERS, META_SYNC_FOLDER]) await this.store.setMeta(k, null)
+    for (const k of [META_SYNC_BACKEND, META_SYNC_ACCOUNT, META_SYNC_REFRESH, META_SYNC_LAST, META_SYNC_ERROR, META_SYNC_PUSHED, META_SYNC_APPLIED, META_SYNC_APPLIED_BG, META_SYNC_PEERS, META_SYNC_FOLDER, META_SYNC_CURSOR, META_SYNC_SNAPSHOTS, META_SYNC_COMPACT]) await this.store.setMeta(k, null)
     forgetNativeToken()
     forgetWebToken()
     this.webTokens = null

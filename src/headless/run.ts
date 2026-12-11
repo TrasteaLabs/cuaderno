@@ -114,6 +114,7 @@ async function run(n: HeadlessNative, mode: HeadlessMode, deps: HeadlessDeps, do
   done.sent = pushed.sent
   if (pull?.error) throw pull.error
   if (pull?.waiting === 'version') return { state: 'espera-app', error: 'El otro móvil tiene una versión más nueva de la app' }
+  if (pull?.waiting === 'foto') return { state: 'espera-app', error: 'Faltan paquetes que solo están en la foto del cuaderno (D113)' }
   return { state: pushed.waiting ? 'archivos' : 'ok' }
 }
 

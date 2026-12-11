@@ -98,14 +98,14 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
 
   const json = async <T>(url: string, init?: RequestInit) => (await (await call(url, init)).json()) as T
 
-  async function listQuery(query: string, fields = 'id,name,size'): Promise<RemoteFile[]> {
+  async function listQuery(query: string, fields = 'id,name,size,createdTime'): Promise<RemoteFile[]> {
     const out: RemoteFile[] = []
     let page: string | undefined
     do {
       const params = new URLSearchParams({ q: query, fields: `nextPageToken,files(${fields})`, pageSize: '1000', orderBy: 'createdTime', spaces: 'drive' })
       if (page) params.set('pageToken', page)
-      const r = await json<{ nextPageToken?: string; files: { id: string; name: string; size?: string }[] }>(`${API}/files?${params}`)
-      for (const f of r.files) out.push({ id: f.id, name: f.name, size: Number(f.size ?? 0) })
+      const r = await json<{ nextPageToken?: string; files: { id: string; name: string; size?: string; createdTime?: string }[] }>(`${API}/files?${params}`)
+      for (const f of r.files) out.push({ id: f.id, name: f.name, size: Number(f.size ?? 0), ...(f.createdTime ? { createdTime: f.createdTime } : {}) })
       page = r.nextPageToken
     } while (page)
     return out
@@ -231,6 +231,11 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
     label,
     async list(dir) {
       return listQuery(`'${q(await folder(dir))}' in parents and mimeType != '${FOLDER}' and trashed = false`)
+    },
+    async listSince(dir, since) {
+      // Por la fecha de creación del servidor, como `peek` (027): con `drive.file` basta y no hace falta seguir el
+      // registro de cambios de Drive (`changes.list`), que trae también lo movido y lo quitado.
+      return listQuery(`'${q(await folder(dir))}' in parents and mimeType != '${FOLDER}' and trashed = false and createdTime >= '${q(since)}'`)
     },
     async find(dir, name) {
       return (await listQuery(`name = '${q(name)}' and '${q(await folder(dir))}' in parents and trashed = false`))[0] ?? null

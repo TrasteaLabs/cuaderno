@@ -3,7 +3,8 @@
  * único. Todo lo que entra ya va cifrado: aquí solo se mueven bytes.
  *
  *   Cuaderno/            cuaderno.json (sal y comprobación de la frase de paso)
- *   Cuaderno/cambios/    <móvil>-<n.º>.cdc: paquetes de cambios de cada móvil, solo se añaden
+ *   Cuaderno/cambios/    <móvil>-<n.º>.cdc: paquetes de cambios de cada móvil, y snap-<móvil>-<total>.cdc: fotos del
+ *                        cuaderno entero; lo que está dentro de las dos fotos más completas va a la papelera (D113)
  *   Cuaderno/archivos/   <id>.<ext> (original) y <id>.thumb (miniatura) de cada archivo
  */
 export type RemoteDir = 'raiz' | 'cambios' | 'archivos'
@@ -13,12 +14,20 @@ export interface RemoteFile {
   id: string
   name: string
   size: number
+  /** Cuándo se creó, según la nube (ISO). Sirve de cursor para pedir solo lo nuevo (027). */
+  createdTime?: string
 }
 
 export interface Remote {
   /** Nombre para mostrar: la cuenta o la carpeta. */
   readonly label: string
   list(dir: RemoteDir): Promise<RemoteFile[]>
+  /**
+   * Lo creado en `dir` desde `since` (ISO, incluido), con su `createdTime` (027). La nube puede tardar unos
+   * segundos en enseñar lo recién creado: quien pregunta deja un margen de solape y, de vez en cuando, pide la lista
+   * entera.
+   */
+  listSince(dir: 'cambios' | 'archivos', since: string): Promise<RemoteFile[]>
   /** Un archivo por su nombre (sin listar la carpeta entera). */
   find(dir: RemoteDir, name: string): Promise<RemoteFile | null>
   get(dir: RemoteDir, file: RemoteFile): Promise<Uint8Array>
@@ -93,26 +102,42 @@ export class RemoteError extends Error {
   }
 }
 
-/** Nube en memoria, para los tests. `root` fuerza dónde está la carpeta (la de siempre en la papelera…). */
-export function memoryRemote(): Remote & { dirs: Map<RemoteDir, Map<string, Uint8Array>>; calls: string[]; root?: RootState } {
+/**
+ * Nube en memoria, para los tests. `root` fuerza dónde está la carpeta (la de siempre en la papelera…). `created`
+ * guarda cuándo se creó cada archivo (`<dir>/<nombre>`), con el reloj del sistema; `hidden`, lo que aún no sale en
+ * las listas (como Drive, que a veces tarda unos segundos en enseñar lo recién creado).
+ */
+export function memoryRemote(): Remote & { dirs: Map<RemoteDir, Map<string, Uint8Array>>; calls: string[]; root?: RootState; created: Map<string, string>; hidden: Set<string> } {
   const dirs = new Map<RemoteDir, Map<string, Uint8Array>>([
     ['raiz', new Map()],
     ['cambios', new Map()],
     ['archivos', new Map()],
   ])
   const calls: string[] = []
+  const created = new Map<string, string>()
+  const hidden = new Set<string>()
+  const entry = (dir: RemoteDir, name: string, b: Uint8Array): RemoteFile => ({ id: `${dir}/${name}`, name, size: b.length, createdTime: created.get(`${dir}/${name}`) })
+  const visible = (dir: RemoteDir) => [...dirs.get(dir)!.entries()].filter(([name]) => !hidden.has(`${dir}/${name}`))
   return {
     label: 'memoria',
     dirs,
     calls,
+    created,
+    hidden,
     async list(dir) {
       calls.push(`list ${dir}`)
-      return [...dirs.get(dir)!.entries()].map(([name, b]) => ({ id: `${dir}/${name}`, name, size: b.length }))
+      return visible(dir).map(([name, b]) => entry(dir, name, b))
+    },
+    async listSince(dir, since) {
+      calls.push(`since ${dir}`)
+      return visible(dir)
+        .map(([name, b]) => entry(dir, name, b))
+        .filter((f) => (f.createdTime ?? '') >= since)
     },
     async find(dir, name) {
       calls.push(`find ${dir}/${name}`)
       const b = dirs.get(dir)!.get(name)
-      return b ? { id: `${dir}/${name}`, name, size: b.length } : null
+      return b && !hidden.has(`${dir}/${name}`) ? entry(dir, name, b) : null
     },
     async get(dir, file) {
       calls.push(`get ${dir}/${file.name}`)
@@ -122,11 +147,13 @@ export function memoryRemote(): Remote & { dirs: Map<RemoteDir, Map<string, Uint
     },
     async put(dir, name, bytes) {
       calls.push(`put ${dir}/${name}`)
+      if (dir !== 'raiz' || !dirs.get(dir)!.has(name)) created.set(`${dir}/${name}`, new Date().toISOString())
       dirs.get(dir)!.set(name, bytes.slice())
     },
     async remove(dir, file) {
       calls.push(`remove ${dir}/${file.name}`)
       dirs.get(dir)!.delete(file.name)
+      created.delete(`${dir}/${file.name}`)
     },
     async peek(cursor) {
       return peekByListing(this, cursor)
@@ -174,6 +201,9 @@ export function devRemote(base = '/__fakedrive', token?: (force?: boolean) => Pr
     label: 'Drive de desarrollo',
     async list(dir) {
       return (await (await call(`${dir}/`)).json()) as RemoteFile[]
+    },
+    async listSince(dir, since) {
+      return (await this.list(dir)).filter((f) => (f.createdTime ?? '') >= since)
     },
     async find(dir, name) {
       return (await this.list(dir)).find((f) => f.name === name) ?? null

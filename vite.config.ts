@@ -145,7 +145,11 @@ function fakeDrive(): Plugin {
       const folder = new URL(`${dir}/`, root)
       mkdirSync(folder, { recursive: true })
       if (req.method === 'GET' && !name) {
-        const list = readdirSync(folder).map((n) => ({ id: `${dir}/${n}`, name: n, size: statSync(new URL(n, folder)).size }))
+        // Cuándo se creó cada archivo, como Drive (027): en `cambios` y `archivos` no se reescriben, así que vale su fecha.
+        const list = readdirSync(folder).map((n) => {
+          const st = statSync(new URL(n, folder))
+          return { id: `${dir}/${n}`, name: n, size: st.size, createdTime: st.mtime.toISOString() }
+        })
         res.setHeader('Content-Type', 'application/json')
         return res.end(JSON.stringify(list))
       }

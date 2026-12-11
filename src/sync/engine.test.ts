@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { memoryStore, manualClock } from '../test/memoryStore'
 import { memoryFileStore, mediaPath, thumbPath } from '../store/files'
 import { decryptBytes, encryptBytes } from '../store/backup/crypto'
@@ -321,7 +321,9 @@ describe('sincronización por la carpeta de Drive (D39)', { timeout: 30_000 }, (
     const r = await run(c)
     const gets = remote.calls.filter((x) => x.startsWith('get cambios/'))
     expect(gets.some((x) => x.includes('snap-'))).toBe(true)
-    expect(gets.length).toBeLessThan(5)
+    // Como mucho las dos fotos que se conservan (de la segunda solo se mira qué incluye, D113) y lo posterior.
+    expect(gets.filter((x) => x.includes('snap-')).length).toBeLessThanOrEqual(2)
+    expect(gets.filter((x) => !x.includes('snap-')).length).toBeLessThanOrEqual(3)
     expect((await notes(c.store)).length).toBe(13)
     // Lo que trajo la foto no se devuelve a la carpeta.
     expect(r.sent).toBe(0)
@@ -812,5 +814,267 @@ describe('sincronización fiable (026)', { timeout: 30_000 }, () => {
     withDuplicate(remote, packageName('ipho0265', 1), await rawPackage({ device: 'ipho0265', seq: 1, records: [{ ...uno, id: crypto.randomUUID(), data: { text: 'Dos', files: [] } }] }))
     expect(await pullInBackground({ store: android.store, remote, passphrase: PASS, iterations: ITER, limit: 1 })).toMatchObject({ packages: 2 })
     expect(await notes(android.store)).toEqual(['Dos', 'Uno'])
+  })
+})
+
+describe('la carpeta de Drive, ligera (027, D113)', { timeout: 60_000 }, () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-01T10:00:00.000Z'))
+  })
+  afterEach(() => vi.useRealTimers())
+
+  const later = (ms: number) => vi.setSystemTime(new Date(Date.now() + ms))
+  const run = (d: Dev, remote: ReturnType<typeof memoryRemote>, extra: { snapshotEvery?: number; folder?: FolderInfo } = {}) =>
+    syncOnce({ store: d.store, files: d.files, remote, passphrase: PASS, keepOriginal: d.mirrorOriginals, iterations: ITER, snapshotEvery: 5, ...extra })
+  const write = async (d: Dev, text: string) => {
+    d.clock.advance(1000)
+    await d.store.create({ type: 'note', date: '2026-10-20', data: { text, files: [] } })
+  }
+  /** Cada registro y ficha de archivo, con su marca: dos cuadernos iguales dan lo mismo. */
+  async function state(s: Store) {
+    const records = (await s.list({ includeDeleted: true })).map((e) => `${e.id}@${e.hlc}`).sort()
+    const files = (await s.listFiles(true)).map((f) => `${f.id}@${f.hlc}`).sort()
+    return { records, files }
+  }
+  const folderOf = (remote: ReturnType<typeof memoryRemote>) => JSON.parse(new TextDecoder().decode(remote.dirs.get('raiz')!.get('cuaderno.json')!)) as FolderInfo
+  const cambios = (remote: ReturnType<typeof memoryRemote>) => [...remote.dirs.get('cambios')!.keys()]
+
+  it('tras compactar, un móvil atrasado se pone al día desde la foto y uno nuevo llega al mismo cuaderno, sin perder ni repetir nada', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const a = await device('aaaa', true, clock)
+    const b = await device('bbbb', true, clock)
+    for (let i = 0; i < 3; i++) {
+      await write(a, `A${i}`)
+      await run(a, remote)
+      await write(b, `B${i}`)
+      await run(b, remote)
+      later(60_000)
+    }
+    // Lo apuntado con la app cerrada va en su serie (D67) y entra en las fotos como un móvil más.
+    await write(a, 'Desde el widget')
+    expect((await pushInBackground({ store: a.store, remote, passphrase: PASS, iterations: ITER })).name).toBe(packageName('aaaaw', 1))
+    const before = folderOf(remote)
+
+    // B se queda días sin abrirse; A sigue apuntando.
+    for (let i = 3; i < 15; i++) {
+      await write(a, `A${i}`)
+      await run(a, remote)
+      later(60_000)
+    }
+    // La carpeta ya dice que se compacta, con la misma sal y comprobación: es la misma carpeta. Aún no se ha quitado nada.
+    const now = folderOf(remote)
+    expect(now.format).toBe(2)
+    expect(folderId(now)).toBe(folderId(before))
+    expect([now.salt, now.check, now.iterations]).toEqual([before.salt, before.check, before.iterations])
+    expect(cambios(remote)).toContain(packageName('aaaa', 1))
+
+    // Pasada la espera, A va mandando lo viejo a la papelera, poco a poco.
+    later(25 * 60 * 60_000)
+    for (let i = 15; i < 30; i++) {
+      await write(a, `A${i}`)
+      await run(a, remote)
+      later(60_000)
+    }
+    const names = cambios(remote)
+    for (const gone of [packageName('aaaa', 1), packageName('bbbb', 1), packageName('aaaaw', 1)]) expect(names).not.toContain(gone)
+    expect(names.filter((x) => x.startsWith('snap-')).length).toBeLessThanOrEqual(3)
+    expect(remote.calls.filter((c) => c.startsWith('remove cambios/')).length).toBeGreaterThan(10)
+    // Lo más reciente sigue ahí.
+    expect(names).toContain(packageName('aaaa', 30))
+
+    // B vuelve: le faltan paquetes que ya no están, carga la foto y sigue con lo posterior.
+    await run(b, remote)
+    expect(await state(b.store)).toEqual(await state(a.store))
+    const bNotes = await notes(b.store)
+    expect(bNotes.length).toBe(34)
+    expect(new Set(bNotes).size).toBe(bNotes.length)
+
+    // Un móvil nuevo llega al mismo cuaderno.
+    const c = await device('cccc', false, clock)
+    await run(c, remote)
+    expect(await state(c.store)).toEqual(await state(a.store))
+    // Y lo que B suba después le llega a A.
+    await write(b, 'De vuelta')
+    await run(b, remote)
+    await run(a, remote)
+    expect(await notes(a.store)).toContain('De vuelta')
+  })
+
+  it('un paquete de otro móvil posterior a las fotos no va a la papelera', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const a = await device('aaaa', true, clock)
+    const b = await device('bbbb', true, clock)
+    await write(b, 'B0')
+    await run(b, remote)
+    await run(a, remote)
+    // B sube algo que A todavía no ha bajado cuando escribe sus fotos.
+    for (let i = 0; i < 12; i++) {
+      await write(a, `A${i}`)
+      await run(a, remote)
+      later(60_000)
+    }
+    await write(b, 'B1, sin bajar en A')
+    await run(b, remote, { snapshotEvery: 1e9 })
+    later(25 * 60 * 60_000)
+    const get = remote.get.bind(remote)
+    // A no consigue bajarlo, así que sus fotos no lo incluyen.
+    remote.get = async (dir, file) => {
+      if (file.name === packageName('bbbb', 2)) throw new RemoteError('otro', 'No responde')
+      return get(dir, file)
+    }
+    for (let i = 12; i < 24; i++) {
+      await write(a, `A${i}`)
+      await run(a, remote).catch(() => undefined)
+      later(60_000)
+    }
+    expect(cambios(remote)).toContain(packageName('bbbb', 2))
+    remote.get = get
+    const c = await device('cccc', false, clock)
+    await run(c, remote)
+    expect(await notes(c.store)).toContain('B1, sin bajar en A')
+  })
+
+  it('una carpeta de un formato más nuevo para a esta versión y pide actualizar, también con la app cerrada', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    await write(a, 'Uno')
+    await run(a, remote)
+    // Como hacen la 2.19 y la 2.21 ante `format: 2` (`openFolder`, «info.format > 1»): paran, no saltan nada.
+    const info = { ...folderOf(remote), format: 3 }
+    remote.dirs.get('raiz')!.set('cuaderno.json', new TextEncoder().encode(JSON.stringify(info)))
+    await write(a, 'Dos')
+    await expect(run(a, remote)).rejects.toMatchObject({ code: 'version' })
+    await expect(pushInBackground({ store: a.store, remote, passphrase: PASS, iterations: ITER })).rejects.toMatchObject({ code: 'version' })
+    expect(cambios(remote)).toEqual([packageName('aaaa', 1)])
+  })
+
+  it('con la lista por cursor no se pierde un paquete creado en el mismo instante ni uno que la nube enseña tarde', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const a = await device('aaaa', true, clock)
+    const b = await device('bbbb', true, clock)
+    // Sin fotos del cuaderno: aquí se mira solo la lista por cursor.
+    const run = (d: Dev, r: ReturnType<typeof memoryRemote>) => syncOnce({ store: d.store, files: d.files, remote: r, passphrase: PASS, keepOriginal: true, iterations: ITER, snapshotEvery: 1e9 })
+    await write(a, 'Uno')
+    await run(a, remote)
+    await run(b, remote)
+    // En el mismo instante que lo último que vio B.
+    await write(a, 'Dos')
+    await run(a, remote)
+    remote.calls.length = 0
+    await run(b, remote)
+    expect(remote.calls).toContain('since cambios')
+    expect(remote.calls).not.toContain('list cambios')
+    expect(await notes(b.store)).toEqual(['Dos', 'Uno'])
+
+    // Uno que Drive tarda en enseñar.
+    later(60_000)
+    await write(a, 'Tres')
+    await run(a, remote)
+    remote.hidden.add(`cambios/${packageName('aaaa', 3)}`)
+    later(60_000)
+    await run(b, remote)
+    expect(await notes(b.store)).toEqual(['Dos', 'Uno'])
+    later(60_000)
+    remote.hidden.clear()
+    remote.calls.length = 0
+    await run(b, remote)
+    expect(remote.calls).not.toContain('list cambios')
+    expect(await notes(b.store)).toEqual(['Dos', 'Tres', 'Uno'])
+
+    // Y si el que tarda tiene otro detrás: no se salta, se espera y se pide la lista entera.
+    later(60_000)
+    await write(a, 'Cuatro')
+    await run(a, remote)
+    await write(a, 'Cinco')
+    await run(a, remote)
+    remote.hidden.add(`cambios/${packageName('aaaa', 4)}`)
+    await run(b, remote)
+    expect(await notes(b.store)).toEqual(['Dos', 'Tres', 'Uno'])
+    remote.hidden.clear()
+    remote.calls.length = 0
+    await run(b, remote)
+    expect(remote.calls).toContain('list cambios')
+    expect(await notes(b.store)).toEqual(['Cinco', 'Cuatro', 'Dos', 'Tres', 'Uno'])
+  })
+
+  it('una vuelta sin novedades pide lo mismo con 5.000 paquetes en la carpeta que con uno', async () => {
+    const seen: string[][] = []
+    for (const count of [1, 5000]) {
+      const remote = memoryRemote()
+      const b = await device('bbbb', true)
+      await run(b, remote)
+      for (let i = 1; i <= count; i++) {
+        remote.dirs.get('cambios')!.set(packageName('zzzz', i), new Uint8Array(1))
+        remote.created.set(`cambios/${packageName('zzzz', i)}`, new Date().toISOString())
+      }
+      // Ya los tiene todos (en una vuelta anterior).
+      await b.store.setMeta('sync_applied', JSON.stringify({ zzzz: count }))
+      await b.store.setMeta('sync_cursor', null)
+      const { folder } = await run(b, remote, { snapshotEvery: 1e9 })
+      later(60 * 60_000)
+      remote.calls.length = 0
+      // Con la ficha de la carpeta de la vuelta anterior, como la app (D65).
+      await run(b, remote, { snapshotEvery: 1e9, folder })
+      seen.push(remote.calls.sort())
+    }
+    // Dos peticiones (los paquetes nuevos y los archivos nuevos), sin bajar ni leer la ficha de la carpeta.
+    expect(seen[0]).toHaveLength(2)
+    expect(seen[1]).toEqual(seen[0])
+    expect(seen[1]).toContain('since cambios')
+  })
+
+  it('una vuelta sin novedades no repasa todos los archivos; una foto nueva del otro llega igual', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const a = await device('aaaa', true, clock)
+    const b = await device('bbbb', true, clock)
+    const old: string[] = []
+    for (let i = 0; i < 3; i++) {
+      const p = await addPhoto(a)
+      old.push(p.id)
+      await inNote(a, p.id)
+    }
+    await run(a, remote)
+    await run(b, remote)
+    // Pasado el solape del cursor, lo que ya se vio no se vuelve a mirar: solo lo de los últimos minutos.
+    later(20 * 60_000)
+    await inNote(a, (await addPhoto(a)).id)
+    await run(a, remote)
+    await run(b, remote)
+    const listFiles = vi.spyOn(b.store, 'listFiles')
+    const exists = vi.spyOn(b.files, 'exists')
+    await run(b, remote)
+    expect(listFiles).not.toHaveBeenCalled()
+    expect(exists.mock.calls.length).toBeLessThanOrEqual(2)
+    expect(exists.mock.calls.some(([path]) => old.some((id) => path.includes(id)))).toBe(false)
+    // Una foto nueva en A: el original sube después del paquete, y llega igual.
+    const photo = await addPhoto(a, new Uint8Array([5, 5, 5]))
+    await inNote(a, photo.id)
+    await run(a, remote)
+    await run(b, remote)
+    expect(await b.files.readBytes(mediaPath(photo.id, 'jpg'))).toEqual(new Uint8Array([5, 5, 5]))
+    expect(listFiles).not.toHaveBeenCalled()
+  })
+
+  it('con la app cerrada, si a un móvil le falta un paquete no lo salta: lo deja para la app', async () => {
+    const remote = memoryRemote()
+    const clock = manualClock()
+    const a = await device('aaaa', true, clock)
+    const b = await device('bbbb', true, clock)
+    await write(a, 'Uno')
+    await run(a, remote)
+    await run(b, remote)
+    for (const t of ['Dos', 'Tres']) {
+      await write(a, t)
+      await run(a, remote, { snapshotEvery: 1e9 })
+    }
+    remote.dirs.get('cambios')!.delete(packageName('aaaa', 2))
+    const r = await pullInBackground({ store: b.store, remote, passphrase: PASS, iterations: ITER })
+    expect(r).toMatchObject({ packages: 0, waiting: 'foto' })
+    expect(await notes(b.store)).toEqual(['Uno'])
   })
 })
