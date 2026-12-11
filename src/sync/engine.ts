@@ -502,6 +502,8 @@ async function round(o: SyncOptions): Promise<SyncResult> {
   ownSeq = Math.max(ownSeq, claimed()[own] ?? 0)
   if (newFolder) {
     await store.setMeta(META_SYNC_SEQ_BG, String(Math.max(ownBgSeq, claimed()[ownBg] ?? 0)))
+    // Lo que bajó la app cerrada era de la carpeta anterior (D110).
+    await store.setMeta(META_SYNC_APPLIED_BG, null)
     // En una carpeta creada de nuevo, todo lo de este móvil vuelve a subir (D41).
     if (knownFolder) await store.setMeta(META_SYNC_PUSHED, null)
   }
