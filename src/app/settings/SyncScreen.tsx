@@ -92,7 +92,7 @@ export function sentText(status: Pick<SyncStatus, 'unsent' | 'peers'>): string {
 /** Bajo el fallo, una frase que dice qué hacer (013): lo que ha pasado ya lo dice el título. */
 export const ERROR_HELP: Record<string, string> = {
   auth: 'Volved a conectar la misma cuenta del otro móvil: no se pierde nada.',
-  caducado: 'El permiso dura una hora; lo apuntado sigue aquí y se enviará después.',
+  caducado: 'Google ha pedido volver a entrar; lo apuntado sigue aquí y se enviará después.',
   carpeta: 'Entrad con la cuenta de Google del otro móvil.',
   papelera: 'Sacadla de la papelera de Drive e intentadlo de nuevo.',
   'sin-configurar': 'Lo apuntado sigue en este móvil, pero esta versión no puede sincronizar.',
@@ -100,7 +100,7 @@ export const ERROR_HELP: Record<string, string> = {
   frase: 'Poned la frase de paso de la familia en Copia de seguridad.',
   version: 'Actualizad Cuaderno en este móvil y se pondrá al día sola.',
   lleno: 'Liberad espacio en Google Drive y se reanudará sola.',
-  red: 'Sin conexión: se reintentará sola al volver a abrir la app.',
+  red: 'Lo apuntado se queda aquí y se enviará solo cuando vuelva la red.',
   otro: 'Se reintentará sola; si sigue, desconectad y volved a conectar.',
 }
 

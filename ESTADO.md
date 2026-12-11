@@ -5,7 +5,7 @@ Actualizado: 11/12/2026 (026 en construcción; 2.19.3 publicada, 2.21.0 en beta;
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-026-sincronizacion-fiable · fase: construcción (bloque 6 de 7)
+026-sincronizacion-fiable · fase: construcción (bloque 7 de 7)
 
 **026 · Sincronización fiable y discreta**, en construcción (`docs/encargos/026-sincronizacion-fiable/plan.md`): el permiso de la web se renueva antes de caducar, reintentos tras un corte, lo apuntado sube antes que los archivos grandes, y en Hoy el estado es un icono que no mueve la pantalla. Detrás va el **027 · La carpeta de Drive, ligera** (`docs/encargos/027-carpeta-ligera/plan.md`), aprobado el mismo día: se lanza cuando el 026 esté en `main`.
 
