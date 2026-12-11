@@ -29,6 +29,7 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 - [oppo] Con la 2.20.0 y la app cerrada, que la otra persona apunte un sueño y mira si el widget cambia en un rato. Si en ColorOS no cambia nunca, mira Ajustes › Batería › actividad en segundo plano · 024 · 2026-12-04
 - [oppo] En la app nueva, abre una foto grande y un PDF · 022 · 2026-12-04
 - [oppo] Con la 2.21.0, mira un par de días lo que propone el sueño («Próxima siesta en…», la hora del widget). ¿Cuadra con lo que hace el bebé? · Sí / A veces / No · recomiendo Sí · 025 · 2026-12-10
+- [decidir] Sincronización más fiable y carpeta de Drive más limpia (revisión del 11/12/2026). ¿Preparo el encargo? · Sí, con limpieza de la carpeta / Sí, sin borrar nada de Drive / No · recomiendo la primera · sincronización · 2026-12-11
 
 ## Pendiente
 - Del 022, lo demás está hecho: la familia usa la app nueva desde el 04/12/2026, y ese día se borró el repo de antes, se retiró la web de antes, su carpeta de Drive fue a la papelera y la app de antes se desinstaló del móvil. `CLAUDE.md`, las reglas y `guard-sagrado` ya solo protegen la app nueva.
