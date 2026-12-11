@@ -127,8 +127,12 @@ export class SyncService {
   private peekCursor: string | null = null
   /** Cuándo empezó la última vuelta (para no repetirla al volver a la app enseguida). */
   private lastRun = 0
-  /** Vueltas seguidas que han fallado (o dejado archivos sin subir) por algo que se arregla solo. */
+  /** Vueltas seguidas que han fallado por algo que se arregla solo (un corte, Drive que no responde). */
   private failures = 0
+  /** Vueltas seguidas que han ido bien pero dejado archivos sin subir (D112): su propio tope y su propia espera. */
+  private pendingTries = 0
+  /** Lo único que falta es algún archivo (lo apuntado ya está en la carpeta): al salir de la app no se sube. */
+  private onlyFilesLeft = false
   /** Toca reintentar, pero la app estaba oculta o sin conexión: se hace al volver. */
   private retryDue = false
   /** Hay que renovar el permiso de la web en cuanto se pueda salir de la página (D112). */
@@ -214,7 +218,7 @@ export class SyncService {
     if (!may() || silentTried()) return this.wantRenew(false)
     await this.store.db.flush?.()
     // Y otra vez tras guardar: en ese rato puede haber empezado una vuelta o haberse abierto algo.
-    if (!may() || silentTried() || this.status.running) return this.wantRenew(false)
+    if (!may() || silentTried() || this.running) return this.wantRenew(false)
     this.renewWanted = false
     startWebLogin({ silent: true, loginHint: this.status.account })
     return true
@@ -454,10 +458,12 @@ export class SyncService {
       // solo unas cuantas (un vídeo que falla siempre no se sube entero cada 5 min para siempre: vuelve a
       // intentarse al volver a la app, con la red o con el próximo cambio). Si ya va otra por lo apuntado
       // mientras tanto, esa no se retrasa: reintentará lo pendiente.
+      this.failures = 0
+      this.onlyFilesLeft = result.pending > 0 && !unsent
       if (result.pending > 0) {
-        if (unsent) this.failures++
+        if (unsent) this.pendingTries++
         else this.retryLater(true)
-      } else this.failures = 0
+      } else this.pendingTries = 0
       return result
     } catch (e) {
       console.error(e)
@@ -478,14 +484,14 @@ export class SyncService {
    * `pendingOnly` (la vuelta fue bien, pero quedan archivos): como mucho `PENDING_RETRIES` seguidos.
    */
   private retryLater(pendingOnly = false) {
-    this.failures++
+    const n = pendingOnly ? ++this.pendingTries : ++this.failures
     if (!this.stopAuto) return
-    if (pendingOnly && this.failures > PENDING_RETRIES) return
+    if (pendingOnly && n > PENDING_RETRIES) return
     if (document.visibilityState !== 'visible' || !navigator.onLine) {
       this.retryDue = true
       return
     }
-    this.schedule(RETRY_MS[Math.min(this.failures, RETRY_MS.length) - 1], true)
+    this.schedule(RETRY_MS[Math.min(n, RETRY_MS.length) - 1], true)
   }
 
   private async fail(e: unknown) {
@@ -532,6 +538,7 @@ export class SyncService {
       // Los cambios que trae la propia sincronización no cuentan (lo apuntado mientras tanto se mira al
       // terminar la vuelta).
       if (this.status.backend && !this.status.running) {
+        this.onlyFilesLeft = false
         if (!this.status.unsent) this.set({ unsent: true })
         this.schedule(AFTER_CHANGE_MS)
       }
@@ -539,8 +546,9 @@ export class SyncService {
     const onVisible = () => {
       if (document.visibilityState !== 'visible') {
         // Al salir de la app, lo pendiente se sube ya: con la app en segundo plano, el temporizador
-        // puede no llegar a saltar y el otro móvil no lo vería hasta volver a abrirla (D65).
-        if (this.status.backend && this.status.unsent && !this.running) void this.sync()
+        // puede no llegar a saltar y el otro móvil no lo vería hasta volver a abrirla (D65). Si solo faltan archivos
+        // (un vídeo que no acaba de subir), no: se intentan con la app a la vista (D112).
+        if (this.status.backend && this.status.unsent && !this.onlyFilesLeft && !this.running) void this.sync()
         // Si hay una vuelta en marcha, al terminar mira si queda algo y lo sube sin esperar.
         return
       }

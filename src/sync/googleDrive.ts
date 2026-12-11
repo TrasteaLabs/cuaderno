@@ -90,6 +90,8 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
       await pause(1000 * 2 ** attempt + Math.random() * 500)
       return call(url, init, attempt + 1, renewed, once)
     }
+    // Un límite de Google que no pasa: se reintenta en la vuelta siguiente, sin pedir volver a conectar.
+    if (retry) throw new RemoteError('otro', `Google Drive no responde (${res.status})`)
     if (res.status === 403) throw new RemoteError('auth', 'Google Drive no da permiso a la app')
     throw new RemoteError('otro', `Google Drive ha respondido ${res.status}`)
   }

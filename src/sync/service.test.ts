@@ -441,6 +441,11 @@ describe('se recupera sola de un corte (026)', { timeout: 30_000 }, () => {
     await vi.advanceTimersByTimeAsync(30 * 60_000)
     await new Promise((r) => realTimeout(r, 200))
     expect(tries).toBe(7)
+    // Al salir de la app tampoco se vuelve a subir: solo faltan archivos, lo apuntado ya está.
+    visibility = 'hidden'
+    document.dispatchEvent(new Event('visibilitychange'))
+    await new Promise((r) => realTimeout(r, 200))
+    expect(tries).toBe(7)
   })
 
   it('al volver la conexión, envía enseguida', async () => {

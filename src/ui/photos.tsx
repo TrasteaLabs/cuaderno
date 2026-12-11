@@ -274,10 +274,12 @@ export function AudioPlayer({ file, label }: { file: FileMeta; label?: string })
   async function seek(seconds: number) {
     if (!d) return
     const t = Math.min(Math.max(0, seconds), d)
+    // Si la grabación aún no ha llegado, la barra no se mueve.
+    const a = await audio()
+    if (!a) return
     setPos(t)
     setTouched(true)
-    const a = await audio()
-    if (a) a.currentTime = t
+    a.currentTime = t
   }
   const seekAt = (clientX: number) => {
     const r = trackRef.current?.getBoundingClientRect()
