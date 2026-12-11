@@ -39,7 +39,21 @@ describe('los textos de Sincronización', () => {
 
   it('en Hoy, el permiso caducado pide volver a conectar', () => {
     const base = { backend: 'google', running: false, checking: false, unsent: true, error: { code: 'caducado', message: '' } } as unknown as SyncStatus
-    expect(syncBadge(base)).toEqual({ tone: 'warn', text: 'Volver a conectar' })
+    expect(syncBadge(base)).toMatchObject({ tone: 'warn', text: 'Volver a conectar' })
     expect(syncBadge({ ...base, error: { code: 'lleno', message: '' } })?.text).toBe('Revisar sincronización')
+  })
+
+  it('en Hoy, los estados de trabajo son solo un icono; con texto, solo sin conexión y lo que pide algo (026)', () => {
+    const calm = { backend: 'google', running: false, checking: false, unsent: false, error: null } as unknown as SyncStatus
+    const icons = [syncBadge(calm), syncBadge({ ...calm, checking: true }), syncBadge({ ...calm, running: true }), syncBadge({ ...calm, unsent: true })]
+    expect(icons.map((b) => b?.icon)).toEqual(['cloud_done', 'sync', 'sync', 'cloud_upload'])
+    for (const b of icons) {
+      expect(b?.text).toBeNull()
+      // Sin texto, el icono lleva su nombre para quien no ve.
+      expect(b?.label).toBeTruthy()
+    }
+    const off = syncBadge({ ...calm, unsent: true, error: { code: 'red', message: '' } })
+    expect(off).toMatchObject({ icon: 'cloud_off', text: 'Sin conexión · lo apuntado se guarda aquí' })
+    expect(syncBadge({ ...calm, backend: null })).toBeNull()
   })
 })

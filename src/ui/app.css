@@ -1495,39 +1495,6 @@ button.stepper__value .icon {
 
 /* ── Sincronización (D39) ─────────────────────────────────────────────── */
 
-/* Junto a la fecha de Hoy (D65): una palabra tranquila; solo llama la atención si hay que revisar. */
-.sync-badge {
-  position: relative;
-  display: inline;
-  margin-left: var(--s-2);
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: 600;
-  color: var(--ink-3);
-}
-
-.sync-badge .icon {
-  margin-right: var(--s-1);
-  vertical-align: -0.125em;
-}
-
-/* Zona de toque de 44 px sin mover la línea. */
-.sync-badge::after {
-  content: '';
-  position: absolute;
-  inset: -14px -8px;
-}
-
-.sync-badge--ok {
-  color: var(--accent-text);
-}
-
-.sync-badge--warn {
-  color: var(--c-memory);
-}
-
 .sync-bar {
   margin: calc(-1 * var(--s-2)) 0 var(--s-4);
 }

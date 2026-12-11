@@ -48,34 +48,33 @@ export function syncSummary(s: SyncStatus | null): string {
   return 'Conectada'
 }
 
-/**
- * El estado en una palabra, para Hoy (D65): si este móvil está al día con la carpeta y si le queda algo
- * por enviar. Lo que el otro móvil aún no ha subido no se puede saber desde aquí: por eso la pantalla
- * de Sincronización dice también cuándo llegó lo último suyo.
- */
-export function syncBadge(s: SyncStatus | null): { tone: 'ok' | 'busy' | 'warn'; text: string } | null {
-  if (!s?.backend) return null
-  if (needsReconnect(s)) return { tone: 'warn', text: 'Volver a conectar' }
-  if (s.error && s.error.code !== 'red') return { tone: 'warn', text: 'Revisar sincronización' }
-  if (s.running || s.checking) return { tone: 'busy', text: 'Poniéndose al día…' }
-  if (s.error) return { tone: 'warn', text: s.unsent ? 'Sin conexión: falta enviar' : 'Sin conexión' }
-  if (s.unsent) return { tone: 'busy', text: 'Enviando…' }
-  return { tone: 'ok', text: 'Al día' }
+/** El estado de la sincronización en Hoy (D65, D112). */
+export interface SyncBadgeInfo {
+  tone: 'ok' | 'busy' | 'warn'
+  icon: IconName
+  /** El estado dicho entero, para el lector de pantalla. */
+  label: string
+  /** Solo cuando la familia tiene algo que saber o hacer; si no, basta el icono. */
+  text: string | null
 }
 
-/** El estado de la sincronización junto a la fecha de Hoy; al tocarlo, la pantalla con el detalle. */
-export function SyncBadge() {
-  const status = useSyncStatus()
-  const nav = useNav()
-  const badge = syncBadge(status)
-  if (!badge) return null
-  const icon: IconName = badge.tone === 'ok' ? 'cloud_done' : status?.error ? (status.error.code === 'red' ? 'cloud_off' : 'error') : status?.unsent && !status.running && !status.checking ? 'cloud_upload' : 'sync'
-  return (
-    <button className={`sync-badge sync-badge--${badge.tone}`} onClick={() => nav.push(to.sync)} aria-label={`Sincronización: ${badge.text}`}>
-      <Icon name={icon} size="sm" /> {badge.text}
-    </button>
-  )
+/**
+ * El estado para Hoy (D65, D112): si este móvil está al día con la carpeta y si le queda algo por enviar. Mientras
+ * todo va bien o está trabajando, solo un icono; con texto, solo lo que la familia tiene que saber o hacer. Lo que
+ * el otro móvil aún no ha subido no se puede saber desde aquí: por eso Sincronización dice cuándo llegó lo último
+ * suyo. Sin conexión se sigue diciendo mientras reintenta, para que el aviso no vaya y venga.
+ */
+export function syncBadge(s: SyncStatus | null): SyncBadgeInfo | null {
+  if (!s?.backend) return null
+  if (needsReconnect(s)) return { tone: 'warn', icon: 'error', label: 'Volver a conectar', text: 'Volver a conectar' }
+  if (s.error && s.error.code !== 'red') return { tone: 'warn', icon: 'error', label: 'Revisar sincronización', text: 'Revisar sincronización' }
+  if (s.error) return { tone: 'warn', icon: 'cloud_off', label: 'Sin conexión, lo apuntado se guarda aquí', text: 'Sin conexión · lo apuntado se guarda aquí' }
+  if (s.running || s.checking) return { tone: 'busy', icon: 'sync', label: 'Poniéndose al día', text: null }
+  if (s.unsent) return { tone: 'busy', icon: 'cloud_upload', label: 'Enviando lo de este móvil', text: null }
+  return AL_DIA
 }
+
+export const AL_DIA: SyncBadgeInfo = { tone: 'ok', icon: 'cloud_done', label: 'Al día', text: null }
 
 /** De quién es lo último que ha llegado del otro móvil, y cuándo lo subió (D65). */
 function peersText(peers: SyncStatus['peers']): string | null {

@@ -72,19 +72,42 @@ export function LiveForcing({ children }: { children: ReactNode }) {
 }
 const FORCED_ERROR = new Error('Error forzado con __demo.state')
 
-/** La sincronización tal como se ve sin red: lo de este móvil aún no ha salido y la última vuelta fue hace 2 horas. */
-function offlineSync(real: SyncService | null): SyncService {
+/**
+ * Un estado de la sincronización pintado con `__demo.sync(…)` (026, D112), para ver Hoy en cada uno sin esperar a que
+ * pase. `sin-conexion` es también el de `__demo.state('sin-conexion')`.
+ */
+export type ForcedSync = 'al-dia' | 'poniendose' | 'enviando' | 'sin-conexion' | 'reconectar' | 'revisar'
+let forcedSync: ForcedSync | null = null
+export function forceSync(s: ForcedSync | null) {
+  if (!DEV_TOOLS || forcedSync === s) return
+  forcedSync = s
+  for (const l of forcedListeners) l()
+}
+const useForcedSync = () => useSyncExternalStore(subscribeForced, () => forcedSync, () => null)
+
+const FORCED_SYNC: Record<ForcedSync, Partial<SyncStatus>> = {
+  'al-dia': {},
+  poniendose: { running: true, checking: true },
+  enviando: { unsent: true },
+  'sin-conexion': { error: { code: 'red', message: 'Sin conexión' }, unsent: true },
+  reconectar: { error: { code: 'caducado', message: 'Hay que volver a conectar con Google' }, unsent: true },
+  revisar: { error: { code: 'lleno', message: 'Google Drive está lleno' }, unsent: true },
+}
+
+/** La sincronización tal como se ve en un estado forzado; sin red, lo de este móvil aún no ha salido y la última vuelta fue hace 2 horas. */
+function forcedSyncService(real: SyncService | null, kind: ForcedSync): SyncService {
   const status: SyncStatus = {
     backend: 'google',
     account: null,
     running: false,
     progress: null,
     lastAt: new Date(Date.now() - 2 * 3_600_000).toISOString(),
-    error: { code: 'red', message: 'Sin conexión' },
+    error: null,
     last: null,
-    unsent: true,
+    unsent: false,
     checking: false,
     peers: {},
+    ...FORCED_SYNC[kind],
   }
   return new Proxy((real ?? {}) as SyncService, {
     get(t, k) {
@@ -104,8 +127,10 @@ export function ServicesProvider({ value, children }: { value: Services; childre
   // Una sola suscripción al almacén que cuenta los cambios por tipo, también los que llegan mientras una
   // pestaña está oculta bajo <Activity> (sus `useLive` no escuchan): al volver, cada una sabe si le toca.
   const f = useForced()
-  // Sin conexión forzada (__demo), la sincronización dice que no hay red; el almacén es el mismo.
-  const shown = useMemo(() => (DEV_TOOLS && f === 'sin-conexion' ? { ...value, sync: offlineSync(value.sync) } : value), [value, f])
+  const fs = useForcedSync()
+  // Sin conexión forzada (__demo), o cualquier estado de la sincronización, la sincronización lo dice; el almacén es el mismo.
+  const kind = fs ?? (f === 'sin-conexion' ? 'sin-conexion' : null)
+  const shown = useMemo(() => (DEV_TOOLS && kind ? { ...value, sync: forcedSyncService(value.sync, kind) } : value), [value, kind])
   const [counter, setCounter] = useState(() => ({ store: value.store, changes: new Map() as Changes }))
   if (counter.store !== value.store) setCounter({ store: value.store, changes: new Map() })
   // De layout para que esté puesta antes de que lean los efectos pasivos de los hijos.
