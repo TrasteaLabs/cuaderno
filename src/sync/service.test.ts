@@ -25,7 +25,7 @@ function guarded(remote: ReturnType<typeof memoryRemote>, valid: () => string | 
       await check()
       return fn.apply(remote, a)
     }
-    return { ...remote, list: wrap(remote.list), find: wrap(remote.find), get: wrap(remote.get), put: wrap(remote.put), remove: wrap(remote.remove), peek: wrap(remote.peek), getRange: wrap(remote.getRange), putStream: wrap(remote.putStream), rootState: wrap(remote.rootState) }
+    return { ...remote, list: wrap(remote.list), listSince: wrap(remote.listSince), find: wrap(remote.find), get: wrap(remote.get), put: wrap(remote.put), remove: wrap(remote.remove), peek: wrap(remote.peek), getRange: wrap(remote.getRange), putStream: wrap(remote.putStream), rootState: wrap(remote.rootState) }
   }
 }
 

@@ -1,13 +1,15 @@
 # Estado del proyecto
 
-Actualizado: 11/12/2026 (027 en construcción, 026 entregado; 2.19.3 publicada, 2.21.0 en beta; la familia, en la app nueva)
+Actualizado: 11/12/2026 (027 y 026 entregados; 2.19.3 publicada, 2.21.0 en beta; la familia, en la app nueva)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-027-carpeta-ligera · fase: construcción
+027-carpeta-ligera · fase: entregado
 
-**026 · Sincronización fiable y discreta**, entregado (`docs/encargos/026-sincronizacion-fiable/entrega.md`), en la beta de la 2.21.0. Lo apuntado llega solo: reintentos tras un corte y al volver la red, el permiso de la web se renueva antes de caducar sin avisar, lo apuntado sube antes que los archivos grandes (el otro móvil ve la miniatura hasta que llega el original), y en Hoy el estado es un icono junto a la fecha que no mueve la pantalla (D112). Sin probar aún contra el Drive de verdad la subida por partes de un vídeo grande. Detrás va el **027 · La carpeta de Drive, ligera** (`docs/encargos/027-carpeta-ligera/plan.md`), aprobado el mismo día y en construcción desde el 11/12/2026.
+**027 · La carpeta de Drive, ligera**, entregado (`docs/encargos/027-carpeta-ligera/entrega.md`), irá en la beta siguiente. Cada vuelta pide a Drive solo lo nuevo y repasa solo los archivos que pueden haber cambiado; lo que está dentro de las dos fotos del cuaderno más completas va a la papelera de Drive, una semana después de que la carpeta pase a `format: 2`; un móvil atrasado o nuevo arranca de la foto (D113, cambia en parte D42). La versión publicada, ante `format: 2`, para y pide actualizar. Sin probar aún contra el Drive de verdad ni en el emulador.
+
+**026 · Sincronización fiable y discreta**, entregado (`docs/encargos/026-sincronizacion-fiable/entrega.md`), en la beta de la 2.21.0. Lo apuntado llega solo: reintentos tras un corte y al volver la red, el permiso de la web se renueva antes de caducar sin avisar, lo apuntado sube antes que los archivos grandes (el otro móvil ve la miniatura hasta que llega el original), y en Hoy el estado es un icono junto a la fecha que no mueve la pantalla (D112). Sin probar aún contra el Drive de verdad la subida por partes de un vídeo grande.
 
 **025 · El sueño que propone la app, coherente**, entregado (`docs/encargos/025-sueno-coherente/entrega.md`), en la **2.21.0** (beta). Lo que propone sale del rato que lleva sin dormir («Próxima siesta en 60–80 min», «suele aguantar… sin dormir»), calla si no lo sabe, y el arco, la cuenta atrás, el widget y la notificación dicen la misma hora. Noche y siesta se deciden al leer mirando el día, sin tocar lo guardado (D111, que cambia en parte D20, D30 y D51).
 
@@ -28,6 +30,7 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Del usuario
+- [oppo] Cuando salga la beta con el 027, ¿actualizáis los dos móviles el mismo día? (el que no se actualice deja de sincronizar hasta hacerlo, sin perder nada) · Sí, el mismo día / Uno antes que otro · recomiendo Sí, el mismo día · 027 · 2026-12-11
 - [oppo] Con la 2.20.0 y la app cerrada, que la otra persona apunte un sueño y mira si el widget cambia en un rato. Si en ColorOS no cambia nunca, mira Ajustes › Batería › actividad en segundo plano · 024 · 2026-12-04
 - [oppo] En la app nueva, abre una foto grande y un PDF · 022 · 2026-12-04
 - [oppo] Con la beta del 026 en los dos móviles, usadla unos días. ¿Ha salido algún aviso de sincronización o algo apuntado que no llegó? · No, todo llega / Sí, algún aviso / Algo no llegó · recomiendo No, todo llega · 026 · 2026-12-11

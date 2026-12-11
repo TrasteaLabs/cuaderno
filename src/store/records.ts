@@ -338,6 +338,28 @@ export class Store {
     return rows.map(rowToFile)
   }
 
+  /**
+   * Registros y fichas de archivos (también los borrados) con marca posterior a `hlc`, por el índice de `hlc`: lo
+   * cambiado desde la última vuelta, sin recorrer el cuaderno entero (027).
+   */
+  async changedSince(hlc: string): Promise<{ records: Entry[]; files: FileMeta[] }> {
+    const records = (await this.db.query(`SELECT ${RECORD_COLUMNS} FROM records WHERE hlc > ? ORDER BY hlc`, [hlc])).map(rowToEntry)
+    const files = (await this.db.query('SELECT * FROM files WHERE hlc > ? ORDER BY hlc', [hlc])).map(rowToFile)
+    return { records, files }
+  }
+
+  /** La marca más alta del cuaderno (registros y archivos), o '' si está vacío. */
+  async maxHlc(): Promise<string> {
+    const rows = await this.db.query<{ h: string | null }>('SELECT MAX(h) AS h FROM (SELECT MAX(hlc) AS h FROM records UNION ALL SELECT MAX(hlc) AS h FROM files)')
+    return rows[0]?.h ?? ''
+  }
+
+  /** Si algún registro (también los borrados) usa el archivo `id` (027): sin cargar todos los registros. */
+  async usesFile(id: string): Promise<boolean> {
+    const rows = await this.db.query<{ n: number }>("SELECT EXISTS (SELECT 1 FROM records WHERE data LIKE ? ESCAPE '\\') AS n", [`%"${id.replace(/[\\%_]/g, (c) => `\\${c}`)}"%`])
+    return !!rows[0]?.n
+  }
+
   async addFile(meta: Omit<FileMeta, 'createdAt' | 'deletedAt' | 'hlc' | 'device'>): Promise<FileMeta> {
     const full: FileMeta = {
       ...meta,

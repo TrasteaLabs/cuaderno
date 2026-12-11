@@ -72,7 +72,7 @@ Cada decisión tiene un estado:
 - [D39. El iPhone: versión web y sincronización por Drive · Tomada (17/10/2026)](decisiones/datos-y-sincronizacion.md)
 - [D40. La copia vive en Drive y lo antiguo puede quedarse solo allí · Tomada (17/10/2026)](decisiones/datos-y-sincronizacion.md)
 - [D41. Lo del otro móvil, en unos segundos con la app abierta · Tomada (17/10/2026) · Cambiada en parte por D112](decisiones/datos-y-sincronizacion.md)
-- [D42. La carpeta compacta y los vídeos grandes por trozos · Tomada (17/10/2026)](decisiones/datos-y-sincronizacion.md)
+- [D42. La carpeta compacta y los vídeos grandes por trozos · Tomada (17/10/2026) · Cambiada en parte por D113](decisiones/datos-y-sincronizacion.md)
 - [D43. La web del iPhone se actualiza sola · Tomada (17/10/2026)](decisiones/datos-y-sincronizacion.md)
 - [D44. La niña en cinco entradas, Salud como centro, calendario y citas cortas · Tomada (17/10/2026)](decisiones/producto.md)
 - [D45. Visitas por motivo, medicación con pauta y avisos de salud · Tomada (17/10/2026)](decisiones/salud.md)
@@ -143,3 +143,4 @@ Cada decisión tiene un estado:
 - [D110. Con la app cerrada, el móvil baja lo del otro cada 15 min · Tomada (04/12/2026)](decisiones/datos-y-sincronizacion.md)
 - [D111. Lo que propone el sueño sale del rato despierta, y la noche se decide mirando el día · Tomada (10/12/2026)](decisiones/sueno.md)
 - [D112. Lo apuntado llega solo: reintentos, permiso renovado a tiempo y un estado discreto · Tomada (11/12/2026)](decisiones/datos-y-sincronizacion.md)
+- [D113. La carpeta de Drive, ligera: se pide solo lo nuevo y lo viejo va a la papelera · Tomada (11/12/2026)](decisiones/datos-y-sincronizacion.md)
