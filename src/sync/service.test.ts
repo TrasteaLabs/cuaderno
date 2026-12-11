@@ -371,7 +371,7 @@ describe('se recupera sola de un corte (026)', { timeout: 30_000 }, () => {
     return { remote, cut, store, sync, puts }
   }
 
-  it.fails('tras un fallo de red, lo vuelve a intentar sola unos segundos después', async () => {
+  it('tras un fallo de red, lo vuelve a intentar sola unos segundos después', async () => {
     const { remote, cut, store, sync } = await running()
     cut.code = 'red'
     await note(store, 'uno')
@@ -383,7 +383,27 @@ describe('se recupera sola de un corte (026)', { timeout: 30_000 }, () => {
     expect(sync.getStatus().error).toBeNull()
   })
 
-  it.fails('al volver la conexión, envía enseguida', async () => {
+  it('los reintentos se espacian: 5 s, 15 s, 1 min y después cada 5 min, nunca seguidos', async () => {
+    const { cut, store, sync } = await running()
+    cut.code = 'red'
+    await note(store, 'uno')
+    await vi.advanceTimersByTimeAsync(3_000)
+    await until(() => sync.getStatus().error?.code === 'red' && cut.hits === 1)
+    const after = async (ms: number, hits: number) => {
+      await vi.advanceTimersByTimeAsync(ms - 100)
+      await new Promise((r) => realTimeout(r, 50))
+      expect(cut.hits).toBe(hits - 1)
+      await vi.advanceTimersByTimeAsync(100)
+      await until(() => cut.hits === hits && !sync.getStatus().running)
+    }
+    await after(5_000, 2)
+    await after(15_000, 3)
+    await after(60_000, 4)
+    await after(300_000, 5)
+    await after(300_000, 6)
+  })
+
+  it('al volver la conexión, envía enseguida', async () => {
     const { remote, cut, store, sync } = await running()
     cut.code = 'red'
     await note(store, 'uno')
@@ -394,7 +414,7 @@ describe('se recupera sola de un corte (026)', { timeout: 30_000 }, () => {
     await until(() => remote.dirs.get('cambios')!.size === 1, 2_000)
   })
 
-  it.fails('al volver a la app tras un fallo, una vuelta aunque la anterior sea de hace un momento', async () => {
+  it('al volver a la app tras un fallo, una vuelta aunque la anterior sea de hace un momento', async () => {
     const { remote, cut, store, sync } = await running()
     cut.code = 'red'
     await note(store, 'uno')

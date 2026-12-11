@@ -85,6 +85,13 @@ const AFTER_CHANGE_MS = 3_000
 const AT_START_MS = 1_000
 /** Con la app abierta, cada cuánto se mira si el otro móvil ha subido algo (D41). */
 const PEEK_MS = 10_000
+/**
+ * Tras un fallo que se arregla solo (sin conexión, Drive que no responde) o con archivos por subir, cuánto se espera
+ * antes de volver a intentarlo: cada vez más, hasta 5 min (D112). Solo con la app a la vista.
+ */
+const RETRY_MS = [5_000, 15_000, 60_000, 5 * 60_000]
+/** Fallos que se arreglan solos: se reintentan. Los demás necesitan a la familia y esperan a que haga algo. */
+const RECOVERABLE: string[] = ['red', 'otro']
 
 function errorOf(e: unknown): { code: SyncErrorCode; message: string } {
   if (e instanceof RemoteError || e instanceof SyncError) return { code: e.code, message: e.message }
@@ -116,6 +123,10 @@ export class SyncService {
   private peekCursor: string | null = null
   /** Cuándo empezó la última vuelta (para no repetirla al volver a la app enseguida). */
   private lastRun = 0
+  /** Vueltas seguidas que han fallado (o dejado archivos sin subir) por algo que se arregla solo. */
+  private failures = 0
+  /** Toca reintentar, pero la app estaba oculta o sin conexión: se hace al volver. */
+  private retryDue = false
   private peekTimer: ReturnType<typeof setTimeout> | undefined
   /** Lo que ha creado este móvil en la carpeta: al mirar si hay algo nuevo, no cuenta. */
   private ownNames = new Set<string>()
@@ -395,13 +406,28 @@ export class SyncService {
       if (first) this.store.emit(['child'])
       if (result.downloaded || result.freed) this.store.emit(['file'])
       this.set({ running: false, checking: false, progress: null, lastAt: now, error: null, last: result, peers, unsent: unsent || result.pending > 0 })
+      // Algún archivo no ha subido o bajado (D112): otra vuelta dentro de un rato, cada vez más espaciada.
+      if (result.pending > 0) this.retryLater()
+      else this.failures = 0
       return result
     } catch (e) {
       console.error(e)
       this.set({ running: false, checking: false, progress: null, unsent: await this.hasUnsent().catch(() => this.status.unsent) })
       await this.fail(e)
+      if (RECOVERABLE.includes(errorOf(e).code)) this.retryLater()
       return null
     }
+  }
+
+  /** Programa el siguiente reintento (D112): 5 s, 15 s, 1 min y después cada 5 min, solo con la app a la vista. */
+  private retryLater() {
+    this.failures++
+    if (!this.stopAuto) return
+    if (document.visibilityState !== 'visible' || !navigator.onLine) {
+      this.retryDue = true
+      return
+    }
+    this.schedule(RETRY_MS[Math.min(this.failures, RETRY_MS.length) - 1], true)
   }
 
   private async fail(e: unknown) {
@@ -428,9 +454,17 @@ export class SyncService {
     return !!rows[0]?.n
   }
 
-  private schedule(ms: number) {
+  /** La vuelta siguiente dentro de `ms`. `retry`: si para entonces la app está oculta, se deja para cuando vuelva. */
+  private schedule(ms: number, retry = false) {
     clearTimeout(this.timer)
-    this.timer = setTimeout(() => void this.sync(), ms)
+    this.timer = setTimeout(() => {
+      if (retry && document.visibilityState !== 'visible') {
+        this.retryDue = true
+        return
+      }
+      this.retryDue = false
+      void this.sync()
+    }, ms)
   }
 
   /** Sincroniza al abrir la app, al volver a ella y un rato después de cada cambio. */
@@ -461,17 +495,30 @@ export class SyncService {
           })
         return
       }
-      // Al volver a la app, una vuelta; pero no si se acaba de hacer (al cambiar rápido de app).
-      if (this.status.backend && Date.now() - this.lastRun > 5_000) {
+      // Al volver a la app, una vuelta; pero no si se acaba de hacer (al cambiar rápido de app), salvo que quede algo
+      // por enviar o la última haya fallado (D112).
+      if (this.status.backend && (Date.now() - this.lastRun > 5_000 || this.status.unsent || this.retryDue || this.failures > 0)) {
         this.set({ checking: true })
         this.schedule(500)
       }
       if (this.peekTimer === undefined) this.schedulePeek()
     }
+    // Vuelve la conexión: lo pendiente, ya (D112). Con la app oculta, al volver a ella.
+    const onOnline = () => {
+      if (!this.status.backend || !(this.status.unsent || this.failures > 0 || this.retryDue)) return
+      if (document.visibilityState !== 'visible') {
+        this.retryDue = true
+        return
+      }
+      this.retryDue = false
+      void this.sync()
+    }
     document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('online', onOnline)
     this.stopAuto = () => {
       unsub()
       document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('online', onOnline)
       clearTimeout(this.timer)
       clearTimeout(this.peekTimer)
       this.peekTimer = undefined
