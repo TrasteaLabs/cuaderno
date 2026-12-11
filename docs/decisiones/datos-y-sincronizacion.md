@@ -154,7 +154,7 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
 
 ---
 
-## D41. Lo del otro móvil, en unos segundos con la app abierta · Tomada (17/10/2026)
+## D41. Lo del otro móvil, en unos segundos con la app abierta · Tomada (17/10/2026) · Cambiada en parte por D112
 
 - **Contexto**: la sincronización funciona, pero la familia quiere que lo que apunte quien usa el iPhone aparezca enseguida en el Android (y al revés) aunque se esté usando la app, sin tener que ir a «Sincronizar ahora».
 - **Opciones valoradas**:
@@ -164,7 +164,7 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
   - **Que los móviles hablen entre sí**: un navegador no puede abrir conexiones con otro móvil sin un servidor que los presente (WebRTC necesita señalización), y por la wifi de casa no funciona fuera de casa.
 - **Cómo funciona**:
   - Con la app abierta y a la vista, cada 10 s una petición a la carpeta: los archivos de `cambios` y `archivos` creados desde la última vez (fecha de creación de Drive, `peek`). Si hay algo que no ha creado este móvil, se sincroniza enseguida.
-  - Un cambio propio se envía a los 3 s (antes, 20 s). Las fotos se suben antes que el paquete de cambios, así el otro móvil recibe cada recuerdo ya con su foto.
+  - Un cambio propio se envía a los 3 s (antes, 20 s). Las fotos se suben antes que el paquete de cambios, así el otro móvil recibe cada recuerdo ya con su foto. **Desde D112** el paquete sube antes que los originales (después de las miniaturas): el recuerdo llega con su miniatura y el original, al terminar de subir.
   - Resultado medido con la nube de desarrollo: una nota aparece en el otro en unos 5 a 10 s.
   - Con la app en segundo plano o cerrada no se pregunta nada. Al volver a ella, se sincroniza (salvo si se acaba de hacer).
   - Coste: unas 360 peticiones por hora y móvil con la app abierta, de menos de 1 kB cada una. Lejos de los límites de Drive.
@@ -207,7 +207,7 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
 
 ---
 
-## D65. Ponerse al día de una vez y saber si está al día · Tomada (21/10/2026)
+## D65. Ponerse al día de una vez y saber si está al día · Tomada (21/10/2026) · Cambiada en parte por D112
 
 - **Contexto**: con los dos móviles en uso, al abrir la web en el iPhone se veía el cuaderno de hace horas y los cambios del Android iban apareciendo uno a uno, despacio. Además no había forma de saber si un móvil estaba al día o le faltaba algo.
 - **Diagnóstico**:
@@ -218,7 +218,7 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
   - **Todo de una vez**: los paquetes pendientes se bajan en paralelo (6 a la vez) y se aplican juntos, en una sola fusión, con la última versión de cada registro. La pantalla se repinta una vez, ya con lo último. Si falla uno, se aplican los anteriores de ese móvil y el resto se pide la próxima vez.
   - **Menos esperas**: la ficha de la carpeta se pide una vez por sesión (no en cada vuelta), la lista de archivos se pide a la vez que la de paquetes y la primera vuelta empieza a 1 s de abrir (antes 2,5 s).
   - **Nada se queda sin subir**: al terminar una vuelta se mira si hay algo de este móvil posterior a lo subido y, si lo hay, va otra enseguida; al salir de la app, lo pendiente se sube en el acto.
-  - **Estado a la vista en Hoy**, junto a la fecha: «Poniéndose al día…» al abrir o volver hasta que termina la vuelta, «Enviando…» con cambios propios por subir, «Al día», «Sin conexión» (o «Sin conexión: falta enviar») y «Revisar sincronización» si hace falta hacer algo. Al tocarlo, Ajustes → Sincronización.
+  - **Estado a la vista en Hoy**, junto a la fecha: «Poniéndose al día…» al abrir o volver hasta que termina la vuelta, «Enviando…» con cambios propios por subir, «Al día», «Sin conexión» (o «Sin conexión: falta enviar») y «Revisar sincronización» si hace falta hacer algo. Al tocarlo, Ajustes → Sincronización. **Desde D112** va como un icono fijo junto a la fecha, y solo «Sin conexión», «Volver a conectar» y «Revisar sincronización» llevan texto, en una línea reservada.
   - **De quién es lo último**: cada paquete lleva quién usa el móvil (`author`, opcional), y Sincronización dice «Lo último de Papá lo subió hace 20 min». Así, con el otro móvil lejos, se sabe hasta cuándo llega lo que se ve.
 - **Límite que no se puede quitar sin servidor (D2, D41)**: un móvil solo sabe lo que hay en la carpeta. Lo que el otro aún no ha subido (apuntado sin conexión, o desde el widget o la notificación del sueño sin abrir la app, D51) llega cuando la app se abra allí. Por eso se dice cuándo subió lo último el otro, y no «todo está al día» sin más.
 - **Sin migración**: `author` es un campo opcional del paquete, y las versiones anteriores lo ignoran.
@@ -247,7 +247,7 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
 
 ---
 
-## D106. La web entra en Drive sin secreto, con un permiso de una hora · Tomada (30/11/2026)
+## D106. La web entra en Drive sin secreto, con un permiso de una hora · Tomada (30/11/2026) · Cambiada en parte por D112
 
 - **Contexto**: Cuaderno va a ser pública (encargo 020). La web canjeaba el código de Google con el secreto del cliente para guardar en el navegador un token de renovación (D39). Un secreto dentro de una web no protege nada y no puede ir en un repo público; y sin servidor (D2) no hay dónde guardarlo.
 - **Opciones valoradas**:
@@ -256,7 +256,7 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
   - **Flujo implícito de OAuth por redirección (elegida)**: `response_type=token` y permiso `drive.file`. Google devuelve en el fragmento de la dirección un permiso de una hora, sin secreto y sin token de renovación. Google lo llama «heredado» pero lo mantiene; si un día lo quita, se vuelve a decidir.
 - **Cómo funciona**:
   - El permiso se guarda en el navegador (`cuaderno.google`) con su caducidad, compartido entre pestañas. El token de renovación de versiones anteriores se olvida al abrir.
-  - **Renovar sin preguntar**: al abrir la app y al volver a ella, si ha caducado, va a Google con `prompt=none` y vuelve. Una sola vez por apertura (nunca un bucle), a la vista, con conexión y fuera de un formulario o la cámara (`canLeavePage`, las mismas pantallas que `resume.ts` reabre); antes, lo escrito se guarda (`flush`).
+  - **Renovar sin preguntar**: al abrir la app y al volver a ella, si ha caducado, va a Google con `prompt=none` y vuelve. **Desde D112** se renueva antes de que caduque (con menos de 10 min de margen), con un intento cada 10 min como mucho en lugar de uno por apertura, y reintentando cada 2 s hasta que la página esté quieta; mientras quepa un intento, `caducado` no sale como aviso. Nunca un bucle, a la vista, con conexión y fuera de un formulario o la cámara (`canLeavePage`, las mismas pantallas que `resume.ts` reabre); antes, lo escrito se guarda (`flush`).
   - Dentro de una vuelta de sincronización nunca se sale de la página: un permiso caducado la para con «Hay que volver a conectar con Google» (`caducado`) y lo pendiente sube al reconectar. Si Drive rechaza un permiso que aún valía, lo han retirado (`auth`).
   - Al volver de Google, `captureWebLogin` recoge el fragmento antes del enrutador y deja la dirección como estaba; la respuesta se comprueba con un `state` al azar.
   - Android no cambia: el servicio de autorización del sistema, sin secreto ni identificador en la app.
@@ -297,3 +297,24 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
   - Al terminar, si entró algo, la misma marca de D67: la app al volver relee el cuaderno entero y reprograma los avisos de sueño de cada hijo.
 - **Privacidad**: no sale nada nuevo del móvil. Se lee la misma carpeta cifrada de Drive, más a menudo con la app cerrada. Lo tocado en el widget sigue subiendo como en D67.
 - **Límites**: Android no garantiza el plazo: en reposo (Doze) y en ColorOS sin permiso de segundo plano se retrasa. No es instantáneo. No cambia nada en el iPhone ni en la web.
+
+---
+
+## D112. Lo apuntado llega solo: reintentos, permiso renovado a tiempo y un estado discreto · Tomada (11/12/2026)
+
+- **Contexto**: a la familia le pasaba que apuntaba algo y no llegaba al otro móvil, con un aviso que pedía tocar «Volver a conectar» o esperar (encargo 026). Y en Hoy el estado ocupaba más que la fecha y movía toda la pantalla. Se quiere que lo apuntado llegue solo, que la app se recupere de un corte o de un permiso caducado, y que solo pida ayuda cuando de verdad no pueda seguir. Es el mismo motor de D39 (paquetes cifrados y fusión por HLC): no cambian el formato de los paquetes, `cuaderno.json` ni el cifrado, y no hay migraciones. Matiza D41, D65 y D106.
+- **Qué fallaba**:
+  - La web renovaba el permiso solo al abrir y al volver a la app, una vez por apertura. Si caducaba con la app en uso, salía el aviso y no había otro intento hasta cerrarla.
+  - Tras un fallo de red no se volvía a intentar hasta el siguiente cambio o hasta volver a la app, y no se escuchaba la vuelta de la conexión.
+  - Un vídeo grande o una subida cortada dejaba sin enviar lo apuntado después, porque los archivos subían antes que el paquete de cambios.
+  - Si una respuesta se perdía, el reintento creaba el mismo archivo otra vez en Drive, y los dos con el mismo nombre se tomaban por uno.
+- **Qué se decide**:
+  - **Permiso de la web, renovado antes de caducar** (matiza D106): al abrir y al volver a la app con menos de 10 min de margen, se renueva sin avisar. Solo con la página quieta (`pageIsQuiet`, y tras `flush`): si no lo está, se vuelve a mirar cada 2 s hasta que lo esté, y nunca se sale a mitad de una vuelta. Como mucho un intento silencioso cada 10 min (la hora del intento va en `sessionStorage`): nunca un ir y venir seguido. Mientras quepa un intento, `caducado` no es un aviso, y Hoy sigue con «Enviando». «Volver a conectar» sale solo cuando Google dice que no o el permiso está retirado (`auth`).
+  - **Reintentos con espera creciente** (matiza D65): tras `red`, `otro` o un 5xx, o con cosas por subir, 5 s, 15 s, 60 s y 5 min (tope), mientras la app esté a la vista. Al volver la conexión (`online`), en el momento. Al volver a la app con algo pendiente o fallido, una vuelta aunque la última fuera hace menos de 5 s (en el iPhone iOS congela la vuelta al bloquear el móvil). Con la app oculta no se reintenta, salvo el envío al salir de D65. Sin reintento automático cuando hace falta la familia (`auth`, `carpeta`, `papelera`, `clave`, `frase`, `version`, `lleno`). Si la vuelta fue bien y solo quedan archivos pendientes, como mucho seis reintentos seguidos (un vídeo que falla siempre no se sube entero cada 5 min); después, al volver a la app, con la red o con el próximo cambio.
+  - **Primero lo apuntado** (matiza D41): miniaturas, paquete de cambios y originales, en ese orden. Lo apuntado nunca espera a un vídeo. Un original que falla no frena el paquete ni marca la vuelta como fallida: queda pendiente y se reintenta. La promesa de D41 («cada recuerdo con su foto») pasa a «con su miniatura»: el otro móvil enseña la miniatura hasta que llega el original, y un documento sin miniatura (un PDF, un vídeo sin póster) que se abre antes de llegar dice «Este documento aún no ha llegado del otro móvil».
+  - **Subida por partes que se reanuda** (D42): si una parte de 8 MB se corta, se pregunta a Drive hasta dónde llegó (`Content-Range: bytes */total`, respuesta 308 con `Range`) y se sigue en la misma sesión, hasta 3 intentos por parte. La sesión no se guarda entre vueltas: si la vuelta muere, se empieza de cero. Si el navegador no deja leer `Range` (CORS), una parte que no es la última se da por llegada con el 308, como antes, y la última solo cuenta con el 200; sin saber hasta dónde llegó tras un corte, la vuelta siguiente empieza de cero.
+  - **Sin duplicados, y los repetidos se leen todos**: antes de volver a subir tras un fallo, se busca el nombre y, si está con el mismo tamaño (y en `cambios`, el mismo contenido), se da por subido. Un límite de Google (429) no cuenta como corte: se espera y se reintenta. Si en `cambios/` hay dos archivos con el mismo nombre (dos pestañas de la web comparten móvil y numeración), se bajan y fusionan los dos, también en el modo sin pantalla (D110). La fusión es idempotente; el cursor solo avanza tras fusionar y el tope por vuelta no parte un grupo.
+  - **Hoy, discreto** (matiza D65): junto a la fecha, un icono fijo, siempre en el mismo sitio y sin girar, para Al día (`cloud_done`), Poniéndose al día (`sync`) y Enviando (`cloud_upload`), con su `aria-label` y un toque de 48 px que lleva a Ajustes › Sincronización. Un trabajo de menos de 0,8 s estando al día no cambia el icono. Bajo la edad hay una línea fija, reservada siempre que hay sincronización para que la cabecera mida lo mismo en todos los estados, con texto solo cuando la familia tiene algo que saber o hacer: «Sin conexión · lo apuntado se guarda aquí», «Volver a conectar» y «Revisar sincronización». Con letra muy grande se corta con puntos suspensivos. Se prueba con `__demo.sync(estado)`.
+- **Por qué no un servidor que renueve el permiso**: tendría que guardar un secreto de Google, y eso es un servidor, contra D2 y contra la privacidad del producto (D106 ya lo descartó por lo mismo). Se acepta el límite: tras horas con la web cerrada, Google puede pedir volver a entrar.
+- **Queda fuera**: limpiar la carpeta de Drive y pedir solo lo nuevo (encargo 027), cambiar el formato de los paquetes, y avisar con la app cerrada en el iPhone.
+- **Privacidad**: no sale nada nuevo del móvil. Se habla con Drive en los mismos casos, y los reintentos solo repiten peticiones que ya se hacían.

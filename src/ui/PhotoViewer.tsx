@@ -305,7 +305,8 @@ function ViewerSlide({ file, active, alt, onZoom }: { file: FileMeta; active: bo
   }, [active])
   return (
     <div className="viewer__slide">
-      {isVideo(file) ? url && <video ref={video} src={url} poster={thumb ?? undefined} controls playsInline preload="metadata" /> : (url ?? thumb) && <ZoomImage src={(url ?? thumb)!} alt={alt} active={active} onZoom={onZoom} />}
+      {/* Un vídeo cuyo original aún no ha llegado del otro móvil (D112) se ve con su miniatura, quieta. */}
+      {isVideo(file) ? (url ? <video ref={video} src={url} poster={thumb ?? undefined} controls playsInline preload="metadata" /> : thumb && <img src={thumb} alt={alt} />) : (url ?? thumb) && <ZoomImage src={(url ?? thumb)!} alt={alt} active={active} onZoom={onZoom} />}
     </div>
   )
 }

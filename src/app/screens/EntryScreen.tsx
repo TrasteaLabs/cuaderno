@@ -8,7 +8,7 @@ import { Block } from '../types/view'
 import { Screen, EmptyState } from '../../ui/Screen'
 import { UNDO_MS, useFeedback } from '../../ui/feedback'
 import { purgeUnusedIn } from '../storage/storage'
-import { openFile, Photo, prefetchPhotos, useFiles } from '../../ui/photos'
+import { openFile, openFileError, Photo, prefetchPhotos, useFiles } from '../../ui/photos'
 import { PhotoViewer } from '../../ui/PhotoViewer'
 import { formatAge } from '../../domain/age'
 import { formatLongDate, today, weekday } from '../../domain/dates'
@@ -232,7 +232,7 @@ function EntryDocs({ ids }: { ids: string[] }) {
   const { data } = useFiles(ids)
   const docs = (data ?? []).filter((f) => !f.mime.startsWith('image/'))
   if (!docs.length) return null
-  const open = (f: FileMeta) => openFile(services, f).catch(() => toast('No hay ninguna app para abrir este archivo'))
+  const open = (f: FileMeta) => openFile(services, f).catch((e: unknown) => toast(openFileError(e)))
   return (
     <Block label="Documentos">
       <ul className="list">

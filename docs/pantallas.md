@@ -11,7 +11,7 @@ Las columnas **Paquete** y **Hecho** son del encargo que la pasó a Cristal (001
 ## Pestañas y lo común
 | # | Pantalla | Dónde | Tratamiento | Paquete | Revisión | Hecho |
 |---|---|---|---|---|---|---|
-| 1 | Hoy | `app/hoy/HoyScreen.tsx` | foto | P6 | completa | [x] |
+| 1 | Hoy | `app/hoy/HoyScreen.tsx` | foto | P6 | completa | [x]  026: icono y línea de la sincronización, con `__demo.sync(estado)` |
 | 2 | Diario | `app/screens/DiarioScreen.tsx` | trabajo | P7 | completa | [x] |
 | 3 | Recuerdos | `app/screens/RecuerdosScreen.tsx` | foto | P7 | completa | [x] |
 | 4 | Su pestaña (el bebé) | `app/expediente/ExpedienteScreen.tsx` | foto | P7 | completa | [x] |

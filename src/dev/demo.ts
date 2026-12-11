@@ -12,7 +12,7 @@
  *   await __demo.region('galicia')   // el calendario de vacunas, las ayudas y los trámites de otra comunidad (018, 019)
  *   __demo.update('hay-nueva')   // Ajustes › Actualizaciones en cada estado (021), también en la web
  */
-import { forceState, type Services } from '../app/services'
+import { forceState, forceSync, type ForcedSync, type Services } from '../app/services'
 import type { DemoStage } from '../app/notebook'
 import type { useNav } from '../app/router'
 import { applyTheme, setTheme, type ThemePref } from '../ui/theme'
@@ -246,6 +246,10 @@ export function createDemo(deps: DemoDeps) {
     },
     state(s: 'cargando' | 'error' | 'sin-conexion' | null) {
       forceState(s)
+    },
+    /** Pinta la sincronización en un estado (026): `al-dia`, `poniendose`, `enviando`, `sin-conexion`, `reconectar`, `revisar`; null, la de verdad. */
+    sync(s: ForcedSync | null) {
+      forceSync(s)
     },
     async empty(on: boolean) {
       demoOnly()

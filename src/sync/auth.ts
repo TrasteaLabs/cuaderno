@@ -7,8 +7,9 @@ import { RemoteError } from './remote'
  * Cuenta de Google para la carpeta de Drive (D39, D106).
  * - Android: el servicio de autorización del sistema (plugin `GoogleAuth`). Sin contraseñas ni secretos.
  * - Web: el permiso corto de Google para webs sin servidor (`response_type=token`, por redirección). Dura
- *   una hora; no hay token de renovación ni secreto. Al caducar se pide otro sin preguntar
- *   (`prompt=none`) al abrir la app o al volver a ella; si Google no lo da, «Volver a conectar».
+ *   una hora; no hay token de renovación ni secreto. Se pide otro sin preguntar (`prompt=none`) al abrir la app
+ *   o volver a ella si le quedan menos de 10 min, o en cuanto la página queda tranquila si caduca en uso; como
+ *   mucho una vez cada 10 min (D112). Solo si Google no lo da, «Volver a conectar».
  * - Desarrollo: una nube falsa servida por `npm run dev`, con un Google falso para la web
  *   (`/__fakegoogle/auth`), que permite caducar el permiso y simular fallos.
  *
@@ -23,8 +24,12 @@ const DEV_AUTH_URL = '/__fakegoogle/auth'
 const PENDING_KEY = 'cuaderno.oauth'
 /** El permiso de la web (solo el corto, de una hora) y su caducidad, en este navegador. */
 export const WEB_TOKEN_KEY = 'cuaderno.google'
-/** En esta apertura ya se intentó renovar sin preguntar (`sessionStorage`): un intento y no más. */
+/** Cuándo se intentó renovar sin preguntar por última vez en esta pestaña (`sessionStorage`). */
 const SILENT_KEY = 'cuaderno.oauth.silent'
+/** Como mucho un intento de renovar sin preguntar cada tanto: nunca un ir y venir seguido (D112). */
+const SILENT_EVERY_MS = 10 * 60_000
+/** Con menos de esto por delante, al volver a la app el permiso se renueva ya, antes de que caduque (D112). */
+export const RENEW_BEFORE_MS = 10 * 60_000
 /** Margen: un permiso al que le queda menos de esto ya se da por caducado. */
 const MARGIN_MS = 60_000
 
@@ -112,9 +117,12 @@ export function webLoginUrl(o: { state: string; silent: boolean; loginHint?: str
   return `${dev ? DEV_AUTH_URL : AUTH_URL}?${params}`
 }
 
+/** Cómo sale la página hacia Google: en los tests no se navega de verdad. */
+export const webNav = { go: (url: string) => location.assign(url) }
+
 /**
  * Va a Google y vuelve (la respuesta la recoge `completeWebLogin`). `silent`: sin enseñar nada, solo para
- * renovar; se intenta una vez por apertura (`silentTried`).
+ * renovar; como mucho una vez cada 10 min (`silentTried`).
  */
 export function startWebLogin(o: { silent?: boolean; loginHint?: string | null } = {}): void {
   if (!googleAvailable()) throw new RemoteError('sin-configurar', NOT_CONFIGURED)
@@ -122,12 +130,14 @@ export function startWebLogin(o: { silent?: boolean; loginHint?: string | null }
   const silent = !!o.silent
   // En esta pestaña (sessionStorage): dos pestañas que van a Google a la vez no se pisan la respuesta.
   storage('session')?.setItem(PENDING_KEY, JSON.stringify({ state, hash: location.hash, silent }))
-  if (silent) storage('session')?.setItem(SILENT_KEY, '1')
-  location.assign(webLoginUrl({ state, silent, loginHint: o.loginHint, redirectUri: redirectUri() }))
+  if (silent) storage('session')?.setItem(SILENT_KEY, String(Date.now()))
+  webNav.go(webLoginUrl({ state, silent, loginHint: o.loginHint, redirectUri: redirectUri() }))
 }
 
-export function silentTried(): boolean {
-  return storage('session')?.getItem(SILENT_KEY) === '1'
+/** Si en esta pestaña se ha intentado renovar sin preguntar hace menos de 10 min (D112). */
+export function silentTried(now = Date.now()): boolean {
+  const at = Number(storage('session')?.getItem(SILENT_KEY) ?? 0)
+  return at > 0 && now - at < SILENT_EVERY_MS
 }
 
 let captured: URLSearchParams | null = null
@@ -189,9 +199,6 @@ export function completeWebLogin(now = Date.now()): { tokens: WebTokens; silent:
   const seconds = Number(p.get('expires_in') ?? 3600) || 3600
   const tokens = { accessToken, expiresAt: now + seconds * 1000 - MARGIN_MS }
   saveWebToken(tokens)
-  // Renovado sin preguntar: la próxima caducidad de esta sesión también se puede renovar sola. Con un permiso
-  // corto de verdad (menos de 10 min) no, para que nunca haya un ir y venir seguido.
-  if (silent && seconds >= 600) storage('session')?.removeItem(SILENT_KEY)
   return { tokens, silent }
 }
 

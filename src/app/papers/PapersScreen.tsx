@@ -8,7 +8,7 @@ import { Screen, Section, EmptyState } from '../../ui/Screen'
 import { Sheet } from '../../ui/Sheet'
 import { AgendaRow } from '../../ui/AgendaRow'
 import { useFeedback } from '../../ui/feedback'
-import { openFile, Photo, useFiles } from '../../ui/photos'
+import { openFile, openFileError, Photo, useFiles } from '../../ui/photos'
 import { GuideBlock, GuideSource } from '../guides/Guide'
 import { Fold } from '../memories/memoryFields'
 import { PAPERS_NOTES, PHASE_LABEL, PROCEDURE_TEMPLATES, PROCEDURES_REVIEWED_AT, templateById, type ProcedureTemplate } from '../../content/procedures'
@@ -407,12 +407,13 @@ function DocRow({ d }: { d: Entry<'document'> }) {
 function ProcFilesRow({ p }: { p: Entry<'procedure'> }) {
   const nav = useNav()
   const services = useServices()
+  const { toast } = useFeedback()
   const { data: metas } = useFiles(p.data.files)
   const n = p.data.files.length
   const sub = ['Del trámite', p.data.result, `${n} ${n === 1 ? 'archivo' : 'archivos'}`].filter(Boolean).join(' · ')
   return (
     <li>
-      <button className="grow" onClick={() => (n === 1 && metas?.[0] ? void openFile(services, metas[0]) : nav.push(to.entry(p.id)))}>
+      <button className="grow" onClick={() => (n === 1 && metas?.[0] ? void openFile(services, metas[0]).catch((e: unknown) => toast(openFileError(e))) : nav.push(to.entry(p.id)))}>
         {metas?.[0] ? <Photo file={metas[0]} className="grow__thumb" /> : <span className="grow__icon doc-icon"><Icon name="badge" size="lg" /></span>}
         <span className="grow__main">
           <span className="grow__title doc-title">{p.data.title}</span>

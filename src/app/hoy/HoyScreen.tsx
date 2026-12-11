@@ -18,7 +18,7 @@ import { syncFoodReminders } from '../food/foodReminders'
 import { MedicationRows } from '../health/MedicationNow'
 import { useNav } from '../router'
 import { useServices } from '../services'
-import { SyncBadge, useSyncStatus } from '../settings/SyncScreen'
+import { HoySyncIcon, HoySyncNote, useHoySync } from './HoySync'
 import { DevelopmentBlock } from './DevelopmentBlock'
 import { ExpectingCard } from './ExpectingCard'
 import { FirstSteps } from './FirstSteps'
@@ -33,20 +33,6 @@ import { TurtlePerch } from '../assistant/TurtlePerch'
 import './hoy.css'
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-
-/** El estado de la sincronización junto a la fecha. Sin red lo dice entero: nada se pierde, queda en este móvil. */
-function HoySync() {
-  const status = useSyncStatus()
-  const nav = useNav()
-  if (status?.backend && status.error?.code === 'red') {
-    return (
-      <button className="sync-badge sync-badge--warn" onClick={() => nav.push(to.sync)} aria-label="Sincronización: sin conexión, lo apuntado se guarda aquí">
-        <Icon name="cloud_off" size="sm" /> Sin conexión · lo apuntado se guarda aquí
-      </button>
-    )
-  }
-  return <SyncBadge />
-}
 
 /** Mientras carga: la forma de lo que viene (sueño, agenda, fotos), quieta y sin texto de espera. */
 function HoySkeletons() {
@@ -90,6 +76,7 @@ export function HoyScreen() {
   const { store } = useServices()
   const result = useTodayFacts(child, day)
   const ready = result && result !== 'error' ? result : null
+  const sync = useHoySync()
 
   // Arranque (encargo 001, H6): al abrir en frío, su edad cuenta los días desde la última vez y el anillo de su
   // foto avanza con ella. Antes de nacer, la cuenta atrás de siempre, quieta.
@@ -131,7 +118,7 @@ export function HoyScreen() {
         kicker={
           <>
             {capitalize(weekday(day))}, {formatLongDate(day).replace(/ de \d{4}$/, '')}
-            <HoySync />
+            {sync && <HoySyncIcon badge={sync} />}
           </>
         }
         title={child.data.name}
@@ -156,6 +143,7 @@ export function HoyScreen() {
           </button>
         }
         aside={<ProfilePhoto progress={born ? monthProgress(birth, shownDay) : undefined} />}
+        note={sync && <HoySyncNote badge={sync} />}
       />
 
       {/* Mientras carga, la cabecera y la forma de lo que viene: las consultas son cortas y van a la vez, así que los bloques llegan juntos. */}

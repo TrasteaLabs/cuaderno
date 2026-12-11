@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 /**
  * Cabecera de pestaña (N5). `kicker` (la fecha en Hoy), `title` (h1), `sub` (la edad), `aside` (su foto) y
- * `actions` (botones de icono, el engranaje). `hero` pone el título en serif grande (Hoy y el expediente). Con `asideFirst`
+ * `actions` (botones de icono, el engranaje); `note`, una línea bajo todo (en Hoy, lo que dice la sincronización). `hero` pone el título en serif grande (Hoy y el expediente). Con `asideFirst`
  * la foto va delante, también para el foco y el lector de pantalla (el expediente, como una tarjeta de identidad). Estilos
  * en rows.css.
  */
@@ -12,6 +12,7 @@ export function TabHeader({
   sub,
   aside,
   actions,
+  note,
   hero = false,
   asideFirst = false,
   className,
@@ -21,6 +22,7 @@ export function TabHeader({
   sub?: ReactNode
   aside?: ReactNode
   actions?: ReactNode
+  note?: ReactNode
   hero?: boolean
   asideFirst?: boolean
   className?: string
@@ -36,6 +38,7 @@ export function TabHeader({
       </div>
       {actions && <div className="tab-header__actions">{actions}</div>}
       {!asideFirst && side}
+      {note}
     </header>
   )
 }

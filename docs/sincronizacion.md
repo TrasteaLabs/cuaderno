@@ -10,7 +10,7 @@ Cuaderno no tiene servidor propio. Cada versión que compiláis necesita un proy
 - Todo lo que entra en la carpeta va cifrado con la frase de paso de la familia, así que Google solo ve archivos ilegibles.
 - La carpeta tiene tres partes, `Cuaderno/` (con `cuaderno.json`), `Cuaderno/cambios/` y `Cuaderno/archivos/`.
 - Con la APK de Android, el móvil guarda todo, también las fotos. Con la versión web, guarda las miniaturas y trae cada foto al abrirla.
-- Se sincroniza al abrir la app, al volver a ella y unos segundos después de apuntar algo. En Android, con la sincronización conectada, además se mira la carpeta cada 15 minutos aunque la app esté cerrada (D110): baja los registros nuevos y repinta el widget; las fotos las trae la app al abrirse.
+- Se sincroniza al abrir la app, al volver a ella y unos segundos después de apuntar algo. Si algo falla por la red, se reintenta solo, cada vez con más espera, y en cuanto vuelve la conexión (D112). Primero sube lo apuntado y después los originales de fotos y vídeos, así que el otro móvil puede ver antes la miniatura. En Android, con la sincronización conectada, además se mira la carpeta cada 15 minutos aunque la app esté cerrada (D110): baja los registros nuevos y repinta el widget; las fotos las trae la app al abrirse.
 - La app pide a Google un único permiso, `drive.file`, que solo le deja ver los archivos que ella misma ha creado. No ve el resto de vuestro Drive.
 
 ## Sin identificador, la app funciona igual
@@ -64,7 +64,7 @@ Opcionalmente, `VITE_DRIVE_FOLDER=Cuaderno-pruebas` en ese mismo archivo hace qu
 La web no guarda ninguna clave de la cuenta ni ningún token de renovación. Usa el flujo implícito de OAuth de Google, por redirección, con `response_type=token` y el permiso `drive.file`.
 
 - Al conectar, la app lleva a Google, que pide permiso y devuelve a la app con un permiso corto, de una hora, en el fragmento de la dirección. La app lo recoge y limpia la dirección.
-- Al abrir la app o al volver a ella, si el permiso ha caducado, la app pide otro sin preguntar (`prompt=none`). Lo intenta una vez por apertura.
+- Al abrir la app o al volver a ella, si al permiso le quedan menos de 10 minutos o ha caducado, la app pide otro sin preguntar (`prompt=none`), cuando la página está quieta y no en medio de un formulario. Como mucho lo intenta una vez cada 10 minutos (D112).
 - Si Google no lo da, porque la sesión de Google está cerrada o el permiso se ha retirado, la app dice «Hay que volver a conectar con Google» y enseña el botón «Volver a conectar». Mientras tanto se sigue apuntando con normalidad y lo pendiente sube al reconectar.
 - Un token de renovación que dejara una versión anterior se olvida solo.
 
@@ -112,7 +112,7 @@ Los fallos salen en Ajustes › Sincronización, cada uno con su salida. En ning
 | Hay que volver a conectar con Google | El permiso corto ha caducado y Google no ha dado otro, o se ha retirado desde la cuenta de Google, o han pasado meses sin usar la app | «Volver a conectar». No se pierde nada |
 | La cuenta no ve la carpeta | Se ha entrado con otra cuenta, o la carpeta se ha borrado | «Conectar con otra cuenta» o «Crear la carpeta de nuevo» (en un solo móvil: el otro ve la carpeta nueva y vuelve a subir lo suyo solo). Un móvil recién instalado nunca crea la carpeta: dice que no la ve y deja volver atrás |
 | La carpeta está en la papelera de Drive | Alguien la ha mandado a la papelera | Sacarla de la papelera en Drive y «Intentar de nuevo» |
-| Drive está lleno | No cabe más | Liberar sitio en Drive. La app lo reintenta |
+| Drive está lleno | No cabe más | Liberar sitio en Drive y «Intentar de nuevo». No se reintenta sola (D112) |
 | Sin conexión | No hay red | Nada, se sincroniza cuando vuelva |
 | La frase de paso no es la de la carpeta | Los móviles tienen frases distintas | Poner la misma en los dos, en Ajustes › Copia de seguridad |
 

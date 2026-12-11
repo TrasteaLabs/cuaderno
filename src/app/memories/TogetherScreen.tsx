@@ -139,7 +139,7 @@ function Slide({ entry, file, birth, near }: { entry: Slideable; file: FileMeta;
   return (
     <section className="together__slide" aria-label={youWere(birth, entry.date!)}>
       <div className="together__media">
-        {isVideo(file) ? url && <video src={url} poster={poster ?? undefined} controls playsInline preload="metadata" /> : url && <img src={url} alt={altText(entry, file.id, birth)} />}
+        {isVideo(file) ? (url ? <video src={url} poster={poster ?? undefined} controls playsInline preload="metadata" /> : poster && <img src={poster} alt={altText(entry, file.id, birth)} />) : url && <img src={url} alt={altText(entry, file.id, birth)} />}
       </div>
       <p className="together__age">{youWere(birth, entry.date!)}</p>
       {title && <p className="together__title">{title}</p>}

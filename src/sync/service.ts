@@ -1,9 +1,9 @@
 import { Capacitor } from '@capacitor/core'
 import type { FileMeta } from '../domain/types'
 import { META_PASSPHRASE } from '../store/backup/backup'
-import type { FileStore } from '../store/files'
+import { NotHereYet, THUMB_STANDIN, type FileStore } from '../store/files'
 import type { Store } from '../store/records'
-import { accountEmail, completeWebLogin, forgetNativeToken, forgetWebToken, googleAvailable, nativeAccessToken, NOT_CONFIGURED, savedWebToken, silentTried, startWebLogin, syncBackend, type Backend, type WebTokens } from './auth'
+import { accountEmail, completeWebLogin, forgetNativeToken, forgetWebToken, googleAvailable, nativeAccessToken, NOT_CONFIGURED, RENEW_BEFORE_MS, savedWebToken, silentTried, startWebLogin, syncBackend, type Backend, type WebTokens } from './auth'
 import { backgroundDevice, fetchRemoteFile, folderId, META_SYNC_APPLIED, META_SYNC_APPLIED_BG, META_SYNC_FOLDER, META_SYNC_PUSHED, META_SYNC_SEQ, remoteMediaName, remoteThumbName, syncOnce, SyncError, type FolderInfo, type PeerInfo, type SyncProgress, type SyncResult } from './engine'
 import { decryptBytes } from '../store/backup/crypto'
 import { googleDriveRemote } from './googleDrive'
@@ -85,6 +85,17 @@ const AFTER_CHANGE_MS = 3_000
 const AT_START_MS = 1_000
 /** Con la app abierta, cada cuánto se mira si el otro móvil ha subido algo (D41). */
 const PEEK_MS = 10_000
+/**
+ * Tras un fallo que se arregla solo (sin conexión, Drive que no responde) o con archivos por subir, cuánto se espera
+ * antes de volver a intentarlo: cada vez más, hasta 5 min (D112). Solo con la app a la vista.
+ */
+const RETRY_MS = [5_000, 15_000, 60_000, 5 * 60_000]
+/** Fallos que se arreglan solos: se reintentan. Los demás necesitan a la familia y esperan a que haga algo. */
+/** Reintentos seguidos por archivos pendientes, con la app a la vista (5 s, 15 s, 1 min, 5 min, 5 min, 5 min). */
+const PENDING_RETRIES = 6
+const RECOVERABLE: string[] = ['red', 'otro']
+/** Con una renovación del permiso pendiente, cada cuánto se mira si la página ya está tranquila (D112). */
+const QUIET_MS = 2_000
 
 function errorOf(e: unknown): { code: SyncErrorCode; message: string } {
   if (e instanceof RemoteError || e instanceof SyncError) return { code: e.code, message: e.message }
@@ -116,6 +127,17 @@ export class SyncService {
   private peekCursor: string | null = null
   /** Cuándo empezó la última vuelta (para no repetirla al volver a la app enseguida). */
   private lastRun = 0
+  /** Vueltas seguidas que han fallado por algo que se arregla solo (un corte, Drive que no responde). */
+  private failures = 0
+  /** Vueltas seguidas que han ido bien pero dejado archivos sin subir (D112): su propio tope y su propia espera. */
+  private pendingTries = 0
+  /** Lo único que falta es algún archivo (lo apuntado ya está en la carpeta): al salir de la app no se sube. */
+  private onlyFilesLeft = false
+  /** Toca reintentar, pero la app estaba oculta o sin conexión: se hace al volver. */
+  private retryDue = false
+  /** Hay que renovar el permiso de la web en cuanto se pueda salir de la página (D112). */
+  private renewWanted = false
+  private quietTimer: ReturnType<typeof setTimeout> | undefined
   private peekTimer: ReturnType<typeof setTimeout> | undefined
   /** Lo que ha creado este móvil en la carpeta: al mirar si hay algo nuevo, no cuenta. */
   private ownNames = new Set<string>()
@@ -150,7 +172,7 @@ export class SyncService {
     try {
       const done = completeWebLogin()
       if (!done) {
-        // Al abrir: si el permiso ha caducado, se pide otro sin preguntar (una vez por apertura).
+        // Al abrir: si el permiso ha caducado o le queda poco, se pide otro sin preguntar (D112).
         await this.renewSilently()
         return
       }
@@ -176,20 +198,57 @@ export class SyncService {
   }
 
   /**
-   * En la web, con la carpeta conectada y el permiso caducado: va a Google a por otro sin preguntar
-   * (`prompt=none`) y vuelve. Solo una vez por apertura, a la vista, con conexión y fuera de un formulario;
-   * lo escrito queda guardado antes de salir. Devuelve si ha salido de la página.
+   * En la web, con la carpeta conectada y el permiso caducado o a punto (menos de 10 min): va a Google a por otro
+   * sin preguntar (`prompt=none`) y vuelve. Como mucho una vez cada 10 min, a la vista, con conexión y con la
+   * página tranquila; lo escrito queda guardado antes de salir. Si la página no está tranquila (una hoja abierta,
+   * el cursor en un campo), lo deja pendiente y lo hace en cuanto lo esté (D112). Devuelve si ha salido de la página.
    */
   private async renewSilently(): Promise<boolean> {
-    if (Capacitor.isNativePlatform() || !this.status.backend || this.webToken()) return false
+    const current = Capacitor.isNativePlatform() || !this.status.backend ? null : this.webToken()
+    if (Capacitor.isNativePlatform() || !this.status.backend || (current && current.expiresAt - Date.now() > RENEW_BEFORE_MS) || this.status.error?.code === 'auth' || !googleAvailable()) {
+      this.renewWanted = false
+      return false
+    }
+    // Ya se intentó hace poco: queda pendiente para cuando pasen los 10 min.
+    if (silentTried()) return this.wantRenew(false)
     const may = () => document.visibilityState === 'visible' && navigator.onLine && pageIsQuiet(location.hash)
-    if (!googleAvailable() || silentTried() || !may()) return false
+    if (!may()) return this.wantRenew(false)
     await this.running?.catch(() => undefined)
     // Mientras terminaba la vuelta pueden haber abierto algo: se vuelve a mirar justo antes de salir.
-    if (!may()) return false
+    if (!may() || silentTried()) return this.wantRenew(false)
     await this.store.db.flush?.()
+    // Y otra vez tras guardar: en ese rato puede haber empezado una vuelta o haberse abierto algo.
+    if (!may() || silentTried() || this.running) return this.wantRenew(false)
+    this.renewWanted = false
     startWebLogin({ silent: true, loginHint: this.status.account })
     return true
+  }
+
+  /** Queda una renovación por hacer: se mira cada 2 s si la página está tranquila (y han pasado los 10 min). */
+  private wantRenew<T>(value: T): T {
+    this.renewWanted = true
+    if (this.quietTimer === undefined && this.stopAuto) {
+      const tick = () => {
+        this.quietTimer = undefined
+        if (!this.renewWanted || !this.stopAuto) return
+        void this.renewSilently()
+          .catch(() => false)
+          .then((left) => {
+            if (!left && this.renewWanted && this.stopAuto && this.quietTimer === undefined) this.quietTimer = setTimeout(tick, QUIET_MS)
+          })
+      }
+      this.quietTimer = setTimeout(tick, QUIET_MS)
+    }
+    return value
+  }
+
+  /**
+   * El permiso de la web ha caducado y Google aún no ha dicho que no: la app todavía puede renovarlo sola, así que no
+   * es un aviso, sino algo que falta enviar (D112). Si Google ya dijo que no (`caducado` tras la vuelta sin preguntar)
+   * o lo han retirado (`auth`), sí hay que avisar.
+   */
+  private mayRenewLater(): boolean {
+    return !Capacitor.isNativePlatform() && !!this.status.backend && googleAvailable() && this.status.error?.code !== 'auth' && this.status.error?.code !== 'caducado'
   }
 
   getStatus(): SyncStatus {
@@ -395,13 +454,44 @@ export class SyncService {
       if (first) this.store.emit(['child'])
       if (result.downloaded || result.freed) this.store.emit(['file'])
       this.set({ running: false, checking: false, progress: null, lastAt: now, error: null, last: result, peers, unsent: unsent || result.pending > 0 })
+      // Algún archivo no ha subido o bajado (D112): otra vuelta dentro de un rato, cada vez más espaciada, y
+      // solo unas cuantas (un vídeo que falla siempre no se sube entero cada 5 min para siempre: vuelve a
+      // intentarse al volver a la app, con la red o con el próximo cambio). Si ya va otra por lo apuntado
+      // mientras tanto, esa no se retrasa: reintentará lo pendiente.
+      this.failures = 0
+      this.onlyFilesLeft = result.pending > 0 && !unsent
+      if (result.pending > 0) {
+        if (unsent) this.pendingTries++
+        else this.retryLater(true)
+      } else this.pendingTries = 0
       return result
     } catch (e) {
       console.error(e)
       this.set({ running: false, checking: false, progress: null, unsent: await this.hasUnsent().catch(() => this.status.unsent) })
+      // El permiso de la web caducó en uso y aún se puede renovar solo: sin aviso; lo pendiente sube al renovarlo.
+      if (errorOf(e).code === 'caducado' && this.mayRenewLater()) {
+        void this.renewSilently()
+        return null
+      }
       await this.fail(e)
+      if (RECOVERABLE.includes(errorOf(e).code)) this.retryLater()
       return null
     }
+  }
+
+  /**
+   * Programa el siguiente reintento (D112): 5 s, 15 s, 1 min y después cada 5 min, solo con la app a la vista.
+   * `pendingOnly` (la vuelta fue bien, pero quedan archivos): como mucho `PENDING_RETRIES` seguidos.
+   */
+  private retryLater(pendingOnly = false) {
+    const n = pendingOnly ? ++this.pendingTries : ++this.failures
+    if (!this.stopAuto) return
+    if (pendingOnly && n > PENDING_RETRIES) return
+    if (document.visibilityState !== 'visible' || !navigator.onLine) {
+      this.retryDue = true
+      return
+    }
+    this.schedule(RETRY_MS[Math.min(n, RETRY_MS.length) - 1], true)
   }
 
   private async fail(e: unknown) {
@@ -428,9 +518,17 @@ export class SyncService {
     return !!rows[0]?.n
   }
 
-  private schedule(ms: number) {
+  /** La vuelta siguiente dentro de `ms`. `retry`: si para entonces la app está oculta, se deja para cuando vuelva. */
+  private schedule(ms: number, retry = false) {
     clearTimeout(this.timer)
-    this.timer = setTimeout(() => void this.sync(), ms)
+    this.timer = setTimeout(() => {
+      if (retry && document.visibilityState !== 'visible') {
+        this.retryDue = true
+        return
+      }
+      this.retryDue = false
+      void this.sync()
+    }, ms)
   }
 
   /** Sincroniza al abrir la app, al volver a ella y un rato después de cada cambio. */
@@ -440,6 +538,7 @@ export class SyncService {
       // Los cambios que trae la propia sincronización no cuentan (lo apuntado mientras tanto se mira al
       // terminar la vuelta).
       if (this.status.backend && !this.status.running) {
+        this.onlyFilesLeft = false
         if (!this.status.unsent) this.set({ unsent: true })
         this.schedule(AFTER_CHANGE_MS)
       }
@@ -447,13 +546,16 @@ export class SyncService {
     const onVisible = () => {
       if (document.visibilityState !== 'visible') {
         // Al salir de la app, lo pendiente se sube ya: con la app en segundo plano, el temporizador
-        // puede no llegar a saltar y el otro móvil no lo vería hasta volver a abrirla (D65).
-        if (this.status.backend && this.status.unsent && !this.running) void this.sync()
+        // puede no llegar a saltar y el otro móvil no lo vería hasta volver a abrirla (D65). Si solo faltan archivos
+        // (un vídeo que no acaba de subir), no: se intentan con la app a la vista (D112).
+        if (this.status.backend && this.status.unsent && !this.onlyFilesLeft && !this.running) void this.sync()
         // Si hay una vuelta en marcha, al terminar mira si queda algo y lo sube sin esperar.
         return
       }
-      // Al volver a la app con el permiso de la web caducado, primero se renueva (sale a Google y vuelve).
-      if (this.status.backend && !Capacitor.isNativePlatform() && !this.webToken()) {
+      // Al volver a la app con el permiso de la web caducado o a punto de caducar, primero se renueva (sale a Google y
+      // vuelve). Si no se puede salir ahora, la vuelta va igual: lo que no suba, sube al renovarlo.
+      const token = this.status.backend && !Capacitor.isNativePlatform() ? this.webToken() : undefined
+      if (token === null || (token && token.expiresAt - Date.now() <= RENEW_BEFORE_MS)) {
         void this.renewSilently()
           .catch(() => false)
           .then((left) => {
@@ -461,20 +563,35 @@ export class SyncService {
           })
         return
       }
-      // Al volver a la app, una vuelta; pero no si se acaba de hacer (al cambiar rápido de app).
-      if (this.status.backend && Date.now() - this.lastRun > 5_000) {
+      // Al volver a la app, una vuelta; pero no si se acaba de hacer (al cambiar rápido de app), salvo que quede algo
+      // por enviar o la última haya fallado (D112).
+      if (this.status.backend && (Date.now() - this.lastRun > 5_000 || this.status.unsent || this.retryDue || this.failures > 0)) {
         this.set({ checking: true })
         this.schedule(500)
       }
       if (this.peekTimer === undefined) this.schedulePeek()
     }
+    // Vuelve la conexión: lo pendiente, ya (D112). Con la app oculta, al volver a ella.
+    const onOnline = () => {
+      if (!this.status.backend || !(this.status.unsent || this.failures > 0 || this.retryDue)) return
+      if (document.visibilityState !== 'visible') {
+        this.retryDue = true
+        return
+      }
+      this.retryDue = false
+      void this.sync()
+    }
     document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('online', onOnline)
     this.stopAuto = () => {
       unsub()
       document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('online', onOnline)
       clearTimeout(this.timer)
       clearTimeout(this.peekTimer)
+      clearTimeout(this.quietTimer)
       this.peekTimer = undefined
+      this.quietTimer = undefined
     }
     if (this.status.backend) {
       this.set({ checking: true })
@@ -511,6 +628,8 @@ export class SyncService {
       const fromOther = names.filter((n) => !this.ownNames.has(n) && !n.startsWith(`${this.store.device}-`) && !n.startsWith(`${backgroundDevice(this.store.device)}-`))
       if (!first && fromOther.length) void this.sync()
     } catch (e) {
+      // El permiso de la web caducó con la app a la vista y sin apuntar nada: se renueva solo (D112), si se puede.
+      if (errorOf(e).code === 'caducado' && this.mayRenewLater()) void this.renewSilently()
       // Sin conexión: se vuelve a mirar en el siguiente turno.
       console.warn(e)
     }
@@ -581,9 +700,14 @@ export function withRemoteFiles<F extends FileStore>(files: F, sync: () => SyncS
     },
     async url(path: string, mime: string) {
       await ensure(path)
-      // Sin conexión, una foto que solo está en Drive se ve con su miniatura.
       const m = MEDIA.exec(path)
-      if (m && !(await files.exists(path)) && (await files.exists(`thumbs/${m[1]}.jpg`))) return files.url(`thumbs/${m[1]}.jpg`, 'image/jpeg')
+      if (m && !(await files.exists(path))) {
+        // Sin conexión, o mientras el original aún no ha subido desde el otro móvil (D112), una foto se ve con su
+        // miniatura. Va marcada para que no se guarde como la grande: al volver a abrirla, ya con el original, se ve
+        // la de verdad. Un vídeo o un documento no tienen con qué sustituirse: se dice que aún no está.
+        if (mime.startsWith('image/') && (await files.exists(`thumbs/${m[1]}.jpg`))) return `${await files.url(`thumbs/${m[1]}.jpg`, 'image/jpeg')}${THUMB_STANDIN}`
+        if (!mime.startsWith('image/')) throw new NotHereYet()
+      }
       return files.url(path, mime)
     },
     // Compartir, el archivo ZIP o aligerar un vídeo leen el archivo desde Android: tiene que estar aquí.
