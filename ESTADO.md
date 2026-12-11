@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Actualizado: 11/12/2026 (026 en construcción; 2.19.3 publicada, 2.21.0 en beta; la familia, en la app nueva)
+Actualizado: 11/12/2026 (026 entregado; 2.19.3 publicada, 2.21.0 en beta; la familia, en la app nueva)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-026-sincronizacion-fiable · fase: revisión
+026-sincronizacion-fiable · fase: entregado
 
-**026 · Sincronización fiable y discreta**, en construcción (`docs/encargos/026-sincronizacion-fiable/plan.md`): el permiso de la web se renueva antes de caducar, reintentos tras un corte, lo apuntado sube antes que los archivos grandes, y en Hoy el estado es un icono que no mueve la pantalla. Detrás va el **027 · La carpeta de Drive, ligera** (`docs/encargos/027-carpeta-ligera/plan.md`), aprobado el mismo día: se lanza cuando el 026 esté en `main`.
+**026 · Sincronización fiable y discreta**, entregado (`docs/encargos/026-sincronizacion-fiable/entrega.md`), en la beta de la 2.21.0. Lo apuntado llega solo: reintentos tras un corte y al volver la red, el permiso de la web se renueva antes de caducar sin avisar, lo apuntado sube antes que los archivos grandes (el otro móvil ve la miniatura hasta que llega el original), y en Hoy el estado es un icono junto a la fecha que no mueve la pantalla (D112). Sin probar aún contra el Drive de verdad la subida por partes de un vídeo grande. Detrás va el **027 · La carpeta de Drive, ligera** (`docs/encargos/027-carpeta-ligera/plan.md`), aprobado el mismo día: ya se puede lanzar.
 
 **025 · El sueño que propone la app, coherente**, entregado (`docs/encargos/025-sueno-coherente/entrega.md`), en la **2.21.0** (beta). Lo que propone sale del rato que lleva sin dormir («Próxima siesta en 60–80 min», «suele aguantar… sin dormir»), calla si no lo sabe, y el arco, la cuenta atrás, el widget y la notificación dicen la misma hora. Noche y siesta se deciden al leer mirando el día, sin tocar lo guardado (D111, que cambia en parte D20, D30 y D51).
 
@@ -30,6 +30,8 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 ## Del usuario
 - [oppo] Con la 2.20.0 y la app cerrada, que la otra persona apunte un sueño y mira si el widget cambia en un rato. Si en ColorOS no cambia nunca, mira Ajustes › Batería › actividad en segundo plano · 024 · 2026-12-04
 - [oppo] En la app nueva, abre una foto grande y un PDF · 022 · 2026-12-04
+- [oppo] Con la beta del 026 en los dos móviles, usadla unos días. ¿Ha salido algún aviso de sincronización o algo apuntado que no llegó? · No, todo llega / Sí, algún aviso / Algo no llegó · recomiendo No, todo llega · 026 · 2026-12-11
+- [oppo] Con la beta del 026, añade un vídeo de más de 8 MB en un móvil. ¿Llega entero al otro? · Sí / Tarda pero llega / No llega · recomiendo Sí · 026 · 2026-12-11
 - [oppo] Con la 2.21.0, mira un par de días lo que propone el sueño («Próxima siesta en…», la hora del widget). ¿Cuadra con lo que hace el bebé? · Sí / A veces / No · recomiendo Sí · 025 · 2026-12-10
 
 ## Pendiente
@@ -49,6 +51,7 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
   - Del 023: `formNote` de los alimentos y `points` de los alérgenos están en el contenido pero no se enseñan (enseñar o retirar); el icono `monitor_heart` ya no se usa (sale en el próximo `build:fonts`).
   - Dos tests de interfaz rozan su espera de 5 s con la máquina cargada (`EntryProposalCard.test` «Apuntar 3», que falló una vez en GitHub el 04/12/2026, y `ProposalCorrect.test` «guardar allí», que el 04/12/2026 falló con 20 s de espera: no es solo margen, hay que ver qué lo frena).
   - Ficheros con CRLF fuera de `src/`, `scripts/` y `.claude/hooks/`: se arreglan si se tocan.
+  - Del 026: `find` de Drive devuelve el primer archivo con un nombre, y con dos pestañas a la vez puede quedar un paquete propio repetido (no se pierde nada); con la letra al 200 % el aviso «Sin conexión…» de Hoy se corta con puntos suspensivos.
   - Del 025: el resumen de un registro suelto y el asistente sobre un registro suelto enseñan la noche o siesta guardada, no la leída (la frase «Se guardará como siesta» del formulario ya se quitó).
   - Si «Elegir el fragmento» no sabe abrir un vídeo, se guarda entero aunque pase de 60 s (visto en el emulador con uno de 70 s).
   - Las cifras de Almacenamiento y el progreso de Papeles sin `Figure`; la tabla de Crecimiento con letra al 200 %; el eje de Tendencias del sueño.
