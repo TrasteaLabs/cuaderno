@@ -1,6 +1,6 @@
 # 027 · La carpeta de Drive, ligera
 
-Aprobado: 11/12/2026 · Uso semanal al empezar: pendiente (se lanza al cerrar el 026)
+Aprobado: 11/12/2026 · Uso semanal al empezar: 61 %
 
 Va después del 026 (los dos tocan `src/sync/engine.ts`): no se construye hasta que el 026 esté en `main`.
 

@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Actualizado: 11/12/2026 (026 entregado; 2.19.3 publicada, 2.21.0 en beta; la familia, en la app nueva)
+Actualizado: 11/12/2026 (027 en construcción, 026 entregado; 2.19.3 publicada, 2.21.0 en beta; la familia, en la app nueva)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
-026-sincronizacion-fiable · fase: entregado
+027-carpeta-ligera · fase: construcción
 
-**026 · Sincronización fiable y discreta**, entregado (`docs/encargos/026-sincronizacion-fiable/entrega.md`), en la beta de la 2.21.0. Lo apuntado llega solo: reintentos tras un corte y al volver la red, el permiso de la web se renueva antes de caducar sin avisar, lo apuntado sube antes que los archivos grandes (el otro móvil ve la miniatura hasta que llega el original), y en Hoy el estado es un icono junto a la fecha que no mueve la pantalla (D112). Sin probar aún contra el Drive de verdad la subida por partes de un vídeo grande. Detrás va el **027 · La carpeta de Drive, ligera** (`docs/encargos/027-carpeta-ligera/plan.md`), aprobado el mismo día: ya se puede lanzar.
+**026 · Sincronización fiable y discreta**, entregado (`docs/encargos/026-sincronizacion-fiable/entrega.md`), en la beta de la 2.21.0. Lo apuntado llega solo: reintentos tras un corte y al volver la red, el permiso de la web se renueva antes de caducar sin avisar, lo apuntado sube antes que los archivos grandes (el otro móvil ve la miniatura hasta que llega el original), y en Hoy el estado es un icono junto a la fecha que no mueve la pantalla (D112). Sin probar aún contra el Drive de verdad la subida por partes de un vídeo grande. Detrás va el **027 · La carpeta de Drive, ligera** (`docs/encargos/027-carpeta-ligera/plan.md`), aprobado el mismo día y en construcción desde el 11/12/2026.
 
 **025 · El sueño que propone la app, coherente**, entregado (`docs/encargos/025-sueno-coherente/entrega.md`), en la **2.21.0** (beta). Lo que propone sale del rato que lleva sin dormir («Próxima siesta en 60–80 min», «suele aguantar… sin dormir»), calla si no lo sabe, y el arco, la cuenta atrás, el widget y la notificación dicen la misma hora. Noche y siesta se deciden al leer mirando el día, sin tocar lo guardado (D111, que cambia en parte D20, D30 y D51).
 
