@@ -2,7 +2,7 @@
 
 Actualizado: 12/12/2026 (**2.21.0 estable publicada**, con el 024 al 027; la familia, en la app nueva)
 
-**2.21.0, estable publicada el 12/12/2026**: es la beta 79 (con el 024, 025, 026 y 027), en las releases de `TrasteaLabs/cuaderno` (mismo APK que la beta, SHA-256 `47d7492e…`) y la web en `cuaderno.trastealabs.com`. Le llega a Ana en el iPhone al abrir la web y al Oppo desde Ajustes › Actualizaciones. El 027 sale sin haberse probado contra el Drive de verdad: es lo primero que hay que mirar.
+**2.21.0, estable publicada el 12/12/2026**: es la beta 79 (con el 024, 025, 026 y 027), en las releases de `TrasteaLabs/cuaderno` (mismo APK que la beta, SHA-256 `47d7492e…`) y la web en `cuaderno.trastealabs.com`. Le llega a la web al abrirla y al Android desde Ajustes › Actualizaciones. El 027 sale sin haberse probado contra el Drive de verdad: es lo primero que hay que mirar.
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
@@ -32,7 +32,7 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Del usuario
-- [oppo] Con la 2.21.0 en los dos (Ana, recargando la web), apuntad algo en cada uno. ¿Llega al otro? (el que siga en una versión anterior deja de sincronizar hasta actualizar, sin perder nada) · Sí, llega / No llega · recomiendo Sí, llega · 027 · 2026-12-12
+- [oppo] Con la 2.21.0 en los dos (la web, recargándola), apuntad algo en cada uno. ¿Llega al otro? (el que siga en una versión anterior deja de sincronizar hasta actualizar, sin perder nada) · Sí, llega / No llega · recomiendo Sí, llega · 027 · 2026-12-12
 - [oppo] Con la 2.20.0 y la app cerrada, que la otra persona apunte un sueño y mira si el widget cambia en un rato. Si en ColorOS no cambia nunca, mira Ajustes › Batería › actividad en segundo plano · 024 · 2026-12-04
 - [oppo] En la app nueva, abre una foto grande y un PDF · 022 · 2026-12-04
 - [oppo] Con la beta del 026 en los dos móviles, usadla unos días. ¿Ha salido algún aviso de sincronización o algo apuntado que no llegó? · No, todo llega / Sí, algún aviso / Algo no llegó · recomiendo No, todo llega · 026 · 2026-12-11
