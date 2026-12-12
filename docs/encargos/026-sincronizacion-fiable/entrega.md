@@ -1,6 +1,6 @@
 # 026 · Entrega
 
-11/12/2026 · en `main` (c32647a) · vuelta atrás: etiqueta `antes-026`
+11/12/2026 · en `main` (c32647a) · vuelta atrás: etiqueta `antes-026` · estable: 2.21.0 (12/12/2026)
 
 ## Qué hace ahora
 Lo apuntado llega solo al otro móvil. Si se corta la red, la app lo vuelve a intentar sola (a los 5 s, 15 s, 1 min y luego cada 5 min) y en cuanto vuelve la conexión. En la web, el permiso de Google se renueva antes de caducar sin que nadie toque nada, y «Volver a conectar» solo sale si Google dice que no. Lo apuntado sube antes que las fotos y vídeos grandes: el otro móvil lo ve con su miniatura y el original llega después. En Hoy, la sincronización es un icono pequeño junto a la fecha que no mueve la pantalla; solo hay texto para «Sin conexión · lo apuntado se guarda aquí», «Volver a conectar» y «Revisar sincronización». Decisión nueva D112.

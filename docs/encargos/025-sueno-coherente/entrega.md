@@ -1,6 +1,6 @@
 # 025 · Entrega
 
-10/12/2026 · en `main` (00e9255) · vuelta atrás: etiqueta `antes-025`
+10/12/2026 · en `main` (00e9255) · vuelta atrás: etiqueta `antes-025` · estable: 2.21.0 (12/12/2026)
 
 ## Qué hace ahora
 Lo que la app propone sobre el sueño sale del rato que lleva sin dormir: «Próxima siesta en 60–80 min» o «Noche en…», con «suele aguantar 1 h 15 – 1 h 35 sin dormir» debajo, comparado con lo que ha aguantado estos días a esa misma hora. Si el rango sale ancho, no hay días suficientes o falta algo por apuntar, calla y dice solo «Lleva sin dormir». Lo sombreado en el arco, la cuenta atrás, el widget y la notificación dicen la misma hora. Noche y siesta se deciden al leer, mirando el día (el trozo de las 05:30 es de la noche y la siesta corta de las 19:30 es siesta), igual en todas las pantallas, sin tocar lo guardado. Es la decisión D111.

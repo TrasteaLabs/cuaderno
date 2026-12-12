@@ -1,6 +1,6 @@
 # 027 · Entrega
 
-11/12/2026 · en `main` · vuelta atrás: etiqueta `antes-027`
+11/12/2026 · en `main` · vuelta atrás: etiqueta `antes-027` · estable: 2.21.0 (12/12/2026)
 
 ## Qué hace ahora
 Sincronizar cuesta lo mismo con la carpeta llena que vacía. Cada vuelta pide a Drive solo lo creado desde la última (con 10 min de margen) y repasa solo los archivos que pueden haber cambiado; las listas enteras, una vez al día y tras un fallo. Cada 100 paquetes se escribe una foto del cuaderno, como antes, y lo que ya está dentro de las dos fotos más completas va a la papelera de Drive, como mucho 30 archivos por vuelta. Un móvil que llevaba días sin abrirse, o uno nuevo, arranca de la foto. En los móviles no se borra nada. Decisión nueva D113 (cambia en parte D42).

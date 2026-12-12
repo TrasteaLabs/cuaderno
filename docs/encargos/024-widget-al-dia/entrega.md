@@ -1,6 +1,6 @@
 # 024 · Entrega
 
-04/12/2026 · en `main` (0357554) · vuelta atrás: etiqueta `antes-024`
+04/12/2026 · en `main` (0357554) · vuelta atrás: etiqueta `antes-024` · estable: 2.21.0 (12/12/2026)
 
 ## Qué hace ahora
 Con la sincronización conectada, el móvil Android mira la carpeta de Drive cada 15 minutos aunque la app esté cerrada. Si la otra persona ha apuntado algo, lo baja (solo los registros, nunca fotos), lo junta con el cuaderno y vuelve a pintar el widget y la notificación del sueño: si en el otro móvil empieza una siesta, el widget pasa a «dormida» con su hora en un rato (hasta unos 15 minutos). Si algo se tocó en el widget, también lo sube. Al abrir la app, ella trae las fotos que falten y lo deja todo igual que si lo hubiera bajado sola. Es la decisión D110.
