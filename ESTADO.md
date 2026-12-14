@@ -32,8 +32,7 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Del usuario
-- [oppo] Con la 2.20.0 y la app cerrada, que la otra persona apunte un sueño y mira si el widget cambia en un rato. Si en ColorOS no cambia nunca, mira Ajustes › Batería › actividad en segundo plano · 024 · 2026-12-04
-- [oppo] En la app nueva, abre una foto grande y un PDF · 022 · 2026-12-04
+- Nada.
 
 ## Pendiente
 - Del 022, lo demás está hecho: la familia usa la app nueva desde el 04/12/2026, y ese día se borró el repo de antes, se retiró la web de antes, su carpeta de Drive fue a la papelera y la app de antes se desinstaló del móvil. `CLAUDE.md`, las reglas y `guard-sagrado` ya solo protegen la app nueva.
