@@ -32,10 +32,8 @@ Antes: **2.19.4** (beta): sin la web de antes en el repo (`firebase.json`, `depl
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Del usuario
-- [oppo] Con la 2.21.0 en los dos (la web, recargándola), apuntad algo en cada uno. ¿Llega al otro? (el que siga en una versión anterior deja de sincronizar hasta actualizar, sin perder nada) · Sí, llega / No llega · recomiendo Sí, llega · 027 · 2026-12-12
 - [oppo] Con la 2.20.0 y la app cerrada, que la otra persona apunte un sueño y mira si el widget cambia en un rato. Si en ColorOS no cambia nunca, mira Ajustes › Batería › actividad en segundo plano · 024 · 2026-12-04
 - [oppo] En la app nueva, abre una foto grande y un PDF · 022 · 2026-12-04
-- [oppo] Con la beta del 026 en los dos móviles, usadla unos días. ¿Ha salido algún aviso de sincronización o algo apuntado que no llegó? · No, todo llega / Sí, algún aviso / Algo no llegó · recomiendo No, todo llega · 026 · 2026-12-11
 - [oppo] Con la beta del 026, añade un vídeo de más de 8 MB en un móvil. ¿Llega entero al otro? · Sí / Tarda pero llega / No llega · recomiendo Sí · 026 · 2026-12-11
 - [oppo] Con la 2.21.0, mira un par de días lo que propone el sueño («Próxima siesta en…», la hora del widget). ¿Cuadra con lo que hace el bebé? · Sí / A veces / No · recomiendo Sí · 025 · 2026-12-10
 
