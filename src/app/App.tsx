@@ -18,7 +18,7 @@ import { seedDemo } from './demo/demoData'
 import { ErrorBoundary } from '../ui/ErrorBoundary'
 import type { SeedOptions } from '../dev/seed'
 import { googleReturnPath } from '../sync/auth'
-import { NotebookOpenError } from '../store/db/notebookLock'
+import { NotebookOpenError, notebookFree } from '../store/db/notebookLock'
 
 /**
  * Vacía el cuaderno de prueba (D13): registros y archivos, de verdad. Es el único borrado físico de la app
@@ -27,7 +27,8 @@ import { NotebookOpenError } from '../store/db/notebookLock'
  */
 export async function emptyNotebook(services: Services) {
   if (services.notebook !== 'prueba') throw new Error('Solo se vacía el cuaderno de prueba')
-  await services.store.db.exec('DELETE FROM records; DELETE FROM files;')
+  // Cada orden en su línea: en Android, de varias en la misma solo se hace la primera.
+  await services.store.db.exec('DELETE FROM records;\nDELETE FROM files;')
   await services.files.clearAll()
 }
 
@@ -122,6 +123,28 @@ export function App() {
     currentServices.current = services
     resetRef.current = resetDemo
   }, [services, resetDemo])
+
+  // Abierto en otra pestaña: en cuanto lo suelte y esta se esté viendo, se abre solo. Si no llega a avisar, queda el botón.
+  useEffect(() => {
+    if (!(error instanceof NotebookOpenError)) return
+    const wait = new AbortController()
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return
+      setError(null)
+      setAttempt((n) => n + 1)
+    }
+    notebookFree(error.notebook, wait.signal).then(
+      () => {
+        if (wait.signal.aborted) return
+        document.addEventListener('visibilitychange', onVisible, { signal: wait.signal })
+        onVisible()
+      },
+      (e: unknown) => {
+        if (!wait.signal.aborted) console.error(e)
+      },
+    )
+    return () => wait.abort()
+  }, [error])
 
   if (error) {
     const elsewhere = error instanceof NotebookOpenError

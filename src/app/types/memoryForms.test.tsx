@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { addDays, today } from '../../domain/dates'
 import { renderScreen, testServices } from '../../test/render'
@@ -147,6 +147,99 @@ describe('Los formularios de los recuerdos', { timeout: 30_000 }, () => {
       save()
       await waitFor(async () => expect((await store.get<'note'>(e.id))!.data.openedEarly).toBeNull(), WAIT)
     })
+  })
+
+  describe.each([
+    ['monthly', 'month', 'Cómo está este mes (opcional)', 'Mes', 'Ese mes ya tiene su foto.'],
+    ['daily', 'day', 'Cómo está hoy (opcional)', 'Día', 'Ese día ya tiene su foto.'],
+  ] as const)('una sola por hueco: %s', (type, slot, label, word, message) => {
+    const make = (ctx: Ctx, n: number, data: object) => ctx.services.store.create({ type, childId: ctx.child.id, date: '2026-11-02', data: { [slot]: n, files: ['a'], ...data } } as never)
+
+    it('apuntar solo el texto de uno que ya tiene foto se une a ella', async () => {
+      const ctx = await testServices({ ageDays: 220 })
+      const { store } = ctx.services
+      await photo(ctx, 'a')
+      const e = await make(ctx, 3, { text: 'Se ríe', favorite: true })
+      renderScreen(<EditorScreen />, ctx, { params: { type, [slot]: '3' } })
+      fireEvent.change(await screen.findByLabelText(label), { target: { value: 'Y da palmas' } })
+      save()
+      await waitFor(async () => expect((await store.get(e.id))!.data).toMatchObject({ text: 'Se ríe\n\nY da palmas', files: ['a'], favorite: true }), WAIT)
+      expect(await store.list({ types: [type] })).toHaveLength(1)
+      expect((await store.get(e.id))!.date).toBe('2026-11-02')
+      // Es de noviembre: no se lleva la ubicación de hoy (D35).
+      await settle(300)
+      expect((await store.get<typeof type>(e.id))!.data.geo).toBeUndefined()
+    })
+
+    it('con otra foto, se añade y es la portada', async () => {
+      const ctx = await testServices({ ageDays: 220 })
+      const { store } = ctx.services
+      for (const id of ['a', 'b']) await photo(ctx, id)
+      const e = await make(ctx, 3, {})
+      renderScreen(<EditorScreen />, ctx, { params: { type, [slot]: '3', file: 'b' } })
+      await screen.findByLabelText(label)
+      save()
+      save()
+      await waitFor(async () => expect((await store.get(e.id))!.data).toMatchObject({ files: ['a', 'b'], coverFileId: 'b' }), WAIT)
+      expect(await store.list({ types: [type] })).toHaveLength(1)
+    })
+
+    it('uno sin nada pide la foto, y dos toques seguidos no guardan dos', async () => {
+      const ctx = await testServices({ ageDays: 220 })
+      const { store } = ctx.services
+      const first = renderScreen(<EditorScreen />, ctx, { params: { type, [slot]: '3' } })
+      await screen.findByLabelText(label)
+      save()
+      expect(await screen.findByText(type === 'monthly' ? 'Falta la foto del mes' : 'Falta la foto del día')).toBeInTheDocument()
+      first.unmount()
+      await photo(ctx, 'b')
+      renderScreen(<EditorScreen />, ctx, { params: { type, [slot]: '3', file: 'b' } })
+      await screen.findByLabelText(label)
+      save()
+      save()
+      await waitFor(async () => expect(await store.list({ types: [type] })).toHaveLength(1), WAIT)
+      await settle(300)
+      expect(await store.list({ types: [type] })).toHaveLength(1)
+    })
+
+    it('al editar no se pasa a uno ocupado, y sin cambiarlo se guarda', async () => {
+      const ctx = await testServices({ ageDays: 220 })
+      const { store } = ctx.services
+      await photo(ctx, 'a')
+      const three = await make(ctx, 3, {})
+      const e = await make(ctx, 4, {})
+      renderScreen(<EditorScreen />, ctx, { params: { id: e.id } })
+      fireEvent.click(await screen.findByRole('button', { name: `${word} anterior` }))
+      save()
+      expect(await screen.findByText(message)).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: `${word} siguiente` }))
+      fireEvent.change(screen.getByLabelText(label), { target: { value: 'Otra cosa' } })
+      save()
+      await waitFor(async () => expect((await store.get(e.id))!.data).toMatchObject({ [slot]: 4, text: 'Otra cosa' }), WAIT)
+      // Si aquel se quedó sin foto (quitada en Almacenamiento), el hueco está libre.
+      await store.update(three.id, { data: { [slot]: 3, files: [] } } as never)
+      cleanup()
+      renderScreen(<EditorScreen />, ctx, { params: { id: e.id } })
+      fireEvent.click(await screen.findByRole('button', { name: `${word} anterior` }))
+      save()
+      await waitFor(async () => expect((await store.get(e.id))!.data).toMatchObject({ [slot]: 3 }), WAIT)
+    })
+  })
+
+  it('con dos del mismo mes de antes, la foto nueva va a la que enseña el mes', async () => {
+    const ctx = await testServices({ ageDays: 220 })
+    const { store } = ctx.services
+    for (const id of ['a', 'b', 'c']) await photo(ctx, id)
+    const mk = (date: string, files: string[]) => store.create({ type: 'monthly', childId: ctx.child.id, date, data: { month: 3, files } })
+    await mk('2026-11-01', [])
+    const shown = await mk('2026-11-02', ['a'])
+    await mk('2026-11-05', ['b'])
+    renderScreen(<EditorScreen />, ctx, { params: { type: 'monthly', month: '3', file: 'c' } })
+    await screen.findByLabelText('Cómo está este mes (opcional)')
+    save()
+    await waitFor(async () => expect((await store.get(shown.id))!.data).toMatchObject({ files: ['a', 'c'], coverFileId: 'c' }), WAIT)
+    const { monthCover } = await import('../../domain/memories')
+    expect(monthCover(3, (await store.list({ types: ['monthly'], order: 'asc' })) as never)?.fileId).toBe('c')
   })
 
   it('la foto del día no pasa de hoy', async () => {

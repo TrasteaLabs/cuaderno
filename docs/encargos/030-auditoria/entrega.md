@@ -1,6 +1,6 @@
 # 030 · Entrega
 
-22/12/2026 · en `main` · vuelta atrás: etiqueta `antes-030` · beta: 2.23.1
+22/12/2026 · en `main` · vuelta atrás: etiqueta `antes-030` · beta: 2.23.2
 
 ## Qué hace ahora
 No hay nada nuevo que aprender: es la misma app con unos 60 fallos menos. Cada uno se reprodujo con el código de verdad antes de tocarlo. Los que más pesan:
@@ -33,6 +33,15 @@ No hay nada nuevo que aprender: es la misma app con unos 60 fallos menos. Cada u
 - Tras «Seguir editando», el siguiente atrás cerraba el formulario y se perdía lo escrito sin preguntar.
 - «Su voz» se guardaba sin la grabación si se tocaba «Guardar» antes de «Parar».
 
+**Los fallos menores que quedaban anotados (2.23.2)**
+- La copia de seguridad avisa si se queda fuera algún archivo que no está ni en el móvil ni en Drive.
+- «Añadir otro hijo» pregunta antes de salir con algo escrito.
+- Apuntar la foto o el texto de un mes, o de un día de su primer mes, que ya tenía foto se une a ella en vez de crear un segundo registro.
+- La web que espera porque el cuaderno está en otra pestaña se abre sola al cerrar la otra.
+- El aviso «Sin conexión…» de Hoy ya no se corta con la letra al 200 %.
+- Un vídeo que la app no sabe abrir entra, como mucho, con su primer minuto. Antes entraba entero.
+- Vaciar el cuaderno de prueba en Android quita también la lista de sus archivos.
+
 ## Cómo verlo
 En el uso normal. Lo único nuevo a la vista es la pantalla «Abierto en otra pestaña» de la web y el aviso «Esa toma ya está apuntada».
 
@@ -42,11 +51,11 @@ En el uso normal. Lo único nuevo a la vista es la pantalla «Abierto en otra pe
 - Tests de Java del widget, en verde.
 - En el navegador: las pantallas del cuaderno de prueba que se abren solas (60), sin errores ni textos rotos, y el cuaderno en dos pestañas con los bloqueos de verdad.
 - Revisión: `becario:revisor` y `revisor-de-datos`. Encontraron diez fallos, algunos en los propios arreglos (el más serio, que cambiar la hora de una vitamina diaria no servía), y están arreglados con su prueba.
-- Sin comprobar en un Android: los avisos y el atrás del sistema están probados con el plugin simulado.
+- 2.23.2: `check` con `Tests 3332 passed` y otra pasada de `becario:revisor`, con cinco detalles arreglados.
+- En el emulador de Android: el aviso de una medicina a su hora y su «Dada», el atrás del sistema con un formulario a medias, un vídeo de 75 s, el aviso de Hoy con la letra al 200 % y el vaciado del cuaderno de prueba.
 
 ## Pendiente
 - Del usuario: publicar la estable (`ESTADO.md`).
-- Límites conocidos, en `ESTADO.md` («Del 030»).
 
 ## Decisiones tomadas por el camino
 - Lo que no se pudo reproducir se descartó, sin tocar nada.

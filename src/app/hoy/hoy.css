@@ -218,12 +218,10 @@ button.hoy-sync::after {
   text-align: start;
 }
 
-/* Una sola línea: con la letra muy grande se corta con puntos suspensivos (el detalle, al tocarla). */
+/* Con la letra muy grande pasa a otra línea: nunca se corta. */
 .hoy-sync-note__text {
   display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
 }
 
 /* 48 px de toque: hacia arriba solo el margen (no pisa el engranaje ni la foto), el resto hacia abajo. */

@@ -1,7 +1,7 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core'
 
 interface MediaNative {
-  transcode(o: { src: string; dest: string; thumb: string; startMs?: number; endMs?: number }): Promise<{ size: number; width?: number; height?: number; thumb?: boolean }>
+  transcode(o: { src: string; dest: string; thumb: string; startMs?: number; endMs?: number; maxMs?: number }): Promise<{ size: number; width?: number; height?: number; thumb?: boolean }>
   toJpeg(o: { src: string; dest: string; thumb: string; maxSide: number; quality: number }): Promise<{ size: number; width: number; height: number }>
   saveToGallery(o: { src: string; name: string; mime: string }): Promise<void>
   picked(o: { name: string; size: number }): Promise<{ uri?: string }>
@@ -13,8 +13,8 @@ const Media = registerPlugin<MediaNative>('Media')
 /** En el móvil hay plugin propio para vídeos (1080p y fragmento) y fotos HEIC (U2-04, U2-07). */
 export const hasNativeMedia = () => Capacitor.isNativePlatform()
 
-/** Pasa un vídeo a 1080p (lado corto) y, si se pide, solo el fragmento. `onProgress` va de 0 a 100. */
-export async function transcodeVideo(o: { src: string; dest: string; thumb: string; startMs?: number; endMs?: number }, onProgress?: (p: number) => void) {
+/** Pasa un vídeo a 1080p (lado corto) y, si se pide, solo el fragmento. Con `maxMs`, sin fragmento, como mucho eso del principio. `onProgress` va de 0 a 100. */
+export async function transcodeVideo(o: { src: string; dest: string; thumb: string; startMs?: number; endMs?: number; maxMs?: number }, onProgress?: (p: number) => void) {
   const sub = onProgress ? await Media.addListener('progress', (p) => onProgress(p.progress)) : null
   try {
     return await Media.transcode(o)

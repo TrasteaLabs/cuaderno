@@ -60,7 +60,7 @@ export function HoySyncIcon({ badge }: { badge: SyncBadgeInfo }) {
 /**
  * La línea de lo que la familia tiene que saber o hacer (sin conexión, volver a conectar, revisar), con su sitio
  * guardado siempre que la sincronización está conectada: aparezca o no, la cabecera mide lo mismo y nada se mueve.
- * En una sola línea; si no cabe (la letra muy grande), se corta con puntos suspensivos y el detalle está al tocarla.
+ * Es una línea; con la letra muy grande pasa a dos, y solo entonces crece la cabecera.
  */
 export function HoySyncNote({ badge }: { badge: SyncBadgeInfo }) {
   const nav = useNav()

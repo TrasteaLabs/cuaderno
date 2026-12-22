@@ -31,13 +31,14 @@ export interface Progress {
   total: number
 }
 
+/** `missing`: los originales que no están en ningún sitio y se han quedado fuera de la copia; hay que decirlo. */
 export async function createBackup(
   store: Store,
   files: FileStore,
   passphrase: string,
   sink: (bytes: Uint8Array) => Promise<void>,
   opts: { app?: string; iterations?: number; onProgress?: (p: Progress) => void } = {},
-): Promise<{ records: number; files: number }> {
+): Promise<{ records: number; files: number; missing: number }> {
   const { records, files: metas } = await changesSince(store)
   const header = newHeader(opts.iterations)
   const key = await deriveKey(passphrase, header.salt, header.iterations)
@@ -51,13 +52,14 @@ export async function createBackup(
   const live = metas.filter((f) => !f.deletedAt)
   let done = 0
   let written = 0
+  let missing = 0
   for (const f of live) {
     // De uno en uno: nunca hay más de un archivo en memoria.
     const path = mediaPath(f.id, f.ext)
     if (await files.exists(path)) {
       await writePackEntry(out, ENTRY_FILE, path, await files.readBytes(path))
       written++
-    }
+    } else missing++
     if (f.hasThumb && (await files.exists(thumbPath(f.id)))) {
       await writePackEntry(out, ENTRY_FILE, thumbPath(f.id), await files.readBytes(thumbPath(f.id)))
     }
@@ -65,7 +67,7 @@ export async function createBackup(
   }
   await writePackEnd(out)
   await enc.finish()
-  return { records: records.length, files: written }
+  return { records: records.length, files: written, missing }
 }
 
 export interface RestoreResult extends MergeResult {

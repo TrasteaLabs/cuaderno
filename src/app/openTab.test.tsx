@@ -26,12 +26,31 @@ describe('El cuaderno, abierto en otra pestaña', { timeout: 30_000 }, () => {
   })
 
   it('lo dice, y «Volver a probar» lo abre al cerrar la otra', async () => {
+    // Sin que se esté viendo no se abre solo: aquí se prueba el botón.
+    const seen = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
     const other = await otherTab()
     render(<App />)
     await screen.findByText('Abierto en otra pestaña', {}, WAIT)
     await other.close!()
     fireEvent.click(screen.getByRole('button', { name: 'Volver a probar' }))
     await waitFor(() => expect(document.querySelector('.onboarding')).not.toBeNull(), WAIT)
+    seen.mockRestore()
+  })
+
+  it('al cerrar la otra se abre solo, y si no se está viendo, al volver a ella', async () => {
+    // El real que dejó abierto el caso anterior se suelta al pasar al de prueba.
+    await bootstrap('prueba')
+    const seen = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+    const other = await otherTab()
+    render(<App />)
+    await screen.findByText('Abierto en otra pestaña', {}, WAIT)
+    await other.close!()
+    await new Promise((r) => setTimeout(r, 100))
+    expect(screen.getByText('Abierto en otra pestaña')).toBeInTheDocument()
+    seen.mockReturnValue('visible')
+    fireEvent(document, new Event('visibilitychange'))
+    await waitFor(() => expect(document.querySelector('.onboarding')).not.toBeNull(), WAIT)
+    seen.mockRestore()
   })
 
   it('si al pasar al de prueba no se puede guardar el real, al volver sigue ahí con lo apuntado', async () => {

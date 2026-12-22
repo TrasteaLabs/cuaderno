@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { Screen } from '../../ui/Screen'
 import { useFeedback } from '../../ui/feedback'
 import { MAX_CHILDREN, useSiblings } from '../child'
+import { useAskBeforeLeaving } from '../leaving'
+import { useScreenActive } from '../router'
 import { ChildForm } from './Onboarding'
 
 /**
@@ -11,6 +14,8 @@ import { ChildForm } from './Onboarding'
 export function AddChildScreen() {
   const { children, switchTo } = useSiblings()
   const { toast } = useFeedback()
+  const [dirty, setDirty] = useState(false)
+  useAskBeforeLeaving(dirty, useScreenActive())
   const room = MAX_CHILDREN - children.length
   return (
     <Screen title="Añadir otro hijo">
@@ -18,7 +23,9 @@ export function AddChildScreen() {
         <ChildForm
           submit="Añadir"
           room={room}
+          onDirty={setDirty}
           onCreated={(ids) => {
+            setDirty(false)
             toast(ids.length > 1 ? 'Ya están en el cuaderno' : 'Ya está en el cuaderno')
             switchTo(ids[0])
           }}

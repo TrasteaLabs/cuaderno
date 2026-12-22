@@ -114,7 +114,7 @@ describe('copia de seguridad', { timeout: 180_000 }, () => {
 
     const parts: Uint8Array[] = []
     const res = await createBackup(a, fa, 'nuestra frase', async (b) => void parts.push(b), { iterations: ITER })
-    expect(res).toEqual({ records: 1, files: 1 })
+    expect(res).toEqual({ records: 1, files: 1, missing: 0 })
     const blob = new Blob(parts as BlobPart[])
 
     const b = await memoryStore('b')
@@ -124,6 +124,18 @@ describe('copia de seguridad', { timeout: 180_000 }, () => {
     expect(r.missingFileIds).toEqual([])
     expect((await b.get(e.id))?.data).toEqual(e.data)
     expect(await fb.readBytes(mediaPath(f.id, 'jpg'))).toEqual(photo)
+  })
+
+  it('cuenta los originales que no están en ningún sitio, no los borrados', async () => {
+    const a = await memoryStore('a')
+    const fa = memoryFileStore()
+    const meta = { mime: 'image/jpeg', name: 'x.jpg', ext: 'jpg', size: 3, width: 1, height: 1, hasThumb: false, takenAt: null }
+    const here = await a.addFile({ id: crypto.randomUUID(), ...meta })
+    await fa.write(mediaPath(here.id, 'jpg'), new Uint8Array(3))
+    await a.addFile({ id: crypto.randomUUID(), ...meta })
+    const gone = await a.addFile({ id: crypto.randomUUID(), ...meta })
+    await a.removeFile(gone.id)
+    expect(await createBackup(a, fa, 'p', async () => undefined, { iterations: ITER })).toMatchObject({ files: 1, missing: 1 })
   })
 
   it('restaurar una copia antigua no pisa cambios posteriores', async () => {

@@ -647,6 +647,7 @@ export function AttachmentsEditor({
         <VideoTrimSheet
           key={trimming[0].url}
           url={trimming[0].url}
+          adding
           onCancel={nextTrim}
           onConfirm={(clip) => {
             const file = trimming[0].file

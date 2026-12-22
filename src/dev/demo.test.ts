@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { createElement, type ReactNode } from 'react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createDemo, DICTATION_CASES, DRAFT_CASES, MEMORY_DRAFT_CASES, PROPOSAL_CASES, proposalScript } from './demo'
 import { readSettings } from '../assistant/settings'
 import { setDraftProvider } from '../app/pediatrician/DraftBlock'
@@ -79,6 +79,8 @@ describe('__demo', { timeout: 90_000 }, () => {
   it('empty(true) da un cuaderno sin registros (solo la niña, recién creado)', async () => {
     const { services } = await testServices({ demo: true, ageDays: 200 })
     expect(await services.store.count({})).toBeGreaterThan(20)
+    // En Android, de varias sentencias en la misma línea solo se hace la primera: los archivos se quedaban sin quitar.
+    const exec = vi.spyOn(services.store.db, 'exec')
     const stages: DemoStage[] = []
     const resetDemo = async (stage: DemoStage) => {
       stages.push(stage)
@@ -90,6 +92,9 @@ describe('__demo', { timeout: 90_000 }, () => {
     expect(stages).toEqual(['vacia'])
     expect(await services.store.count({ types: ['child'] })).toBe(1)
     expect(await services.store.count({})).toBe(1)
+    const lines = exec.mock.calls.flatMap(([sql]) => sql.split('\n'))
+    expect(lines).toHaveLength(2)
+    for (const line of lines) expect(line.match(/;/g)).toHaveLength(1)
   })
 
   it('pediatrician({ state }) abre «Para el pediatra» en cada estado (006 P6)', async () => {

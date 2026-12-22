@@ -4,6 +4,7 @@
  * cuadra con los extremos que enseña.
  */
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import { Capacitor } from '@capacitor/core'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { FIRST_FRAME_SECONDS, trimSeconds, VideoTrimSheet } from './VideoTrimSheet'
 
@@ -82,6 +83,27 @@ describe('VideoTrimSheet · cuenta del fragmento (H13)', () => {
     fireEvent.pointerDown(end, { clientX: 1000, pointerId: 1 })
     fireEvent.pointerMove(dialog, { clientX: 560, pointerId: 1 })
     expect(line()?.replace(/\s+/g, ' ').trim()).toBe('0:00 – 0:06 · 6 s')
+  })
+})
+
+describe('VideoTrimSheet · un vídeo que no se puede ver aquí', () => {
+  const broken = (adding: boolean) => {
+    render(<VideoTrimSheet url="blob:prueba" adding={adding} onConfirm={vi.fn()} onCancel={vi.fn()} />)
+    fireEvent.error(document.querySelector('video') as HTMLVideoElement)
+    return { text: document.querySelector('.crop__error')?.textContent, disabled: (document.querySelector('.crop__done') as HTMLButtonElement).disabled }
+  }
+  afterEach(() => vi.restoreAllMocks())
+
+  it('al añadirlo en el móvil avisa de que entra como mucho un minuto; en la web no promete guardarlo', () => {
+    const native = vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true)
+    expect(broken(true)).toEqual({ text: 'Este vídeo no se puede ver aquí. Se guarda, como mucho, su primer minuto.', disabled: false })
+    cleanup()
+    native.mockReturnValue(false)
+    expect(broken(true)).toEqual({ text: 'Este vídeo no se puede ver aquí.', disabled: true })
+  })
+
+  it('uno ya guardado sigue entero', () => {
+    expect(broken(false)).toEqual({ text: 'Este vídeo no se puede ver aquí, pero se puede guardar entero.', disabled: false })
   })
 })
 

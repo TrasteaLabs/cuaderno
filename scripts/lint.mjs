@@ -4,7 +4,7 @@
 
 import { ESLint } from 'eslint'
 
-const MAX_WARNINGS = 59
+const MAX_WARNINGS = 47
 
 const eslint = new ESLint()
 const results = await eslint.lintFiles(['.'])

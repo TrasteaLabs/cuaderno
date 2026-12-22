@@ -106,6 +106,8 @@ interface TypeEditor<K extends RecordType = RecordType> {
   saveChildren?(ctx: SaveCtx<K>): Promise<void>
   /** Lo que se comprueba con el almacén antes de guardar (que un sueño no choque con otro). */
   check?(d: Draft<K>, ctx: EditorCtx): Promise<string | null>
+  /** Uno nuevo que en realidad es de otro ya apuntado (la foto de un mes que ya la tiene): el registro y el borrador con los dos. */
+  merge?(d: Draft<K>, ctx: EditorCtx): Promise<{ existing: Entry<K>; draft: Draft<K> } | null>
   /** Lo que se rellena solo al abrir uno nuevo (la firma de quien apunta, el médico de la última visita). */
   enrich?(d: Draft<K>, ctx: EditorCtx): Promise<Draft<K>>
   /** Lo que se hace después de guardar (los avisos del sueño y de los alimentos). */

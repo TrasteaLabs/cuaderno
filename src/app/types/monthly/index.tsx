@@ -11,6 +11,7 @@ import { MemoryDraft } from '../../memories/MemoryDraft'
 import { useNav, useParams } from '../../router'
 import { useLive } from '../../services'
 import { memoryView } from '../memoryView'
+import { joinTaken, slotFree } from '../onePhoto'
 import type { TypeModule } from '../registry'
 import { icon, withAuthor } from '../shared'
 import { ageAt, monthBirthday } from '../../../domain/age'
@@ -170,6 +171,8 @@ export const monthlyModule: TypeModule<'monthly'> = {
     },
     draftFromEntry: entryDraft,
     enrich: withAuthor,
+    merge: joinTaken,
+    check: (d, ctx) => slotFree(d, ctx, 'Ese mes ya tiene su foto.'),
   },
 }
 

@@ -22,6 +22,8 @@ interface ConfirmOptions {
   confirm?: string
   cancel?: string
   danger?: boolean
+  /** Solo hay que enterarse: sin botón de cancelar. */
+  notice?: boolean
 }
 
 interface Feedback {
@@ -78,8 +80,8 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   if (toast) lastToast.current = toast
   const snackRef = useRef<HTMLDivElement>(null)
   const snack = usePresence(!!toast, [snackRef])
-  const lastDialog = useRef(dialog)
-  if (dialog) lastDialog.current = dialog
+  const [lastDialog, setLastDialog] = useState(dialog)
+  if (dialog && dialog !== lastDialog) setLastDialog(dialog)
   const dialogRef = useRef<HTMLDivElement>(null)
   const dialogBackdrop = useRef<HTMLDivElement>(null)
   const dlg = usePresence(!!dialog, [dialogRef, dialogBackdrop])
@@ -89,7 +91,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   const okRef = useRef<HTMLButtonElement>(null)
   useLayer(!!dialog, [dialogRef, dialogBackdrop], () => close(false), () => (dialog?.danger ? cancelRef.current : okRef.current))
   const shownToast = toast ?? (snack.mounted ? lastToast.current : null)
-  const shownDialog = dialog ?? (dlg.mounted ? lastDialog.current : null)
+  const shownDialog = dialog ?? (dlg.mounted ? lastDialog : null)
 
   return (
     <FeedbackContext.Provider value={{ toast: showToast, confirm, dropOpener }}>
@@ -122,9 +124,11 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
               </h2>
               {shownDialog.text && <p className="dialog__text">{shownDialog.text}</p>}
               <div className="btn-row">
-                <button className="btn btn--secondary" ref={cancelRef} onClick={() => close(false)}>
-                  {shownDialog.cancel ?? 'Cancelar'}
-                </button>
+                {!shownDialog.notice && (
+                  <button className="btn btn--secondary" ref={cancelRef} onClick={() => close(false)}>
+                    {shownDialog.cancel ?? 'Cancelar'}
+                  </button>
+                )}
                 <button className={`btn ${shownDialog.danger ? 'btn--danger' : 'btn--primary'}`} ref={okRef} onClick={() => close(true)}>
                   {shownDialog.confirm ?? 'Aceptar'}
                 </button>

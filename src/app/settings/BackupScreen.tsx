@@ -27,7 +27,7 @@ export function BackupScreen() {
   const nav = useNav()
   const services = useServices()
   const { store, files } = services
-  const { toast } = useFeedback()
+  const { toast, confirm } = useFeedback()
   const { data: meta } = useLive(
     async ({ store }) => ({ pass: await store.getMeta(META_PASSPHRASE), last: await store.getMeta(META_LAST_BACKUP) }),
     [],
@@ -58,6 +58,13 @@ export function BackupScreen() {
       await store.setMeta(META_LAST_BACKUP, new Date().toISOString())
       store.emit(['child'])
       toast(`Copia lista: ${plural(res.records, 'registro', 'registros')} y ${plural(res.files, 'archivo', 'archivos')}`)
+      // Una copia incompleta no se dice de pasada: hay que leerlo.
+      if (res.missing)
+        await confirm({
+          title: `${res.missing === 1 ? 'Falta 1 archivo que no está' : `Faltan ${res.missing} archivos que no están`} en este móvil${source === files ? '' : ' ni en Drive'}`,
+          confirm: 'Entendido',
+          notice: true,
+        })
     } catch (e) {
       console.error(e)
       setBusy(null)

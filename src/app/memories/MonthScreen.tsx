@@ -33,7 +33,8 @@ export function MonthScreen() {
   const { data: measures } = useLive(({ store }) => store.list<'measurement'>({ types: ['measurement'], childId: child.id, from: range.from, to: range.to }), [child.id, range.from], ['measurement'])
   const all = entries ?? []
   const inMonth = all.filter((e) => monthOfEntry(birth, e) === n)
-  const monthly = all.find((e): e is Entry<'monthly'> => e.type === 'monthly' && e.data.month === n) ?? null
+  const ofMonth = all.filter((e): e is Entry<'monthly'> => e.type === 'monthly' && e.data.month === n)
+  const monthly = ofMonth.find((e) => e.data.files.length > 0) ?? ofMonth[0] ?? null
   const cover = monthCover(n, inMonth)
   const coverFile = cover ? files.get(cover.fileId) : null
   const rest = inMonth.filter((e) => e.id !== monthly?.id)

@@ -11,7 +11,7 @@ import { manualClock, memoryStore } from '../../test/memoryStore'
 
 const deliver = vi.hoisted(() => vi.fn())
 vi.mock('../../native/backupIo', () => ({ backupFileName: () => 'c.cuaderno', createBackupTarget: async () => ({ sink: async () => undefined, deliver }) }))
-const created = vi.hoisted(() => ({ run: async (..._: unknown[]): Promise<{ records: number; files: number }> => ({ records: 1, files: 1 }) }))
+const created = vi.hoisted(() => ({ run: async (..._: unknown[]): Promise<{ records: number; files: number; missing: number }> => ({ records: 1, files: 1, missing: 0 }) }))
 vi.mock('../../store/backup/backup', async (orig) => ({ ...(await orig<object>()), createBackup: (...a: unknown[]) => created.run(...a) }))
 
 const WAIT = { timeout: 5000 }
@@ -48,6 +48,16 @@ describe('Copia de seguridad', { timeout: 20_000 }, () => {
     fireEvent.click(screen.getByRole('button', { name: /Hacer copia y guardarla/ }))
     expect(await screen.findByText('Copia lista: 1 registro y 1 archivo', {}, WAIT)).toBeInTheDocument()
     expect(await store.getMeta(META_LAST_BACKUP)).not.toBeNull()
+  })
+
+  it('si falta algún archivo, lo dice', async () => {
+    vi.spyOn(created, 'run').mockResolvedValue({ records: 3, files: 1, missing: 2 })
+    await mount()
+    await screen.findByText('Configurada', {}, WAIT)
+    fireEvent.click(screen.getByRole('button', { name: /Hacer copia y guardarla/ }))
+    expect(await screen.findByText('Faltan 2 archivos que no están en este móvil', {}, WAIT)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Cancelar' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Entendido' }))
   })
 
   it('con la sincronización conectada, la frase de paso se ve (hace falta en el otro móvil) y no se cambia', async () => {

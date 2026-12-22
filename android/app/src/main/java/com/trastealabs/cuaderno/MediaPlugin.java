@@ -80,6 +80,7 @@ public class MediaPlugin extends Plugin {
         String thumb = call.getString("thumb");
         // getLong de Capacitor ignora los números que caben en un int: se leen del JSON.
         long startMs = call.getData().optLong("startMs", 0L);
+        long maxMs = call.getData().optLong("maxMs", 0L);
         Long endMs = call.getData().has("endMs") ? call.getData().optLong("endMs") : null;
         if (src == null || dest == null || thumb == null) {
             call.reject("Faltan datos para preparar el vídeo");
@@ -97,9 +98,11 @@ public class MediaPlugin extends Plugin {
 
         // Tamaño que se ve (con el giro aplicado) para reducir el lado corto a 1080.
         int w = 0, h = 0;
+        long durationMs = 0;
         MediaMetadataRetriever mmr = new MediaMetadataRetriever();
         try {
             mmr.setDataSource(getContext(), srcUri);
+            durationMs = parse(mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION));
             w = parse(mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH));
             h = parse(mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT));
             int rot = parse(mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION));
@@ -116,6 +119,10 @@ public class MediaPlugin extends Plugin {
             } catch (Exception ignored) {
             }
         }
+
+        // Sin fragmento elegido (la app no lo sabe abrir) y más largo de la cuenta, o sin decir cuánto dura: solo el principio.
+        boolean tooLong = endMs == null && maxMs > 0 && (durationMs <= 0 || durationMs - startMs > maxMs + 900);
+        if (tooLong) endMs = startMs + maxMs;
 
         MediaItem.Builder item = new MediaItem.Builder().setUri(srcUri);
         if (startMs > 0 || endMs != null) {
@@ -154,7 +161,7 @@ public class MediaPlugin extends Plugin {
                         public void onError(Composition composition, ExportResult result, ExportException e) {
                             running = null;
                             out.delete();
-                            call.reject("No se pudo preparar el vídeo: " + e.getErrorCodeName(), e);
+                            call.reject("No se pudo preparar el vídeo: " + e.getErrorCodeName(), tooLong ? "LARGO" : null, e);
                         }
                     })
                     .build();

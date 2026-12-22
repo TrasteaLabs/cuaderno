@@ -1,15 +1,16 @@
 # Estado del proyecto
 
-Actualizado: 22/12/2026 (028, 029 y 030 entregados, en la beta de la **2.23.1**; la estable publicada es la **2.21.0**)
+Actualizado: 22/12/2026 (028, 029 y 030 entregados, en la beta de la **2.23.2**; la estable publicada es la **2.21.0**)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
 030-auditoria · fase: entregado
 
-**030 · Auditoría de fallos**, entregado (`docs/encargos/030-auditoria/entrega.md`), en la beta de la 2.23.1. Unos 60 fallos reproducidos y arreglados con su prueba, en las medicinas y sus avisos, la sincronización, los recuerdos, el asistente, el widget y la navegación.
+**030 · Auditoría de fallos**, entregado (`docs/encargos/030-auditoria/entrega.md`), en la beta de la 2.23.2. Unos 60 fallos reproducidos y arreglados con su prueba, en las medicinas y sus avisos, la sincronización, los recuerdos, el asistente, el widget y la navegación.
 
 ## Qué hay hecho
+- **2.23.2** (030, solo en beta): los fallos menores que quedaban anotados (la copia dice lo que le falta, una sola foto por mes y por día, el vídeo largo que no se deja abrir, la web en dos pestañas).
 - **2.23.1** (030, solo en beta): la auditoría de fallos.
 - **2.23.0** (029, solo en beta): una sola pantalla de Sueño con Día, Semana y Evolución, la misma cifra en toda la app y en el widget, y la propuesta de la siguiente siesta rehecha (D115).
 - **2.22.0** (028, solo en beta): percentiles con las tablas de la OMS por día (D114), un solo vocabulario y un solo formato en los textos, gráficas y tablas que aguantan la letra al 200 %, y si algo no se puede leer, la pantalla lo dice.
@@ -22,7 +23,6 @@ Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-no
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Del usuario
-- [sofá] ¿Publico la 2.23.1 como estable para que os llegue a los dos móviles? · Publicar / Esperar · recomiendo Publicar · 030 · 2026-12-22
 - [fuera] Pregunta al pediatra qué curvas usa, las de la OMS o las de Orbegozo · 028 · 2026-12-22
 - [sofá] Si usa otras curvas, ¿qué hacemos con Crecimiento? · Seguir solo con la OMS / Apuntar también el percentil que os dé / Pedir permiso a la Fundación Orbegozo · recomiendo Apuntar también el percentil que os dé · 028 · 2026-12-22
 - [sofá] «Guardar dónde se hacen los recuerdos» viene encendido en un móvil nuevo. ¿Lo dejamos así? · Dejarlo encendido / Que venga apagado · recomiendo Que venga apagado · 028 · 2026-12-22
@@ -39,17 +39,14 @@ Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-no
   - **008 · Leer papeles y describir fotos**: aparcado, pendiente de una decisión sobre la privacidad (las fotos saldrían al proveedor) y sobre las medicinas.
   - Revisión del contenido de enero de 2027 (D77); entra «avanzar pronto a chafado» (`content/guides/feeding.ts:163`). En la anual de 2027-11, leer la AEP y la guía de la Junta de Andalucía sobre el juego.
   - `check:textos` no cuenta los `row__sub` escritos a mano.
-  - «Empezar de cero › Con datos» en «Cuaderno dev» no libera los archivos de la siembra anterior (solo afecta al cuaderno de prueba).
   - Del 023: `formNote` de los alimentos y `points` de los alérgenos están en el contenido pero no se enseñan (enseñar o retirar); el icono `monitor_heart` ya no se usa (sale en el próximo `build:fonts`).
   - `icons.test` «ningún import de Phosphor» (recorre todo `src/`) pasó de sus 5 s el 11/12/2026 con el PC cargado; solo, tarda 1 s: darle margen en su `describe` cuando se toque.
   - Ficheros con CRLF fuera de `src/`, `scripts/` y `.claude/hooks/`: se arreglan si se tocan.
-  - Del 026: `find` de Drive devuelve el primer archivo con un nombre, y puede quedar un paquete propio repetido (no se pierde nada); con la letra al 200 % el aviso «Sin conexión…» de Hoy se corta con puntos suspensivos.
-  - Si «Elegir el fragmento» no sabe abrir un vídeo, se guarda entero aunque pase de 60 s (visto en el emulador con uno de 70 s).
+  - Del 026: `find` de Drive devuelve el primer archivo con un nombre, y puede quedar un paquete propio repetido (no se pierde nada).
   - Las cifras de Almacenamiento y el progreso de Papeles sin `Figure`.
   - Del 027: la primera compactación contra el Drive de verdad llega una semana después de la primera foto del cuaderno con la 2.21.0; mirar entonces que la carpeta «cambios» deja de crecer.
   - Del 028: el pago único vasco por parto múltiple no aclara si se admite pasados los tres meses (preguntar en Zuzenean, 012).
   - Del 029: con dos móviles, si uno apunta un sueño sin haber recibido que el otro ya cerró el anterior, gana el último cambio (se corrige tocando el sueño en el Día). La hora propuesta está medida con bebés inventados; mirar cómo va con unos días de verdad.
-  - Del 030: si una foto no está ni en el móvil ni en Drive, la copia sale sin ella y no lo dice; «Añadir otro hijo» no pregunta al salir con cambios; escribir el texto de un mes que ya tenía foto crea un segundo registro; tras cerrar la otra pestaña de la web, a veces hay que tocar «Volver a probar» dos veces.
 
 ## Decisiones que siguen vigentes
 - **D80:** Becario manda en el método y en los modelos.

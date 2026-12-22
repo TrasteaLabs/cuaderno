@@ -3,12 +3,13 @@
  * Añadir otro hijo (017): el nuevo nace con lo suyo y nada del primero cambia; también uno sin nacer, gemelos y el tope
  * de hijos por cuaderno.
  */
-import { fireEvent, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { AddChildScreen } from './AddChildScreen'
 import { renderScreen } from '../../test/render'
 import { twoSiblings } from '../../test/siblings'
 import { MAX_CHILDREN } from '../child'
+import { handleBack, hasUnsaved } from '../../ui/back'
 import type { Entry } from '../../domain/types'
 import type { Store } from '../../store/records'
 
@@ -55,6 +56,21 @@ describe('Añadir otro hijo', { timeout: 30_000 }, () => {
     fireEvent.click(screen.getByRole('button', { name: 'Añadir' }))
     await waitFor(async () => expect((await children(store)).length).toBe(3), WAIT)
     expect((await children(store)).find((c) => c.data.name === 'Marta')!.data.vaccinePlan).toBe('cataluna')
+  })
+
+  it('con algo escrito, pregunta antes de salir; vacío o ya añadido, no', async () => {
+    const ctx = await twoSiblings()
+    renderScreen(<AddChildScreen />, { services: ctx.services, child: ctx.a })
+    await screen.findByLabelText('¿Cómo se llama?')
+    expect(hasUnsaved(true)).toBe(false)
+    await fill('Sí', 'Marta', /^Niña$/)
+    expect(hasUnsaved(true)).toBe(true)
+    act(() => void handleBack())
+    fireEvent.click(await screen.findByRole('button', { name: 'Seguir editando' }))
+    expect(screen.getByLabelText('¿Cómo se llama?')).toHaveValue('Marta')
+    fireEvent.click(screen.getByRole('button', { name: 'Añadir' }))
+    await waitFor(async () => expect((await children(ctx.services.store)).length).toBe(3), WAIT)
+    await waitFor(() => expect(hasUnsaved(true)).toBe(false), WAIT)
   })
 
   it('uno sin nacer', async () => {

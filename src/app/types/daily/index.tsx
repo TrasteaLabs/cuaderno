@@ -5,6 +5,7 @@ import { awaitPhoto } from '../../memories/cameraReturn'
 import { CoverPicker } from '../../memories/CoverPicker'
 import { useNav, useParams } from '../../router'
 import { useLive } from '../../services'
+import { joinTaken, slotFree } from '../onePhoto'
 import type { TypeModule } from '../registry'
 import { icon, withAuthor } from '../shared'
 import { dailyView } from './view'
@@ -92,5 +93,7 @@ export const dailyModule: TypeModule<'daily'> = {
     },
     draftFromEntry: entryDraft,
     enrich: withAuthor,
+    merge: joinTaken,
+    check: (d, ctx) => slotFree(d, ctx, 'Ese día ya tiene su foto.'),
   },
 }

@@ -156,6 +156,9 @@ export async function saveEncoded(store: Store, files: FileStore, img: Encoded, 
   return store.addFile({ id, mime: 'image/jpeg', name: from.name.replace(/\.[^.]+$/, '') + '.jpg', ext: 'jpg', size: img.full.length, width: img.width, height: img.height, hasThumb: true, takenAt: from.takenAt })
 }
 
+/** El móvil no ha podido recortar uno de más de un minuto (o que no dice cuánto dura): entero no entra. */
+const isTooLong = (e: unknown) => (e as { code?: string } | null)?.code === 'LARGO'
+
 /**
  * Importa un archivo elegido por el usuario:
  * - imágenes: se reducen a calidad de archivo (JPEG) y se genera miniatura; se conserva la fecha EXIF;
@@ -206,12 +209,14 @@ export async function importFile(store: Store, files: FileStore, file: File, opt
       // En el móvil (U2-04, U2-07): a 1080p y solo el fragmento elegido. Si es uno recién elegido en el selector, se
       // convierte leyéndolo donde está: copiarlo antes entero a la app era casi toda la espera.
       const direct = await pickedUri(file)
+      let tooLong = false
       if (direct) {
         try {
-          return await storeVideo(store, files, direct, { name: file.name, takenAt }, clip, opts.onProgress, id)
+          return await storeVideo(store, files, direct, { name: file.name, takenAt }, clip, opts.onProgress, id, VIDEO_MAX_SECONDS)
         } catch (e) {
           // Si no se deja leer así, se copia y se convierte, como siempre.
           console.error(e)
+          tooLong = isTooLong(e)
         }
       }
       const tmp = `tmp/${id}.${ext}`
@@ -220,10 +225,10 @@ export async function importFile(store: Store, files: FileStore, file: File, opt
         const progress = videoProgress(opts.onProgress)
         progress.copy?.(0)
         await files.writeBlob(tmp, file, progress.copy)
-        return await storeVideo(store, files, (await files.nativeUri(tmp))!, { name: file.name, takenAt }, clip, progress.convert, id)
+        return await storeVideo(store, files, (await files.nativeUri(tmp))!, { name: file.name, takenAt }, clip, progress.convert, id, VIDEO_MAX_SECONDS)
       } catch (e) {
         console.error(e)
-        if (clip) throw new Error('No se pudo recortar el vídeo', { cause: e })
+        if (clip || tooLong || isTooLong(e)) throw new Error('No se pudo recortar el vídeo', { cause: e })
         // Si el móvil no puede convertirlo, se guarda el original, como antes.
       } finally {
         await files.remove(tmp)
@@ -244,14 +249,17 @@ export const isAudio = (f: Pick<FileMeta, 'mime'>) => f.mime.startsWith('audio/'
 /** Lo que se ve en una cuadrícula de recuerdos: fotos y vídeos (los audios van aparte). */
 export const isVisual = (f: Pick<FileMeta, 'mime'>) => isImage(f) || isVideo(f)
 
-/** Convierte un vídeo (ruta nativa) a 1080p con su fragmento y lo guarda como archivo nuevo. */
-async function storeVideo(store: Store, files: FileStore, src: string, from: { name: string; takenAt: string | null }, clip: Clip | null, onProgress?: (p: number) => void, id = crypto.randomUUID()): Promise<FileMeta> {
+/**
+ * Convierte un vídeo (ruta nativa) a 1080p con su fragmento y lo guarda como archivo nuevo. `maxSeconds`, al añadirlo:
+ * sin fragmento elegido (la app no lo sabe abrir), como mucho eso del principio. Uno ya guardado no se recorta solo.
+ */
+async function storeVideo(store: Store, files: FileStore, src: string, from: { name: string; takenAt: string | null }, clip: Clip | null, onProgress?: (p: number) => void, id = crypto.randomUUID(), maxSeconds?: number): Promise<FileMeta> {
   const r = await transcodeVideo(
     {
       src,
       dest: (await files.nativeUri(mediaPath(id, 'mp4')))!,
       thumb: (await files.nativeUri(thumbPath(id)))!,
-      ...(clip ? { startMs: Math.round(clip.start * 1000), endMs: Math.round(clip.end * 1000) } : {}),
+      ...(clip ? { startMs: Math.round(clip.start * 1000), endMs: Math.round(clip.end * 1000) } : maxSeconds ? { maxMs: maxSeconds * 1000 } : {}),
     },
     onProgress,
   )

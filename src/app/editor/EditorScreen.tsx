@@ -34,6 +34,7 @@ export function EditorScreen() {
   const [missing, setMissing] = useState(false)
   const active = useScreenActive()
   const formId = useId()
+  const saveBusy = useRef(false)
   const stateRef = useRef(state)
   stateRef.current = state
   // El borrador de «Corregir» se recoge una sola vez: en una ref, para que el doble efecto de StrictMode no lo pierda.
@@ -95,20 +96,34 @@ export function EditorScreen() {
   const setData = (patch: Partial<DataByType[RecordType]>) => setState((s) => (s ? { ...s, draft: { ...s.draft, data: { ...s.draft.data, ...patch } as never } } : s))
 
   async function save() {
-    if (!state || saving) return
+    if (!state || saving || saveBusy.current) return
+    // Se mira el almacén antes de guardar: un segundo toque entretanto no guarda dos veces.
+    saveBusy.current = true
+    try {
+      await write(state)
+    } finally {
+      saveBusy.current = false
+    }
+  }
+
+  async function write(state: NonNullable<typeof stateRef.current>) {
     // Con un vídeo a medio preparar se guardaría sin él, y parecería que no se ha subido.
     if (isRecording()) return setError('Parad la grabación antes de guardar.')
     if (isImporting()) return setError(IMPORTING_TEXT)
     // Lo mínimo, y lo que su tipo compruebe con el almacén (que un sueño no choque con otro).
-    let err = validate(state.draft)
-    if (!err && editor?.check) err = await editor.check(state.draft, { store, child, existing: state.existing })
-    setError(err)
-    if (err) return
-    setSaving(true)
+    let draft = state.draft
+    let existing = state.existing
     try {
-      const id = await saveDraft(store, child, state.draft, state.existing, state.children)
-      // Dónde se hizo (D35), en segundo plano: guardar no espera a la ubicación.
-      void attachGeo(store, id, state.draft, !state.existing)
+      const joined = existing ? null : await editor?.merge?.(draft, { store, child, existing })
+      if (joined) ({ draft, existing } = joined)
+      let err = validate(draft)
+      if (!err && editor?.check) err = await editor.check(draft, { store, child, existing })
+      setError(err)
+      if (err) return
+      setSaving(true)
+      const id = await saveDraft(store, child, draft, existing, state.children)
+      // Dónde se hizo (D35), en segundo plano: guardar no espera a la ubicación. Si se ha unido a uno de antes, no es de hoy.
+      void attachGeo(store, id, draft, !existing)
       editor?.afterSave?.({ store, child })
       // Solo si abrió con el borrador de la fila: con la clave ya usada (volver con «adelante») abre vacío y no avisa.
       if (!state.existing && params.propuesta && handed.current) onSaved(params.propuesta, id)

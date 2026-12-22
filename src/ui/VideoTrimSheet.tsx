@@ -2,6 +2,7 @@ import { Icon } from './icons/Icon'
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useCover } from './motion/cover'
+import { hasNativeMedia } from '../native/media'
 import { VIDEO_MAX_SECONDS, type Clip } from '../store/media'
 import { useBackHandler } from './back'
 import { useLayer } from './layers'
@@ -20,8 +21,9 @@ export function trimSeconds(clip: Clip): number {
 /**
  * Elegir el fragmento de un vídeo (U2-07): una tira de fotogramas con dos asas, como mucho 60 s.
  * Devuelve el fragmento, o null si se guarda entero. El vídeo se guarda después en 1080p (U2-04).
+ * `adding`: es uno nuevo. Si no se puede ver aquí, en el móvil se guarda como mucho su primer minuto y en la web no se puede.
  */
-export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar' }: { url: string; onConfirm: (clip: Clip | null) => void; onCancel: () => void; action?: string }) {
+export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar', adding = false }: { url: string; onConfirm: (clip: Clip | null) => void; onCancel: () => void; action?: string; adding?: boolean }) {
   const video = useRef<HTMLVideoElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   const [duration, setDuration] = useState<number | null>(null)
@@ -159,6 +161,7 @@ export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar' }:
     shift(edge, range, dt)
   }
 
+  const canSave = !adding || hasNativeMedia()
   const whole = !!duration && range.start < 0.05 && range.end > duration - 0.05
   const pct = (t: number) => `${duration ? (t / duration) * 100 : 0}%`
   const length = range.end - range.start
@@ -179,7 +182,7 @@ export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar' }:
             {playing ? <Icon name="pause" size="lg" filled /> : <Icon name="play_arrow" size="lg" filled />}
           </button>
         )}
-        {failed && <p className="crop__error">Este vídeo no se puede ver aquí, pero se puede guardar entero.</p>}
+        {failed && <p className="crop__error">Este vídeo no se puede ver aquí{!canSave ? '.' : adding ? '. Se guarda, como mucho, su primer minuto.' : ', pero se puede guardar entero.'}</p>}
       </div>
       {duration && (
         <div className="trim__controls">
@@ -204,7 +207,7 @@ export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar' }:
         </div>
       )}
       <div className="crop__actions">
-        <button type="button" className="crop__done" disabled={!duration && !failed} onClick={() => leave(() => onConfirm(whole || failed ? null : range))}>
+        <button type="button" className="crop__done" disabled={failed ? !canSave : !duration} onClick={() => leave(() => onConfirm(whole || failed ? null : range))}>
           {whole || failed ? action : `${action} el fragmento`}
         </button>
       </div>

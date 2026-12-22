@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Capacitor } from '@capacitor/core'
 import { useServices } from '../services'
 import { ConnectForm, EXIT_LABEL, syncProblem, useSyncStatus } from '../settings/SyncScreen'
@@ -169,12 +169,12 @@ function FromBackup() {
  *
  * Crea los `child`. Sin `onCreated` (el primer arranque), deja abierto el primero en este móvil antes de escribirlos:
  * así quien relee al llegar el niño nuevo ya lo encuentra. Con `onCreated`, recibe sus ids y decide él. `room`: cuántos
- * caben aún en el cuaderno (`MAX_CHILDREN`).
+ * caben aún en el cuaderno (`MAX_CHILDREN`). `onDirty` dice si ya hay algo puesto, para preguntar antes de salir.
  *
  * Dónde vivís (018): el primer arranque lo pregunta (se puede saltar: sin decirlo, el calendario común); un hijo
  * añadido hereda el de sus hermanos, leído del almacén al guardar.
  */
-export function ChildForm({ submit, onCreated, room = Infinity }: { submit: string; onCreated?: (ids: string[]) => void; room?: number }) {
+export function ChildForm({ submit, onCreated, onDirty, room = Infinity }: { submit: string; onCreated?: (ids: string[]) => void; onDirty?: (dirty: boolean) => void; room?: number }) {
   const { store } = useServices()
   const [name, setName] = useState('')
   const [twins, setTwins] = useState(false)
@@ -192,6 +192,9 @@ export function ChildForm({ submit, onCreated, room = Infinity }: { submit: stri
   const set = (p: Partial<typeof birth>) => setBirth((b) => ({ ...b, ...p }))
   // Lo ya escrito si algo falla a medias: al reintentar no se crean otra vez los niños (ni su parto dos veces).
   const written = useRef<{ ids: string[]; births: Set<string> } | null>(null)
+
+  const dirty = twins || born !== null || sex !== null || [name, name2, date, birth.time, birth.weight, birth.length, birth.head, birth.place].some((v) => v.trim() !== '') || birth.photo.length > 0
+  useEffect(() => onDirty?.(dirty), [onDirty, dirty])
 
   const full = room < (twins ? 2 : 1)
   const future = born === 'si' && date > today()

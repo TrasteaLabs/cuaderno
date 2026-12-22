@@ -6,7 +6,7 @@ export type Row = Record<string, SqlValue>
 export interface Db {
   query<T = Row>(sql: string, params?: SqlValue[]): Promise<T[]>
   run(sql: string, params?: SqlValue[]): Promise<void>
-  /** Varias sentencias separadas por `;`, sin parámetros (migraciones). */
+  /** Varias sentencias, sin parámetros y cada una en su línea: en Android, de varias en la misma solo se hace la primera. */
   exec(sql: string): Promise<void>
   /** Ejecuta `fn` en una transacción. Si `fn` lanza, se deshace todo. */
   transaction<T>(fn: (tx: Db) => Promise<T>): Promise<T>
