@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { addDays } from './dates'
-import { calendarDay, sleepRhythm } from './sleepRhythm'
-import { dayArc, nextSleep } from './sleepArc'
+import { addDays, toIsoDate } from './dates'
+import { sleepRhythm } from './sleepRhythm'
+import { dayArc } from './sleepArc'
 import { sleepDayDetail } from './sleepDay'
+import { dayStrip } from './sleepTrends'
 import { widgetSnapshot } from './sleepWidget'
 import { sleepProfile, sleepsAsOf, truthById, SLEEP_PROFILES, type SleepProfile } from '../dev/sleepProfiles'
 import type { Entry } from './types'
 
 /**
- * Lo que propone el sueño, coherente (encargo 025, D111), sobre cuatro niños inventados con semilla fija
+ * Lo que propone el sueño, coherente (encargos 025 y 029, D111 y D115), sobre cuatro niños inventados con semilla fija
  * (`src/dev/sleepProfiles.ts`), recorriendo el día de media hora en media hora.
  */
 
@@ -21,7 +22,7 @@ const child = (p: SleepProfile) => ({ id: 'c', type: 'child', data: { name: 'Pru
 
 function look(p: SleepProfile, now: Date, sessions = sleepsAsOf(p, now)) {
   const arc = dayArc(sessions, p.today, p.ageDays, now)
-  return { arc, next: nextSleep(arc, now), sessions }
+  return { arc, next: arc.proposal, sessions }
 }
 
 /** Las horas del día que se recorren: de 07:00 a 22:00, cada media hora. */
@@ -33,19 +34,17 @@ describe.each(SLEEP_PROFILES)('El perfil «%s», de hora en hora', (name) => {
   const truth = p.sleeps.filter((s) => s.start.getTime() >= at(p.today, 0).getTime())
   const bed = p.days.find((d) => d.date === p.today)!.bed
 
-  it('nunca propone un rango ancho: como mucho 45 min o el 40 % de lo que suele estar despierta', () => {
+  it('nunca propone un rango ancho: como mucho hora y media, y a los 5 minutos', () => {
     for (const m of HOURS) {
       const now = at(p.today, 0, m)
-      const { arc, next } = look(p, now)
+      const { next } = look(p, now)
       if (!next) continue
-      const e = arc.expected[0]
-      const width = (e.startHi - e.startLo) / MIN
-      expect(width, `${name} a las ${hm(m)}`).toBeLessThanOrEqual(Math.max(45, 0.4 * arc.proposal!.awake.mid))
-      expect(next.hi - next.lo, `${name} a las ${hm(m)}`).toBeLessThanOrEqual(90)
+      expect((next.hi - next.lo) / MIN, `${name} a las ${hm(m)}`).toBeLessThanOrEqual(90)
+      expect([next.lo % (5 * MIN), next.hi % (5 * MIN)]).toEqual([0, 0])
     }
   })
 
-  it('dice algo casi todo el día: con ella despierta, propone en al menos la mitad de las horas', () => {
+  it('dice algo casi todo el día: sin dormir, propone en al menos tres de cada cuatro horas', () => {
     let awake = 0
     let said = 0
     for (const m of HOURS) {
@@ -56,7 +55,7 @@ describe.each(SLEEP_PROFILES)('El perfil «%s», de hora en hora', (name) => {
       awake++
       if (next) said++
     }
-    expect(said / awake, name).toBeGreaterThanOrEqual(0.5)
+    expect(said / awake, name).toBeGreaterThanOrEqual(0.75)
   })
 
   it('nunca dice «Noche en» a media mañana ni con siestas de día por delante', () => {
@@ -71,27 +70,24 @@ describe.each(SLEEP_PROFILES)('El perfil «%s», de hora en hora', (name) => {
     }
   })
 
-  it('lo sombreado, la cuenta atrás y la foto del widget dicen la misma hora', () => {
+  it('lo sombreado y la foto del widget dicen la misma hora', () => {
     let seen = 0
     for (const m of HOURS) {
       const now = at(p.today, 0, m)
       const { arc, next, sessions } = look(p, now)
       const snap = widgetSnapshot(sessions, child(p), 'always', now)
       if (!next) {
-        expect(arc.expected, `${name} a las ${hm(m)}`).toEqual([])
-        if (!snap.sleep) expect(snap.expected, `${name} a las ${hm(m)}`).toEqual([])
+        expect(snap.expected, `${name} a las ${hm(m)}`).toEqual([])
         continue
       }
       seen++
-      expect(arc.expected).toHaveLength(1)
-      const e = arc.expected[0]
-      expect(next.hi).toBe(Math.round((e.startHi - now.getTime()) / MIN / 5) * 5)
-      expect(snap.expected).toEqual([{ kind: next.kind, lo: e.startLo, hi: e.startHi }])
+      expect(snap.expected).toEqual([{ kind: next.kind, lo: next.lo, hi: next.hi }])
+      expect(arc.end, `${name} a las ${hm(m)}`).toBeGreaterThanOrEqual(next.hi)
     }
     expect(seen).toBeGreaterThan(0)
   })
 
-  it('cada sueño se llama igual que lo diría quien lo mira, en «Su día», el arco y la franja', () => {
+  it('cada sueño se llama igual que lo diría quien lo mira, en el Día, el arco y la Semana', () => {
     const now = at(p.today, 23, 59)
     const sessions = sleepsAsOf(p, now)
     const real = truthById(p)
@@ -100,7 +96,7 @@ describe.each(SLEEP_PROFILES)('El perfil «%s», de hora en hora', (name) => {
       for (const n of detail.naps) expect(real.get(n.id), `${name} ${d.date} siesta de las ${n.data.start}`).toBe('siesta')
       for (const n of detail.nights) expect(real.get(n.id), `${name} ${d.date} noche de las ${n.data.start}`).toBe('noche')
       for (const i of dayArc(sessions, d.date, p.ageDays, now).items) expect(i.kind, `${name} ${d.date} arco`).toBe(real.get(i.id))
-      for (const s of calendarDay(sessions, d.date, now).segments) expect(s.kind, `${name} ${d.date} franja`).toBe(real.get(s.id))
+      for (const s of dayStrip(sessions, d.date, now)) expect(s.kind, `${name} ${d.date} semana`).toBe(real.get(s.id))
     }
   })
 
@@ -150,25 +146,47 @@ describe('Noche y siesta, mirando el día (dos meses)', () => {
 })
 
 describe('Lo que propone sale del rato despierta', () => {
-  it('a la misma hora, si se levantó una hora antes, la siesta viene antes', () => {
-    const early = sleepProfile('ano-y-medio', { todayWake: 6 * 60 + 15 })
-    const late = sleepProfile('ano-y-medio', { todayWake: 7 * 60 + 45 })
-    const now = at(early.today, 10, 30)
-    const a = look(early, now).next
-    const b = look(late, now).next
-    expect(a?.kind).toBe('siesta')
-    expect(b?.kind).toBe('siesta')
-    expect(b!.lo - a!.lo).toBeGreaterThanOrEqual(45)
+  it('no salta de un día a otro: con un día más de datos y todo igual, la hora se mueve poco', () => {
+    const p = sleepProfile('cinco-meses')
+    const now = at(p.today, 23, 59)
+    const all = sleepsAsOf(p, now)
+    // A cada hora de despertarse de la última semana, con y sin el día más antiguo de los que cuentan.
+    for (const nap of p.sleeps.filter((s) => s.truth === 'siesta' && s.end.getTime() > at(addDays(p.today, -6), 0).getTime())) {
+      const t = new Date(nap.end.getTime() + 10 * MIN)
+      const known = all.filter((s) => new Date(s.data.end!) <= t)
+      const date = toIsoDate(t)
+      const one = dayArc(known, date, p.ageDays, t).proposal
+      const less = dayArc(known.filter((s) => s.data.start > at(addDays(date, -13), 0).toISOString()), date, p.ageDays, t).proposal
+      if (!one || !less || one.kind !== less.kind) continue
+      expect(Math.abs(one.lo - less.lo) / MIN, `${date} ${t.toTimeString().slice(0, 5)}`).toBeLessThanOrEqual(20)
+    }
+  })
+
+  const wokeAt = (name: (typeof SLEEP_PROFILES)[number], wake: number, now: number) => {
+    const p = sleepProfile(name, { todayWake: wake })
+    const { next } = look(p, at(p.today, 0, now))
+    expect(next?.kind).toBe('siesta')
+    return next!
+  }
+
+  it('con varias siestas, si se levantó una hora antes, la primera viene antes', () => {
+    const shift = wokeAt('cinco-meses', 7 * 60 + 15, 7 * 60 + 30).lo - wokeAt('cinco-meses', 6 * 60 + 15, 7 * 60 + 30).lo
+    expect(shift / MIN).toBeGreaterThanOrEqual(45)
+  })
+
+  it('con una sola siesta a hora fija, la hora no cambia porque se levante antes (D115)', () => {
+    const shift = wokeAt('ano-y-medio', 7 * 60 + 45, 10 * 60 + 30).lo - wokeAt('ano-y-medio', 6 * 60 + 15, 10 * 60 + 30).lo
+    expect(Math.abs(shift / MIN)).toBeLessThanOrEqual(20)
   })
 
   it('en el niño de una siesta fija, cae sobre su siesta de verdad', () => {
     const p = sleepProfile('ano-y-medio')
     const now = at(p.today, 10)
-    const { arc, next } = look(p, now)
+    const { next } = look(p, now)
     expect(next?.kind).toBe('siesta')
     const real = p.sleeps.find((s) => s.truth === 'siesta' && s.start > now)!
-    expect(real.start.getTime()).toBeGreaterThanOrEqual(arc.expected[0].startLo - 30 * MIN)
-    expect(real.start.getTime()).toBeLessThanOrEqual(arc.expected[0].startHi + 30 * MIN)
+    expect(real.start.getTime()).toBeGreaterThanOrEqual(next!.lo - 30 * MIN)
+    expect(real.start.getTime()).toBeLessThanOrEqual(next!.hi + 30 * MIN)
   })
 
   it('en el de dos siestas fijas, tras la segunda propone la noche', () => {
@@ -193,7 +211,7 @@ describe('Cuándo calla', () => {
 
   it('antes de las 8 semanas o sin días suficientes, no dice nada', () => {
     const now = at(p.today, 10)
-    expect(nextSleep(dayArc(sleepsAsOf(p, now), p.today, 40, now), now)).toBeNull()
+    expect(dayArc(sleepsAsOf(p, now), p.today, 40, now).proposal).toBeNull()
     const few = sleepsAsOf(p, now).filter((s) => new Date(s.data.start) >= at(addDays(p.today, -3), 0))
     expect(look(p, now, few).next).toBeNull()
   })
@@ -209,7 +227,7 @@ describe('Cuándo calla', () => {
     const now = new Date(nap.start.getTime() + 20 * MIN)
     const { arc, sessions } = look(p, now)
     expect(arc.items.some((i) => i.running)).toBe(true)
-    expect(arc.expected).toEqual([])
+    expect(arc.proposal).toBeNull()
     expect(widgetSnapshot(sessions, child(p), 'always', now).expected).toEqual([])
   })
 

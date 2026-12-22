@@ -107,13 +107,14 @@ export function VaccinesScreen() {
         </Section>
       )}
 
-      <Campaign plan={plan} />
-
-      {done.length > 0 && (
+      {(plan.campaign || done.length > 0) && (
         <Folds>
-          <Fold title="Ya puestas" summary={`${given} dosis`}>
-            <div className="vax vax--folded">{done.map(renderGroup)}</div>
-          </Fold>
+          <Campaign plan={plan} />
+          {done.length > 0 && (
+            <Fold title="Ya puestas" summary={`${given} dosis`}>
+              <div className="vax vax--folded">{done.map(renderGroup)}</div>
+            </Fold>
+          )}
         </Folds>
       )}
 
@@ -198,8 +199,8 @@ function Campaign({ plan }: { plan: VaccinePlan }) {
   ]
   const sources = parts.flatMap((p) => (p.part ? [p.part.source] : []))
   return (
-    <div className="vax-campaign">
-      <GuideBlock level={2} title={`Campaña ${c.season}`} footer={sources.length > 0 && <GuideSource sources={sources} reviewedAt={c.reviewedAt} />}>
+    <Fold title={`Campaña ${c.season}`} summary="VRS y gripe">
+      <GuideBlock footer={sources.length > 0 && <GuideSource sources={sources} reviewedAt={c.reviewedAt} />}>
         <ul className="guide__list">
           {parts.map((p) => (
             <li key={p.label}>
@@ -208,7 +209,7 @@ function Campaign({ plan }: { plan: VaccinePlan }) {
           ))}
         </ul>
       </GuideBlock>
-    </div>
+    </Fold>
   )
 }
 

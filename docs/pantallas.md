@@ -31,8 +31,8 @@ Las columnas **Paquete** y **Hecho** son del encargo que la pasó a Cristal (001
 |---|---|---|---|---|---|---|
 | 11 | Bloque del sueño (en Hoy) | `app/hoy/SleepBlock.tsx` | noche | P6 | completa | [x] |
 | 12 | Hoja del sueño | `app/sleep/SleepSheet.tsx` | noche | P6 | completa | [x] |
-| 13 | Sueño de hoy | `/sueno-hoy` | noche | P6 | completa | [x] |
-| 14 | Sueño (tendencias y su día tipo) | `/sueno` | noche | P6 | completa | [x] |
+| 13 | Sueño | `/sueno` (`SleepScreen`, `DayPanel`; con `?dia=`) | noche | 029 | completa | [x] |
+| 14 | Sueño › Semana | `/sueno?vista=semana` (`WeekPanel`) | noche | 029 | completa | [x] |
 
 ## Apuntar y buscar
 | # | Pantalla | Dónde | Tratamiento | Paquete | Revisión | Hecho |
@@ -140,3 +140,9 @@ Las columnas **Paquete** y **Hecho** son del encargo que la pasó a Cristal (001
 | 79 | Apuntar | `/asistente` (`ConversationScreen` con la tarjeta A · Lista: `EntryProposalCard`, `ProposalRow`, `Checkbox`; `__demo.proposal(caso)`) | trabajo, la tarjeta opaca | 006 P3 | completa («Corregir», P4) | [x] |
 | 80 | Para el pediatra | `/pediatra` (`PediatricianScreen`, A · Cuadro, con `?cita=`; la tortuga en el primer apartado, sin burbuja; `__demo.pediatrician({ state })`) | trabajo | 006 P6 | completa | [x] |
 | 81 | Actualizaciones (solo Android) | `/ajustes/actualizaciones` (`UpdatesScreen`; `__demo.update(estado)`) | trabajo | 021 | completa | [x] |
+
+## Sueño (encargo 029)
+| # | Pantalla | Dónde | Tratamiento | Paquete | Revisión | Hecho |
+|---|---|---|---|---|---|---|
+| 82 | Sueño › Evolución | `/sueno?vista=evolucion` (`ChangePanel`) | noche | 029 | completa | [x] |
+| 83 | Guía de sueño | `/sueno/guia` (`SleepGuideScreen`) | noche | 029 | completa | [x] |

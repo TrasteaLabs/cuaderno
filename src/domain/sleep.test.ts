@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { classifySleep, sleepToday, awakeIntervals, sleepConflict } from './sleep'
+import { classifySleep, sleepToday, sleepConflict } from './sleep'
 import type { Entry } from './types'
 import { sleepDays } from './sleepDay'
 
@@ -68,16 +68,6 @@ describe('Sueño de hoy · anoche', () => {
   })
 })
 
-describe('Su rango despierta', () => {
-  const mk = (id: string, s: Date, e: Date) => ({ id, type: 'sleep', data: { start: s.toISOString(), end: e.toISOString(), kind: 'siesta' } }) as Entry<'sleep'>
-  const d = (day: number, h: number, m = 0) => new Date(2027, 2, day, h, m)
-
-  it('descarta huecos de más de 8 h (falta apuntar algo)', () => {
-    const s = [mk('a', d(1, 9), d(1, 10)), mk('b', d(1, 19), d(1, 20))]
-    expect(awakeIntervals(s)).toEqual([])
-  })
-})
-
 describe('Lo que no puede ser al guardar un sueño', () => {
   const at = (h: number, m = 0) => new Date(2027, 2, 10, h, m)
   const mkS = (id: string, s: Date, e: Date | null, kind: 'siesta' | 'noche' = 'siesta') =>
@@ -101,5 +91,11 @@ describe('Lo que no puede ser al guardar un sueño', () => {
     expect(sleepConflict({ start: at(12).toISOString(), end: at(12, 30).toISOString() }, [nap], null, now)).toMatch(/Se solapa con la siesta de 11:40 a 13:05/)
     // Pegados no es solaparse.
     expect(sleepConflict({ start: at(13, 5).toISOString(), end: at(14).toISOString() }, [nap], null, now)).toBeNull()
+  })
+  it('el que se corrige también se lee partido: entre sus dos ratos cabe otro sueño (D115)', () => {
+    const wakes = [{ start: at(7).toISOString(), end: null }]
+    const start = new Date(2027, 2, 9, 21).toISOString()
+    expect(sleepConflict({ start, end: null, wakes }, [nap], 'n', now)).toBeNull()
+    expect(sleepConflict({ start, end: null }, [nap], 'n', now)).toMatch(/Se solapa con la siesta/)
   })
 })

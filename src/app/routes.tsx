@@ -15,7 +15,7 @@ import { MedicationsScreen } from './health/MedicationsScreen'
 import { ContactsScreen } from './papers/ContactsScreen'
 import { GrowthScreen } from './growth/GrowthScreen'
 import { SleepScreen } from './sleep/SleepScreen'
-import { SleepTodayScreen } from './sleep/SleepTodayScreen'
+import { SleepGuideScreen } from './sleep/SleepGuideScreen'
 import { SettingsScreen } from './settings/SettingsScreen'
 import { NotificationsScreen } from './settings/NotificationsScreen'
 import { FeedingScreen } from './food/FeedingScreen'
@@ -73,7 +73,7 @@ export const ROUTES: { path: string; render: () => ReactNode; sheet?: boolean; c
   { path: '/contactos', render: () => <ContactsScreen /> },
   { path: '/crecimiento', render: () => <GrowthScreen /> },
   { path: '/sueno', render: () => <SleepScreen /> },
-  { path: '/sueno-hoy', render: () => <SleepTodayScreen /> },
+  { path: '/sueno/guia', render: () => <SleepGuideScreen /> },
   { path: '/ajustes', render: () => <SettingsScreen /> },
   { path: '/avisos', render: () => <NotificationsScreen /> },
   { path: '/alimentacion', render: () => <FeedingScreen /> },

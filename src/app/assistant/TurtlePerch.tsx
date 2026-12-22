@@ -19,7 +19,7 @@ import './assistant.css'
  * el desplazamiento. Lo que se abre encima (hojas, diálogos, la hoja «+») la tapa como a cualquier contenido.
  * Sin tortuga no pinta nada y su banda vale 0: el bloque queda como estaba.
  *
- * Si el bloque empieza con un título (`.section__kicker`, `.section__head`, `.tcard__title`, `.tl-month__head`…), la
+ * Si el bloque empieza con un título (`.section__kicker`, `.section__head`, `.tl-month__head`…), la
  * banda va entre el título y la superficie y la tortuga se apoya en la superficie, sin pisar el título ni su acción.
  * `gap`: el hueco que ya pone la pantalla si el bloque es hijo de un flex o grid (no se suma al margen).
  * `state` (006 P7): el estado que pide el bloque (la tortuga piensa mientras «Redactar con la tortuga» redacta); manda
@@ -29,7 +29,7 @@ import './assistant.css'
 const BUBBLE_DELAY_MS = 700
 const BUBBLE_STAY_MS = 8000
 
-const TITLES = '.section__kicker, .section__head, .tcard__title, .tl-month__head, .food-tried__note, .ficha-group__title'
+const TITLES = '.section__kicker, .section__head, .tl-month__head, .food-tried__note, .ficha-group__title'
 
 export function TurtlePerch({ screen, gap, state: asked, children }: { screen: TurtleScreen; gap?: string; state?: TurtleState; children: ReactNode }) {
   const { settings, sleeping, childName, setDraft } = useAssistant()

@@ -3,7 +3,9 @@ import { LocalNotifications } from '@capacitor/local-notifications'
 import type { Store } from '../../store/records'
 import type { Entry } from '../../domain/types'
 import { toIsoTime, theHour } from '../../domain/dates'
-import { FORGOTTEN_NAP_HOURS, FORGOTTEN_NIGHT_HOURS } from '../../domain/sleepCheck'
+import { openWake } from '../../domain/sleep'
+import { readSleeps } from '../../domain/sleepKinds'
+import { FORGOTTEN_NAP_HOURS, FORGOTTEN_NIGHT_HOURS, forgottenHours } from '../../domain/sleepCheck'
 import { canNotify, NOTICE_COLOR, NOTICE_ICON } from '../reminders/notify'
 import { readChildMeta, writeChildMeta } from '../childMeta'
 import { reminderSlot } from '../reminders/childSlot'
@@ -53,7 +55,7 @@ export async function writePrefs(store: Store, childId: string, prefs: SleepRemi
 export function looksForgotten(s: Entry<'sleep'>, now = new Date()): boolean {
   if (s.data.end) return false
   const hours = (now.getTime() - new Date(s.data.start).getTime()) / 3600_000
-  return hours >= (s.data.kind === 'noche' ? FORGOTTEN_NIGHT_HOURS : FORGOTTEN_NAP_HOURS)
+  return hours >= forgottenHours(s.data)
 }
 
 /** Programa (o cancela) los avisos según el estado actual del sueño. Se llama tras cada cambio. */
@@ -68,9 +70,14 @@ export async function syncSleepReminders(store: Store, child: Entry<'child'>): P
     // Sin nacer, nada que avisar; pero su tramo se vacía antes: tras fusionar dos altas puede traer avisos de un hermano.
     if (child.data.born === false) return
     const prefs = await readPrefs(store, child.id)
-    const recent = await store.list<'sleep'>({ types: ['sleep'], childId: child.id, limit: 6 })
-    const running = recent.find((s) => !s.data.end) ?? null
-    const lastEnd = recent.filter((s) => s.data.end).map((s) => new Date(s.data.end!).getTime()).sort((a, b) => b - a)[0]
+    // Como se leen en las pantallas: con un despertar largo, lo que está en marcha es lo de después (D115).
+    const recent = readSleeps(await store.list<'sleep'>({ types: ['sleep'], childId: child.id, limit: 6 }))
+    const open = recent.find((s) => !s.data.end) ?? null
+    // Sin dormir en mitad de ese sueño: cuenta desde que se despertó, y al volver a dormirse se programan otra vez.
+    const wake = open && openWake(open.data)
+    const running = wake ? null : open
+    const ends = [...recent.flatMap((s) => (s.data.end ? [s.data.end] : [])), ...(wake ? [wake.start] : [])]
+    const lastEnd = ends.map((e) => new Date(e).getTime()).sort((a, b) => b - a)[0]
     const now = Date.now()
     const plan: { id: number; title: string; body: string; at: number }[] = []
     if (running) {
@@ -78,8 +85,7 @@ export async function syncSleepReminders(store: Store, child: Entry<'child'>): P
       // La hora exacta en que empezó, no «hace un rato» (H10); «ayer» si el aviso cae al día siguiente.
       const sinceAt = (at: number) => `desde ${new Date(at).toDateString() === new Date(start).toDateString() ? '' : 'ayer a '}${theHour(toIsoTime(new Date(start)))}`
       if (prefs.forgotten) {
-        const h = running.data.kind === 'noche' ? FORGOTTEN_NIGHT_HOURS : FORGOTTEN_NAP_HOURS
-        const at = start + h * 3600_000
+        const at = start + forgottenHours(running.data) * 3600_000
         plan.push({ id: ID_FORGOTTEN, title: '¿Se os olvidó parar el cronómetro?', body: `El sueño de ${child.data.name} está en marcha ${sinceAt(at)}. Si ya se despertó, poned la hora.`, at })
       }
       if (prefs.longSleepHours) {

@@ -23,7 +23,7 @@ export function TimelineItemView({ item, showTime = true }: { item: TimelineItem
     return (
       <button
         className="tl-item tl-item--quiet cat-sleep"
-        onClick={() => nav.push(to.sleepToday({ dia: item.date }))}
+        onClick={() => nav.push(to.sleep({ dia: item.date }))}
         aria-label={`Sueño: ${formatDuration(item.totalMinutes)} en total, ${item.naps > 0 ? `${item.naps} siesta${item.naps === 1 ? '' : 's'}` : 'sin siestas'}${item.nightMinutes > 0 ? `, noche ${formatDuration(item.nightMinutes)}` : ''}`}
       >
         <span className="tl-item__icon">

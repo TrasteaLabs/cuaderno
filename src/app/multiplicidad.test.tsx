@@ -15,7 +15,6 @@ import { VaccinesScreen } from './health/VaccinesScreen'
 import { GrowthScreen } from './growth/GrowthScreen'
 import { ConsultationsScreen } from './health/ConsultationsScreen'
 import { MedicationsScreen } from './health/MedicationsScreen'
-import { SleepTodayScreen } from './sleep/SleepTodayScreen'
 import { SleepScreen } from './sleep/SleepScreen'
 import { FeedingScreen } from './food/FeedingScreen'
 import { PapersScreen } from './papers/PapersScreen'
@@ -48,7 +47,6 @@ const SCREENS: [string, () => ReactNode][] = [
   ['Crecimiento', () => <GrowthScreen />],
   ['Consultas', () => <ConsultationsScreen />],
   ['Medicación', () => <MedicationsScreen />],
-  ['Sueño de hoy', () => <SleepTodayScreen />],
   ['Sueño', () => <SleepScreen />],
   ['Alimentación', () => <FeedingScreen />],
   ['Papeles', () => <PapersScreen />],

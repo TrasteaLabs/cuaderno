@@ -54,7 +54,7 @@ Con `npm run dev` en marcha, Cuaderno dev carga desde el ordenador. `CAP_DEV_SER
 adb shell pidof com.trastealabs.cuaderno.dev
 adb forward tcp:9222 localabstract:webview_devtools_remote_<pid>
 node scripts/cdp.mjs "location.hash"
-node scripts/cdp.mjs "__nav.push('/sueno-hoy')"
+node scripts/cdp.mjs "__nav.push('/sueno')"
 node scripts/cdp.mjs "await __seed(90)"
 ```
 

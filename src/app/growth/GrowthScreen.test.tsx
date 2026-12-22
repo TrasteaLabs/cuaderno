@@ -60,7 +60,7 @@ describe('Crecimiento según el sexo (016)', () => {
     await withMeasures('m')
     expect(await screen.findByRole('columnheader', { name: 'Percentil' })).toBeInTheDocument()
     expect(document.querySelector('.gc-band-outer')).not.toBeNull()
-    expect(screen.getByText(/bebés sanos de su edad y sexo/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Cómo leer las curvas/ })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Indicarlo en la Ficha' })).toBeNull()
     vi.useRealTimers()
   })
@@ -68,14 +68,16 @@ describe('Crecimiento según el sexo (016)', () => {
   it('una niña (como el cuaderno que ya existe, con sex f) se ve como antes', async () => {
     await withMeasures('f')
     expect(await screen.findByRole('columnheader', { name: 'Percentil' })).toBeInTheDocument()
-    expect(screen.getByText(/bebés sanos de su edad y sexo/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Cómo leer las curvas/ })).toBeInTheDocument()
     expect(screen.getByText(/Percentiles 3 a 97/)).toBeInTheDocument()
     vi.useRealTimers()
   })
 
   it('explica por qué puede no coincidir con el pediatra, con sus fuentes (028)', async () => {
     await withMeasures('f')
-    expect(await screen.findByText('Si no coincide con el del pediatra')).toBeInTheDocument()
+    fireEvent.click(await screen.findByRole('button', { name: /^Cómo leer las curvas/ }))
+    expect(screen.getByText(/bebés sanos de su edad y sexo/)).toBeInTheDocument()
+    expect(screen.getByText('Si no coincide con el del pediatra')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /^Fuentes/ }))
     expect(screen.getByRole('link', { name: /Pediatría Integral/ })).toBeInTheDocument()
     vi.useRealTimers()

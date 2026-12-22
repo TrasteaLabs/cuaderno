@@ -316,8 +316,8 @@ describe('Las pestañas con <Activity>', () => {
     expect(stacked()).toBe(1)
   })
 
-  // El fallo de la 2.3.0 (inventario C4): en Sueño de hoy, bajar para ver el día también bajaba la pantalla y se iba.
-  it('en Sueño de hoy, deslizar hacia abajo pasa al día y la pantalla se queda', async () => {
+  // El fallo de la 2.3.0 (inventario C4) y la D115: en Sueño, el dedo a los lados cambia de día y la pantalla se queda.
+  it('en Sueño, deslizar a los lados cambia de día y la pantalla se queda', async () => {
     const ctx = await testServices({ ageDays: 69 })
     let nav: ReturnType<typeof useNav> | null = null
     function Grab() {
@@ -326,19 +326,18 @@ describe('Las pestañas con <Activity>', () => {
     }
     renderScreen(<><Shell /><Grab /></>, ctx)
     await screen.findByRole('heading', { level: 1, name: ctx.child.data.name })
-    act(() => nav!.push(to.sleepToday()))
+    act(() => nav!.push(to.sleep()))
     await waitFor(() => expect(stacked()).toBe(1))
-    await screen.findByRole('button', { name: 'Ver el día' })
+    await waitFor(() => expect(document.querySelector('.sleep-panel')).not.toBeNull(), { timeout: 5000 })
     const top = document.querySelector<HTMLElement>('section[data-root="false"]')!
-    const now = top.querySelector('.sleep-now')!
+    const panel = top.querySelector('.sleep-panel')!
     const before = top.style.transform
-    fireEvent.touchStart(now, { touches: [{ clientX: 200, clientY: 200 }] })
-    fireEvent.touchMove(now, { touches: [{ clientX: 200, clientY: 230 }] })
-    fireEvent.touchMove(now, { touches: [{ clientX: 200, clientY: 320 }] })
+    fireEvent.touchStart(panel, { touches: [{ clientX: 100, clientY: 200 }] })
+    fireEvent.touchMove(panel, { touches: [{ clientX: 150, clientY: 202 }] })
+    fireEvent.touchMove(panel, { touches: [{ clientX: 260, clientY: 204 }] })
     expect(top.style.transform).toBe(before)
-    expect(top.style.transform).not.toMatch(/translateY/)
-    fireEvent.touchEnd(now, { changedTouches: [{ clientX: 200, clientY: 320 }] })
-    expect((await screen.findAllByRole('button', { name: 'Volver a ahora' })).length).toBeGreaterThan(0)
+    fireEvent.touchEnd(panel, { changedTouches: [{ clientX: 260, clientY: 204 }] })
+    expect(await screen.findByText(/^Ayer/)).toBeInTheDocument()
     await new Promise((res) => setTimeout(res, 50))
     expect(stacked()).toBe(1)
   })

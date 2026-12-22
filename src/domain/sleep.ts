@@ -1,7 +1,7 @@
 import { toIsoDate, toIsoTime, theHour } from './dates'
 import type { Entry, IsoDate, SleepData } from './types'
 import type { Store } from '../store/records'
-import { readSleeps } from './sleepKinds'
+import { readSleeps, recordId } from './sleepKinds'
 
 /**
  * Noche o siesta, sin preguntar (D20). Regla sencilla y explicable:
@@ -24,9 +24,10 @@ export function sleepMinutes(d: SleepData, now = new Date()): number {
   return Math.max(0, (end.getTime() - new Date(d.start).getTime()) / 60000)
 }
 
-/** Los últimos sueños apuntados, del más reciente al más antiguo: entre ellos está el que siga en marcha. */
-export function lastSleeps(store: Pick<Store, 'list'>, childId: string): Promise<Entry<'sleep'>[]> {
-  return store.list<'sleep'>({ types: ['sleep'], childId, limit: 5 })
+/** Los últimos sueños, ya leídos (D111, D115), del más reciente al más antiguo: entre ellos está el que siga en marcha. */
+export async function lastSleeps(store: Pick<Store, 'list'>, childId: string): Promise<Entry<'sleep'>[]> {
+  const list = readSleeps(await store.list<'sleep'>({ types: ['sleep'], childId, limit: 5 }))
+  return list.sort((a, b) => b.data.start.localeCompare(a.data.start))
 }
 
 /** El sueño en marcha (sin `end`), si lo hay: el cronómetro de Hoy, el widget y la hoja «+». */
@@ -73,7 +74,7 @@ export interface SleepToday {
 
 /** Resumen del sueño del día para la pantalla Hoy. */
 export function sleepToday(all: Entry<'sleep'>[], day: IsoDate, now = new Date()): SleepToday {
-  const sessions = readSleeps(all)
+  const sessions = readSleeps(all, now)
   const [y, m, d] = day.split('-').map(Number)
   const dayStart = new Date(y, m - 1, d).getTime()
   const dayEnd = new Date(y, m - 1, d + 1).getTime()
@@ -114,27 +115,24 @@ export function wakeCount(d: SleepData): number | null {
   return timed > 0 ? timed : null
 }
 
-/** ¿Se sabe la hora y la duración de todos sus despertares? (para el tramo más largo). */
-export function allWakesTimed(d: SleepData): boolean {
-  const timed = d.wakes?.length ?? 0
-  if (timed === 0) return d.wakings === 0
-  return d.wakings == null || timed >= d.wakings
-}
-
 /** El despertar en curso dentro de un sueño (despierta en mitad de la noche), si lo hay. */
 export const openWake = (d: SleepData) => d.wakes?.find((w) => !w.end) ?? null
+
+/** La hora sin los segundos, como se enseña: lo que hay entre las 15:15 y las 15:48 son 33 minutos, siempre (D115). */
+export const minuteMs = (t: number) => Math.floor(t / 60_000) * 60_000
 
 /**
  * Los tramos dormidos de un sueño, en milisegundos (D100): de dormirse a despertarse, sin sus despertares. Un despertar
  * sin hora de fin solo se quita si el sueño sigue en marcha (está despierta ahora); en uno ya terminado no se sabe
- * cuánto duró y no se quita.
+ * cuánto duró y no se quita. Al minuto, salvo con `exact` (el cronómetro del widget cuenta segundos).
  */
-function asleepIntervals(d: Pick<SleepData, 'start' | 'end' | 'wakes'>, now = new Date()): [number, number][] {
-  const a = new Date(d.start).getTime()
-  const b = d.end ? new Date(d.end).getTime() : now.getTime()
+export function asleepIntervals(d: Pick<SleepData, 'start' | 'end' | 'wakes'>, now = new Date(), exact = false): [number, number][] {
+  const ms = (t: string | Date) => (exact ? new Date(t).getTime() : minuteMs(new Date(t).getTime()))
+  const a = ms(d.start)
+  const b = ms(d.end ?? now)
   if (!(b > a)) return []
   const wakes = (d.wakes ?? [])
-    .map((w): [number, number] | null => (w.end ? [new Date(w.start).getTime(), new Date(w.end).getTime()] : d.end ? null : [new Date(w.start).getTime(), b]))
+    .map((w): [number, number] | null => (w.end ? [ms(w.start), ms(w.end)] : d.end ? null : [ms(w.start), b]))
     .filter((w): w is [number, number] => !!w && w[1] > w[0])
     .sort((x, y) => x[0] - y[0])
   const out: [number, number][] = []
@@ -146,6 +144,12 @@ function asleepIntervals(d: Pick<SleepData, 'start' | 'end' | 'wakes'>, now = ne
   }
   if (b > cursor) out.push([cursor, b])
   return out
+}
+
+/** El tramo dormido más largo de unos sueños, en minutos. Null si de algún despertar no se saben sus dos horas. */
+export function longestStretch(sessions: SleepData[]): number | null {
+  if (sessions.some((d) => (d.wakings ?? 0) > (d.wakes?.length ?? 0) || (d.end && d.wakes?.some((w) => !w.end)))) return null
+  return Math.max(0, ...sessions.flatMap((d) => asleepIntervals(d)).map(([a, b]) => (b - a) / 60000))
 }
 
 /**
@@ -171,37 +175,6 @@ export function asleepMinutes(sessions: Pick<SleepData, 'start' | 'end' | 'wakes
   }
   if (curB > curA) total += curB - curA
   return total / 60000
-}
-
-/** Momento del día en que empezó a estar despierta (para comparar con lo parecido). */
-export type AwakeSlot = 'levantarse' | 'mediodia' | 'tarde' | 'antes-noche'
-
-function awakeSlot(d: Date): AwakeSlot {
-  const h = d.getHours()
-  return h >= 5 && h < 9 ? 'levantarse' : h >= 9 && h < 13 ? 'mediodia' : h >= 13 && h < 17 ? 'tarde' : 'antes-noche'
-}
-
-export interface AwakeInterval {
-  from: Date
-  minutes: number
-  slot: AwakeSlot
-}
-
-/**
- * Ratos despierta entre un sueño y el siguiente, a partir de lo apuntado. Huecos de más de 8 h
- * se descartan (casi siempre es que faltó apuntar algo); los despertares dentro de la noche no
- * cuentan como «despierta entre sueños».
- */
-export function awakeIntervals(sessions: Entry<'sleep'>[]): AwakeInterval[] {
-  const done = sessions.filter((s) => s.data.end).sort((a, b) => a.data.start.localeCompare(b.data.start))
-  const out: AwakeInterval[] = []
-  for (let i = 1; i < done.length; i++) {
-    const from = new Date(done[i - 1].data.end!)
-    const minutes = (new Date(done[i].data.start).getTime() - from.getTime()) / 60000
-    if (minutes < 10 || minutes > 8 * 60) continue
-    out.push({ from, minutes, slot: awakeSlot(from) })
-  }
-  return out
 }
 
 /** Datos mínimos (D19; decisión de diseño, no evidencia): desde las 8 semanas. */
@@ -241,20 +214,22 @@ const hm = (ms: number) => toIsoTime(new Date(ms))
  * Lo que no puede ser al guardar un sueño (S9): horas que aún no han llegado, dos cronómetros en
  * marcha o dos sueños a la vez. Devuelve el motivo, o null si cuadra. Un minuto de margen.
  */
-export function sleepConflict(s: Pick<SleepData, 'start' | 'end'>, others: Entry<'sleep'>[], selfId: string | null, now = new Date()): string | null {
+export function sleepConflict(s: Pick<SleepData, 'start' | 'end' | 'wakes'>, others: Entry<'sleep'>[], selfId: string | null, now = new Date()): string | null {
   const start = new Date(s.start).getTime()
   const end = s.end ? new Date(s.end).getTime() : null
   const nowMs = now.getTime() + 60_000
   if (start > nowMs) return `Todavía no son las ${hm(start)}: revisad a qué hora se durmió`
   if (end != null && end > nowMs) return `Todavía no son las ${hm(end)}: revisad a qué hora se despertó`
-  const rest = others.filter((o) => o.id !== selfId)
+  // Leídos como en las pantallas: la noche que se dejó abierta al levantarse no choca con la siesta de después (D115).
+  const rest = readSleeps(others.filter((o) => recordId(o.id) !== selfId), now)
   const running = rest.find((o) => !o.data.end)
   if (end == null && running) return `Ya hay un sueño en marcha desde ${theHour(hm(new Date(running.data.start).getTime()))}: terminadlo o cambiad su hora`
-  const to = end ?? now.getTime()
+  // El que se guarda, también leído: con un despertar largo son dos ratos y entre ellos cabe otro sueño.
+  const own = readSleeps([{ id: '', type: 'sleep', data: { ...s, kind: classifySleep(new Date(s.start), s.end ? new Date(s.end) : null) } } as Entry<'sleep'>], now)
+  const span = (o: Entry<'sleep'>) => [new Date(o.data.start).getTime(), o.data.end ? new Date(o.data.end).getTime() : now.getTime()]
   for (const o of rest) {
-    const a = new Date(o.data.start).getTime()
-    const b = o.data.end ? new Date(o.data.end).getTime() : now.getTime()
-    if (start < b - 60_000 && to > a + 60_000) {
+    const [a, b] = span(o)
+    if (own.map(span).some(([from, to]) => from < b - 60_000 && to > a + 60_000)) {
       const what = o.data.kind === 'noche' ? 'la noche' : 'la siesta'
       return `Se solapa con ${what} de ${hm(a)} a ${o.data.end ? hm(b) : 'ahora'}: revisad las horas`
     }

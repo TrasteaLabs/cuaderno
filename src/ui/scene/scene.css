@@ -36,10 +36,10 @@
   background: transparent;
 }
 
-.app > .screen[data-root='false']:not(.screen--sheet, :has(> .sleep-today, > .sleep-scope))[data-scene='work'] {
+.app > .screen[data-root='false']:not(.screen--sheet, :has(> .sleep-scope))[data-scene='work'] {
   background: var(--scene-work);
 }
 
-.app > .screen[data-root='false']:not(.screen--sheet, :has(> .sleep-today, > .sleep-scope))[data-scene='photo'] {
+.app > .screen[data-root='false']:not(.screen--sheet, :has(> .sleep-scope))[data-scene='photo'] {
   background: var(--scene-photo, var(--scene-work));
 }

@@ -176,13 +176,3 @@ describe('el aviso de cronómetro olvidado (013)', () => {
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull(), { timeout: 5000 })
   })
 })
-
-it('con una sola siesta, el arco pequeño lo dice en singular', async () => {
-  vi.useFakeTimers({ toFake: ['Date'] })
-  vi.setSystemTime(new Date('2027-03-20T12:00:00'))
-  const ctx = await testServices({ ageDays: 69 })
-  const nap = { id: 's2', type: 'sleep', childId: ctx.child.id, date: '2027-03-20', time: '10:00', data: { start: new Date('2027-03-20T10:00').toISOString(), end: new Date('2027-03-20T11:00').toISOString(), kind: 'siesta', wakes: [] } } as unknown as Sleep
-  renderScreen(<SleepBlock sessions={[nap]} day="2027-03-20" ageDays={69} />, ctx)
-  expect(await screen.findByRole('img', { name: /^Hoy, 1 siesta apuntada(?!s)/ })).toBeInTheDocument()
-  vi.useRealTimers()
-})

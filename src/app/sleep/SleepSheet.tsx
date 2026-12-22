@@ -1,4 +1,4 @@
-import { sleepKinds } from '../../domain/sleepKinds'
+import { recordId, sleepKinds } from '../../domain/sleepKinds'
 import { Icon } from '../../ui/icons/Icon'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useChild } from '../child'
@@ -9,13 +9,15 @@ import { Switch } from '../../ui/Switch'
 import { useFeedback } from '../../ui/feedback'
 import { haptic } from '../../native/haptics'
 import { addDays, formatDuration, today, theHour } from '../../domain/dates'
-import { classifySleep, openWake, sleepConflict, sleepMinutes, sleepPlacement } from '../../domain/sleep'
-import { closeWakeAt, finishAt, floorMinute, openWakeAt, startAt, wakesProblem, wasFed, withFed } from '../../domain/sleepEdit'
+import { asleepMinutes, classifySleep, openWake, sleepConflict, sleepMinutes, wakeCount } from '../../domain/sleep'
+import { closeWakeAt, continuesSleep, dropsLater, finishAt, finishLeftOpen, floorMinute, openWakeAt, startAt, wakesProblem, wasFed, withFed } from '../../domain/sleepEdit'
 import type { Entry, SleepData, SleepWake } from '../../domain/types'
 import { TimeNudge } from './TimeNudge'
 import { arcClock } from './arcStatus'
 import { syncSleepReminders } from './reminders'
+import { createSleep } from './widgetTaps'
 import { to } from '../../domain/paths'
+import { plural } from '../../domain/plural'
 
 /**
  * Apuntar el sueño en el sitio (D52), como en Napper. Cada toque abre esta hoja con la hora puesta
@@ -39,7 +41,8 @@ export function SleepSheetProvider({ children }: { children: ReactNode }) {
   const [req, setReq] = useState<SleepStep | null>(null)
   // El mismo valor siempre: si cambiara en cada pintado, cambiar de pestaña repintaría Hoy entera.
   const [value] = useState(() => ({
-    open: (s: SleepStep) => setReq(s),
+    // Un trozo leído de un registro partido (D115) abre su registro.
+    open: (s: SleepStep) => setReq('id' in s ? { ...s, id: recordId(s.id) } : s),
   }))
   // Sigue pintada mientras baja al cerrarse (D61).
   const last = useRef(req)
@@ -62,7 +65,7 @@ export interface SleepAction {
 }
 
 /**
- * Lo que se puede hacer ahora con el sueño (Hoy, Sueño de hoy y el widget dicen lo
+ * Lo que se puede hacer ahora con el sueño (Hoy, Sueño y el widget dicen lo
  * mismo). Un solo botón principal, «Se ha dormido» o «Se ha despertado» (D52: «pausa» y «parar»
  * confundían):
  * - de noche, «Se ha despertado» abre un despertar dentro de la noche y «Se ha levantado» la termina;
@@ -110,7 +113,7 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
   const sessions = data ?? []
   const entry = 'id' in step ? (sessions.find((s) => s.id === step.id) ?? null) : null
   // Noche o siesta como la llaman las demás pantallas (D111); lo que se guarda sigue saliendo de `entry`, sin tocar.
-  const shownKind = entry ? (sleepKinds(sessions).get(entry.id) ?? entry.data.kind) : null
+  const isNight = !!entry && sleepKinds(sessions).get(entry.id) === 'noche'
 
   async function save(e: Entry<'sleep'>, next: SleepData, message: string) {
     const prev = e.data
@@ -135,11 +138,11 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
       case 'past':
         return 'Apuntar un sueño pasado'
       case 'detail':
-        return shownKind === 'noche' ? 'La noche' : 'La siesta'
+        return isNight ? 'La noche' : 'La siesta'
       case 'end':
         // Ya terminado, se está corrigiendo su final.
-        if (entry!.data.end) return entry!.data.kind === 'noche' ? 'Corregir cuándo se levantó' : 'Corregir cuándo se despertó'
-        return entry!.data.kind === 'noche' ? 'Se ha levantado' : 'Se ha despertado'
+        if (entry!.data.end) return isNight ? 'Corregir cuándo se levantó' : 'Corregir cuándo se despertó'
+        return isNight ? 'Se ha levantado' : 'Se ha despertado'
       case 'wake':
         return 'Un despertar'
       case 'back':
@@ -159,25 +162,32 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
           past={step.step === 'past'}
           sessions={sessions}
           onSave={async (start, end) => {
-            const kind = classifySleep(start, end)
-            const e = await store.create({ type: 'sleep', childId: child.id, ...sleepPlacement(start), data: { start: start.toISOString(), end: end?.toISOString() ?? null, kind, wakes: [] } })
+            const data = { start: start.toISOString(), end: end?.toISOString() ?? null, kind: classifySleep(start, end), wakes: [] }
+            // Con un despertar abierto, a esa hora podía ser seguir la misma noche: se cierra el despertar, como en el widget.
+            const same = continuesSleep(sessions, start)
+            if (same) {
+              const back = closeWakeAt(same.data, start, false)
+              return save(same, end ? finishAt(back, end) : back, 'Se ha vuelto a dormir')
+            }
+            const name = nameOf(sessions, data)
+            const undo = await createSleep(store, child.id, data, finishLeftOpen(sessions, start))
             done()
-            toast(end ? `Apuntada: ${kind === 'noche' ? 'noche' : 'siesta'} de ${formatDuration(sleepMinutes(e.data))}` : `Durmiendo desde ${theHour(arcClock(start))}`, { label: 'Deshacer', run: () => void store.remove(e.id) })
+            toast(end ? `${name} de ${formatDuration(sleepMinutes(data))}, apuntada` : `Durmiendo desde ${theHour(arcClock(start))}`, { label: 'Deshacer', run: () => void undo().then(() => syncSleepReminders(store, child)) })
           }}
         />
       ) : step.step === 'detail' ? (
-        <Detail e={entry!} go={setStep} more={() => (onClose(), setTimeout(() => nav.push(to.edit(entry!.id)), 0))} />
+        <Detail e={entry!} isNight={isNight} go={setStep} more={() => (onClose(), setTimeout(() => nav.push(to.edit(entry!.id)), 0))} />
       ) : step.step === 'end' ? (
         <OneTime
           e={entry!}
-          label={entry!.data.kind === 'noche' ? 'Se levantó a las' : 'Se despertó a las'}
+          label={isNight ? 'Se levantó a las' : 'Se despertó a las'}
           initial={entry!.data.end ? new Date(entry!.data.end) : openWake(entry!.data) ? new Date(openWake(entry!.data)!.start) : new Date()}
           min={new Date(entry!.data.start)}
           build={(t) => finishAt(entry!.data, t)}
           check={(next) => sleepConflict(next, sessions, entry!.id)}
-          preview={(next) => `Ha dormido ${formatDuration(sleepMinutes(next))}`}
-          aside={!openWake(entry!.data) && !entry!.data.end ? { label: entry!.data.kind === 'noche' ? 'Solo un rato: sigue la noche' : 'Solo un rato: sigue la siesta', run: () => setStep({ step: 'wake', id: entry!.id }) } : undefined}
-          onSave={(next) => save(entry!, next, `Ha dormido ${formatDuration(sleepMinutes(next))}`)}
+          preview={(next) => `Ha dormido ${formatDuration(asleepMinutes([next]))}${next.end && dropsLater(entry!.data, new Date(next.end)) ? '. Lo que durmió después se quita' : ''}`}
+          aside={!openWake(entry!.data) && !entry!.data.end ? { label: isNight ? 'Solo un rato: sigue la noche' : 'Solo un rato: sigue la siesta', run: () => setStep({ step: 'wake', id: entry!.id }) } : undefined}
+          onSave={(next) => save(entry!, next, `Ha dormido ${formatDuration(asleepMinutes([next]))}`)}
         />
       ) : step.step === 'wake' ? (
         <OneTime
@@ -187,8 +197,7 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
           min={lastWakeEnd(entry!.data)}
           build={(t) => openWakeAt(entry!.data, t)}
           check={(next) => wakesProblem(next)}
-          note="Cuando se vuelva a dormir, tocad «Se ha dormido»."
-          aside={{ label: entry!.data.kind === 'noche' ? 'Se ha levantado: termina la noche' : 'Se ha despertado del todo', run: () => setStep({ step: 'end', id: entry!.id }) }}
+          aside={{ label: isNight ? 'Se ha levantado: termina la noche' : 'Se ha despertado del todo', run: () => setStep({ step: 'end', id: entry!.id }) }}
           onSave={(next) => save(entry!, next, `Despertar desde ${theHour(arcClock(openWake(next)!.start))}`)}
         />
       ) : step.step === 'back' ? (
@@ -211,6 +220,12 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
   )
 }
 
+/** «Noche» o «Siesta», como lo llamarán las pantallas con lo que ya hay apuntado alrededor (D111). */
+function nameOf(sessions: Entry<'sleep'>[], data: SleepData): string {
+  const added = { id: '', type: 'sleep', data } as Entry<'sleep'>
+  return sleepKinds([...sessions, added]).get('') === 'noche' ? 'Noche' : 'Siesta'
+}
+
 const lastWakeEnd = (d: SleepData) => {
   const ends = (d.wakes ?? []).filter((w) => w.end).map((w) => new Date(w.end!).getTime())
   return new Date(Math.max(new Date(d.start).getTime(), ...ends))
@@ -224,14 +239,13 @@ function NewSleep({ past, sessions, onSave }: { past: boolean; sessions: Entry<'
   const now = new Date()
   const data = { start: start.toISOString(), end: withEnd ? end.toISOString() : null }
   const problem = (withEnd && end <= start ? 'Se despertó antes de dormirse: revisad las horas' : null) ?? sleepConflict(data, sessions, null, now)
-  const kind = classifySleep(start, withEnd ? end : null)
   return (
     <div className="sleep-sheet__body">
       <TimeNudge label="Se durmió a las" value={start} onChange={setStart} max={withEnd ? end : now} />
       {withEnd && <TimeNudge label="Se despertó a las" value={end} onChange={setEnd} min={start} max={now} />}
       <Switch checked={withEnd} onChange={setWithEnd} label="Ya se ha despertado" />
       <p className="sleep-sheet__hint" aria-live="polite">
-        {problem ?? (withEnd ? `${kind === 'noche' ? 'Noche' : 'Siesta'} de ${formatDuration((end.getTime() - start.getTime()) / 60000)}` : `Se apuntará como ${kind === 'noche' ? 'noche' : 'siesta'}`)}
+        {problem ?? (withEnd ? `${nameOf(sessions, { ...data, kind: classifySleep(start, end) })} de ${formatDuration((end.getTime() - start.getTime()) / 60000)}` : ' ')}
       </p>
       <button className="sleep-sheet__go" disabled={!!problem} onClick={() => void onSave(start, withEnd ? end : null)}>
         {withEnd ? 'Guardar' : <><Icon name="play_arrow" size="lg" filled /> Empezar</>}
@@ -248,7 +262,6 @@ function OneTime({
   build,
   check,
   preview,
-  note,
   aside,
   onSave,
 }: {
@@ -260,7 +273,6 @@ function OneTime({
   build: (t: Date) => SleepData
   check: (next: SleepData) => string | null
   preview?: (next: SleepData) => string
-  note?: string
   aside?: { label: string; run: () => void }
   onSave: (next: SleepData) => Promise<void>
 }) {
@@ -273,7 +285,7 @@ function OneTime({
     <div className="sleep-sheet__body">
       <TimeNudge label={label} value={t} onChange={setT} min={min} max={top} />
       <p className="sleep-sheet__hint" aria-live="polite">
-        {problem ?? preview?.(next) ?? note ?? ' '}
+        {problem ?? preview?.(next) ?? ' '}
       </p>
       <button className="sleep-sheet__go" disabled={!!problem} onClick={() => void onSave(next)}>
         Guardar
@@ -341,7 +353,7 @@ function EditWake({ e, index, onSave }: { e: Entry<'sleep'>; index: number; onSa
 }
 
 /** El sueño en marcha (o uno terminado): sus horas y despertares, cada uno se toca y se corrige aquí. */
-function Detail({ e, go, more }: { e: Entry<'sleep'>; go: (s: Inner) => void; more: () => void }) {
+function Detail({ e, isNight, go, more }: { e: Entry<'sleep'>; isNight: boolean; go: (s: Inner) => void; more: () => void }) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 30_000)
@@ -350,7 +362,8 @@ function Detail({ e, go, more }: { e: Entry<'sleep'>; go: (s: Inner) => void; mo
   const d = e.data
   const running = !d.end
   const wakes = d.wakes ?? []
-  const acts = running ? sleepActions(e) : null
+  const count = wakeCount(d) ?? 0
+  const acts = running ? sleepActions({ ...e, data: { ...d, kind: isNight ? 'noche' : 'siesta' } }) : null
   return (
     <div className="sleep-sheet__body">
       <ul className="sleep-sheet__rows">
@@ -375,7 +388,7 @@ function Detail({ e, go, more }: { e: Entry<'sleep'>; go: (s: Inner) => void; mo
         {d.end && (
           <li>
             <button onClick={() => go({ step: 'end', id: e.id })}>
-              <span>Se despertó</span>
+              <span>{isNight ? 'Se levantó' : 'Se despertó'}</span>
               <strong>{arcClock(d.end)}</strong>
               <Icon name="chevron_right" size="sm" />
             </button>
@@ -383,8 +396,8 @@ function Detail({ e, go, more }: { e: Entry<'sleep'>; go: (s: Inner) => void; mo
         )}
       </ul>
       <p className="sleep-sheet__hint">
-        {running ? 'Lleva' : 'Durmió'} {formatDuration(sleepMinutes(d, now))}
-        {wakes.length > 0 && ` · ${wakes.length} ${wakes.length === 1 ? 'despertar' : 'despertares'}`}
+        {running ? `Lleva ${formatDuration(asleepMinutes([d], -Infinity, Infinity, now))}` : `Durmió ${formatDuration(asleepMinutes([d]))}`}
+        {count > 0 && ` · ${plural(count, 'despertar', 'despertares')}`}
       </p>
       {acts && (
         <div className="sleep-sheet__acts">

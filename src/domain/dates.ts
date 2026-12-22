@@ -129,5 +129,14 @@ export function combine(date: IsoDate, time: IsoTime | null | undefined): Date {
   return new Date(y, m - 1, d, hh, mm)
 }
 
+/**
+ * Una hora de reloj de ese día, en ms: `wallMs(d, 18)` son las 18:00 también el día del cambio de hora, que no dura 24 h.
+ * Pasadas las 24, del día siguiente (30 son sus 06:00).
+ */
+export function wallMs(date: IsoDate, hours: number, minutes = 0): number {
+  const [y, m, d] = date.split('-').map(Number)
+  return new Date(y, m - 1, d, hours, minutes).getTime()
+}
+
 /** La hora con su artículo: «las 20:40», y «la 01:10» o «la 1:10», que es una. */
 export const theHour = (clock: string) => `${/^0?1:/.test(clock) ? 'la' : 'las'} ${clock}`

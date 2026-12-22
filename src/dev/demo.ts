@@ -80,8 +80,8 @@ const SCREENS: { id: string; name: string; open?: Opener }[] = [
   { id: '10', name: 'Empecemos su cuaderno' },
   { id: '11', name: 'Bloque del sueño (en Hoy)', open: { tab: 'hoy' } },
   { id: '12', name: 'Hoja del sueño' },
-  { id: '13', name: 'Sueño de hoy', open: { path: to.sleepToday() } },
-  { id: '14', name: 'Sueño (tendencias y su día tipo)', open: { path: '/sueno' as Path } },
+  { id: '13', name: 'Sueño', open: { path: to.sleep() } },
+  { id: '14', name: 'Sueño › Semana', open: { path: to.sleep({ vista: 'semana' }) } },
   { id: '15', name: 'Apuntar', open: { capture: true } },
   { id: '16', name: 'Nuevo y Editar (el formulario)', open: { path: to.create('note') } },
   { id: '17', name: 'Registro', open: { path: async (s) => ((await first(s, 'milestone')) ? to.entry((await first(s, 'milestone'))!.id) : null) } },
@@ -153,6 +153,9 @@ const SCREENS: { id: string; name: string; open?: Opener }[] = [
   // Encargo 006 P6: el resumen para el pediatra (sus estados, con `__demo.pediatrician`).
   { id: '80', name: 'Para el pediatra', open: { path: to.pediatrician() } },
   { id: '81', name: 'Actualizaciones (solo Android)', open: { path: to.updates } },
+  // Del encargo 029.
+  { id: '82', name: 'Sueño › Evolución', open: { path: to.sleep({ vista: 'evolucion' }) } },
+  { id: '83', name: 'Guía de sueño', open: { path: to.sleepGuide } },
 ]
 
 async function first<K extends 'milestone' | 'food_try' | 'album'>(s: Services, type: K): Promise<Entry<K> | undefined> {
@@ -304,13 +307,14 @@ export function createDemo(deps: DemoDeps) {
     /**
      * Dos semanas de sueño de un niño tipo, hasta ahora (025, D111; `sleepProfiles.ts`): `dos-meses`, `cinco-meses`,
      * `diez-meses` o `ano-y-medio`. Quita el sueño apuntado del bebé abierto en el cuaderno de prueba, le pone la edad del
-     * perfil y apunta lo inventado como lo apuntaría la familia (noche o siesta por la hora, D20).
+     * perfil y apunta lo inventado como lo apuntaría la familia (noche o siesta por la hora, D20). `days`, cuántos días
+     * (para ver «Evolución»: `sleepProfile('dos-meses', 60)`).
      */
-    async sleepProfile(name: SleepProfileName) {
+    async sleepProfile(name: SleepProfileName, days?: number) {
       const { store } = demoOnly()
       const child = (await readActiveChild(store)) ?? undefined
       if (!child) throw new Error('__demo.sleepProfile: el cuaderno de prueba no tiene bebé (await __seed())')
-      const p = sleepProfile(name, { today: today() })
+      const p = sleepProfile(name, { today: today(), days })
       for (const e of await store.list<'sleep'>({ types: ['sleep'], childId: child.id })) await store.remove(e.id)
       await store.update<'child'>(child.id, { data: { ...child.data, born: true, birthDate: addDays(p.today, -p.ageDays) } })
       for (const e of sleepsAsOf(p, new Date(), child.id)) await store.create({ type: 'sleep', childId: child.id, date: e.date, time: e.time, data: e.data })

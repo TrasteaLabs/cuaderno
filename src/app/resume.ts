@@ -42,7 +42,7 @@ export const RESUMABLE: string[] = [
   '/contactos',
   '/crecimiento',
   '/sueno',
-  '/sueno-hoy',
+  '/sueno/guia',
   '/ajustes',
   '/avisos',
   '/alimentacion',

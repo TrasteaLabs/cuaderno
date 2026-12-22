@@ -1,4 +1,4 @@
-import type { Range } from '../../domain/sleepRhythm'
+import type { Range } from '../../domain/sleep'
 
 /** Formatos del módulo de sueño. Los rangos se redondean a 5 minutos: más no es información. */
 

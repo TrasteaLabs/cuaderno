@@ -95,9 +95,9 @@ describe('la cuenta de «dormida» (D100)', () => {
     expect(diario?.naps).toBe(1)
   })
 
-  it('la duración de cada siesta en Tendencias no cuenta sus despertares', () => {
+  it('la duración de cada siesta en las estadísticas no cuenta sus despertares', () => {
     const list = [mk(at(19, 21), at(20, 7), 'noche'), mk(at(20, 12), at(20, 14), 'siesta', [wake(at(20, 12, 30), at(20, 13))]), mk(at(20, 21), at(21, 7), 'noche')]
-    expect(dayStats(list, iso(20), 30, at(25, 12)).naps.map((n) => n.minutes)).toEqual([90])
+    expect(dayStats(list, iso(20), 30, at(25, 12)).naps).toEqual([90])
   })
 
   it('ningún día suma más de lo que dura, tampoco en la semana de recién nacida', () => {

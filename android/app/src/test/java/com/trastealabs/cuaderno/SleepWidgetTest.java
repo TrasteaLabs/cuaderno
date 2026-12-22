@@ -81,4 +81,41 @@ public class SleepWidgetTest {
         assertEquals(at(19, 21, 0), s.since);
         assertFalse(SleepWidget.otherDay(at(20, 0, 1), at(20, 23, 59)));
     }
+
+    @Test
+    public void laSiestaDuraLoQueDicenSusHoras() {
+        long start = at(20, 15, 15);
+        long end = at(20, 15, 48);
+        assertEquals(33, SleepWidget.napMinutes(start, end + 56_000, 0));
+        assertEquals(33, SleepWidget.napMinutes(start + 40_000, end + 20_000, 0));
+        assertEquals(23, SleepWidget.napMinutes(start, end, 10 * 60_000));
+        assertEquals(0, SleepWidget.napMinutes(start, start + 30_000, 0));
+    }
+
+    /** D115: acostarse a las 18:45 empieza como siesta y es la noche a las 2 h 30, como `runningKind` en la app. */
+    @Test
+    public void elQueEmpiezaPorLaTardePasaANoche() {
+        assertEquals("siesta", SleepWidget.runningKind("siesta", at(19, 18, 45), at(19, 20, 0)));
+        assertEquals("noche", SleepWidget.runningKind("siesta", at(19, 18, 45), at(19, 21, 15)));
+        assertEquals("noche", SleepWidget.runningKind("siesta", at(19, 16, 30), at(20, 0, 10)));
+        assertEquals("siesta", SleepWidget.runningKind("siesta", at(19, 16, 30), at(19, 20, 0)));
+        assertEquals("siesta", SleepWidget.runningKind("siesta", at(19, 11, 0), at(20, 1, 0)));
+        assertEquals("noche", SleepWidget.runningKind("noche", at(20, 3, 0), at(20, 3, 5)));
+        // De madrugada, aunque pasen de las 05:00 y se guardara como siesta.
+        assertEquals("noche", SleepWidget.runningKind("siesta", at(20, 5, 30), at(20, 6, 30)));
+        assertEquals("siesta", SleepWidget.runningKind("siesta", at(20, 6, 10), at(20, 6, 30)));
+    }
+
+    /** D115: el reloj de «Durmiendo» no cuenta los despertares; el de «Sin dormir», desde que se despertó. */
+    @Test
+    public void elRelojNoCuentaLosDespertares() {
+        SleepWidget.State s = new SleepWidget.State();
+        s.mode = SleepWidget.Mode.ASLEEP;
+        s.since = at(19, 21, 0);
+        s.awakeMs = 20 * 60000L;
+        assertEquals(at(19, 21, 20), SleepWidget.clockStart(s));
+        s.mode = SleepWidget.Mode.NIGHT_WAKE;
+        s.since = at(20, 3, 0);
+        assertEquals(at(20, 3, 0), SleepWidget.clockStart(s));
+    }
 }

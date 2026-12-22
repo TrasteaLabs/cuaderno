@@ -1,9 +1,10 @@
 import { addDays, diffDays, today, toIsoTime, theHour } from './dates'
-import { asleepMinutes, classifySleep, openWake, sleepConflict, sleepToday, wakeCount } from './sleep'
-import { currentSleepDay } from './sleepEdit'
-import { dayArc, nightArc } from './sleepArc'
-import type { Entry, SleepData } from './types'
-import { readSleeps } from './sleepKinds'
+import { asleepIntervals, asleepMinutes, classifySleep, openWake, sleepConflict, sleepToday, wakeCount } from './sleep'
+import { dayArc } from './sleepArc'
+import { sleepDayDetail } from './sleepDay'
+import type { Entry, IsoDate, SleepData } from './types'
+import { readSleeps, recordId, runningKind } from './sleepKinds'
+import { continuesSleep, currentSleepDay, finishLeftOpen, type SleepFinish } from './sleepEdit'
 
 /**
  * El sueño a la vista (D51): el widget de la pantalla de inicio y la notificación fija.
@@ -43,7 +44,8 @@ export interface WidgetSnapshot {
   born: boolean
   notify: WidgetNotify
   /** El sueño en marcha, si lo hay. */
-  sleep: { start: number; kind: SleepData['kind']; wakes: number; openWake: number | null } | null
+  /** `awakeMs`: lo que ha estado sin dormir dentro de este sueño; el reloj de «Durmiendo» no lo cuenta (D115). */
+  sleep: { start: number; kind: SleepData['kind']; wakes: number; awakeMs: number; openWake: number | null } | null
   /** Despierta desde (el último sueño que terminó), si se sabe. */
   awakeSince: number | null
   /** Lo que viene (D111): una siesta o la noche, con el rango de la hora de dormirse, en ms. Vacío si no se sabe. */
@@ -60,41 +62,41 @@ export interface WidgetSnapshot {
 export const snapshotFrom = (now = new Date()) => addDays(today(now), -16)
 
 export function widgetSnapshot(all: Entry<'sleep'>[], child: Entry<'child'>, notify: WidgetNotify, now = new Date()): WidgetSnapshot {
-  const sessions = readSleeps(all)
+  const sessions = readSleeps(all, now)
   const born = child.data.born !== false
   const base: WidgetSnapshot = { v: 1, born, notify, sleep: null, awakeSince: null, expected: [], at: now.getTime() }
   if (!born) return base
   const day = today(now)
   const t = sleepToday(sessions, day, now)
-  // Lo que viene (D111): lo mismo que la cuenta atrás y lo sombreado. Con un sueño en marcha no va nada, porque depende
+  // Lo que viene (D111): lo mismo que en Hoy y lo sombreado. Con un sueño en marcha no va nada, porque depende
   // de cuándo se despierte; tras un toque en el widget, el modo sin pantalla repinta la foto con la hora nueva.
   const arc = dayArc(sessions, day, diffDays(child.data.birthDate, day), now)
   const upcoming: WidgetSnapshot['expected'] = arc.proposal ? [{ kind: arc.proposal.kind, lo: arc.proposal.lo, hi: arc.proposal.hi }] : []
   // El día del resumen es el de ahora: con la noche en marcha de madrugada, el de ayer (D52).
   const summaryDay = currentSleepDay(sessions, now)
-  const summaryArc = dayArc(sessions, summaryDay, diffDays(child.data.birthDate, day), now)
-  const naps = summaryArc.items.filter((i) => i.kind === 'siesta' && !i.running)
-  const morning = summaryArc.night?.data.end ? summaryArc.night : null
-  // Lo dormido anoche (D100): todos sus trozos, sin los despertares.
-  function lastNightAsleep(m: Entry<'sleep'>) {
-    const arc = nightArc(sessions, addDays(summaryDay, -1), diffDays(child.data.birthDate, day), now)
-    return arc.night?.id === m.id ? arc.asleep : asleepMinutes([m.data], -Infinity, Infinity, now)
-  }
+  // Las mismas cuentas que en Sueño (D115): la noche, con todos sus trozos y los despertares entre ellos.
+  const detail = (d: IsoDate) => sleepDayDetail(sessions, d, diffDays(child.data.birthDate, day), now)
+  const naps = detail(summaryDay).naps.filter((s) => s.data.end)
+  const before = detail(addDays(summaryDay, -1))
   const dayInfo: WidgetSnapshot['day'] = {
     naps: naps.length,
-    napMinutes: Math.round(asleepMinutes(sessions.filter((x) => naps.some((i) => i.id === x.id)).map((x) => x.data), summaryArc.start, summaryArc.end, now)),
-    lastNight: morning ? { minutes: Math.round(lastNightAsleep(morning)), wakes: wakeCount(morning.data) ?? 0 } : null,
+    napMinutes: Math.round(asleepMinutes(naps.map((x) => x.data), -Infinity, Infinity, now)),
+    lastNight: before.nights.length && before.nights.every((s) => s.data.end) ? { minutes: before.totals.nightMinutes ?? 0, wakes: before.totals.nightWakes } : null,
   }
   if (t.running) {
     const d = t.running.data
     const open = openWake(d)
-    return { ...base, day: dayInfo, sleep: { start: new Date(d.start).getTime(), kind: d.kind, wakes: wakeCount(d) ?? 0, openWake: open ? new Date(open.start).getTime() : null }, expected: [] }
+    const start = new Date(d.start).getTime()
+    const until = open ? new Date(open.start).getTime() : now.getTime()
+    const awakeMs = Math.max(0, until - start - asleepIntervals(d, now, true).reduce((n, [a, b]) => n + b - a, 0))
+    return { ...base, day: dayInfo, sleep: { start, kind: d.kind, wakes: wakeCount(d) ?? 0, awakeMs, openWake: open ? until : null }, expected: [] }
   }
   return { ...base, day: dayInfo, awakeSince: t.awakeSince ? t.awakeSince.getTime() : null, expected: upcoming }
 }
 
 export type TapPlan =
-  | { kind: 'create'; data: SleepData }
+  /** Con `finish`, antes se cierra el que se dejó abierto al despertarse (D115). */
+  | { kind: 'create'; data: SleepData; finish: SleepFinish | null }
   | { kind: 'update'; entry: Entry<'sleep'>; data: SleepData }
   /** Ya estaba hecho (un toque repetido o pasado ya al cuaderno): no se dice nada. */
   | { kind: 'done' }
@@ -103,32 +105,44 @@ export type TapPlan =
 
 /**
  * Qué cambio hace en el cuaderno un toque del widget, con la hora a la que se tocó. Es tolerante:
- * si lo apuntado ya no encaja (otro móvil apuntó antes), no inventa nada y lo dice.
+ * si lo apuntado ya no encaja (otro móvil apuntó antes), no inventa nada y lo dice. `sessions`, como están guardados.
  */
 export function planTap(sessions: Entry<'sleep'>[], tap: WidgetTap, now = new Date()): TapPlan {
   const at = new Date(tap.at)
   const iso = at.toISOString()
-  const running = sessions.find((s) => !s.data.end) ?? null
+  // El que se veía en marcha al tocar; si no, el que siga abierto en el cuaderno.
+  const piece = readSleeps(sessions, at).find((s) => !s.data.end)
+  const running = sessions.find((s) => !s.data.end && (!piece || recordId(piece.id) === s.id)) ?? null
   const startedAt = (s: Entry<'sleep'>) => new Date(s.data.start).getTime()
 
-  if (tap.action === 'sleep') {
-    if (running && startedAt(running) === tap.at) return { kind: 'done' }
-    if (sessions.some((s) => startedAt(s) === tap.at)) return { kind: 'done' }
+  const falls = tap.action === 'sleep' || tap.action === 'backToSleep'
+  if (falls && sessions.some((s) => startedAt(s) === tap.at)) return { kind: 'done' }
+  // Se duerme otra vez tras un despertar que sigue abierto: si es la misma noche (o la misma siesta), se cierra el
+  // despertar; si no, lo de antes terminó al despertarse y empieza otro sueño (D115).
+  const back = falls ? finishLeftOpen(sessions, at) : null
+  const sameSleep = !!back && !!continuesSleep(sessions, at)
+
+  if (tap.action === 'sleep' ? !sameSleep : back && !sameSleep) {
     const data: SleepData = { start: iso, end: null, kind: classifySleep(at), wakes: [] }
-    const conflict = sleepConflict(data, sessions, null, now)
-    return conflict ? { kind: 'skip', reason: conflict } : { kind: 'create', data }
+    const conflict = sleepConflict(data, back ? sessions.map((s) => (s === back.entry ? { ...s, data: back.data } : s)) : sessions, null, now)
+    return conflict ? { kind: 'skip', reason: conflict } : { kind: 'create', data, finish: back }
   }
 
   if (!running) return { kind: 'done' }
   if (startedAt(running) >= tap.at) return { kind: 'skip', reason: `El sueño en marcha empezó a ${theHour(hm(startedAt(running)))}, después de tocar el widget` }
   const open = openWake(running.data)
   const wakes = running.data.wakes ?? []
+  // Un toque ya pasado, que se convirtió en un despertar.
+  if (wakes.some((w) => new Date(w.start).getTime() === tap.at)) return { kind: 'done' }
+  // De un registro partido (D115), el trozo en marcha puede ser la siesta de después de la noche.
+  const kind = piece?.data.kind ?? runningKind(running.data, at)
 
-  if (tap.action === 'nightWake') {
+  // El botón del widget pudo pintarse cuando aún parecía una siesta: si a esa hora ya es la noche, no la termina (D115).
+  if (tap.action === 'nightWake' || (tap.action === 'wake' && !open && kind === 'noche')) {
     if (open) return { kind: 'done' }
     return { kind: 'update', entry: running, data: { ...running.data, wakes: [...wakes, { start: iso, end: null }] } }
   }
-  if (tap.action === 'backToSleep') {
+  if (falls) {
     if (!open) return { kind: 'done' }
     if (new Date(open.start).getTime() > tap.at) return { kind: 'done' }
     return { kind: 'update', entry: running, data: { ...running.data, wakes: wakes.map((w) => (w === open ? { ...w, end: iso } : w)) } }

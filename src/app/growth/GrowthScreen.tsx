@@ -15,6 +15,7 @@ import { formatMeasure } from '../../domain/kinds'
 import { OTHER_CURVES, PERCENTILE_TEXT } from '../../content/growth'
 import type { Entry } from '../../domain/types'
 import { to } from '../../domain/paths'
+import { Fold, Folds } from '../../ui/fields'
 import { READ_FAILED } from '../../ui/text'
 
 const TABS: Indicator[] = ['weight', 'length', 'head', 'bmi']
@@ -164,13 +165,15 @@ export function GrowthScreen() {
           )}
 
           {withCurves && (
-          <div style={{ marginTop: 24 }}>
-            <GuideBlock title="Cómo leer las curvas" footer={<GuideSource sources={[{ title: source.title, url: source.url }, ...OTHER_CURVES.sources]} reviewedAt={[source.retrievedAt, OTHER_CURVES.reviewedAt].sort()[0]} />}>
-              <p className="guide__p">{PERCENTILE_TEXT}</p>
-              <p className="guide__subtitle">{OTHER_CURVES.title}</p>
-              <p className="guide__p">{OTHER_CURVES.text}</p>
-            </GuideBlock>
-          </div>
+          <Folds>
+            <Fold title="Cómo leer las curvas" summary="Guía general">
+              <GuideBlock footer={<GuideSource sources={[{ title: source.title, url: source.url }, ...OTHER_CURVES.sources]} reviewedAt={[source.retrievedAt, OTHER_CURVES.reviewedAt].sort()[0]} />}>
+                <p className="guide__p">{PERCENTILE_TEXT}</p>
+                <p className="guide__subtitle">{OTHER_CURVES.title}</p>
+                <p className="guide__p">{OTHER_CURVES.text}</p>
+              </GuideBlock>
+            </Fold>
+          </Folds>
           )}
         </>
       )}

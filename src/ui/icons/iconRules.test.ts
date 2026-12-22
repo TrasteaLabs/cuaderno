@@ -70,7 +70,7 @@ const CHOSEN: Record<string, string> = {
 const ONLY_IN: Record<string, { meaning: string; files: string[] }> = {
   menu_book: { meaning: 'el Diario', files: ['app/Shell.tsx', 'app/screens/DiarioScreen.tsx'] },
   photo_album: { meaning: 'los álbumes', files: ['ui/icons.tsx', 'app/albums/AlbumsScreen.tsx', 'app/screens/RecuerdosScreen.tsx'] },
-  auto_stories: { meaning: 'las guías', files: ['app/guides/Article.tsx', 'app/guides/Guide.tsx', 'app/food/FeedingScreen.tsx', 'app/assistant/OriginMark.tsx'] },
+  auto_stories: { meaning: 'las guías', files: ['app/guides/Article.tsx', 'app/guides/Guide.tsx', 'app/food/FeedingScreen.tsx', 'app/assistant/OriginMark.tsx', 'app/sleep/DayPanel.tsx'] },
   photo_frame: { meaning: 'la foto del mes', files: ['ui/icons.tsx', 'app/types/monthly/index.tsx', 'app/memories/MemoryEntry.tsx', 'app/screens/RecuerdosScreen.tsx'] },
   link_off: { meaning: 'un registro que ya no existe (un álbum también lo es)', files: ['app/editor/EditorScreen.tsx', 'app/screens/EntryScreen.tsx', 'app/assistant/CitedRecord.tsx', 'app/albums/AlbumScreen.tsx'] },
   event_upcoming: { meaning: 'lo que llega en Hoy', files: ['app/hoy/useUpcoming.tsx'] },

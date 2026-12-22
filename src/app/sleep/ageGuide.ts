@@ -7,8 +7,6 @@ export function guideForAge(months: number) {
   return [...sleepContent.byAge].reverse().find((b) => months >= b.fromMonths) ?? null
 }
 
-/** «OMS / WHO» → «OMS»; «AAP – HealthyChildren.org» → «AAP»; «National Sleep Foundation (EE. UU.)» → «NSF». */
-export function shortOrg(org: string): string {
-  const first = org.split(/ [/–] /)[0].replace(/\s*\(.*\)$/, '')
-  return first.length <= 12 ? first : first.split(/\s+/).filter((w) => /^[A-ZÁÉÍÓÚ]/.test(w)).map((w) => w[0]).join('')
-}
+const sourceMap = new Map(sleepContent.sources.map((s) => [s.id, s]))
+/** Las fuentes de una referencia, para `GuideSource`. */
+export const sourcesOf = (ids: string[]) => [...new Set(ids)].flatMap((id) => sourceMap.get(id) ?? []).map((s) => ({ title: s.title, org: s.org, url: s.url, date: s.date }))

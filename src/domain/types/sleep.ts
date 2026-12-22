@@ -1,5 +1,6 @@
 import { formatDuration, toIsoDate, toIsoTime } from '../dates'
-import { classifySleep, wakeCount } from '../sleep'
+import { asleepMinutes, classifySleep, wakeCount } from '../sleep'
+import { readSleeps } from '../sleepKinds'
 import type { SleepData } from '../types'
 import type { TypeSpec } from './registry'
 
@@ -8,10 +9,13 @@ export const sleepSpec: TypeSpec<'sleep'> = {
   label: 'Sueño',
   category: 'sleep',
   summarize(e) {
-    const kind = e.data.kind === 'noche' ? 'Noche' : 'Siesta'
+    // Leído como en Sueño (D111, D115): el que empezó a las 18:45 y llega a la mañana es la noche, y con un despertar
+    // largo puede ser la noche y una siesta.
+    const kinds = new Set(readSleeps([e]).map((s) => s.data.kind))
+    const kind = kinds.size > 1 ? 'Noche y siesta' : kinds.has('noche') ? 'Noche' : 'Siesta'
     if (!e.data.end) return { title: `${kind} · durmiendo ahora` }
-    const mins = (new Date(e.data.end).getTime() - new Date(e.data.start).getTime()) / 60000
-    return { title: `${kind} · ${formatDuration(mins)}`, subtitle: wakeCount(e.data) ? `${wakeCount(e.data)} despertar${wakeCount(e.data) === 1 ? '' : 'es'}` : undefined }
+    // Lo dormido, sin los despertares: la misma cifra que en Sueño (D100, D115).
+    return { title: `${kind} · ${formatDuration(asleepMinutes([e.data]))}`, subtitle: wakeCount(e.data) ? `${wakeCount(e.data)} despertar${wakeCount(e.data) === 1 ? '' : 'es'}` : undefined }
   },
   inTimeline: true,
   capture: [

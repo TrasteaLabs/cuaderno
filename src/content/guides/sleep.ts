@@ -137,7 +137,7 @@ const VENTANAS = {
       type: 'p' as const,
       parts: [
         {
-          text: 'Las «ventanas de sueño» (cuánto tiempo aguanta despierto el bebé entre siestas) no aparecen en las guías de la AEP, la AAP, la AASM, la OMS, el NHS ni los CDC. Por eso la app no da cifras: en Tendencias, «Tiempo sin dormir», veréis solo las suyas.',
+          text: 'Las «ventanas de sueño» (cuánto tiempo aguanta despierto el bebé entre siestas) no aparecen en las guías de la AEP, la AAP, la AASM, la OMS, el NHS ni los CDC. Por eso la app no da cifras: en Sueño, «Aguanta sin dormir» enseña solo las suyas.',
           from: 'Las «ventanas de sueño»',
         },
       ],

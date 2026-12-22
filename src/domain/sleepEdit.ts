@@ -1,5 +1,5 @@
 import { addDays, toIsoDate } from './dates'
-import { classifySleep, openWake } from './sleep'
+import { classifySleep, minuteMs, openWake } from './sleep'
 import type { Entry, IsoDate, SleepData, SleepWake } from './types'
 import { readSleeps } from './sleepKinds'
 
@@ -15,7 +15,7 @@ export const FED = 'toma'
 export const wasFed = (w: SleepWake) => !!w.what?.includes(FED)
 
 /** Redondea al minuto (las horas se apuntan en minutos; los segundos solo estorban al comparar). */
-export const floorMinute = (d: Date) => new Date(Math.floor(d.getTime() / MIN) * MIN)
+export const floorMinute = (d: Date) => new Date(minuteMs(d.getTime()))
 
 /**
  * Una hora de reloj («03:40») colocada en el día que toca: la última vez que fue esa hora hasta
@@ -89,6 +89,31 @@ export function wakesProblem(d: SleepData, now = new Date()): string | null {
   return null
 }
 
+/** Si al terminarlo a esa hora se quita lo que durmió después de un despertar: en un registro partido (D115), otro sueño. */
+export const dropsLater = (d: SleepData, at: Date) => (d.wakes ?? []).some((w) => !!w.end && ms(w.end) > at.getTime())
+
+/** Un registro y cómo queda ya cerrado. */
+export interface SleepFinish {
+  entry: Entry<'sleep'>
+  data: SleepData
+}
+
+/**
+ * El sueño que se dejó abierto al despertarse, ya cerrado en esa hora, para guardarlo antes de empezar otro que empieza
+ * en `at` (D115). Null si no hay ninguno, o si se durmió antes de ese despertar. `sessions`, como están guardados.
+ */
+export function finishLeftOpen(sessions: Entry<'sleep'>[], at: Date): SleepFinish | null {
+  const entry = sessions.find((s) => !s.data.end)
+  const open = entry && openWake(entry.data)
+  return open && ms(open.start) < at.getTime() ? { entry, data: finishAt(entry.data, new Date(open.start)) } : null
+}
+
+/** Si dormirse en `at`, con un despertar abierto, es seguir el mismo sueño: la misma noche o la misma siesta (D115). */
+export function continuesSleep(sessions: Entry<'sleep'>[], at: Date): Entry<'sleep'> | null {
+  const left = finishLeftOpen(sessions, at)
+  return left && readSleeps(sessions, at).some((s) => !s.data.end) ? left.entry : null
+}
+
 const startMs = (s: Entry<'sleep'>) => ms(s.data.start)
 
 /**
@@ -97,7 +122,7 @@ const startMs = (s: Entry<'sleep'>) => ms(s.data.start)
  * en marcha a las 03:00 del lunes, el día es el domingo; ya levantada, el lunes.
  */
 export function currentSleepDay(all: Entry<'sleep'>[], now = new Date()): IsoDate {
-  const sessions = readSleeps(all)
+  const sessions = readSleeps(all, now)
   const day = toIsoDate(now)
   const running = sessions.find((s) => !s.data.end)
   if (running && running.data.kind === 'noche') return nightEve(new Date(running.data.start))

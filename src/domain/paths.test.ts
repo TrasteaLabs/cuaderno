@@ -16,7 +16,7 @@ const hasScreen = (path: string) => ROUTES.some((r) => matchPath(r.path, path))
 
 describe('Rutas con tipos', () => {
   it('cada ruta de `to` tiene pantalla', () => {
-    const samples = [to.entry('x'), to.edit('x'), to.create('note', { letter: true }), to.aid('x'), to.guide('x'), to.food('a b'), to.month(3), to.album('x'), to.albumIdea('x'), to.chapter(-1), to.camera({ dia: 3 }), to.sleepToday({ dia: '2027-01-01' }), to.calendar({ dia: '2027-01-10' }), to.camera({ mes: 2 }), to.photoChoice({ dia: 4 }), to.pediatrician(), to.pediatrician('v1'), ...Object.values(to).filter((v): v is Path => typeof v === 'string')]
+    const samples = [to.entry('x'), to.edit('x'), to.create('note', { letter: true }), to.aid('x'), to.guide('x'), to.food('a b'), to.month(3), to.album('x'), to.albumIdea('x'), to.chapter(-1), to.camera({ dia: 3 }), to.sleep({ dia: '2027-01-01' }), to.calendar({ dia: '2027-01-10' }), to.camera({ mes: 2 }), to.photoChoice({ dia: 4 }), to.pediatrician(), to.pediatrician('v1'), ...Object.values(to).filter((v): v is Path => typeof v === 'string')]
     for (const path of samples) expect(hasScreen(path), path).toBe(true)
   })
 
@@ -26,7 +26,8 @@ describe('Rutas con tipos', () => {
     expect(to.create('health', { kind: 'revision', cita: true, date: '2027-01-26' })).toBe('/nuevo/health?kind=revision&cita=1&date=2027-01-26')
     expect(to.create('note', { letter: false, birthday: undefined })).toBe('/nuevo/note')
     expect(to.food('pera conferencia')).toBe('/alimento/pera%20conferencia')
-    expect(to.sleepToday()).toBe('/sueno-hoy')
+    expect(to.sleep()).toBe('/sueno')
+    expect(to.sleep({ vista: 'semana' })).toBe('/sueno?vista=semana')
     expect(to.calendar()).toBe('/calendario')
     expect(to.calendar({ dia: '2027-01-10' })).toBe('/calendario?dia=2027-01-10')
     // 006 P6: «Para el pediatra», sola o con su cita.

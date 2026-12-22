@@ -5,6 +5,7 @@ import { ideaFor, type FoodIdea } from '../../domain/foodIdea'
 import { TIMELINE_TYPES } from '../../domain/kinds'
 import { isLetter, MEMORY_TYPES, memoryFiles, onThisDay, type MemoryEntry, type PastMemory } from '../../domain/memories'
 import { lastSleeps } from '../../domain/sleep'
+import { recordId } from '../../domain/sleepKinds'
 import { lastDate, stageSuggestions, type Suggestion } from '../../domain/suggestions'
 import { weekWindow, type TodayFacts } from '../../domain/today'
 import type { Entry, FileMeta, IsoDate, RecordType } from '../../domain/types'
@@ -59,7 +60,7 @@ export function useTodayFacts(child: Entry<'child'>, day: IsoDate): { facts: Tod
       const [sleeps, last] = await Promise.all([store.list<'sleep'>({ types: ['sleep'], childId: child.id, from: addDays(day, -16) }), lastSleeps(store, child.id)])
       const running = last.find((s) => !s.data.end) ?? null
       // Un cronómetro olvidado hace más de 16 días también sale, con su aviso de «¿Se os olvidó…?».
-      return { sleeps: running && !sleeps.some((s) => s.id === running.id) ? [running, ...sleeps] : sleeps, running, lastDate: last[0]?.date ?? null }
+      return { sleeps: running && !sleeps.some((s) => s.id === recordId(running.id)) ? [running, ...sleeps] : sleeps, running, lastDate: last[0]?.date ?? null }
     },
     [child.id, day],
     ['sleep'],

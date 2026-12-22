@@ -9,18 +9,18 @@
    "subtitle": "Cita · Centro de salud de ejemplo"
   },
   "sleep 2026-11-09 21:00": {
-   "title": "Noche · 10 h 30 min",
+   "title": "Noche · 10 h 10 min",
    "subtitle": "2 despertares"
   },
   "sleep 2026-11-09 20:36": {
-   "title": "Noche · 11 h 10 min",
+   "title": "Noche · 10 h 37 min",
    "subtitle": "2 despertares"
   },
   "sleep 2026-11-09 12:18": {
    "title": "Siesta · 2 h 6 min"
   },
   "sleep 2026-11-08 20:25": {
-   "title": "Noche · 10 h 52 min",
+   "title": "Noche · 10 h 43 min",
    "subtitle": "1 despertar"
   },
   "sleep 2026-11-08 12:37": {
@@ -49,14 +49,14 @@
    "title": "Siesta · 50 min"
   },
   "sleep 2026-11-06 20:31": {
-   "title": "Noche · 11 h 4 min",
+   "title": "Noche · 10 h 52 min",
    "subtitle": "1 despertar"
   },
   "sleep 2026-11-06 12:16": {
    "title": "Siesta · 2 h 12 min"
   },
   "sleep 2026-11-05 20:59": {
-   "title": "Noche · 10 h 29 min",
+   "title": "Noche · 10 h 11 min",
    "subtitle": "1 despertar"
   },
   "sleep 2026-11-05 13:49": {
@@ -76,21 +76,21 @@
    "title": "Siesta · 1 h 52 min"
   },
   "sleep 2026-11-03 20:17": {
-   "title": "Noche · 11 h 4 min",
+   "title": "Noche · 10 h 51 min",
    "subtitle": "1 despertar"
   },
   "sleep 2026-11-03 12:27": {
    "title": "Siesta · 1 h 50 min"
   },
   "sleep 2026-11-02 20:21": {
-   "title": "Noche · 10 h 47 min",
+   "title": "Noche · 10 h 29 min",
    "subtitle": "1 despertar"
   },
   "sleep 2026-11-02 12:25": {
    "title": "Siesta · 2 h 7 min"
   },
   "sleep 2026-11-01 20:16": {
-   "title": "Noche · 11 h 12 min",
+   "title": "Noche · 10 h 56 min",
    "subtitle": "2 despertares"
   },
   "sleep 2026-11-01 12:21": {
@@ -106,21 +106,21 @@
    "title": "Siesta · 55 min"
   },
   "sleep 2026-10-30 20:36": {
-   "title": "Noche · 11 h 5 min",
+   "title": "Noche · 10 h 53 min",
    "subtitle": "1 despertar"
   },
   "sleep 2026-10-30 12:27": {
    "title": "Siesta · 1 h 53 min"
   },
   "sleep 2026-10-29 20:12": {
-   "title": "Noche · 11 h 8 min",
+   "title": "Noche · 10 h 53 min",
    "subtitle": "1 despertar"
   },
   "sleep 2026-10-29 12:18": {
    "title": "Siesta · 2 h 4 min"
   },
   "sleep 2026-10-28 20:38": {
-   "title": "Noche · 10 h 18 min",
+   "title": "Noche · 10 h 2 min",
    "subtitle": "2 despertares"
   },
   "sleep 2026-10-28 13:41": {
@@ -2220,10 +2220,10 @@
    "title": "Noche · 2 h 47 min"
   },
   "sleep 2025-09-21 21:30": {
-   "title": "Noche · 1 h 20 min"
+   "title": "Siesta · 1 h 20 min"
   },
   "sleep 2025-09-21 19:12": {
-   "title": "Noche · 1 h 26 min"
+   "title": "Siesta · 1 h 26 min"
   },
   "milestone 2025-09-21 18:00": {
    "title": "Primera sonrisa",
@@ -2243,7 +2243,7 @@
    "title": "Siesta · 1 h 34 min"
   },
   "sleep 2025-09-21 05:52": {
-   "title": "Siesta · 2 h 26 min"
+   "title": "Noche · 2 h 26 min"
   },
   "sleep 2025-09-21 02:39": {
    "title": "Noche · 1 h 44 min"
@@ -2279,7 +2279,7 @@
    "title": "Noche · 2 h 33 min"
   },
   "sleep 2025-09-16 19:36": {
-   "title": "Noche · 1 h 57 min"
+   "title": "Siesta · 1 h 57 min"
   },
   "sleep 2025-09-16 16:24": {
    "title": "Siesta · 2 h 19 min"
@@ -2303,7 +2303,7 @@
    "title": "Noche · 1 h 22 min"
   },
   "sleep 2025-09-15 20:47": {
-   "title": "Noche · 2 h 1 min"
+   "title": "Siesta · 2 h 1 min"
   },
   "sleep 2025-09-15 17:06": {
    "title": "Siesta · 2 h 48 min"
@@ -2315,7 +2315,7 @@
    "title": "Siesta · 1 h 48 min"
   },
   "sleep 2025-09-15 05:29": {
-   "title": "Siesta · 2 h 25 min"
+   "title": "Noche · 2 h 25 min"
   },
   "sleep 2025-09-15 00:43": {
    "title": "Noche · 2 h 58 min"
@@ -2336,7 +2336,7 @@
    "title": "Siesta · 2 h 12 min"
   },
   "sleep 2025-09-13 05:05": {
-   "title": "Siesta · 2 h 11 min"
+   "title": "Noche · 2 h 11 min"
   },
   "sleep 2025-09-13 02:28": {
    "title": "Noche · 1 h 45 min"
@@ -2408,7 +2408,7 @@
    "title": "Noche · 2 h 22 min"
   },
   "sleep 2025-09-09 20:53": {
-   "title": "Noche · 1 h 36 min"
+   "title": "Siesta · 1 h 36 min"
   },
   "note 2025-09-09 17:30": {
    "title": "Con la abuela",
@@ -2436,7 +2436,7 @@
    "title": "Noche · 2 h"
   },
   "sleep 2025-09-08 20:26": {
-   "title": "Noche · 2 h"
+   "title": "Siesta · 2 h"
   },
   "sleep 2025-09-08 17:12": {
    "title": "Siesta · 1 h 54 min"
@@ -2470,7 +2470,7 @@
    "title": "Noche · 1 h 56 min"
   },
   "sleep 2025-09-07 19:17": {
-   "title": "Noche · 1 h 54 min"
+   "title": "Siesta · 1 h 54 min"
   },
   "sleep 2025-09-07 14:45": {
    "title": "Siesta · 2 h 44 min"
@@ -2491,7 +2491,7 @@
    "title": "Noche · 1 h 58 min"
   },
   "sleep 2025-09-06 21:22": {
-   "title": "Noche · 1 h 16 min"
+   "title": "Siesta · 1 h 16 min"
   },
   "sleep 2025-09-06 17:37": {
    "title": "Siesta · 2 h 50 min"
@@ -2540,7 +2540,7 @@
    "title": "Noche · 2 h 1 min"
   },
   "sleep 2025-09-04 19:02": {
-   "title": "Noche · 2 h 27 min"
+   "title": "Siesta · 2 h 27 min"
   },
   "sleep 2025-09-04 15:18": {
    "title": "Siesta · 2 h 38 min"
@@ -2607,7 +2607,7 @@
    "title": "Noche · 2 h 8 min"
   },
   "sleep 2025-08-31 20:49": {
-   "title": "Noche · 1 h 37 min"
+   "title": "Siesta · 1 h 37 min"
   },
   "sleep 2025-08-31 17:46": {
    "title": "Siesta · 1 h 32 min"
@@ -2631,7 +2631,7 @@
    "title": "Noche · 1 h 21 min"
   },
   "sleep 2025-08-30 19:45": {
-   "title": "Noche · 1 h 24 min"
+   "title": "Siesta · 1 h 24 min"
   },
   "sleep 2025-08-30 15:51": {
    "title": "Siesta · 2 h 19 min"
@@ -2652,7 +2652,7 @@
    "title": "Noche · 1 h 54 min"
   },
   "sleep 2025-08-29 19:53": {
-   "title": "Noche · 2 h 5 min"
+   "title": "Siesta · 2 h 5 min"
   },
   "sleep 2025-08-29 16:39": {
    "title": "Siesta · 2 h 23 min"
@@ -2673,7 +2673,7 @@
    "title": "Noche · 2 h 21 min"
   },
   "sleep 2025-08-28 21:02": {
-   "title": "Noche · 1 h 21 min"
+   "title": "Siesta · 1 h 21 min"
   },
   "sleep 2025-08-28 17:27": {
    "title": "Siesta · 1 h 50 min"
@@ -2728,7 +2728,7 @@
    "title": "Noche · 2 h 57 min"
   },
   "sleep 2025-08-26 19:41": {
-   "title": "Noche · 1 h 32 min"
+   "title": "Siesta · 1 h 32 min"
   },
   "sleep 2025-08-26 15:55": {
    "title": "Siesta · 2 h 43 min"
@@ -2749,7 +2749,7 @@
    "title": "Noche · 2 h 5 min"
   },
   "sleep 2025-08-24 20:15": {
-   "title": "Noche · 2 h 27 min"
+   "title": "Siesta · 2 h 27 min"
   },
   "sleep 2025-08-24 16:40": {
    "title": "Siesta · 2 h 8 min"
@@ -2764,7 +2764,7 @@
    "title": "Siesta · 2 h 10 min"
   },
   "sleep 2025-08-24 05:03": {
-   "title": "Siesta · 2 h 20 min"
+   "title": "Noche · 2 h 20 min"
   },
   "sleep 2025-08-24 00:46": {
    "title": "Noche · 2 h 38 min"
@@ -2829,7 +2829,7 @@
    "title": "Noche · 1 h 31 min"
   },
   "sleep 2025-08-21 19:20": {
-   "title": "Noche · 1 h 12 min"
+   "title": "Siesta · 1 h 12 min"
   },
   "sleep 2025-08-21 16:19": {
    "title": "Siesta · 1 h 34 min"
@@ -2850,7 +2850,7 @@
    "title": "Noche · 1 h 18 min"
   },
   "sleep 2025-08-19 19:50": {
-   "title": "Noche · 2 h 24 min"
+   "title": "Siesta · 2 h 24 min"
   },
   "sleep 2025-08-19 16:47": {
    "title": "Siesta · 1 h 47 min"
@@ -2899,7 +2899,7 @@
    "title": "Noche · 2 h 29 min"
   },
   "sleep 2025-08-16 19:47": {
-   "title": "Noche · 1 h 38 min"
+   "title": "Siesta · 1 h 38 min"
   },
   "sleep 2025-08-16 16:09": {
    "title": "Siesta · 2 h 26 min"
@@ -2935,7 +2935,7 @@
    "title": "Siesta · 1 h 24 min"
   },
   "sleep 2025-08-15 05:15": {
-   "title": "Siesta · 2 h 57 min"
+   "title": "Noche · 2 h 57 min"
   },
   "sleep 2025-08-15 00:31": {
    "title": "Noche · 2 h 56 min"
@@ -2944,7 +2944,7 @@
    "title": "Noche · 2 h 42 min"
   },
   "sleep 2025-08-14 19:44": {
-   "title": "Noche · 2 h 10 min"
+   "title": "Siesta · 2 h 10 min"
   },
   "sleep 2025-08-14 17:21": {
    "title": "Siesta · 1 h 28 min"
@@ -2972,7 +2972,7 @@
    "title": "Noche · 1 h 30 min"
   },
   "sleep 2025-08-13 19:32": {
-   "title": "Noche · 2 h 4 min"
+   "title": "Siesta · 2 h 4 min"
   },
   "note 2025-08-13 17:30": {
    "title": "Su primera siesta en casa",
@@ -2997,7 +2997,7 @@
    "title": "Noche · 2 h 52 min"
   },
   "sleep 2025-08-11 20:59": {
-   "title": "Noche · 1 h 54 min"
+   "title": "Siesta · 1 h 54 min"
   },
   "sleep 2025-08-11 17:15": {
    "title": "Siesta · 2 h 11 min"
@@ -3032,7 +3032,7 @@
    "title": "Noche · 2 h 57 min"
   },
   "sleep 2025-08-10 19:44": {
-   "title": "Noche · 1 h 13 min"
+   "title": "Siesta · 1 h 13 min"
   },
   "note 2025-08-10 18:30": {
    "title": "El primer día en casa",

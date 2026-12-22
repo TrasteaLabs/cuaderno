@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { napName, sleepDayDetail, usualNapCount } from './sleepDay'
+import { napName, sleepDayDetail } from './sleepDay'
 import type { Entry, SleepWake } from './types'
 
 let seq = 0
@@ -36,14 +36,21 @@ describe('Un día en detalle (D53)', () => {
   it('hoy, sin noche aún: lo que lleva despierta queda abierto hasta ahora', () => {
     const today = day(20).slice(0, 3)
     const d = sleepDayDetail(today, iso(20), 120, at(20, 15))
-    expect(d.rows[0]).toEqual({ type: 'awake', from: at(20, 13, 30).getTime(), to: at(20, 15).getTime(), open: true })
+    expect(d.rows[0]).toEqual({ type: 'awake', from: at(20, 13, 30).getTime(), to: at(20, 15).getTime(), open: true, night: false })
     expect(d.totals.awakeMinutes).toBe(8 * 60 - 135)
     expect(d.totals.nightMinutes).toBeNull()
   })
 
-  it('sus siestas de estos días: lo habitual de los días enteros', () => {
-    const s = [17, 18, 19, 20].flatMap(day)
-    expect(usualNapCount(s, iso(21), 120, at(21, 10))).toMatchObject({ lo: 2, hi: 2 })
-    expect(usualNapCount(day(20), iso(21), 120, at(21, 10))).toBeNull()
+  it('a qué hora se levantó lleva la noche de la que sale, para corregirla', () => {
+    const list = day(20)
+    const woke = sleepDayDetail(list, iso(20), 120, at(22, 10)).rows.at(-1)!
+    expect(woke.type === 'woke' && [woke.at, woke.entry.id]).toEqual([at(20, 7).getTime(), list[0].id])
+  })
+
+  it('el hueco entre dos trozos de la noche es un despertar, no un rato sin dormir del día (D115)', () => {
+    const list = [...day(20).slice(0, 3), mk(at(20, 20), at(21, 1), 'noche'), mk(at(21, 1, 40), at(21, 7), 'noche')]
+    const d = sleepDayDetail(list, iso(20), 120, at(22, 10))
+    expect(d.rows.flatMap((r) => (r.type === 'awake' ? [[(r.to - r.from) / 60000, r.night]] : []))).toEqual([[40, true], [390, false], [135, false], [120, false]])
+    expect(d.totals.nightWakes).toBe(1)
   })
 })

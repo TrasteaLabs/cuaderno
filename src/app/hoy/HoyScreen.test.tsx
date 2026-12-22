@@ -221,7 +221,7 @@ describe('El sueño en curso en Hoy (004)', () => {
     expect(await screen.findByRole('dialog', { name: 'Se ha despertado' })).toBeInTheDocument()
   })
 
-  it('con un despertar abierto en la noche, «Sin dormir» y «Se ha dormido»', async () => {
+  it('con un despertar abierto en la noche, lo que lleva sin dormir y «Se ha dormido»', async () => {
     vi.setSystemTime(new Date('2027-01-03T03:00:00'))
     const ctx = await testServices({ ageDays: 69 })
     const start = new Date('2027-01-02T21:30:00')
@@ -229,7 +229,7 @@ describe('El sueño en curso en Hoy (004)', () => {
     await ctx.services.store.create({ type: 'sleep', childId: ctx.child.id, date: '2027-01-02', time: '21:30', data: { start: start.toISOString(), end: null, kind: 'noche', wakes: [{ start: wake.toISOString(), end: null }] } })
     renderScreen(<HoyScreen />, ctx)
     const block = await screen.findByLabelText('Sueño de hoy')
-    expect(block).toHaveTextContent('Sin dormir')
+    expect(block).toHaveTextContent('Lleva sin dormir20 min')
     expect(screen.getByRole('button', { name: 'Se ha dormido' })).toBeInTheDocument()
   })
 })

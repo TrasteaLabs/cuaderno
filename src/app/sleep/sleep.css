@@ -1,0 +1,514 @@
+/*
+ * Sueño (D115): Día, Semana, Evolución y su guía. Se importa desde SleepScreen y SleepGuideScreen. El arco, que también
+ * va en Hoy, y el cielo de la noche siguen en app.css; los colores salen de [data-night].
+ */
+
+/* ── Las fechas, iguales en las tres vistas ───────────────────────────── */
+
+.sleep-period {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.sleep-period__label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+  font-weight: var(--fw-title-m);
+}
+
+/* Recibe el foco al cambiar de fechas, pero no se toca: sin aro. */
+.sleep-period__label:focus {
+  outline: none;
+}
+
+.sleep-period .icon-btn:disabled {
+  opacity: 0.32;
+}
+
+/* Al cambiar de vista o de fechas, un fundido (D61). Deslizar a los lados es cambiar de fechas, no «atrás». */
+.sleep-panel {
+  display: grid;
+  gap: var(--s-5);
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
+  animation: sleep-panel-in var(--dur) var(--ease-enter);
+}
+
+.sleep-panel > .section {
+  margin-top: var(--s-2);
+}
+
+@keyframes sleep-panel-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.sleep-guide {
+  margin-top: var(--s-2);
+}
+
+/* ── Día ──────────────────────────────────────────────────────────────── */
+
+.sleep-panel > .arc {
+  justify-self: center;
+}
+
+.sleep-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* En una fila mientras quepan; con la letra grande, uno debajo de otro. */
+.sleep-acts > .btn {
+  flex: 1 1 auto;
+  width: auto;
+  white-space: nowrap;
+  min-height: 56px;
+  padding-inline: var(--s-3);
+}
+
+:root[data-text='xl'] .sleep-acts > .btn {
+  flex-basis: 100%;
+}
+
+.stats.sleep-sums {
+  grid-template-columns: repeat(auto-fit, minmax(8em, 1fr));
+}
+
+.sleep-rows__time {
+  flex: none;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+/* Con la letra grande, las horas bajan debajo del nombre. */
+:root[data-text='xl'] .sleep-rows .row {
+  flex-wrap: wrap;
+}
+
+:root[data-text='xl'] .sleep-rows .row__main {
+  flex-basis: calc(100% - 40px - var(--s-4));
+}
+
+:root[data-text='xl'] .sleep-rows__time {
+  flex: 1;
+  margin-left: calc(40px + var(--s-4));
+}
+
+/* Y lo que dice el arco, debajo de él: dentro no cabe. */
+:root[data-text='xl'] .sleep-panel .arc__center {
+  position: static;
+}
+
+:root[data-text='xl'] .sleep-panel .arc__small {
+  max-width: none;
+}
+
+.sleep-rows__gap {
+  padding: var(--s-2) 0 var(--s-2) calc(40px + var(--s-4));
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  color: var(--ink-2);
+}
+
+.sleep-rows__review {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin-top: var(--s-1);
+  color: var(--dot);
+}
+
+.sleep-rows__review .icon {
+  flex: none;
+}
+
+/* Mientras se lee lo apuntado: el sitio de lo primero de la vista. */
+.sleep-loading {
+  height: 260px;
+  border-radius: var(--r-card);
+}
+
+/* ── Semana ───────────────────────────────────────────────────────────── */
+
+.sleep-card {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-4);
+  border-radius: var(--r-card);
+}
+
+.sleep-card__head,
+.sleep-card__title,
+.sleep-card__note {
+  margin: 0;
+}
+
+.sleep-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-2);
+}
+
+.sleep-card__title {
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-title-m);
+  font-weight: var(--fw-title-m);
+}
+
+.sleep-card__note {
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink-2);
+}
+
+.sleep-card__guide {
+  display: grid;
+  gap: var(--s-1);
+  margin-top: var(--s-3);
+}
+
+/* La leyenda, con los dos colores del sueño: la noche y las siestas. */
+.sleep-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.sleep-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.sleep-dot {
+  flex: none;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.sleep-dot.is-noche,
+.sleep-week__strip .is-noche,
+.sleep-bars__bar .is-noche {
+  background: var(--chart-night);
+}
+
+/* Lo suyo, noche y siestas juntas, frente a la guía: en tinta, no del color de la noche. */
+.sleep-dot.is-suyo,
+.hours-range__her {
+  background: var(--ink);
+}
+
+/* La guía, como su franja en la barra. */
+.sleep-dot.is-guia {
+  background: var(--c-sleep-soft);
+  box-shadow: var(--ring-sleep);
+}
+
+.sleep-dot.is-siesta,
+.sleep-week__strip .is-siesta,
+.sleep-bars__bar .is-siesta {
+  background: var(--chart-nap);
+}
+
+.sleep-week {
+  padding: var(--s-4);
+  border-radius: var(--r-card);
+}
+
+.sleep-week .sleep-legend {
+  margin-bottom: var(--s-3);
+}
+
+/* Qué quieren decir una raya o un aviso en vez del total, solo si los hay. */
+.sleep-week__key {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  color: var(--ink-2);
+}
+
+.sleep-week__scale,
+.sleep-week__day {
+  display: grid;
+  grid-template-columns: 3.75em minmax(0, 1fr) 4.5em;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+}
+
+.sleep-week__hours {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-label-s);
+  color: var(--ink-3);
+}
+
+/* La hora, centrada en su marca; las de los extremos, en el borde. */
+.sleep-week__hours span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.sleep-week__hours span:first-child {
+  justify-content: flex-start;
+}
+
+.sleep-week__hours span:last-child {
+  justify-content: flex-end;
+}
+
+.sleep-week__day {
+  min-height: var(--tap);
+  text-align: left;
+  border-radius: var(--r-sm);
+}
+
+.sleep-week__name {
+  color: var(--ink-2);
+}
+
+.sleep-week__total {
+  white-space: nowrap;
+  text-align: right;
+  font-weight: var(--fw-label-m);
+  font-variant-numeric: tabular-nums;
+}
+
+.sleep-week__strip {
+  position: relative;
+  height: 18px;
+  border-radius: var(--r-mark);
+  background: var(--paper-sunk);
+  overflow: hidden;
+}
+
+.sleep-week__strip > span {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--from) * 100%);
+  width: max(2px, calc((var(--to) - var(--from)) * 100%));
+  border-radius: var(--r-xs);
+}
+
+/* Con la letra grande, el día y su total encima y la tira a lo ancho. */
+:root[data-text='xl'] .sleep-week__scale,
+:root[data-text='xl'] .sleep-week__day {
+  grid-template-columns: 1fr auto;
+}
+
+:root[data-text='xl'] .sleep-week__scale > span:empty {
+  display: none;
+}
+
+:root[data-text='xl'] .sleep-week__hours,
+:root[data-text='xl'] .sleep-week__strip {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+:root[data-text='xl'] .sleep-week__day {
+  padding-block: var(--s-2);
+}
+
+.sleep-usual {
+  margin: 0;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-card);
+}
+
+.sleep-usual > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--s-3);
+  padding: var(--s-3) 0;
+}
+
+.sleep-usual > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.sleep-usual dt {
+  color: var(--ink-2);
+}
+
+.sleep-usual dd {
+  margin: 0 0 0 auto;
+  font-weight: var(--fw-label-m);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Evolución: una barra por semana ──────────────────────────────────── */
+
+.sleep-bars__plot,
+.sleep-bars__axis {
+  /* Con pocas semanas, las barras juntas y a la izquierda, no una en cada punta. */
+  max-width: calc(var(--n) * 5 * var(--fs-body-s));
+}
+
+.sleep-bars__plot {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: auto 112px;
+  gap: var(--s-1) var(--s-2);
+}
+
+/* La primera crece hacia la derecha y la última hacia la izquierda: su cifra es más ancha que la barra. */
+.sleep-bars__value {
+  grid-row: 1;
+  justify-self: end;
+  white-space: nowrap;
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  font-weight: var(--fw-label-m);
+  font-variant-numeric: tabular-nums;
+}
+
+.sleep-bars__bar,
+.sleep-bars__none {
+  grid-row: 2;
+  align-self: end;
+}
+
+/* Con dos cifras, la primera de ellas. */
+.sleep-bars__value:has(+ .sleep-bars__value) {
+  justify-self: start;
+}
+
+/* El alto, de 0 a la semana que más. */
+.sleep-bars__bar {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  height: calc(var(--h) * 100%);
+}
+
+/* Lo que aguanta sin dormir no es sueño: en gris de tinta, no en los colores de la noche y las siestas. */
+.sleep-bars__bar .is-vela {
+  background: var(--ink-3);
+}
+
+.sleep-bars__bar > span {
+  flex: 0 1 0;
+  min-height: 2px;
+  border-radius: var(--r-xs);
+}
+
+.sleep-bars__none {
+  height: 2px;
+  border-radius: var(--r-xs);
+  background: var(--line);
+}
+
+.sleep-bars__axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin: 0;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-label-m);
+  line-height: var(--lh-label-m);
+  color: var(--ink-3);
+}
+
+/* ── Horas al día frente a la referencia de su edad (MEJ-08) ──────────── */
+
+.hours-ref {
+  margin: 0 0 var(--s-3);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+}
+
+.hours-ref__value {
+  font-size: var(--fs-headline-m);
+  line-height: var(--lh-headline-m);
+  color: var(--ink);
+}
+
+.hours-ref__her {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--ink);
+}
+
+.hours-ref__when {
+  margin: 0;
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  color: var(--ink-2);
+}
+
+.hours-range__bar {
+  position: relative;
+  height: 14px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--guide-line) 60%, transparent);
+}
+
+.hours-range__band {
+  position: absolute;
+  inset-block: 0;
+  border-radius: var(--r-full);
+  background: var(--c-sleep-soft);
+  box-shadow: var(--ring-sleep);
+}
+
+.hours-range__her {
+  position: absolute;
+  inset-block: 3px;
+  border-radius: var(--r-full);
+}
+
+.hours-range__scale {
+  position: relative;
+  height: var(--lh-label-m);
+  margin-top: var(--s-1);
+  font-size: var(--fs-label-m);
+  line-height: var(--lh-label-m);
+  color: var(--ink-3);
+}
+
+.hours-range__scale span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.hours-range__scale span:first-child {
+  transform: none;
+}
+
+.hours-range__scale span:last-child {
+  transform: translateX(-100%);
+}

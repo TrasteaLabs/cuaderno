@@ -55,7 +55,7 @@ export function useDailyData(child: Entry<'child'>, day: IsoDate): DailyData | '
 /**
  * «Su día a día» (N1): Alimentación, que antes de los 5 meses solo dice cuándo empieza (no 167 alimentos);
  * Papeles; y Sueño, solo desde los 3 años y si Hoy ya no lo destaca: antes se entra por Hoy (D62) y, a esa
- * edad, Hoy no tiene ni bloque ni fila del sueño, así que sin esta puerta Sueño de hoy, sus tendencias y la
+ * edad, Hoy no tiene ni bloque ni fila del sueño, así que sin esta puerta Sueño, con sus estadísticas y la
  * guía quedarían inalcanzables.
  */
 export function DailySection({ data, child, day }: { data: DailyData; child: Entry<'child'>; day: IsoDate }) {
@@ -80,7 +80,7 @@ export function DailySection({ data, child, day }: { data: DailyData; child: Ent
           <HubRow icon={<Icon name="restaurant" size="lg" />} cat="food" title="Alimentación" sub={data.foods ? `${data.foods} ${data.foods === 1 ? 'alimento probado' : 'alimentos probados'}` : undefined} onClick={() => nav.push(to.feeding)} />
         )}
         <HubRow icon={<Icon name="folder" size="lg" />} cat="papers" title="Papeles" sub={papers ? keep(papers) : undefined} onClick={() => nav.push(to.papers)} />
-        {sleepRow && <HubRow icon={<Icon name="bed" size="lg" />} cat="sleep" title="Sueño" onClick={() => nav.push(to.sleepToday())} />}
+        {sleepRow && <HubRow icon={<Icon name="bed" size="lg" />} cat="sleep" title="Sueño" onClick={() => nav.push(to.sleep())} />}
       </ul>
     </Section>
   )

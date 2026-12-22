@@ -114,7 +114,7 @@ Son decisiones de diseño, no evidencia; están en `src/domain/sleepRhythm.ts` y
 
 ---
 
-## D30. «Sueño de hoy»: el arco de Napper y una cuenta atrás en rango · Tomada (11/10/2026) · Cambiada en parte por D111
+## D30. «Sueño de hoy»: el arco de Napper y una cuenta atrás en rango · Tomada (11/10/2026) · Cambiada en parte por D111 y D115
 
 - **Contexto**: la familia pidió una pantalla del sueño del día como la de Napper, a la que se llegue desde Hoy, que se fusione con el modo noche y con mucho menos texto. Eligió entre dos versiones del [lienzo](https://claude.ai/artifact/U2AAhB1Qvnb7CNL2M9qvLg).
 - **Pantalla** (`/sueno-hoy`, `SleepTodayScreen`, `SleepArc`, `src/domain/sleepArc.ts`):
@@ -190,7 +190,7 @@ Son decisiones de diseño, no evidencia; están en `src/domain/sleepRhythm.ts` y
 
 ---
 
-## D51. El widget del sueño: inicio, barra y pantalla de bloqueo · Tomada (17/10/2026) · Cambiada en parte por D111
+## D51. El widget del sueño: inicio, barra y pantalla de bloqueo · Tomada (17/10/2026) · Cambiada en parte por D111 y D115
 
 - **Contexto**: la familia quiere el sueño visible todo el rato, esté donde esté el móvil, para apuntarlo rápido y saber cuánto lleva dormida o despierta, o hacia cuándo toca la siesta. Eligió sobre el [lienzo](https://claude.ai/artifact/PnTVWiXBzfFGeNEE2gFMxx). Amplía lo de D50 (W en TAREAS).
 - **Pantalla de inicio**: el widget de 2×2, siempre en tonos noche (como el bloque de sueño de Hoy; en claro deslumbra de madrugada). Es el mismo widget estirado a una tira de 4×1. El de 4×2 con la franja del día queda para después: la franja se queda quieta hasta abrir la app y, con lo que apunte la otra persona, puede engañar.
@@ -250,7 +250,7 @@ Son decisiones de diseño, no evidencia; están en `src/domain/sleepRhythm.ts` y
 
 ---
 
-## D53. Sueño de hoy en dos niveles, como Napper: ahora y el día · Tomada (18/10/2026)
+## D53. Sueño de hoy en dos niveles, como Napper: ahora y el día · Tomada (18/10/2026) · Cambiada en parte por D115
 
 - **Contexto**: la familia mandó un vídeo de cómo se organiza Napper y pidió replicar su estructura, sus gestos y sus estadísticas con nuestra estética de noche (D52).
 - **Ahora** (al abrir Sueño de hoy desde Hoy, el widget o la notificación): solo para apuntar. El arco de hoy (o de la noche en marcha), lo que lleva dormida o despierta y el botón. Nada más.
@@ -265,7 +265,7 @@ Son decisiones de diseño, no evidencia; están en `src/domain/sleepRhythm.ts` y
 
 ---
 
-## D54. Tendencias y estadísticas, como Napper Unlimited · Tomada (18/10/2026)
+## D54. Tendencias y estadísticas, como Napper Unlimited · Tomada (18/10/2026) · Cambiada en parte por D115
 
 - **Contexto**: la familia mandó capturas y un vídeo de las Tendencias de Napper (de pago, bloqueadas pero legibles) y pidió la misma organización con todo desbloqueado y nuestra estética de noche.
 - **La pantalla de Sueño** pasa a «Tendencias y estadísticas»:
@@ -306,7 +306,7 @@ Son decisiones de diseño, no evidencia; están en `src/domain/sleepRhythm.ts` y
 
 ---
 
-## D100. Una sola cuenta de «dormida» y lo raro, marcado · Tomada (27/11/2026)
+## D100. Una sola cuenta de «dormida» y lo raro, marcado · Tomada (27/11/2026) · Cambiada en parte por D115
 
 - **Contexto**: tras mes y medio de uso, se ven en Tendencias y en «Su día» días con más de 24 h de sueño y medias de 22 h (encargo 013). Leyendo el cálculo salen cuatro maneras de pasarse: los despertares contaban como sueño (D21), el día de D52 puede durar más de 24 h, una noche apuntada en varios trozos solo tomaba el primero como noche (los demás caían como siestas o en ningún día), y nada impedía sumar dos veces el mismo sueño apuntado en los dos móviles o un cronómetro parado tarde.
 - **Decisión**:
@@ -320,7 +320,7 @@ Son decisiones de diseño, no evidencia; están en `src/domain/sleepRhythm.ts` y
 
 ---
 
-## D111. Lo que propone el sueño sale del rato despierta, y la noche se decide mirando el día · Tomada (10/12/2026)
+## D111. Lo que propone el sueño sale del rato despierta, y la noche se decide mirando el día · Tomada (10/12/2026) · Cambiada en parte por D115
 
 - **Contexto**: la familia veía incoherente lo que proponía la app sobre el sueño (encargo 025). Con dos semanas inventadas de un bebé de dos meses salía «Próxima siesta en 1 h – 7 h 50» (el agrupado de D30 juntaba todas las siestas en una), «Noche en 6–10 h» a media mañana, nada sobre cuánto llevaba despierta y una noche partida por la hora fija de D20 (el trozo que empieza a las 05:30 caía como siesta y la siesta de las 19:30 como noche).
 - **Noche o siesta, al leer** (`src/domain/sleepKinds.ts`, cambia en parte D20): al guardar se sigue apuntando la suposición por la hora (`classifySleep`) y ese `kind` no se toca nunca (D100: nada se corrige solo). Al leer, todas las cuentas y pantallas (el arco, «Su día», el Diario, Tendencias, su ritmo, el widget, el asistente y el pediatra) usan otro, que mira los sueños de alrededor:
@@ -338,3 +338,29 @@ Son decisiones de diseño, no evidencia; están en `src/domain/sleepRhythm.ts` y
 - **Una sola cosa dicha en todas partes**: lo sombreado en el arco es la propuesta (de la hora más pronta a la más tarde), la cuenta atrás dice cuánto falta para ella y el widget, esa misma hora («siesta hacia…», cambia en parte D51). Con un sueño en marcha el widget no lleva hora siguiente, porque depende de cuándo se despierte; tras tocar «Se ha dormido» en el widget, la hora que tenía deja de valer y no vuelve a salir hasta que el modo sin pantalla o la app lo repintan con la nueva. Si lo que viene es la noche, el final del arco dice esa misma hora.
 - **De dónde sale**: bajo la cuenta atrás, «suele aguantar 1 h 10 – 1 h 40 sin dormir», en lugar de «según sus últimos 7 días».
 - **Sigue siendo descriptivo** (D19): sale de sus datos, nunca de tablas por edad; siempre un rango; sin avisos de «ya le toca». Los umbrales (45 min, 90 min, 60 %, 45 min o 40 %) son decisiones de diseño, no evidencia, fijados con cuatro niños inventados (`src/dev/sleepProfiles.ts`, `__demo.sleepProfile`).
+
+---
+
+## D115. Sueño en una sola pantalla, y la misma cuenta en todas partes · Tomada (22/12/2026)
+
+- **Contexto**: quien mantiene la app veía rara la propuesta de la siguiente siesta y no usaba las estadísticas porque no se entendían (encargo 029). Había unas diez vistas (Ahora, El día con tres pestañas, y Tendencias con cinco, por días o por semanas), varias detrás de un gesto, y la semana iba de lunes a domingo, así que casi siempre salía a medias. La misma noche daba 9 h 54 en un sitio y 9 h 31 en otro.
+- **Una pantalla, Sueño** (`/sueno`, sustituye a D53 y D54), con lo mismo a tres distancias y el mismo control de fechas (`‹ fechas ›`, o deslizar a los lados):
+  - **Día**: el arco, los botones para apuntar, las dos cifras (la noche y las siestas) y lo apuntado, que se toca para corregirlo. Un día pasado sale entero, de que se levantó a que se levantó.
+  - **Semana**: los siete últimos días enteros, sin el de hoy, para que la media no salga a medias. La media al día con la guía de su edad, cada día dibujado de 06:00 a 06:00 y lo habitual en rangos (D21).
+  - **Evolución**: las ocho últimas semanas, una barra por semana. Solo salen las gráficas con dos semanas o más, y ni los despertares ni las tomas si no se apuntan, porque un cero querría decir otra cosa.
+  - Media y rango piden tres días con ese dato. Es una decisión de diseño, no evidencia.
+- **La guía, aparte** (`/sueno/guia`), como la de alimentación. En Sueño solo queda lo apuntado.
+- **Lo que se dice ahora mismo** es siempre un hecho y siempre lo mismo: «Durmiendo» o «Lleva sin dormir», cuánto y, debajo, desde cuándo o lo que viene en horas de reloj y con las palabras del widget («Siesta hacia las 14:05–14:40»). Antes la cifra grande era a veces lo que llevaba y a veces lo que faltaba (cambia D30 y D111). Con más de 16 h sin nada, dice desde cuándo no hay nada apuntado.
+- **La propuesta** (`proposeNext`, cambia en parte D111) mira los ratos sin dormir de las dos últimas semanas y cuenta más los que empezaron a una hora parecida (campana de 90 min) y los más recientes (a los 7 días, la mitad). Antes un rato entraba o salía de golpe y la hora saltaba de un día a otro. Si la hora de reloj se repite más que el rato, como con una siesta fija, manda la hora. El rango deja fuera el 15 % de cada lado, nunca es de menos de 20 min y calla si pasa de 2 h (o de lo que suele aguantar, si es más). De madrugada también calla: si a esa hora lo suyo es volver a dormirse, sigue siendo la noche.
+  - Medido con bebés inventados: con uno de dos meses muy irregular, antes proponía el 33 % del tiempo y acertaba el 41 %; ahora propone siempre y acierta el 68 %, con un rango de una hora. Con los cuatro niños de la demo, del 81 al 92 %, con un rango de unos 30 min. Son datos inventados, no una validación.
+- **Cómo se lee lo apuntado** (`sleepKinds.ts`; lo guardado no se toca, D100):
+  - **Un despertar de más de 45 min** parte el registro en dos, salvo que los dos trozos sean de la misma noche. La noche que se dejó abierta al levantarse termina cuando se despertó: no arrastra la mañana ni se une a la noche siguiente si en todo el día no se apunta nada.
+  - **Un sueño en marcha** pasa a noche cuando ya no puede ser una siesta. Antes, acostarse entre las 18:00 y las 19:00 era una siesta toda la noche: «Se ha despertado» la terminaba y a las 4 h preguntaba por el cronómetro. Lo hacen igual la app y el widget.
+  - **El hueco entre dos trozos de la noche** es un despertar, no un rato sin dormir.
+  - **La noche puede empezar desde las 16:00** si llega a la madrugada, y las horas se cuentan por el reloj, también el día del cambio de hora.
+- **Al apuntar** un sueño con el anterior aún abierto en un despertar, el anterior se cierra a la hora de ese despertar; «Deshacer» deshace las dos cosas. Es un cambio que pide quien apunta, no una corrección sola, y va en la misma transacción que el sueño nuevo. Con dos móviles gana el último cambio, aunque uno no hubiera recibido aún el del otro (límite conocido).
+- **Un registro partido se corrige entero**: la hoja enseña todas sus horas y avisa si, al cambiar el final, se quita lo que durmió después.
+- **Una sola duración y un solo nombre** (cambia el «Lo que no cambia» de D100): el reloj de «Durmiendo», el widget, su notificación, el Diario y la ficha de un sueño dicen lo dormido, sin los despertares, y la ficha lo llama noche o siesta como Sueño. Se cuenta al minuto, sin segundos: de las 15:15 a las 15:48 son 33 min. Solo el cronómetro del widget cuenta segundos.
+- **Al pediatra**, los despertares por noche solo si se apuntan.
+- **Lo que sale**: Ahora y El día, la lista y el resumen con anillos, las cinco pestañas de Tendencias con sus líneas y donuts, los tonos por orden de siesta, la frase «suele aguantar…» y la cuenta atrás.
+- **Sigue siendo descriptivo** (D19): sale de lo apuntado, sin tablas por edad para predecir ni avisos.

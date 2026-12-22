@@ -3,7 +3,7 @@ import { diffDays, formatShortDate } from './dates'
 import { ALLERGENS, CATALOG, foodHistories, isNoticed } from './food'
 import { assess } from './growth'
 import { formatMeasure, REACTION_LABEL } from './labels'
-import { mean, statsRange } from './sleepTrends'
+import { isRecorded, mean, statsRange } from './sleepTrends'
 import { doseStates, outsidePlan, planForChild, type DoseState } from './vaccines'
 import type { Entry, IsoDate } from './types'
 
@@ -39,7 +39,7 @@ export interface PediatricianSummary {
   days: number
   growth: SummaryGrowthRow[]
   vaccines: { given: { date: IsoDate; names: string[] }[]; next: { date: IsoDate; names: string[] }[]; source: string }
-  sleep: { hoursPerDay: number; napsPerDay: number; wakesPerNight: number; days: number } | { few: true; days: number }
+  sleep: { hoursPerDay: number; napsPerDay: number; /** Null si nunca se apuntan: no se sabe si no hubo. */ wakesPerNight: number | null; days: number } | { few: true; days: number }
   foods: { date: IsoDate; name: string; allergen: string | null; reaction: string | null }[]
   doubts: { id: string; question: string }[]
   empty: boolean
@@ -152,7 +152,7 @@ function sleepRow(input: SummaryInput): PediatricianSummary['sleep'] {
   return {
     hoursPerDay: mean(days.map((d) => d.totalSleep))! / 60,
     napsPerDay: mean(days.map((d) => d.napCount)) ?? 0,
-    wakesPerNight: mean(days.map((d) => d.nightWakes)) ?? 0,
+    wakesPerNight: isRecorded(days, 'wakes') ? mean(days.map((d) => d.nightWakes)) : null,
     days: counted,
   }
 }
@@ -251,7 +251,8 @@ export function summaryText(s: PediatricianSummary, child: Entry<'child'>, opts:
     lines.push(sl.days === 0 ? `No hay sueño apuntado ${since}.` : `Pocos datos: solo ${sl.days} ${sl.days === 1 ? 'día' : 'días'} con el sueño apuntado ${since} (hacen falta ${MIN_SLEEP_DAYS}).`)
   } else {
     lines.push('', `Sueño, de media (${sl.days} días apuntados)`)
-    lines.push(`- ${hoursText(sl.hoursPerDay * 60)} de sueño al día`, `- ${upTo(sl.napsPerDay, 1)} ${upTo(sl.napsPerDay, 1) === '1' ? 'siesta' : 'siestas'} al día`, `- ${upTo(sl.wakesPerNight, 1)} ${upTo(sl.wakesPerNight, 1) === '1' ? 'despertar' : 'despertares'} por noche`)
+    lines.push(`- ${hoursText(sl.hoursPerDay * 60)} de sueño al día`, `- ${upTo(sl.napsPerDay, 1)} ${upTo(sl.napsPerDay, 1) === '1' ? 'siesta' : 'siestas'} al día`)
+    if (sl.wakesPerNight != null) lines.push(`- ${upTo(sl.wakesPerNight, 1)} ${upTo(sl.wakesPerNight, 1) === '1' ? 'despertar' : 'despertares'} por noche`)
   }
 
   lines.push('', 'Alimentos nuevos')

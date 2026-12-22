@@ -132,7 +132,7 @@ export function DevelopmentScreen() {
             ))}
           </ul>
         )}
-        {others.length > 0 && <p className="field__hint dev-hint">Las primeras veces (su primer baño, conocer a los abuelos) van mejor en Momentos: abrid el hito y pasadlo.</p>}
+        {others.length > 0 && <p className="field__hint dev-hint">Las primeras veces van mejor en Momentos. Abrid el hito y pasadlo.</p>}
       </Section>
 
       {/* Lo que tiene pantalla propia: sus palabras desde los 9 meses. */}

@@ -284,7 +284,7 @@ describe('contraste de los tokens (H3)', () => {
       { name: 'oscuro', vars: DARK, scene: sceneExtremes('dark') },
     ]
     /**
-     * Donde va el texto de la noche: su cristal, su hoja y .tcard__box (--night-2 al 82 %) sobre el cielo; con `tile`,
+     * Donde va el texto de la noche: su cristal, su hoja y --night-2 al 82 % sobre el cielo; con `tile`,
      * también la loseta del sueño de Hoy durmiendo (de --night-2 a --night-3, con su brillo arriba), donde van las
      * etiquetas en --night-ink-2.
      */
@@ -343,18 +343,12 @@ describe('contraste de los tokens (H3)', () => {
       })
     }
 
-    // Las gráficas del sueño (§4): sus dos colores y los tonos por orden de la siesta se distinguen de su fondo
-    // (.tcard__box: --night-2 al 82 % sobre el cielo), 3:1, lo que pide lo que no es texto.
+    // Las gráficas del sueño (§4, D115): la noche, las siestas y los ratos sin dormir se distinguen de su fondo, la
+    // tarjeta de cristal y la tira de cada día (--paper-sunk), 3:1, lo que pide lo que no es texto.
     it('los colores de las gráficas del sueño, 3:1 sobre su tarjeta', () => {
-      const box = nightSky().map((s) => over({ ...color(LIGHT, '--night-2'), a: 0.82 }, s))
-      const nap = color(LIGHT, '--night-seg-nap')
-      const bg2 = color(LIGHT, '--night-2')
-      const tones: [string, Rgba][] = [
-        ['noche', color(LIGHT, '--night-seg-night')],
-        ['siesta', nap],
-        ...(['--chart-tone-2', '--chart-tone-3', '--chart-tone-4'] as const).map((t): [string, Rgba] => [t, mix(nap, bg2, pct(LIGHT, t))]),
-      ]
-      for (const [name, c] of tones) expect(worst(c, box), name).toBeGreaterThanOrEqual(3)
+      const night = { ...LIGHT, ...NIGHT }
+      const bgs = [...glassOver(night, nightSky()), color(night, '--paper-sunk')]
+      for (const t of ['--night-seg-night', '--night-seg-nap', '--ink-3']) expect(worst(color(night, t), bgs), t).toBeGreaterThanOrEqual(3)
     })
 
     describe('noche', () => {
@@ -384,7 +378,7 @@ describe('contraste de los tokens (H3)', () => {
   })
 
   // 005 P5: la tortuga no es texto, pero tiene que verse: su silueta, 3:1 o más (lo que pide un elemento que no es
-  // texto) sobre el papel, el cristal, la tarjeta del sueño de Hoy y la de /sueno (.tcard__box), en los dos temas.
+  // texto) sobre el papel, el cristal, la tarjeta del sueño de Hoy y las de /sueno, en los dos temas.
   // Sus colores son color-mix de tokens de :root (y de cada bloque oscuro); dentro de [data-night] heredan los del
   // tema, así que se calculan siempre con las variables del tema, no con las de la noche.
   describe('la tortuga (005)', () => {
@@ -468,8 +462,8 @@ describe('contraste de los tokens (H3)', () => {
           ['el cristal de trabajo', glassOver({ ...v, ...WORK }, th.scene)],
           // El bloque del sueño de Hoy, durmiendo: su loseta de noche (de --night-2 a --night-3), y despierto, su cristal de noche.
           ['la tarjeta del sueño de Hoy', [color(LIGHT, '--night-2'), color(LIGHT, '--night-3'), ...glassOver(night, nightSky())]],
-          // .tcard__box de /sueno: --night-2 al 82 % sobre el cielo de la noche.
-          ['.tcard__box', nightSky().map((sky) => over({ ...color(LIGHT, '--night-2'), a: 0.82 }, sky))],
+          // Las tarjetas de /sueno: cristal de noche sobre el cielo.
+          ['las tarjetas de Sueño', glassOver(night, nightSky())],
         ]
         for (const [name, bgs] of backgrounds) {
           const worstCase = Math.min(...bgs.map(sil))

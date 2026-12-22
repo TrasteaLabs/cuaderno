@@ -1,18 +1,21 @@
-import { addDays, parseDate, toIsoDate } from './dates'
-import { asleepMinutes } from './sleep'
+import { addDays, diffDays, toIsoDate } from './dates'
+import { asleepIntervals, asleepMinutes, longestStretch, typicalRange, type Range } from './sleep'
 import { sleepDayDetail } from './sleepDay'
-import { wasFed } from './sleepEdit'
-import type { Entry, IsoDate } from './types'
+import { currentSleepDay } from './sleepEdit'
+import type { Entry, IsoDate, SleepData } from './types'
 import { readSleeps } from './sleepKinds'
 
 /**
- * Tendencias y estadísticas (D54), como las de Napper, con sus datos y nada más: cada día, las
- * cifras apuntadas; cada semana, la media de sus días. Un día va de que se despierta a que se
- * despierta al día siguiente (D52). Una cifra que necesita el día entero solo sale si el día está
- * entero apuntado; si no, queda vacía (no cuenta como cero).
+ * Las estadísticas del sueño (D115), con sus datos y nada más. Se cuentan días enteros: de que se despierta a que se
+ * despierta al día siguiente (D52), y el último es el que acabó esta mañana. Una cifra que necesita el día entero solo
+ * sale si el día está entero apuntado; si no, queda vacía (no cuenta como cero).
  */
 
 const MIN = 60_000
+/** Una semana de las estadísticas: 7 días seguidos, no de lunes a domingo, para que nunca salga a medias. */
+export const WEEK = 7
+/** Con menos días que estos, ni media ni rango (decisión de diseño, no evidencia). */
+export const MIN_DAYS = 3
 
 export interface DayStats {
   date: IsoDate
@@ -27,18 +30,14 @@ export interface DayStats {
   /** Minutos desde el mediodía a los que se durmió por la noche (para que las 00:30 no salten al principio). */
   bedAt: number | null
   napCount: number | null
-  /** Cada siesta: cuándo empezó y terminó (minutos desde la medianoche) y cuánto duró. */
-  naps: { from: number; to: number; minutes: number }[]
-  /** Despierta en total entre levantarse y acostarse. */
-  awakeTotal: number | null
-  /** Los ratos despierta del día, en orden (entre levantarse, siestas y acostarse). */
-  wakeWindows: { from: number; to: number; minutes: number }[]
-  /** Despertares de la noche, despierta por la noche (los que tienen hora) y tomas. */
+  /** Lo que duró cada siesta. */
+  naps: number[]
+  /** Los ratos sin dormir entre levantarse, las siestas y acostarse. */
+  awake: number[]
+  /** De la noche: sus despertares, las tomas y el tramo dormido más largo. */
   nightWakes: number | null
-  nightAwake: number | null
   nightFeeds: number | null
-  /** Horas de las tomas de la noche (minutos desde el mediodía). */
-  feedTimes: number[]
+  longestNight: number | null
   /** Tiene algún sueño que revisar (D100): sus cifras quedan vacías y no cuenta en las medias hasta que se corrija. */
   review: boolean
 }
@@ -58,19 +57,6 @@ export function dayStats(sessions: Entry<'sleep'>[], date: IsoDate, ageDays: num
   // La noche, en todos sus trozos (D100): terminada cuando el último ha terminado.
   const nightDone = known && d.nights.length > 0 && d.nights.every((n) => !!n.data.end)
   const napsDone = known && d.wokeAt != null && d.bedAt != null && !d.naps.some((n) => !n.data.end)
-  // Medianoche de ese día (parseDate da el mediodía).
-  const dayStart = new Date(parseDate(date).setHours(0, 0, 0, 0)).getTime()
-  const rel = (ms: number) => (ms - dayStart) / MIN
-  const naps = d.naps.filter((n) => known && n.data.end).map((n) => {
-    const a = new Date(n.data.start).getTime()
-    const b = new Date(n.data.end!).getTime()
-    // Lo dormido de verdad (D100), sin sus despertares.
-    return { from: rel(a), to: rel(b), minutes: asleepMinutes([n.data]) }
-  })
-  const windows = [...d.rows].reverse().filter((r) => known && r.type === 'awake' && !r.open) as { from: number; to: number }[]
-  const wakes = known ? d.nights.flatMap((n) => n.data.wakes ?? []) : []
-  // Despierta por la noche: los despertares con hora de fin y los huecos entre trozos.
-  const between = d.nights.slice(1).reduce((m, n, i) => m + Math.max(0, new Date(n.data.start).getTime() - new Date(d.nights[i].data.end ?? n.data.start).getTime()) / MIN, 0)
   return {
     date,
     totalSleep: d.wokeAt != null && nightDone ? t.sleepMinutes : null,
@@ -79,78 +65,96 @@ export function dayStats(sessions: Entry<'sleep'>[], date: IsoDate, ageDays: num
     wokeAt: known && d.wokeAt != null ? minuteOfDay(d.wokeAt) : null,
     bedAt: known && d.bedAt != null ? fromNoon(d.bedAt) : null,
     napCount: napsDone ? t.napCount : null,
-    naps,
-    awakeTotal: napsDone ? t.awakeMinutes : null,
-    wakeWindows: windows.map((w) => ({ from: rel(w.from), to: rel(w.to), minutes: (w.to - w.from) / MIN })),
+    // Lo dormido de verdad (D100), sin sus despertares.
+    naps: known ? d.naps.filter((n) => n.data.end).map((n) => asleepMinutes([n.data])) : [],
+    // Los huecos entre los trozos de la noche son despertares, no ratos sin dormir (D115).
+    awake: known && d.bedAt != null ? [...d.rows].reverse().flatMap((r) => (r.type === 'awake' && !r.night ? [(r.to - r.from) / MIN] : [])) : [],
     nightWakes: nightDone ? t.nightWakes : null,
-    nightAwake: nightDone ? Math.round(between + wakes.filter((w) => w.end).reduce((m, w) => m + (new Date(w.end!).getTime() - new Date(w.start).getTime()) / MIN, 0)) : null,
-    nightFeeds: nightDone ? wakes.filter(wasFed).length : null,
-    feedTimes: wakes.filter(wasFed).map((w) => fromNoon(new Date(w.start).getTime())),
+    nightFeeds: nightDone ? t.nightFeeds : null,
+    longestNight: nightDone ? longestStretch(d.nights.map((n) => n.data)) : null,
     review,
   }
 }
 
 /** Los días de `from` a `to` (incluidos), sin pasar de hoy ni de antes de nacer. */
 export function statsRange(all: Entry<'sleep'>[], from: IsoDate, to: IsoDate, birthDate: IsoDate, now = new Date()): DayStats[] {
-  const sessions = readSleeps(all)
+  const sessions = readSleeps(all, now)
   const out: DayStats[] = []
   const last = to > toIsoDate(now) ? toIsoDate(now) : to
-  for (let d = from < birthDate ? birthDate : from; d <= last; d = addDays(d, 1)) {
-    const age = Math.round((parseDate(d).getTime() - parseDate(birthDate).getTime()) / 86_400_000)
-    out.push(dayStats(sessions, d, age, now))
-  }
+  for (let d = from < birthDate ? birthDate : from; d <= last; d = addDays(d, 1)) out.push(dayStats(sessions, d, diffDays(birthDate, d), now))
   return out
 }
+
+/** El último día entero: el de ayer o, con la noche aún en marcha, el de antes. */
+export const lastWholeDay = (all: Entry<'sleep'>[], now = new Date()) => addDays(currentSleepDay(all, now), -1)
+
+export interface Week {
+  from: IsoDate
+  to: IsoDate
+  days: DayStats[]
+}
+
+/** Las `count` semanas que acaban en `to`, de la más antigua a la más reciente, sin las de antes de nacer. */
+export function weeksUntil(all: Entry<'sleep'>[], to: IsoDate, count: number, birthDate: IsoDate, now = new Date()): Week[] {
+  const sessions = readSleeps(all, now)
+  return Array.from({ length: count }, (_, i) => addDays(to, -WEEK * (count - 1 - i)))
+    .filter((end) => end >= birthDate)
+    .map((end) => ({ from: addDays(end, 1 - WEEK), to: end, days: statsRange(sessions, addDays(end, 1 - WEEK), end, birthDate, now) }))
+}
+
+const one = (v: number | null) => (v == null ? [] : [v])
+
+/** Cada cifra de las estadísticas, con lo que aporta un día (varios valores si se repite: cada siesta, cada rato). */
+const VALUES = {
+  total: (d: DayStats) => one(d.totalSleep),
+  day: (d: DayStats) => one(d.daySleep),
+  night: (d: DayStats) => one(d.nightSleep),
+  longest: (d: DayStats) => one(d.longestNight),
+  wakes: (d: DayStats) => one(d.nightWakes),
+  feeds: (d: DayStats) => one(d.nightFeeds),
+  naps: (d: DayStats) => one(d.napCount),
+  nap: (d: DayStats) => d.naps,
+  awake: (d: DayStats) => d.awake,
+  wokeAt: (d: DayStats) => one(d.wokeAt),
+  bedAt: (d: DayStats) => one(d.bedAt),
+}
+export type StatId = keyof typeof VALUES
+
+/** Los días con noche y siestas enteras: la noche y las siestas de estos suman su total al día. */
+export const wholeDays = (days: DayStats[]) => days.filter((d) => d.totalSleep != null)
+
+const enough = (days: DayStats[], id: StatId) => days.filter((d) => VALUES[id](d).length).length >= MIN_DAYS
+
+/** La media de esos días, si hay bastantes con ese dato. */
+export const average = (days: DayStats[], id: StatId): number | null => (enough(days, id) ? mean(days.flatMap(VALUES[id])) : null)
+
+/** Lo habitual esos días, como rango (D21), si hay bastantes con ese dato. */
+export const usual = (days: DayStats[], id: StatId): Range | null => (enough(days, id) ? typicalRange(days.flatMap(VALUES[id])) : null)
+
+/** Si se apuntan: con todas las noches a cero, no se sabe si no hubo o si no se apuntan, y no se enseña un cero. */
+export const isRecorded = (days: DayStats[], id: 'wakes' | 'feeds') => days.some((d) => VALUES[id](d)[0] > 0)
 
 export const mean = (xs: (number | null)[]): number | null => {
   const v = xs.filter((x): x is number => x != null)
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null
 }
 
-/** Cuánto suma cada siesta por orden (primera, segunda…): media de su duración y su parte del sueño de día. */
-export function napsByOrdinal(days: DayStats[], max = 4): { ordinal: number; perDay: (number | null)[]; mean: number | null; share: number }[] {
-  const total = days.reduce((m, d) => m + d.naps.reduce((a, n) => a + n.minutes, 0), 0)
-  const n = Math.min(max, Math.max(0, ...days.map((d) => d.naps.length)))
-  return Array.from({ length: n }, (_, i) => {
-    const perDay = days.map((d) => d.naps[i]?.minutes ?? null)
-    const sum = perDay.reduce<number>((a, b) => a + (b ?? 0), 0)
-    return { ordinal: i + 1, perDay, mean: mean(perDay), share: total ? sum / total : 0 }
-  })
+export interface StripPiece {
+  id: string
+  kind: SleepData['kind']
+  /** Dónde empieza y dónde acaba, de 0 (las 06:00) a 1 (las 06:00 del día siguiente). */
+  from: number
+  to: number
 }
 
-/**
- * Agrupa los días por cuántas siestas hicieron (1, 2, 3…) y da la media de cada siesta (o de cada
- * rato despierta) por orden: las barras apiladas de Napper.
- */
-export function byNapCount(days: DayStats[], pick: 'naps' | 'windows'): { count: number; days: number; parts: number[] }[] {
-  const groups = new Map<number, DayStats[]>()
-  for (const d of days) {
-    if (d.napCount == null || d.napCount === 0) continue
-    groups.set(d.napCount, [...(groups.get(d.napCount) ?? []), d])
-  }
-  return [...groups.entries()]
-    .sort((a, b) => a[0] - b[0])
-    .map(([count, list]) => {
-      const len = pick === 'naps' ? count : count + 1
-      const parts = Array.from({ length: len }, (_, i) => mean(list.map((d) => (pick === 'naps' ? d.naps[i]?.minutes : d.wakeWindows[i]?.minutes) ?? null)) ?? 0)
-      return { count, days: list.length, parts }
-    })
-}
-
-export interface WeekStats {
-  monday: IsoDate
-  days: DayStats[]
-}
-
-/** Semanas de lunes a domingo que terminan en la de `to`. */
-export function weeksRange(sessions: Entry<'sleep'>[], to: IsoDate, weeks: number, birthDate: IsoDate, now = new Date()): WeekStats[] {
-  const d = parseDate(to)
-  const lastMonday = addDays(to, -((d.getDay() + 6) % 7))
-  const firstMonday = addDays(lastMonday, -7 * (weeks - 1))
-  const all = statsRange(sessions, firstMonday, addDays(lastMonday, 6), birthDate, now)
-  return Array.from({ length: weeks }, (_, i) => {
-    const monday = addDays(firstMonday, 7 * i)
-    const sunday = addDays(monday, 6)
-    return { monday, days: all.filter((x) => x.date >= monday && x.date <= sunday) }
-  }).filter((w) => w.days.length > 0)
+/** Un día dibujado de 06:00 a 06:00, para que la noche salga entera a la derecha: lo dormido, sin los despertares. */
+export function dayStrip(all: Entry<'sleep'>[], date: IsoDate, now = new Date()): StripPiece[] {
+  const [y, m, d] = date.split('-').map(Number)
+  const from = new Date(y, m - 1, d, 6).getTime()
+  const to = new Date(y, m - 1, d + 1, 6).getTime()
+  return readSleeps(all, now).flatMap((s) =>
+    asleepIntervals(s.data, now)
+      .filter(([a, b]) => b > from && a < to)
+      .map(([a, b]) => ({ id: s.id, kind: s.data.kind, from: (Math.max(a, from) - from) / (to - from), to: (Math.min(b, to) - from) / (to - from) })),
+  )
 }

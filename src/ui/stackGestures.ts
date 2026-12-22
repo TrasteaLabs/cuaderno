@@ -10,7 +10,7 @@ import { animateSpring, tokenSpring, type SpringAnimation } from './motion/sprin
  *   del todo desde hace 100 ms, como Vaul) y al soltar manda la velocidad: se cierra o vuelve a subir (`sheetDrag.ts`,
  *   lo mismo que `Sheet`);
  * - una **pantalla** no se cierra con el dedo: ni hacia abajo ni desde el borde. Atrás es el del sistema en Android y el
- *   de Safari en el iPhone (encargo 002, M3 y M7), y su eje vertical queda para lo suyo (Sueño de hoy);
+ *   de Safari en el iPhone (encargo 002, M3 y M7), y su eje vertical queda para lo suyo;
  * - deslizar a los lados pasa a lo anterior o lo siguiente, si la pantalla lo declara (`useScreenSwipe`).
  * Lo que tenga sus propios gestos se marca con `data-gesture` y queda fuera; también lo que se desplaza
  * a los lados (una tira de fotos).

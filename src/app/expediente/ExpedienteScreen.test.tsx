@@ -85,7 +85,7 @@ describe('Lucía es su expediente', () => {
     const ctx = await testServices({ ageDays: 1100 })
     const r = renderScreen(<ExpedienteScreen />, ctx)
     fireEvent.click(await screen.findByRole('button', { name: /^Sueño/ }))
-    expect(r.nav()).toBe('#/sueno-hoy')
+    expect(r.nav()).toBe('#/sueno')
   })
 
   it('la foto abre su perfil; su número abre la ficha y «Copiar» lo copia', async () => {

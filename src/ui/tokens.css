@@ -111,11 +111,7 @@
   --night-ink-on-seg: #1b2140;
   --night-glow: #8f9bff;
   --night-star: #dfe3ff;
-  /* Los tonos de la 2.ª, 3.ª y 4.ª siesta en las gráficas: el arena de la siesta mezclado con --night-2 (011). */
-  --chart-tone-2: 84%;
-  --chart-tone-3: 70%;
-  --chart-tone-4: 56%;
-  /* Las pantallas del sueño (Sueño de hoy y Sueño) pintan sus listas, gráficas y guía con estos. */
+  /* Las pantallas del sueño (Sueño y su guía) pintan sus listas, gráficas y guía con estos. */
   --night-shadow: 0 0 0 1px color-mix(in srgb, var(--night-deep) 40%, transparent), 0 10px 32px color-mix(in srgb, var(--night-glow) 14%, transparent);
   --night-accent-soft: #2c3566;
   --night-accent-text: #c3cbfa;
@@ -175,7 +171,7 @@
   --fs-display-s: calc(1rem + 1.25rem * var(--big-k));
   --lh-display-s: calc(1rem + 1.75rem * var(--big-k));
   --fw-display-s: 400;
-  /* Los títulos grandes: un mes, Tendencias, la bienvenida, el título de una guía. La negrita es de la casa. */
+  /* Los títulos grandes: un mes, las horas del sueño, la bienvenida, el título de una guía. La negrita es de la casa. */
   --fs-headline-l: calc(1rem + 1rem * var(--big-k));
   --lh-headline-l: calc(1rem + 1.5rem * var(--big-k));
   --fw-headline-l: 700;
@@ -655,7 +651,7 @@
 
 /*
  * ---------- Noche: solo lo del sueño (D82) ----------
- * El bloque del sueño, su hoja, Sueño de hoy, Sueño, la cámara y «Mirar juntas». Nunca en
+ * El bloque del sueño, su hoja, Sueño y su guía, la cámara y «Mirar juntas». Nunca en
  * :root ni en la escena: dormirse no cambia nada fuera de ellas. Igual en claro y en oscuro.
  */
 [data-night] {

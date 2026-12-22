@@ -45,7 +45,7 @@
    "Editar",
    "Anterior"
   ],
-  "texto": "Sueño · SueñoNoche · 10 h 30 minlunes, 9 de noviembre de 2026 · 21:00 · 15 meses y 2 díasSe durmió9 nov 2026, 20:00Se despertó10 nov 2026, 06:30Duración10 h 30 minDespertares2Cómo se durmióen brazosQué talRegular00:00 · sin dormir 20 minha tomadoLe salen los dientesAnterior"
+  "texto": "Sueño · SueñoNoche · 10 h 10 minlunes, 9 de noviembre de 2026 · 21:00 · 15 meses y 2 díasSe durmió9 nov 2026, 20:00Se despertó10 nov 2026, 06:30Durmió10 h 10 minDespertares2Cómo se durmióen brazosQué talRegular00:00 · sin dormir 20 minha tomadoLe salen los dientesAnterior"
  },
  "sleep 2026-11-09 20:36": {
   "clase": "entry cat-sleep",
@@ -56,7 +56,7 @@
    "Anterior",
    "Siguiente"
   ],
-  "texto": "Sueño · SueñoNoche · 11 h 10 minlunes, 9 de noviembre de 2026 · 20:36 · 15 meses y 2 díasSe durmió9 nov 2026, 20:36Se despertó10 nov 2026, 07:46Duración11 h 10 minDespertares223:41 · sin dormir 15 minha tomado03:35 · sin dormir 18 minAnteriorSiguiente"
+  "texto": "Sueño · SueñoNoche · 10 h 37 minlunes, 9 de noviembre de 2026 · 20:36 · 15 meses y 2 díasSe durmió9 nov 2026, 20:36Se despertó10 nov 2026, 07:46Durmió10 h 37 minDespertares223:41 · sin dormir 15 minha tomado03:35 · sin dormir 18 minAnteriorSiguiente"
  },
  "sleep 2026-11-09 12:18": {
   "clase": "entry cat-sleep",
@@ -67,7 +67,7 @@
    "Anterior",
    "Siguiente"
   ],
-  "texto": "Sueño · SueñoSiesta · 2 h 6 minlunes, 9 de noviembre de 2026 · 12:18 · 15 meses y 2 díasSe durmió9 nov 2026, 12:18Se despertó9 nov 2026, 14:24Duración2 h 6 minAnteriorSiguiente"
+  "texto": "Sueño · SueñoSiesta · 2 h 6 minlunes, 9 de noviembre de 2026 · 12:18 · 15 meses y 2 díasSe durmió9 nov 2026, 12:18Se despertó9 nov 2026, 14:24Durmió2 h 6 minAnteriorSiguiente"
  },
  "futuro": {
   "clase": "entry cat-other",
@@ -517,7 +517,7 @@
    "No aplica",
    "Fuentes · revisado el 30 nov 2026"
   ],
-  "texto": "Trámite · PapelesInscripción en el Registro CivilAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que obtuvisteis con este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoNormalmente la hace el hospital y la envía en las 72 h siguientes al nacimiento. Si no, los progenitores tienen 10 días para declararlo en la oficina del Registro Civil.DóndeEn el propio hospital (envío telemático) o en la Oficina del Registro Civil.Qué llevarParte acreditativo del nacimiento que da el hospitalFormulario de declaración firmado (nombre y orden de los apellidos)Acreditación del matrimonio, si procedeDNI/NIE de los progenitores (solo si os oponéis a la consulta de oficio)Conviene saberEs el primer trámite: casi todos los demás dependen de él. Desde 2021 ya no se expide libro de familia: el padrón y la Seguridad Social admiten en su lugar el certificado de nacimiento.Web oficial Fuentes · revisado el 30 nov 2026"
+  "texto": "Trámite · PapelesInscripción en el Registro CivilAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que os dieron.PendienteEn cursoHechoNo aplica Guía generalCuándoNormalmente la hace el hospital y la envía en las 72 h siguientes al nacimiento. Si no, los progenitores tienen 10 días para declararlo en la oficina del Registro Civil.DóndeEn el propio hospital (envío telemático) o en la Oficina del Registro Civil.Qué llevarParte acreditativo del nacimiento que da el hospitalFormulario de declaración firmado (nombre y orden de los apellidos)Acreditación del matrimonio, si procedeDNI/NIE de los progenitores (solo si os oponéis a la consulta de oficio)Conviene saberEs el primer trámite: casi todos los demás dependen de él. Desde 2021 ya no se expide libro de familia: el padrón y la Seguridad Social admiten en su lugar el certificado de nacimiento.Web oficial Fuentes · revisado el 30 nov 2026"
  },
  "procedure 2025-08-07 - #2": {
   "clase": "entry cat-papers",
@@ -532,7 +532,7 @@
    "No aplica",
    "Fuentes · revisado el 30 nov 2026"
   ],
-  "texto": "Trámite · PapelesPrueba del talón y cribado auditivoAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que obtuvisteis con este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoLa prueba del talón, entre las 36 y las 48 horas de vida, en el hospital; si no ha dado tiempo, en el centro de salud (días laborables) o en urgencias (festivos), sin cita, y aunque sea tarde. Se repite solo si la muestra no vale o el resultado es dudoso, y a los 15 días en prematuros, bebés de menos de 2.500 g y gemelos. La de audición, antes del alta.DóndeEn la maternidad; si no da tiempo, en vuestro centro de salud o en urgencias.Qué llevarInforme de alta del bebéConviene saberGuardad el resguardo. Si todo es normal, el resultado llega por carta a los 30 días; si no llega, Salud Responde, 955 54 50 60.Web oficial Fuentes · revisado el 30 nov 2026"
+  "texto": "Trámite · PapelesPrueba del talón y cribado auditivoAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que os dieron.PendienteEn cursoHechoNo aplica Guía generalCuándoLa prueba del talón, entre las 36 y las 48 horas de vida, en el hospital; si no ha dado tiempo, en el centro de salud (días laborables) o en urgencias (festivos), sin cita, y aunque sea tarde. Se repite solo si la muestra no vale o el resultado es dudoso, y a los 15 días en prematuros, bebés de menos de 2.500 g y gemelos. La de audición, antes del alta.DóndeEn la maternidad; si no da tiempo, en vuestro centro de salud o en urgencias.Qué llevarInforme de alta del bebéConviene saberGuardad el resguardo. Si todo es normal, el resultado llega por carta a los 30 días; si no llega, Salud Responde, 955 54 50 60.Web oficial Fuentes · revisado el 30 nov 2026"
  },
  "procedure 2025-08-07 - #3": {
   "clase": "entry cat-papers",
@@ -547,7 +547,7 @@
    "No aplica",
    "Fuentes · revisado el 30 nov 2026"
   ],
-  "texto": "Trámite · PapelesVisita puerperal (madre y bebé)Añadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que obtuvisteis con este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoEn los primeros días: el proceso asistencial andaluz da dos fechas, el 3.º o 4.º día de vida y entre los 7 y los 10 días. La cita la gestiona el hospital al dar el alta: comprobad que os la han dado y, si no, pedidla al centro de salud.DóndeCentro de salud (matrona o enfermera).Qué llevarInformes de alta de la madre y del bebéConviene saberHay otra visita puerperal a las 6 semanas. La primera revisión con pediatra es entre los 15 y los 30 días.Web oficial Fuentes · revisado el 30 nov 2026"
+  "texto": "Trámite · PapelesVisita puerperal (madre y bebé)Añadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que os dieron.PendienteEn cursoHechoNo aplica Guía generalCuándoEn los primeros días: el proceso asistencial andaluz da dos fechas, el 3.º o 4.º día de vida y entre los 7 y los 10 días. La cita la gestiona el hospital al dar el alta: comprobad que os la han dado y, si no, pedidla al centro de salud.DóndeCentro de salud (matrona o enfermera).Qué llevarInformes de alta de la madre y del bebéConviene saberHay otra visita puerperal a las 6 semanas. La primera revisión con pediatra es entre los 15 y los 30 días.Web oficial Fuentes · revisado el 30 nov 2026"
  },
  "note 2026-08-07 -": {
   "clase": "memory memory--note memory--letter",
@@ -611,7 +611,7 @@
    "Ver la guía completa",
    "Fuentes · revisado el 30 nov 2026"
   ],
-  "texto": "Ayuda · PapelesPrestación por nacimiento de la madreAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que obtuvisteis con este trámite.Por pedirPedidaConcedidaNo nos corresponde Guía generalSu sueldo, 19 semanasDesde el día siguiente al nacimiento. Hay 5 años para pedirla, pero solo se pagan 3 meses hacia atrás desde la solicitud.Ir a la sede de la Seguridad Social Ver la guía completa Fuentes · revisado el 30 nov 2026"
+  "texto": "Ayuda · PapelesPrestación por nacimiento de la madreAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que os dieron.Por pedirPedidaConcedidaNo nos corresponde Guía generalSu sueldo, 19 semanasDesde el día siguiente al nacimiento. Hay 5 años para pedirla, pero solo se pagan 3 meses hacia atrás desde la solicitud.Ir a la sede de la Seguridad Social Ver la guía completa Fuentes · revisado el 30 nov 2026"
  },
  "food_try 2026-02-13 -": {
   "clase": "entry cat-food",

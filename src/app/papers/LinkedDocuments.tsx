@@ -55,7 +55,7 @@ export function LinkedDocuments({ entry }: { entry: Entry<'procedure'> | Entry<'
           ))}
         </ul>
       ) : (
-        <p className="quiet-note">{entry.type === 'procedure' ? 'Los que os pidieron o los que obtuvisteis con este trámite.' : 'El informe, la receta o lo que os dieron.'}</p>
+        <p className="quiet-note">{entry.type === 'procedure' ? 'Los que os pidieron o los que os dieron.' : 'El informe, la receta o lo que os dieron.'}</p>
       )}
       <OptionSheet
         open={open}

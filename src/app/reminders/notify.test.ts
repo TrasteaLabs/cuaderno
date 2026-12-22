@@ -89,6 +89,16 @@ describe('Avisos programados: icono y color (H10)', () => {
     expect(String(all()[0].body)).toContain('desde las 13:05')
   })
 
+  it('con un despertar abierto, «sin sueño apuntado» cuenta desde que se despertó (029)', async () => {
+    const prefs = JSON.stringify({ forgotten: true, noLogHours: 6, longSleepHours: null })
+    vi.setSystemTime(new Date('2026-11-08T07:05'))
+    const night = sleep('2026-11-07T21:00', 'noche')
+    ;(night.data as { wakes: unknown }).wakes = [{ start: new Date('2026-11-08T07:00').toISOString(), end: null }]
+    await syncSleepReminders(store({ sleep_reminders: prefs }, [night]), child)
+    expect(all().map((n) => n.id)).toEqual([103])
+    expect(String(all()[0].body)).toContain('desde las 07:00')
+  })
+
   it('los de alimentación llevan la «J.» y el salvia', async () => {
     const prefs = JSON.stringify({ followUp: true, followUpHour: 10, weekly: false, weekday: 6, weeklyHour: 10 })
     const pera = { id: 'f1', type: 'food_try', date: '2026-11-08', data: { foodName: 'Pera', reaction: null } } as unknown as Entry

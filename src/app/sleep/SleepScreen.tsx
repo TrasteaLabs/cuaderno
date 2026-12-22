@@ -1,225 +1,178 @@
-import { Icon } from '../../ui/icons/Icon'
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
 import { useChild } from '../child'
-import { useLive, useLiveOrFail } from '../services'
-import { useNav } from '../router'
-import { PageHead, Screen, Section, EmptyState } from '../../ui/Screen'
-import { GuideBlock, GuideRow, GuideSource } from '../guides/Guide'
-import { HoursRange } from './HoursRange'
-import sleepContent from '../../content/sleep.json'
-import { articleForAge, CONSULTAR_SUENO, DORMIR_SEGURO, RUTINAS, SLEEP_AGE_ARTICLES } from '../../content/guides'
-import { addDays, diffDays, parseDate, today } from '../../domain/dates'
-import { sleepRhythm, type Range } from '../../domain/sleepRhythm'
-import { guideForAge } from './ageGuide'
-import { TrendPanel, dayLabel, type Period, type TrendTab } from './trends/TrendsTabs'
-import { statsRange, weeksRange } from '../../domain/sleepTrends'
+import { useParams } from '../router'
+import { useLiveOrFail } from '../services'
+import { Icon } from '../../ui/icons/Icon'
+import { PageHead, Screen } from '../../ui/Screen'
+import { addDays, diffDays, formatCompactDate, formatFieldDate, parseDate, today } from '../../domain/dates'
+import { currentSleepDay } from '../../domain/sleepEdit'
+import { lastWholeDay, WEEK } from '../../domain/sleepTrends'
+import type { IsoDate } from '../../domain/types'
 import { useSleepSheet } from './SleepSheet'
-import { to } from '../../domain/paths'
-import { TurtlePerch } from '../assistant/TurtlePerch'
+import { SleepGuideScreen } from './SleepGuideScreen'
+import { DayPanel } from './DayPanel'
+import { WeekPanel } from './WeekPanel'
+import { ChangePanel } from './ChangePanel'
+import './sleep.css'
 
-type Tab = TrendTab | 'guia'
+type View = 'dia' | 'semana' | 'evolucion'
+const VIEWS: { id: View; label: string; step: number; prev: string; next: string }[] = [
+  { id: 'dia', label: 'Día', step: 1, prev: 'Día anterior', next: 'Día siguiente' },
+  { id: 'semana', label: 'Semana', step: WEEK, prev: 'Semana anterior', next: 'Semana siguiente' },
+  { id: 'evolucion', label: 'Evolución', step: 8 * WEEK, prev: 'Ocho semanas antes', next: 'Ocho semanas después' },
+]
 
-const sourceMap = new Map(sleepContent.sources.map((s) => [s.id, s]))
-const sourcesOf = (ids: string[]) => [...new Set(ids)].map((id) => sourceMap.get(id)).filter(Boolean).map((s) => ({ title: s!.title, org: s!.org, url: s!.url, date: s!.date }))
+/** Lo que se lee de más por detrás de lo que se ve: la semana de antes, para comparar, y las dos que mira lo que viene. */
+const MARGIN_DAYS = 24
+
+/** «15–21 dic», «29 nov – 5 dic». */
+function spanText(from: IsoDate, to: IsoDate, now: Date): string {
+  if (from >= to) return formatCompactDate(to, now)
+  const sameMonth = from.slice(0, 7) === to.slice(0, 7)
+  return sameMonth ? `${parseDate(from).getDate()}–${formatCompactDate(to, now)}` : `${formatCompactDate(from, now)} – ${formatCompactDate(to, now)}`
+}
 
 /**
- * Sueño (S4–S6, S11, D54): «Tendencias y estadísticas», como en Napper.
- * - Arriba, el periodo: una semana (días) u ocho semanas (semanas), con flechas o deslizando.
- * - Pestañas: Resumen de sueño, Siestas, Tiempo despierta, Sueño nocturno y Tomas (gráficas por
- *   día o por semana, con su promedio y lo habitual) y Guía (lo general para su edad).
- * - «Su ritmo» sale (23/10/2026): lo que contaba ya está en Sueño de hoy y en estas pestañas.
- * - «Cómo cambia» sale: «Semanas» ya enseña la evolución semana a semana.
- * Todo describe lo que ha pasado; nada dice lo que «toca».
+ * Sueño (D115), una sola pantalla con lo apuntado a tres distancias y el mismo control de fechas en las tres:
+ * - **Día**: lo de ahora, los botones para apuntar y lo apuntado ese día.
+ * - **Semana**: sus siete últimos días enteros, con su media y lo habitual.
+ * - **Evolución**: las ocho últimas semanas, una al lado de otra.
+ * Lo general para su edad va aparte, en la guía. Todo describe lo que ha pasado; nada dice lo que «toca» (D19).
  */
 export function SleepScreen() {
+  const born = useChild().data.born !== false
+  return born ? <Sleep /> : <SleepGuideScreen />
+}
+
+function Sleep() {
   const child = useChild()
   const sheet = useSleepSheet()
-  const day = today()
-  const born = child.data.born !== false
-  const ageDays = born ? diffDays(child.data.birthDate, day) : -1
-  const months = born ? ageDays / 30.4375 : 0
-  const guide = guideForAge(months)
-  const [tab, setTab] = useState<Tab>(born ? 'resumen' : 'guia')
-  const [mode, setMode] = useState<'dias' | 'semanas'>('dias')
-  // El domingo de la semana que se ve (la de hoy al entrar).
-  const thisSunday = addDays(day, (7 - parseDate(day).getDay()) % 7)
-  const [sunday, setSunday] = useState(thisSunday)
-  const monday = addDays(sunday, -6)
-  const firstShown = mode === 'dias' ? monday : addDays(monday, -7 * 7)
+  const params = useParams()
+  const birth = child.data.birthDate
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 30_000)
+    return () => clearInterval(t)
+  }, [])
+  const day = today(now)
 
-  // Las últimas 9 semanas como mínimo (su total habitual, en la Guía) y lo que haga falta para el periodo que se ve.
-  const from = [addDays(day, -63), addDays(firstShown, -8)].sort()[0]
+  const [view, setView] = useState<View>(() => VIEWS.find((v) => v.id === params.vista)?.id ?? 'dia')
+  // El último día que se ve en cada vista; null, el de ahora.
+  const [ends, setEnds] = useState<Record<View, IsoDate | null>>(() => ({ dia: params.dia && params.dia <= day ? params.dia : null, semana: null, evolucion: null }))
+  const { step, prev, next } = VIEWS.find((v) => v.id === view)!
+
+  // De ocho en ocho semanas, para no leer otra vez con cada flecha.
+  const asked = ends[view] && ends[view] < day ? diffDays(ends[view], day) : 0
+  const from = addDays(day, -(Math.ceil((asked + 1) / (8 * WEEK)) * 8 * WEEK + 8 * WEEK + MARGIN_DAYS))
   const { data } = useLiveOrFail(({ store }) => store.list<'sleep'>({ types: ['sleep'], childId: child.id, from }), [child.id, from], ['sleep'])
-  const sessions = data ?? []
-  const empty = data != null && sessions.length === 0
-  // Vacío solo en estas semanas: puede haber sueños más antiguos.
-  const { data: ever } = useLive(({ store }) => store.count({ types: ['sleep'], childId: child.id }), [child.id], ['sleep'])
 
-  const rhythm = born ? sleepRhythm(sessions, day, ageDays) : null
-  const herTotal = rhythm?.ok ? rhythm.rhythm.total : null
-
-  const period = useMemo<Period | null>(() => {
-    if (!born || !data) return null
-    if (mode === 'dias') {
-      const days = statsRange(data, monday, sunday, child.data.birthDate)
-      return { mode, days, groups: days.map((d) => ({ label: dayLabel(d.date), days: [d] })) }
-    }
-    const weeks = weeksRange(data, sunday, 8, child.data.birthDate)
-    return { mode, days: weeks.flatMap((w) => w.days), groups: weeks.map((w) => ({ label: ['sem.', dayLabel(w.monday)[1]] as [string, string], days: w.days })) }
-  }, [born, data, mode, monday, sunday, child.data.birthDate])
-
-  const canPrev = firstShown > child.data.birthDate
-  const canNext = sunday < thisSunday
-  const step = mode === 'dias' ? 7 : 56
+  const latest = data ? (view === 'dia' ? currentSleepDay(data, now) : lastWholeDay(data, now)) : day
+  // El día que nace, ni la víspera ni la semana de antes.
+  const last = latest < birth ? birth : latest
+  const end = ends[view] && ends[view] < last ? ends[view] : last
+  const start = addDays(end, 1 - step)
+  const canPrev = start > birth
+  const canNext = end < last
+  const setEnd = (v: View, d: IsoDate | null) => setEnds((e) => ({ ...e, [v]: d }))
+  // Cuando lo que se ha tocado desaparece o se apaga (un día de la semana, «Volver a hoy», la última flecha), el foco va a
+  // las fechas y no se pierde.
+  const heading = useRef<HTMLParagraphElement>(null)
+  const refocus = () => setTimeout(() => (!document.activeElement || document.activeElement === document.body || (document.activeElement as HTMLButtonElement).disabled) && heading.current?.focus({ preventScroll: true }), 0)
   const go = (n: -1 | 1) => {
     if (n < 0 ? !canPrev : !canNext) return
-    const next = addDays(sunday, n * step)
-    setSunday(next > thisSunday ? thisSunday : next)
+    const to = addDays(end, n * step)
+    setEnd(view, to >= last ? null : view === 'dia' && to < birth ? birth : to)
+    refocus()
   }
-  // Deslizar a los lados cambia de periodo, como en el resto del sueño.
-  const swipe = useRef<{ x: number; y: number } | null>(null)
-  const trend = TRENDS.some(([id]) => id === tab)
-  const range = mode === 'dias' ? `${shortDate(monday)} – ${shortDate(sunday)}` : `${shortDate(firstShown)} – ${shortDate(sunday)}`
+  const toNow = () => {
+    setEnd(view, null)
+    refocus()
+  }
+  // Deslizar a los lados hace lo mismo que las flechas.
+  const swipe = useSideSwipe(go)
+
+  // De madrugada, con la noche en marcha, el día de ahora aún es el de ayer (D52).
+  const span = spanText(start < birth ? birth : start, end, now)
+  const label = !data ? null : view !== 'dia' ? span : end === last && last !== day ? `Noche del ${formatCompactDate(end, now)}` : formatFieldDate(end, now)
+  // Las flechas del teclado pasan de una pestaña a otra.
+  const tabKeys = (e: KeyboardEvent<HTMLDivElement>) => {
+    const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    if (!by) return
+    const i = (VIEWS.findIndex((v) => v.id === view) + by + VIEWS.length) % VIEWS.length
+    setView(VIEWS[i].id)
+    e.currentTarget.querySelectorAll('button')[i].focus()
+  }
 
   return (
     <div className="sleep-scope" data-night>
-    <Screen
-      title="Sueño"
-      actions={
-        <button className="icon-btn" aria-label="Apuntar un sueño pasado" onClick={() => sheet.open({ step: 'past' })}>
-          <Icon name="add" size="lg" />
-        </button>
-      }
-    >
-      {/* La cabecera de la casa (015): el título a la izquierda, como en todas; antes iba centrado bajo el periodo. */}
-      <PageHead title="Tendencias" />
-
-      {born && trend && (
-        <div className="tperiod night-glass">
-          <button className="tperiod__step" onClick={() => go(-1)} disabled={!canPrev} aria-label={mode === 'dias' ? 'Semana anterior' : 'Ocho semanas antes'}>
-            <Icon name="chevron_left" size="md" />
+      <Screen
+        title="Sueño"
+        actions={
+          <button className="icon-btn" aria-label="Apuntar un sueño pasado" onClick={() => sheet.open({ step: 'past' })}>
+            <Icon name="add" size="lg" />
           </button>
-          <span className="tperiod__range">
-            <Icon name="calendar_today" size="md" /> {range}
-          </span>
-          <button className="tperiod__step" onClick={() => go(1)} disabled={!canNext} aria-label={mode === 'dias' ? 'Semana siguiente' : 'Ocho semanas después'}>
-            <Icon name="chevron_right" size="md" />
-          </button>
-          <button className="tperiod__mode" onClick={() => setMode(mode === 'dias' ? 'semanas' : 'dias')} aria-label={`Ver por ${mode === 'dias' ? 'semanas' : 'días'}`}>
-            {mode === 'dias' ? 'Días' : 'Semanas'}
-          </button>
-        </div>
-      )}
-
-      {born && (
-        <div className="tchips" role="tablist" aria-label="Estadísticas de sueño">
-          {[...TRENDS, ...OTHER].map(([id, label]) => (
-            <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>
-              {label}
+        }
+      >
+        <PageHead title="Sueño" />
+        <div className="segmented" role="tablist" aria-label="Ver el sueño por" onKeyDown={tabKeys}>
+          {VIEWS.map((v) => (
+            <button key={v.id} id={`sueno-${v.id}`} role="tab" aria-selected={view === v.id} aria-controls="sueno-vista" tabIndex={view === v.id ? 0 : -1} onClick={() => setView(v.id)}>
+              {v.label}
             </button>
           ))}
         </div>
-      )}
-
-      {/* La tortuga (005) se apoya en la primera tarjeta de la pestaña, por debajo del periodo y los chips (o en el
-          vacío, o en la primera sección de la guía). Fuera de la clave de la pestaña: al cambiar, se queda sin animarse. */}
-      {tab !== 'guia' && empty && ever != null && (
-        <TurtlePerch screen="sueno">
-          <EmptyState
-            icon={<Icon name="bed" size="xl" />}
-            title={ever ? 'Sin sueños apuntados en las últimas 9 semanas' : 'Aún no hay sueños apuntados'}
-            text={ever ? undefined : 'Tocad «Se ha dormido» en Hoy para empezar a contar.'}
-          />
-        </TurtlePerch>
-      )}
-
-      {trend && !empty && period && (
-        <TurtlePerch screen="sueno">
-        <div
-          className="trends__body"
-          key={`${tab}-${mode}-${sunday}`}
-          onTouchStart={(e) => (swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
-          onTouchEnd={(e) => {
-            const st = swipe.current
-            swipe.current = null
-            if (!st) return
-            const dx = e.changedTouches[0].clientX - st.x
-            const dy = e.changedTouches[0].clientY - st.y
-            if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) go(dx > 0 ? -1 : 1)
-          }}
-        >
-          <TrendPanel tab={tab as TrendTab} period={period} />
+        <div className="sleep-period">
+          <button className="icon-btn" onClick={() => go(-1)} disabled={!canPrev} aria-label={prev}>
+            <Icon name="chevron_left" size="lg" />
+          </button>
+          <p className="sleep-period__label" aria-live="polite" ref={heading} tabIndex={-1}>
+            {label}
+          </p>
+          <button className="icon-btn" onClick={() => go(1)} disabled={!canNext} aria-label={next}>
+            <Icon name="chevron_right" size="lg" />
+          </button>
         </div>
-        </TurtlePerch>
-      )}
 
-      {tab === 'guia' && (
-        <TurtlePerch screen="sueno">
-          <GuideTab guide={guide} herTotal={herTotal} name={child.data.name} born={born} months={months} />
-        </TurtlePerch>
-      )}
-    </Screen>
+        {!data && <div className="skeleton sleep-loading" role="status" aria-busy="true" aria-label="Abriendo" />}
+        {data && (
+          <div className="sleep-panel" id="sueno-vista" role="tabpanel" aria-labelledby={`sueno-${view}`} key={`${view}-${end}`} {...swipe}>
+            {view === 'dia' && <DayPanel sessions={data} date={end} isNow={end === last} now={now} onNow={toNow} />}
+            {view === 'semana' && (
+              <WeekPanel
+                sessions={data}
+                to={end}
+                span={span}
+                isNow={end === last}
+                now={now}
+                onDay={(d) => {
+                  setEnd('dia', d)
+                  setView('dia')
+                  refocus()
+                }}
+              />
+            )}
+            {view === 'evolucion' && <ChangePanel sessions={data} to={end} isNow={end === last} now={now} onNow={toNow} />}
+          </div>
+        )}
+      </Screen>
     </div>
   )
 }
 
-const TRENDS: [Tab, string][] = [
-  ['resumen', 'Resumen de sueño'],
-  ['siestas', 'Siestas'],
-  ['despierta', 'Tiempo sin dormir'],
-  ['noche', 'Sueño nocturno'],
-  ['tomas', 'Tomas'],
-]
-const OTHER: [Tab, string][] = [['guia', 'Guía']]
-const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
-const shortDate = (date: string) => {
-  const d = parseDate(date)
-  return `${d.getDate()} ${MONTHS[d.getMonth()]}`
-}
-
-/* ── Guía ─────────────────────────────────────────────────────────────── */
-
-const GUIDE_ICON: Record<string, ReactNode> = {
-  'dormir-seguro': <Icon name="verified_user" size="lg" />,
-  rutinas: <Icon name="wb_twilight" size="lg" />,
-  'consultar-sueno': <Icon name="stethoscope" size="lg" />,
-}
-
-/**
- * Guía (D29): la referencia de horas para su edad con su rango encima y, debajo, las guías de sueño
- * como artículos: dormir seguro, cómo duerme a su edad, rutinas y cuándo consultar.
- */
-function GuideTab({ guide, herTotal, name, born, months }: { guide: ReturnType<typeof guideForAge>; herTotal: Range | null; name: string; born: boolean; months: number }) {
-  const nav = useNav()
-  const age = articleForAge(SLEEP_AGE_ARTICLES, born ? months : -1)
-  const rows = [DORMIR_SEGURO, age, RUTINAS, CONSULTAR_SUENO]
-  return (
-    <>
-      {guide?.totalHours && (
-        <Section kicker={`Para su edad · ${guide.label}`}>
-          <GuideBlock footer={<GuideSource sources={sourcesOf(guide.totalHours.sources)} reviewedAt={sleepContent.reviewedAt} />}>
-            <HoursRange min={guide.totalHours.min} max={guide.totalHours.max} her={born ? herTotal : null} name={name} />
-          </GuideBlock>
-        </Section>
-      )}
-
-      <Section kicker="Guías de sueño">
-        <ul className="list">
-          {rows.map((a) => (
-            <GuideRow key={a.id} article={a} tone="sleep" thumb={GUIDE_ICON[a.id] ?? <Icon name="nights_stay" size="lg" />} onOpen={() => nav.push(to.guide(a.id))} />
-          ))}
-        </ul>
-      </Section>
-
-      <Section kicker="Otras edades">
-        <div className="chips">
-          {SLEEP_AGE_ARTICLES.filter((a) => a.id !== age.id).map((a) => (
-            <button key={a.id} className="chip" onClick={() => nav.push(to.guide(a.id))}>
-              {a.kicker.split(' · ').pop()}
-            </button>
-          ))}
-        </div>
-      </Section>
-    </>
-  )
+/** Deslizar a los lados: hacia la derecha, lo de antes; hacia la izquierda, lo de después. */
+function useSideSwipe(go: (n: -1 | 1) => void) {
+  const from = useRef<{ x: number; y: number } | null>(null)
+  return {
+    onTouchStart: (e: TouchEvent) => {
+      from.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
+    },
+    onTouchEnd: (e: TouchEvent) => {
+      const s = from.current
+      from.current = null
+      if (!s) return
+      const dx = e.changedTouches[0].clientX - s.x
+      const dy = e.changedTouches[0].clientY - s.y
+      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) go(dx > 0 ? -1 : 1)
+    },
+  }
 }

@@ -23,7 +23,7 @@ import { SyncScreen } from './settings/SyncScreen'
 import { CameraScreen } from './memories/CameraScreen'
 import { photoTitle } from './memories/photoTitle'
 import { SleepScreen } from './sleep/SleepScreen'
-import { SleepTodayScreen } from './sleep/SleepTodayScreen'
+import { SleepGuideScreen } from './sleep/SleepGuideScreen'
 import { ContactsScreen } from './papers/ContactsScreen'
 import { FeedingScreen } from './food/FeedingScreen'
 import { ConsultationsScreen } from './health/ConsultationsScreen'
@@ -49,8 +49,8 @@ const SCREENS: [string, () => ReactNode, RegExp][] = [
 
 /** Las que, si no se podía leer, se pintaban vacías o decían que no hay nada apuntado (028). */
 const MUST_FAIL: [string, () => ReactNode][] = [
-  ['Tendencias', () => <SleepScreen />],
-  ['Sueño de hoy', () => <SleepTodayScreen />],
+  ['Sueño', () => <SleepScreen />],
+  ['Guía de sueño', () => <SleepGuideScreen />],
   ['Médicos y centros', () => <ContactsScreen />],
   ['Alimentación', () => <FeedingScreen />],
   ['Consultas', () => <ConsultationsScreen />],

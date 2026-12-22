@@ -54,7 +54,7 @@ export const NO_TURTLE_ROUTES: readonly string[] = [
   '/consultas',
   '/medicacion',
   '/contactos',
-  '/sueno-hoy',
+  '/sueno/guia',
   '/ajustes',
   '/avisos',
   '/alimentacion/guia',

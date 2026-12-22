@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { closeWakeAt, currentSleepDay, finishAt, nightEve, openWakeAt, placeClock, startAt, wakesProblem, wasFed } from './sleepEdit'
+import { closeWakeAt, continuesSleep, currentSleepDay, dropsLater, finishAt, finishLeftOpen, nightEve, openWakeAt, placeClock, startAt, wakesProblem, wasFed } from './sleepEdit'
 import type { Entry, SleepData } from './types'
 
 const at = (day: number, h: number, m = 0) => new Date(2027, 2, day, h, m)
@@ -71,5 +71,29 @@ describe('A qué día pertenece ahora (D52)', () => {
   it('una noche que empieza pasada la medianoche es de la víspera', () => {
     expect(nightEve(at(20, 0, 30))).toBe('2027-03-19')
     expect(nightEve(at(20, 21))).toBe('2027-03-20')
+  })
+})
+
+describe('El sueño que se dejó abierto al despertarse (D115)', () => {
+  const open = (h: number) => mk(at(19, 21), null, 'noche', { wakes: [{ start: at(20, h).toISOString(), end: null }] })
+  it('se cierra a la hora de ese despertar, y solo si lo nuevo empieza después', () => {
+    const night = open(7)
+    expect(finishLeftOpen([night], at(20, 9))).toMatchObject({ entry: night, data: { end: at(20, 7).toISOString(), wakes: [] } })
+    expect(finishLeftOpen([night], at(20, 6))).toBeNull()
+    expect(finishLeftOpen([mk(at(19, 21), null, 'noche')], at(20, 9))).toBeNull()
+    expect(finishLeftOpen([mk(at(19, 21), at(20, 7), 'noche')], at(20, 9))).toBeNull()
+  })
+
+  it('dormirse otra vez de madrugada sigue la misma noche; a media mañana o por la noche, no', () => {
+    const night = open(3)
+    expect(continuesSleep([night], at(20, 3, 30))).toBe(night)
+    expect(continuesSleep([open(7)], at(20, 9, 30))).toBeNull()
+    expect(continuesSleep([open(7)], at(20, 21))).toBeNull()
+  })
+
+  it('terminarlo antes de un despertar ya cerrado quita lo que durmió después', () => {
+    const d = mk(at(19, 21), at(20, 11), 'noche', { wakes: [{ start: at(20, 7).toISOString(), end: at(20, 9, 30).toISOString() }] }).data
+    expect(dropsLater(d, at(20, 7))).toBe(true)
+    expect(dropsLater(d, at(20, 10, 45))).toBe(false)
   })
 })

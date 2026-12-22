@@ -79,6 +79,8 @@ final class SleepWidget {
         /** Dormida desde (en un despertar de la noche, cuándo empezó la noche). */
         long sleepStart;
         int wakes;
+        /** Lo que ha estado despierto dentro de este sueño, en ms: el reloj de «Durmiendo» no lo cuenta (D115). */
+        long awakeMs;
         String notify = "always";
         /** El niño de la foto (017): su id ("" en una foto de antes) y, con hermanos, su nombre de pila ("" si no). */
         String child = "";
@@ -99,7 +101,7 @@ final class SleepWidget {
         long noted;
 
         String signature() {
-            return mode + "|" + kind + "|" + (stale && noted > 0 ? noted : since);
+            return mode + "|" + (stale && noted > 0 ? noted : since);
         }
     }
 
@@ -203,6 +205,33 @@ final class SleepWidget {
         return h >= 19 || h < 5 ? "noche" : "siesta";
     }
 
+    /** Lo que duró una siesta, al minuto: de las 15:15 a las 15:48 son 33, como en la app (D115). */
+    static long napMinutes(long start, long end, long awakeMs) {
+        return Math.max(0, end / MIN - start / MIN - Math.round(awakeMs / (double) MIN));
+    }
+
+    /**
+     * Un sueño en marcha a esa hora, como `runningKind` en la app (D115): el que se guardó al dormirse, o noche si ya no
+     * puede ser una siesta (empezó de madrugada, llega de la tarde a pasar la medianoche, o desde las 18:00 dura 2 h 30 o
+     * llega a las 23:00).
+     */
+    static String runningKind(String kind, long start, long now) {
+        if ("noche".equals(kind) || start <= 0) return kind;
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(start);
+        int h = c.get(Calendar.HOUR_OF_DAY);
+        if (h < 6) return "noche";
+        if (h < 16) return kind;
+        c.add(Calendar.DAY_OF_MONTH, 1);
+        c.set(Calendar.HOUR_OF_DAY, 0);
+        c.set(Calendar.MINUTE, 0);
+        c.set(Calendar.SECOND, 0);
+        c.set(Calendar.MILLISECOND, 0);
+        long midnight = c.getTimeInMillis();
+        if (now > midnight) return "noche";
+        return h >= 18 && (now >= midnight - 60 * MIN || now - start >= 150 * MIN) ? "noche" : kind;
+    }
+
     static State compute(Context ctx, long now) {
         State s = new State();
         String raw = prefs(ctx).getString(K_SNAPSHOT, null);
@@ -225,6 +254,7 @@ final class SleepWidget {
             s.kind = sleep.optString("kind", "siesta");
             s.sleepStart = sleep.optLong("start");
             s.wakes = sleep.optInt("wakes");
+            s.awakeMs = sleep.optLong("awakeMs");
             if (!sleep.isNull("openWake")) {
                 s.mode = Mode.NIGHT_WAKE;
                 s.since = sleep.optLong("openWake");
@@ -268,13 +298,21 @@ final class SleepWidget {
                     s.since = at;
                     s.sleepStart = at;
                     s.wakes = 0;
+                    s.awakeMs = 0;
                     sleepTaps.add(at);
                     break;
                 case "wake":
+                    // Con un botón pintado cuando aún parecía una siesta, si ya es la noche no la termina (D115).
+                    if ("noche".equals(runningKind(s.kind, s.sleepStart, at))) {
+                        s.kind = "noche";
+                        s.mode = Mode.NIGHT_WAKE;
+                        s.since = at;
+                        break;
+                    }
                     // Una siesta terminada desde el widget cuenta ya en el resumen.
                     if (!"noche".equals(s.kind) && s.sleepStart > 0) {
                         s.dayNaps++;
-                        s.dayNapMinutes += Math.max(0, (at - s.sleepStart) / MIN);
+                        s.dayNapMinutes += napMinutes(s.sleepStart, at, s.awakeMs);
                     }
                     s.mode = Mode.AWAKE;
                     s.since = at;
@@ -285,6 +323,7 @@ final class SleepWidget {
                     break;
                 case "backToSleep":
                     s.mode = Mode.ASLEEP;
+                    s.awakeMs += Math.max(0, at - s.since);
                     s.since = s.sleepStart;
                     s.wakes++;
                     break;
@@ -295,6 +334,8 @@ final class SleepWidget {
                     break;
             }
         }
+
+        if (s.mode == Mode.ASLEEP || s.mode == Mode.NIGHT_WAKE) s.kind = runningKind(s.kind, s.sleepStart, now);
 
         // Lo que viene (D111): una sola propuesta, la del último despertar de la foto. Si desde entonces se ha
         // tocado «Se ha dormido», ya no vale (sale de otro despertar): nada hasta que la app pinte la nueva.
@@ -411,6 +452,11 @@ final class SleepWidget {
         return new String[] { naps, night, next };
     }
 
+    /** Desde cuándo cuenta el reloj: durmiendo, solo lo dormido, como en la app (D115). */
+    static long clockStart(State s) {
+        return s.mode == Mode.ASLEEP ? s.since + s.awakeMs : s.since;
+    }
+
     static String nextText(State s) {
         return ("noche".equals(s.nextKind) ? "noche " : "siesta ") + toward(s.nextLo) + " " + range(s.nextLo, s.nextHi);
     }
@@ -497,7 +543,7 @@ final class SleepWidget {
         boolean awakeIcon = s.mode == Mode.AWAKE || s.mode == Mode.NIGHT_WAKE;
         v.setImageViewResource(R.id.widget_icon, awakeIcon ? R.drawable.ic_stat_sun : R.drawable.ic_stat_moon);
 
-        long base = s.since > 0 ? SystemClock.elapsedRealtime() - (now - s.since) : 0;
+        long base = s.since > 0 ? SystemClock.elapsedRealtime() - (now - clockStart(s)) : 0;
         boolean clockRuns = s.since > 0 && (s.mode == Mode.AWAKE || s.mode == Mode.ASLEEP || s.mode == Mode.NIGHT_WAKE);
         boolean withNext = s.mode == Mode.AWAKE && s.nextKind != null;
 
@@ -627,7 +673,7 @@ final class SleepWidget {
             .setDeleteIntent(broadcast(ctx, ACTION_DISMISSED, null, 21));
         if (s.since > 0) {
             // El reloj lo cuenta Android, junto a «Cuaderno», sin la app.
-            b.setWhen(s.since).setShowWhen(true).setUsesChronometer(true);
+            b.setWhen(clockStart(s)).setShowWhen(true).setUsesChronometer(true);
         } else {
             b.setShowWhen(false);
         }

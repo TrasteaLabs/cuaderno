@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { napCount, rhythmDay, sleepRhythm, typicalRange } from './sleepRhythm'
+import { rhythmDay, sleepRhythm } from './sleepRhythm'
+import { typicalRange } from './sleep'
 import { toIsoDate } from './dates'
 import type { Entry, SleepWake } from './types'
 
@@ -33,9 +34,8 @@ describe('Un día de su ritmo (de 18:00 a 18:00)', () => {
   const now = at(20, 12)
   it('junta la noche de la víspera con el día y lo da por completo', () => {
     const d = rhythmDay(day(10), iso(10), 6, now)
-    expect(d.night).toMatchObject({ bedtime: 8 * 60 + 45, wake: 7 * 60, wakings: 1 })
+    expect(d.night).toMatchObject({ bedtime: 8 * 60 + 45, wake: 7 * 60 })
     expect(d.night!.minutes).toBe(10 * 60 + 15)
-    expect(d.naps).toBe(2)
     expect(d.complete).toBe(true)
     expect(d.totalMinutes).toBe(10 * 60 + 15 + 60 + 90)
   })
@@ -57,20 +57,11 @@ describe('Un día de su ritmo (de 18:00 a 18:00)', () => {
     expect(d.night!.bedtime).toBe(12 * 60 + 30)
   })
 
-  it('una noche partida en dos registros suma un despertar', () => {
+  it('una noche partida en dos registros va de que se duerme en el primero a que se despierta del último', () => {
     const s = [mk(at(9, 21), at(10, 2), 'noche', { wakings: 0 }), mk(at(10, 2, 30), at(10, 7), 'noche', { wakings: 1 })]
     const d = rhythmDay(s, iso(10), 6, now)
-    expect(d.night!.wakings).toBe(2)
     expect(d.night!.bedtime).toBe(9 * 60)
     expect(d.night!.wake).toBe(7 * 60)
-  })
-
-  it('el tramo más largo sale de los despertares apuntados', () => {
-    const wakes = [{ start: at(10, 1).toISOString(), end: at(10, 1, 20).toISOString() }]
-    const d = rhythmDay([mk(at(9, 21), at(10, 7), 'noche', { wakes })], iso(10), 6, now)
-    expect(d.night!.longest).toBe(5 * 60 + 40)
-    // Sin detalle, no se sabe
-    expect(rhythmDay([mk(at(9, 21), at(10, 7), 'noche', { wakings: 2 })], iso(10), 6, now).night!.longest).toBeNull()
   })
 
   it('el día de hoy no está completo hasta las 18:00', () => {
@@ -101,8 +92,7 @@ describe('Su ritmo', () => {
     expect(r.rhythm.fullDays).toBe(6)
     expect(r.rhythm.wake).toMatchObject({ lo: 420, hi: 420 })
     expect(r.rhythm.bedtime!.lo).toBeGreaterThanOrEqual(8 * 60 + 30)
-    expect(r.rhythm.naps).toMatchObject({ mode: 2, modeDays: 6, mixed: false })
-    expect(r.rhythm.awake.map((a) => a.slot)).toContain('levantarse')
+    expect(r.rhythm.total).toMatchObject({ n: 6 })
   })
 
   it('si en 7 días no hay bastante, mira 14', () => {
@@ -111,44 +101,15 @@ describe('Su ritmo', () => {
   })
 })
 
-describe('Siestas al día', () => {
-  it('lo habitual y si alterna', () => {
-    const days = [1, 1, 2, 1, 2, 1, 1].map((naps) => ({ naps })) as Parameters<typeof napCount>[0]
-    expect(napCount(days)).toMatchObject({ mode: 1, modeDays: 5, mixed: false })
-    const mixed = [1, 2, 2, 1, 2, 1, 1].map((naps) => ({ naps })) as Parameters<typeof napCount>[0]
-    expect(napCount(mixed)).toMatchObject({ mode: 1, mixed: true })
-  })
-})
-
-describe('Día natural (franja de 0:00 a 24:00)', () => {
-  it('parte en dos filas un sueño que cruza la medianoche, sin duplicar ni tocar el registro', async () => {
-    const { calendarDay } = await import('./sleepRhythm')
-    const night = mk(at(9, 20, 30), at(10, 7), 'noche')
-    const before = JSON.stringify(night)
-    const now = at(10, 12)
-    const d9 = calendarDay([night], iso(9), now)
-    const d10 = calendarDay([night], iso(10), now)
-    expect(d9.segments[0]).toMatchObject({ cutStart: false, cutEnd: true, minutes: 630 })
-    expect(d10.segments[0]).toMatchObject({ cutStart: true, cutEnd: false, minutes: 630 })
-    const drawn = [...d9.segments, ...d10.segments].reduce((a, s) => a + (s.to - s.from) / 60000, 0)
-    expect(drawn).toBe(630)
-    expect(JSON.stringify(night)).toBe(before)
-  })
-})
-
 describe('Despertares con y sin hora', () => {
   it('cuenta el total escrito y los que tienen hora, sin inventar', async () => {
-    const { wakeCount, allWakesTimed } = await import('./sleep')
+    const { wakeCount } = await import('./sleep')
     const w = (h: number) => ({ start: at(10, h).toISOString(), end: at(10, h, 20).toISOString() })
     const base = { start: at(9, 21).toISOString(), end: at(10, 7).toISOString(), kind: 'noche' as const }
     expect(wakeCount({ ...base, wakings: 3 })).toBe(3)
     expect(wakeCount({ ...base, wakes: [w(1), w(3)] })).toBe(2)
     expect(wakeCount({ ...base, wakings: 3, wakes: [w(1)] })).toBe(3)
     expect(wakeCount({ ...base, wakes: [] })).toBeNull()
-    expect(allWakesTimed({ ...base, wakings: 3, wakes: [w(1)] })).toBe(false)
-    expect(allWakesTimed({ ...base, wakes: [w(1)] })).toBe(true)
-    expect(allWakesTimed({ ...base, wakings: 0 })).toBe(true)
-    expect(allWakesTimed({ ...base, wakings: 2 })).toBe(false)
   })
 
   it('la noche cuenta lo dormido: el despertar de 1 h se resta (D100; antes no, D21)', () => {

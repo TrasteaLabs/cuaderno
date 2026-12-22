@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { FORGOTTEN_NAP_HOURS, sleepIssues } from './sleepCheck'
+import { FORGOTTEN_NAP_HOURS, FORGOTTEN_NIGHT_HOURS, forgottenHours, sleepIssues } from './sleepCheck'
 import { sleepDayDetail } from './sleepDay'
 import { dayStats, mean, statsRange } from './sleepTrends'
 import type { Entry } from './types'
@@ -44,6 +44,13 @@ describe('lo raro de lo apuntado (D100)', () => {
     expect(issues.get(running.id)).toEqual({ kind: 'long', hours: 6 })
     expect(sleepIssues([mk(at(25, 10), null, 'siesta')], at(25, 12)).size).toBe(0)
     expect(FORGOTTEN_NAP_HOURS).toBe(4)
+  })
+
+  it('acostado a las 18:45, no parece olvidado a las 4 h: a esa hora ya es la noche (D115)', () => {
+    const early = mk(at(24, 18, 45), null, 'siesta')
+    expect(forgottenHours(early.data)).toBe(FORGOTTEN_NIGHT_HOURS)
+    expect(sleepIssues([early], at(24, 23, 30)).size).toBe(0)
+    expect(forgottenHours(mk(at(24, 13), null, 'siesta').data)).toBe(FORGOTTEN_NAP_HOURS)
   })
 
   it('un día con un sueño marcado no entra en la media, y vuelve a entrar al corregirlo', () => {

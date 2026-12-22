@@ -39,8 +39,9 @@ export const to = {
   medications: path('/medicacion'),
   contacts: path('/contactos'),
   growth: path('/crecimiento'),
-  sleepTrends: path('/sueno'),
-  sleepToday: (params?: { dia?: string }) => path(`/sueno-hoy${query(params)}`),
+  /** El sueño (D115): hoy, o ese `dia` (desde el Diario), o en la semana. */
+  sleep: (params?: { dia?: string; vista?: 'semana' | 'evolucion' }) => path(`/sueno${query(params)}`),
+  sleepGuide: path('/sueno/guia'),
   settings: path('/ajustes'),
   notifications: path('/avisos'),
   feeding: path('/alimentacion'),

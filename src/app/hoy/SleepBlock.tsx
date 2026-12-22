@@ -9,7 +9,7 @@ import { to } from '../../domain/paths'
 import { keep } from '../../ui/text'
 import { useNav } from '../router'
 import { SleepArc } from '../sleep/SleepArc'
-import { arcStatus } from '../sleep/arcStatus'
+import { nowStatus } from '../sleep/arcStatus'
 import { useSleepSheet, sleepActions } from '../sleep/SleepSheet'
 import { looksForgotten } from '../sleep/reminders'
 import { useSleepReminderPrefs } from '../sleep/useSleepReminderPrefs'
@@ -18,9 +18,9 @@ import { useSleepReminderPrefs } from '../sleep/useSleepReminderPrefs'
 const STARS = 8
 
 /**
- * Sueño de hoy en Hoy (S9, D30): el arco pequeño del día (o de la noche en marcha), la próxima
- * siesta como rango y los dos botones, que abren la hoja del sueño con la hora para corregir
- * (D52). Al tocarlo se abre «Sueño de hoy».
+ * El sueño en Hoy (S9, D30, D115): el arco pequeño del día (o de la noche en marcha), lo que lleva durmiendo o sin
+ * dormir, lo que viene y los dos botones, que abren la hoja del sueño con la hora para corregir (D52). Al tocarlo se
+ * abre Sueño.
  *
  * Es siempre de noche (`[data-night]`, encargo 001): con el sueño en marcha lleva `data-asleep` y dentro se encienden
  * sus ocho estrellas y su resplandor; al despertar, amanece dentro del bloque. Nada de esto sale del bloque: ni la
@@ -36,7 +36,7 @@ export function SleepBlock({ sessions, day, ageDays }: { sessions: Entry<'sleep'
   const nightRunning = running?.data.kind === 'noche'
   const arc = nightRunning ? nightArc(sessions, currentSleepDay(sessions, now), ageDays, now) : dayArc(sessions, day, ageDays, now)
   const acts = sleepActions(running)
-  const status = arcStatus({ arc, running, awakeSince: t.awakeSince, isToday: true, now })
+  const status = nowStatus({ arc, running, awakeSince: t.awakeSince, now })
   const [dismissed, setDismissed] = useState<string | null>(null)
   // Con «Cronómetro olvidado» apagado en Ajustes › Notificaciones, tampoco sale aquí (013); se entera al momento.
   const prefs = useSleepReminderPrefs()
@@ -49,7 +49,6 @@ export function SleepBlock({ sessions, day, ageDays }: { sessions: Entry<'sleep'
     setWasAsleep(asleep)
     setDawn(!asleep)
   }
-  const naps = arc.items.filter((i) => i.kind === 'siesta').length
 
   return (
     <section className="sleep-day" data-night data-asleep={asleep ? '' : undefined} aria-label="Sueño de hoy">
@@ -64,12 +63,12 @@ export function SleepBlock({ sessions, day, ageDays }: { sessions: Entry<'sleep'
         )}
         {dawn && !asleep && <span className="sleep-day__dawn" onAnimationEnd={() => setDawn(false)} />}
       </div>
-      <button className="sleep-day__open" onClick={() => nav.push(to.sleepToday())}>
-        <SleepArc arc={arc} now={now} size="mini" label={nightRunning ? 'La noche en curso' : `Hoy, ${naps} ${naps === 1 ? 'siesta apuntada' : 'siestas apuntadas'}${arc.proposal ? (arc.proposal.kind === 'siesta' ? ' y la próxima sombreada' : ' y la noche sombreada') : ''}`} />
+      <button className="sleep-day__open" onClick={() => nav.push(to.sleep())}>
+        <SleepArc arc={arc} now={now} size="mini" />
         <span className="sleep-day__status">
           <span className="sleep-day__label">{status.label}</span>
-          {status.big && <span className={`sleep-day__big ${status.big.includes('–') ? 'is-long' : ''}`}>{keep(status.big)}</span>}
-          {!status.big && status.small && <span className="sleep-day__small">{status.small}</span>}
+          {status.big && <span className="sleep-day__big">{keep(status.big)}</span>}
+          {status.small && <span className="sleep-day__small">{[status.small, status.wakes].filter(Boolean).join(', ')}</span>}
         </span>
         <Icon name="chevron_right" size="md" className="sleep-day__go" />
       </button>

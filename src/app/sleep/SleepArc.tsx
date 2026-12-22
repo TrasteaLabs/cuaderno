@@ -1,18 +1,21 @@
 import { useRef, type ReactNode } from 'react'
 import type { Arc } from '../../domain/sleepArc'
 import { useFresh } from '../../ui/fresh'
-import { useSvgTextScale } from '../../ui/svgScale'
+import { textZoom, useSvgTextScale } from '../../ui/svgScale'
 
 /**
- * El arco de «Sueño de hoy» (S9, D30), al estilo de Napper: 270° abiertos por abajo.
+ * El arco del sueño (S9, D30), al estilo de Napper: 270° abiertos por abajo.
  * - Día: de que se levanta (sol) a que se acuesta (luna). Siestas en arena; lo que viene (D111),
- *   sombreado: entre qué horas se dormiría si aguanta lo que suele, lo mismo que dice la cuenta atrás.
+ *   sombreado: entre qué horas se dormiría si aguanta lo que suele, las mismas que dice la línea del centro.
  * - Noche: de que se acuesta a que se levanta, con la medianoche marcada y los despertares
  *   como huecos.
+ * - Entero (D115): un día que ya ha terminado, de que se levantó a que se levantó al día siguiente.
  * Cada franja lleva su hora de inicio y de fin en sus extremos, cuando caben.
  */
 
 const SWEEP = 270
+/** Lo que ocupa «Medianoche», en anchos de cifra: sus letras son más anchas, con un poco de aire a los lados. */
+const NOTE_CHARS = 13
 const START_DEG = 225
 
 interface Geometry {
@@ -38,17 +41,14 @@ export function SleepArc({
   size = 'big',
   label,
   children,
-  startText,
-  endText: endTextProp,
   onItem,
 }: {
   arc: Arc
   now: Date
   size?: 'big' | 'mini'
-  label: string
+  /** Su nombre, si se tocan sus franjas. Sin él es un dibujo: lo que enseña está escrito al lado. */
+  label?: string
   children?: ReactNode
-  startText?: string
-  endText?: string
   /** Tocar una siesta o una noche del arco (AN-02): se abre para corregirla en el sitio. */
   onItem?: (id: string) => void
 }) {
@@ -86,13 +86,14 @@ export function SleepArc({
     return out
   }
   const big = size === 'big'
+  const next = arc.proposal
   const nowMs = now.getTime()
   const showNow = nowMs > arc.start && nowMs < arc.end
   const labelR = g.r + 30
-  const midnight = arc.mode === 'noche' ? new Date(arc.start).setHours(24, 0, 0, 0) : null
-  const startIcon = arc.mode === 'dia' ? 'sun' : 'moon'
+  const midnight = arc.mode === 'dia' ? null : new Date(arc.start).setHours(24, 0, 0, 0)
+  const startIcon = arc.mode === 'noche' ? 'moon' : 'sun'
   const endIcon = arc.mode === 'dia' ? 'moon' : 'sun'
-  const endText = endTextProp ?? (arc.endKnown ? clock(arc.end) : arc.usualBed ? `${clock(arc.usualBed.lo)}–${clock(arc.usualBed.hi)}` : arc.usualWake ? `${clock(arc.usualWake.lo)}–${clock(arc.usualWake.hi)}` : null)
+  const endText = arc.endKnown ? clock(arc.end) : arc.usualBed ? `${clock(arc.usualBed.lo)}–${clock(arc.usualBed.hi)}` : arc.usualWake ? `${clock(arc.usualWake.lo)}–${clock(arc.usualWake.hi)}` : arc.mode === 'entero' ? 'Sin apuntar' : null
   const pid = `arc-hatch-${size}-${arc.mode}`
   const labels = big ? placeLabels() : []
 
@@ -101,6 +102,8 @@ export function SleepArc({
    * la franja y el fin después. Si una hora pisaría a otra, al sol o a la luna, no se pone.
    */
   function placeLabels() {
+    // Lo que ocupa una letra, con la del sistema al tamaño que tenga (029): si no caben, salen menos horas, no unas sobre otras.
+    const charW = 7 * textZoom()
     const toH = (px: number) => ((px / labelR) * (180 / Math.PI) / SWEEP) * span
     const pad = toH(4)
     const taken: [number, number][] = [
@@ -112,7 +115,7 @@ export function SleepArc({
     // no se quitan las horas unas a otras.
     type Want = { t: number; text: string; sides: (-1 | 1)[]; inside?: boolean; ghost?: boolean; note?: boolean }
     const want: Want[] = []
-    const fits = (from: number, to: number) => to - from >= 2 * toH(5 * 6.6) + 3 * pad
+    const fits = (from: number, to: number) => to - from >= 2 * toH(5 * charW) + 3 * pad
     for (const i of arc.items) {
       const inside = fits(i.from, i.to)
       if (arc.mode === 'dia' || i.from > arc.start + 60_000) want.push({ t: i.from, text: clock(i.from), sides: inside ? [1, -1] : [-1, 1], inside })
@@ -125,15 +128,13 @@ export function SleepArc({
     }
     // Las que caben dentro de su franja no le quitan sitio a nadie: van primero.
     want.sort((a, b) => Number(!!b.inside) - Number(!!a.inside))
-    for (const e of arc.expected) {
-      want.push({ t: e.from, text: clock(e.from), sides: [-1], ghost: true })
-      if (clock(e.to) !== clock(e.from)) want.push({ t: Math.min(e.to, arc.end), text: clock(e.to), sides: [1], ghost: true })
-    }
+    // Si lo que viene es la noche, sus horas ya van en el extremo del arco.
+    if (next?.kind === 'siesta') want.push({ t: next.lo, text: clock(next.lo), sides: [-1], ghost: true }, { t: Math.min(next.hi, arc.end), text: clock(next.hi), sides: [1], ghost: true })
     // «Medianoche», centrada en su línea y solo si no pisa ninguna hora.
-    if (midnight && midnight > arc.start && midnight < arc.end) want.push({ t: midnight + toH(10 * 6.6) / 2 + pad, text: 'Medianoche', sides: [-1], note: true })
+    if (midnight && midnight > arc.start && midnight < arc.end) want.push({ t: midnight + toH(NOTE_CHARS * charW) / 2 + pad, text: 'Medianoche', sides: [-1], note: true })
     const out: { t: number; side: -1 | 1; text: string; ghost?: boolean; note?: boolean; x: number; y: number; rot: number }[] = []
     for (const l of want) {
-      const w = toH(l.text.length * 6.6)
+      const w = toH((l.note ? NOTE_CHARS : l.text.length) * charW)
       const spot = l.sides.map((side) => ({ side, a: side < 0 ? l.t - pad - w : l.t + pad })).find(({ a }) => !taken.some(([p, q]) => a < q && a + w > p))
       if (!spot) continue
       const { side, a } = spot
@@ -153,7 +154,7 @@ export function SleepArc({
 
   return (
     <div className={`arc arc--${size}`}>
-      <svg ref={svg} viewBox={`0 0 ${g.w} ${g.h}`} role={onItem ? 'group' : 'img'} aria-label={label}>
+      <svg ref={svg} viewBox={`0 0 ${g.w} ${g.h}`} role={label ? 'group' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
         {/* El halo de luz detrás del arco (D52). */}
         {big && <path d={path(arc.start, arc.end)} className="arc__halo" strokeWidth={g.stroke * 2.6} />}
         <defs>
@@ -162,12 +163,12 @@ export function SleepArc({
           </pattern>
         </defs>
         <path d={path(arc.start, arc.end)} className="arc__track" strokeWidth={g.stroke} />
-        {arc.expected.map((e) => (
-          <g key={e.from}>
-            <path d={pill(e.from, Math.min(e.to, arc.end))} className="arc__ghost" strokeWidth={g.stroke} />
-            <path d={pill(e.from, Math.min(e.to, arc.end))} stroke={`url(#${pid})`} strokeWidth={g.stroke} strokeLinecap="round" fill="none" />
+        {next && (
+          <g>
+            <path d={pill(next.lo, Math.min(next.hi, arc.end))} className="arc__ghost" strokeWidth={g.stroke} />
+            <path d={pill(next.lo, Math.min(next.hi, arc.end))} stroke={`url(#${pid})`} strokeWidth={g.stroke} strokeLinecap="round" fill="none" />
           </g>
-        ))}
+        )}
         {arc.usualWake && <path d={pill(arc.usualWake.lo, arc.end)} stroke={`url(#${pid})`} className="arc__ghost-night" strokeWidth={g.stroke} strokeLinecap="round" fill="none" />}
         {/* Lo que está en curso late todo a la vez (AN-01): va junto en un grupo que no se vuelve a
             crear, con una sola animación, aunque un despertar lo parta en trozos nuevos. */}
@@ -202,7 +203,7 @@ export function SleepArc({
           </>
         )}
         {labels.map((l) => (
-          <text key={`${l.t}-${l.side}`} x={f(l.x)} y={f(l.y)} transform={`rotate(${f(l.rot)} ${f(l.x)} ${f(l.y)})`} className={l.note ? 'arc__note' : `arc__time ${l.ghost ? 'is-ghost' : ''}`}>
+          <text key={`${l.t}-${l.side}`} aria-hidden x={f(l.x)} y={f(l.y)} transform={`rotate(${f(l.rot)} ${f(l.x)} ${f(l.y)})`} className={l.note ? 'arc__note' : `arc__time ${l.ghost ? 'is-ghost' : ''}`}>
             {l.text}
           </text>
         ))}
@@ -210,12 +211,12 @@ export function SleepArc({
         <Marker at={pt(arc.start)} icon={startIcon} known={arc.startKnown} big={big} />
         <Marker at={pt(arc.end)} icon={endIcon} known={arc.endKnown} big={big} />
         {big && (
-          <text x={f(pt(arc.start)[0])} y={f(pt(arc.start)[1] + 38)} className={`arc__end is-${startIcon}`}>
-            {startText ?? (arc.startKnown ? clock(arc.start) : 'Sin apuntar')}
+          <text aria-hidden x={f(pt(arc.start)[0])} y={f(pt(arc.start)[1] + 38)} className={`arc__end is-${startIcon}`}>
+            {arc.startKnown ? clock(arc.start) : 'Sin apuntar'}
           </text>
         )}
         {big && endText && (
-          <text x={f(pt(arc.end)[0])} y={f(pt(arc.end)[1] + 38)} className={`arc__end is-${endIcon}`}>
+          <text aria-hidden x={f(pt(arc.end)[0])} y={f(pt(arc.end)[1] + 38)} className={`arc__end is-${endIcon}`}>
             {endText}
           </text>
         )}

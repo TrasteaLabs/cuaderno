@@ -2,10 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderScreen, testServices } from '../../test/render'
-import { shortOrg } from './ageGuide'
-import { SleepScreen } from './SleepScreen'
 import { useSleepSheet, type SleepStep } from './SleepSheet'
-import { SleepTodayScreen } from './SleepTodayScreen'
 import { TimeNudge } from './TimeNudge'
 
 beforeEach(() => {
@@ -37,30 +34,7 @@ describe('La hoja del sueño al corregir', () => {
   })
 })
 
-describe('Sueño de hoy y Tendencias', () => {
-  it('un día pasado sin nada apuntado lo dice, sin ceros', async () => {
-    const ctx = await testServices({ ageDays: 120 })
-    renderScreen(<SleepTodayScreen />, ctx)
-    fireEvent.click(await screen.findByRole('button', { name: 'Ver el día' }))
-    fireEvent.click(await screen.findByRole('button', { name: /^Viernes 19/ }))
-    fireEvent.click(screen.getByRole('tab', { name: 'El resumen del día' }))
-    expect(await screen.findByText('Nada apuntado')).toBeInTheDocument()
-    expect(document.body).not.toHaveTextContent('Todo el sueño')
-  })
-
-  it('con sueño de hace más de 9 semanas no dice que no haya ninguno', async () => {
-    const ctx = await testServices({ ageDays: 200 })
-    await nap(ctx, '2026-12-01', '10:00', '11:00')
-    renderScreen(<SleepScreen />, ctx)
-    expect(await screen.findByText('Sin sueños apuntados en las últimas 9 semanas')).toBeInTheDocument()
-  })
-
-  it('la sigla de quien publica la guía', () => {
-    expect(shortOrg('AAP – HealthyChildren.org')).toBe('AAP')
-    expect(shortOrg('OMS / WHO')).toBe('OMS')
-    expect(shortOrg('National Sleep Foundation (EE. UU.)')).toBe('NSF')
-  })
-
+describe('Textos sueltos del sueño', () => {
   it('a dos días o más, la hora dice el día en corto', () => {
     render(<TimeNudge value={new Date('2027-03-18T10:00:00')} max={new Date('2027-03-20T12:00:00')} onChange={() => undefined} />)
     expect(document.querySelector('.nudge__day')).toHaveTextContent('18 mar')

@@ -1170,6 +1170,11 @@ button.stepper__value .icon {
   color: var(--ink-2);
 }
 
+/* Con la letra grande, menos relleno: tres opciones no caben con el de siempre. */
+:root[data-text='xl'] .segmented > button {
+  padding: 0 var(--s-1);
+}
+
 .segmented > button[aria-selected='true'] {
   background: var(--surface-raised);
   color: var(--ink);
@@ -1673,10 +1678,6 @@ button.stepper__value .icon {
   color: var(--ink-2);
   font-size: var(--fs-body-s);
 }
-/* La campaña de la temporada (018), entre lo siguiente y lo puesto. */
-.vax-campaign {
-  margin: var(--s-6) 0;
-}
 
 .official-card .icon {
   flex: none;
@@ -2072,98 +2073,7 @@ button.stepper__value .icon {
   align-content: center;
 }
 
-/* Sueño: horas al día frente a la referencia de su edad (MEJ-08) */
-.hours-range {
-  margin-bottom: var(--s-4);
-}
-
-.hours-range__ref {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-2);
-  margin: 0 0 var(--s-2);
-  font-size: var(--fs-body-s);
-}
-
-.hours-range__value {
-  font-size: var(--fs-headline-m);
-  color: var(--ink);
-}
-
-.hours-range__bar {
-  position: relative;
-  height: 14px;
-  border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--guide-line) 60%, transparent);
-}
-
-.hours-range__band {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: var(--r-full);
-  background: var(--c-sleep-soft);
-  box-shadow: var(--ring-sleep);
-}
-
-.hours-range__her {
-  position: absolute;
-  top: 50%;
-  width: 16px;
-  height: 16px;
-  margin: -8px 0 0 -8px;
-  border: 3px solid var(--surface);
-  border-radius: 50%;
-  background: var(--c-sleep);
-}
-
-.hours-range__scale {
-  position: relative;
-  height: 18px;
-  margin-top: 4px;
-  font-size: var(--fs-label-m);
-  color: var(--ink-3);
-}
-
-.hours-range__scale span {
-  position: absolute;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
-.hours-range__scale span:first-child {
-  transform: none;
-}
-
-.hours-range__scale span:last-child {
-  transform: translateX(-100%);
-}
-
-.hours-range__her-label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: var(--s-2) 0 0;
-  font-size: var(--fs-body-s);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.hours-range__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--c-sleep);
-}
-
-/* ── La noche (S3, D20): oscura, atenuada y con botones grandes ───────── */
-.hours-range__her-range {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  border-radius: var(--r-full);
-  background: var(--chart-night);
-}
+/* ── Los despertares de un sueño, en su ficha y su formulario ──────────── */
 
 .wake-list {
   margin: var(--s-3) 0 0;
@@ -2203,125 +2113,7 @@ button.stepper__value .icon {
   background: var(--paper-sunk);
 }
 
-/* ── Sueño de hoy (S9, D30): el día o la noche en un arco, en tonos noche ── */
-.sleep-today {
-  --sleep-week-h: 52px;
-  min-height: calc(100dvh - var(--safe-top));
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-  padding: 0 var(--gutter) calc(var(--s-6) + var(--safe-bottom));
-  color: var(--night-ink);
-}
-
-.screen:has(> .sleep-today) {
-  background: var(--night);
-  /* Sueño de hoy ya mide la pantalla y deja su propio margen abajo: sin el de las demás pantallas,
-     que lo hacía 40 px más alto y lo movía un poco al deslizar aunque todo cupiera. */
-  padding-bottom: 0;
-}
-
-.sleep-today__top {
-  display: flex;
-  align-items: center;
-  gap: var(--s-1);
-  margin: var(--s-2) calc(var(--s-3) * -1) 0;
-}
-
-.sleep-today__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--tap);
-  height: var(--tap);
-  border: 0;
-  border-radius: var(--r-full);
-  background: none;
-  color: var(--night-ink);
-}
-
-.sleep-today__title {
-  flex: 1;
-  min-width: 0;
-  text-align: center;
-}
-
-.sleep-today__date {
-  margin: 0;
-  font-size: var(--fs-title-l);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-.sleep-today__age {
-  margin: 0;
-  font-size: var(--fs-body-s);
-  color: var(--night-ink-2);
-}
-
-.sleep-today__week {
-  min-height: var(--sleep-week-h);
-  display: grid;
-  grid-template-columns: 28px repeat(7, minmax(0, 1fr)) 28px;
-  gap: 2px;
-  align-items: center;
-  touch-action: pan-y;
-}
-
-.sleep-today__step {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 52px;
-  border: 0;
-  background: none;
-  color: var(--night-ink-2);
-  padding: 0;
-}
-
-/* Las flechas se dibujan en 28 px, pero se tocan en 44 (P-05): el toque sale hacia el margen. */
-.sleep-today__step::after {
-  content: '';
-  position: absolute;
-  inset: -4px 0 -4px -16px;
-}
-
-.sleep-today__step:last-child::after {
-  inset: -4px -16px -4px 0;
-}
-
-.sleep-today__step:disabled,
-.sleep-today__day:disabled {
-  opacity: 0.32;
-}
-
-.sleep-today__day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  border: 0;
-  border-radius: var(--r-full);
-  background: none;
-  color: var(--night-ink);
-  font: inherit;
-}
-
-.sleep-today__day[aria-pressed='true'] {
-  background: var(--night-3);
-}
-
-.sleep-today__wd {
-  font-size: var(--fs-label-m);
-  color: var(--night-ink-2);
-}
-
-.sleep-today__dn {
-  font-weight: 700;
-}
-
-/* El arco */
+/* ── El arco del sueño (S9, D30), en tonos noche: en grande en Sueño y pequeño en Hoy ── */
 .arc {
   position: relative;
 }
@@ -2496,12 +2288,12 @@ button.stepper__value .icon {
 
 .arc__center {
   position: absolute;
-  top: 25%;
-  left: 15%;
-  right: 15%;
+  /* El centro del círculo, no el del dibujo, que por abajo lleva las horas de los extremos. */
+  inset: 0 15% 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
@@ -2522,30 +2314,33 @@ button.stepper__value .icon {
 
 .arc__big {
   margin: 0;
-  font-size: var(--fs-headline-l);
+  font-size: var(--fs-display-m);
   line-height: 1.15;
+  letter-spacing: var(--ls-display);
+  font-variant-numeric: tabular-nums;
 }
 
-.arc__big.is-long {
-  font-size: var(--fs-headline-m);
-  /* Mismo alto que la cifra grande: el interruptor de abajo no se mueve. */
-  min-height: calc(var(--fs-headline-l) * 1.15);
-  display: flex;
-  align-items: center;
-}
-
-/* Siempre del mismo alto, se pueda tocar o no: el interruptor no salta al cambiar de día a noche. */
+/* Siempre del mismo alto, se pueda tocar o no. */
 .arc__small {
   margin: 0;
   min-height: 40px;
   display: inline-flex;
   align-items: center;
   gap: var(--s-1);
-  font-size: var(--fs-label-m);
+  font-size: var(--fs-body-m);
   color: var(--night-ink-2);
-  /* «suele aguantar 1 h 15 – 1 h 35 sin dormir» cabe en dos líneas parejas dentro de su alto (40 px = 2 × 16). */
-  line-height: var(--lh-label-m);
+  line-height: var(--lh-body-m);
   text-wrap: balance;
+  /* Lo que cabe entre los dos lados del arco a esa altura. */
+  max-width: 13em;
+}
+
+/* Los despertares, pegados a su línea. */
+.arc__wakes {
+  margin: calc(-1 * var(--s-2)) 0 0;
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
+  color: var(--night-ink-2);
 }
 
 /* Se ve de 40 px y se toca en 48, solo en vertical (zona táctil de 48). */
@@ -2562,81 +2357,11 @@ button.stepper__value .icon {
   border: 0;
   background: none;
   font: inherit;
-  font-size: var(--fs-label-m);
+  font-size: var(--fs-body-m);
   color: var(--night-ink);
   text-decoration: underline;
   text-decoration-color: var(--night-ink-2);
   text-underline-offset: 3px;
-}
-
-.arc__switch {
-  display: flex;
-  gap: var(--s-1);
-  margin-top: var(--s-3);
-  padding: var(--s-1);
-  border-radius: var(--r-full);
-  background: var(--night-2);
-}
-
-/* Se ve de 48×40 y se toca en 48×48: el hueco es el relleno de 4 px del interruptor (zona táctil de 48). */
-.arc__switch button::after {
-  content: '';
-  position: absolute;
-  inset: -4px 0;
-}
-
-.arc__switch button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 40px;
-  border: 0;
-  border-radius: var(--r-full);
-  background: none;
-  color: var(--night-ink-2);
-}
-
-.arc__switch button[aria-pressed='true'] {
-  background: var(--night-3);
-  color: var(--night-ink);
-}
-
-.sleep-today__actions {
-  display: flex;
-  gap: var(--s-2);
-}
-
-.sleep-today__main,
-.sleep-today__past {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-2);
-  min-height: 56px;
-  border-radius: var(--r-full);
-  font: inherit;
-  /* Los botones grandes de M3: 16 a 500 (encargo 002, L5; antes 800). */
-  font-size: var(--fs-label-xl);
-  font-weight: var(--fw-label-l);
-}
-
-.sleep-today__main {
-  flex: 1 1 0;
-  min-width: 0;
-  white-space: nowrap;
-  border: 0;
-  background: var(--night-seg-nap);
-  color: var(--night-ink-on-seg);
-}
-
-.sleep-today__past {
-  flex: none;
-  padding: 0 var(--s-5);
-  border: 1.5px solid var(--night-line);
-  background: none;
-  color: var(--night-ink);
-  font-weight: var(--fw-label-l);
 }
 
 /* ── Almacenamiento (U2-04) ────────────────────────────────────────────── */
@@ -3329,35 +3054,12 @@ button.stepper__value .icon {
   visibility: hidden;
 }
 
-/* Con el sueño en marcha los botones dicen más («Se ha vuelto a dormir»): parten línea y el icono no se encoge.
-   Los de Hoy (`.sleep-day__main`, `.sleep-day__past`), igual, en src/app/hoy/hoy.css. */
-.sleep-today__main,
-.sleep-today__past {
-  white-space: normal;
-  line-height: 1.15;
-  text-align: center;
-}
-
-.sleep-today__main :is(svg, .icon) {
-  flex: none;
-}
-
-.sleep-today__main,
-.sleep-today__past {
-  flex: 1 1 0;
-  min-width: 0;
-  padding-inline: var(--s-3);
-}
-
 /* ── El cielo del sueño (D52) ──────────────────────────────────────────
    Como en Napper: fondo índigo con estrellas pequeñas y quietas, un resplandor arriba y el arco
-   con brillo de neón. Todo lo del sueño lo comparte (Hoy, Sueño de hoy, la hoja, la barra y la
-   pantalla de Sueño). Las estrellas son degradados: ni imágenes ni lienzo. */
+   con brillo de neón. Todo lo del sueño lo comparte (Hoy, la hoja, Sueño y su guía). Las estrellas son degradados: ni imágenes ni lienzo. */
 
-.sleep-today,
 .sheet.sleep-sheet,
 .sleep-scope,
-.screen:has(> .sleep-today),
 .screen:has(> .sleep-scope) {
   background-color: var(--night);
   background-image:
@@ -3380,7 +3082,6 @@ button.stepper__value .icon {
 }
 
 /* La pantalla entera lleva el cielo: dentro, sin repetirlo. */
-.screen:has(> .sleep-today) > .sleep-today,
 .screen:has(> .sleep-scope) > .sleep-scope {
   background: none;
 }
@@ -3448,777 +3149,9 @@ button.stepper__value .icon {
 }
 
 /* ── La pantalla de Sueño en tonos noche (D52) ─────────────────────────
-   Las Tendencias y la Guía usan los mismos componentes que el resto de la app: aquí solo se
-   cambian los tokens, así que todo (listas, gráficas, guía, pestañas) pasa a la noche. */
+   Usa los mismos componentes que el resto de la app: aquí solo se cambian los tokens, así que todo (listas,
+   gráficas, guía) pasa a la noche. Lo suyo, en src/app/sleep/sleep.css. */
 /* Los tokens de la noche ([data-night], tokens.css) los lleva el ámbito; aquí, solo que la barra no pinte. */
 .sleep-scope .topbar {
   background: transparent;
-}
-
-/* ── Sueño de hoy en dos niveles (D53) ─────────────────────────────────
-   «Ahora» para apuntar y, deslizando hacia abajo, el día con tres vistas y una barra flotante. */
-
-.sleep-now,
-.sleep-day-view {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--s-4);
-}
-
-.sleep-now {
-  touch-action: pan-x;
-  min-height: calc(100dvh - var(--safe-top) - var(--s-6) - var(--safe-bottom));
-}
-
-.sleep-now__title {
-  flex: 1;
-  text-align: center;
-  font-weight: 700;
-  color: var(--night-ink-2);
-}
-
-.sleep-now__arc {
-  display: flex;
-  justify-content: center;
-  padding-top: var(--s-4);
-}
-
-/* En «Ahora», el hueco de la semana del día: así el arco está a la misma altura en los dos niveles y
-   al deslizar no salta (AN-04). */
-.sleep-now__week-space {
-  flex: none;
-  height: var(--sleep-week-h);
-}
-
-.sleep-now .sleep-today__actions {
-  margin-top: auto;
-}
-
-/* Solo la flecha, centrada bajo el arco en los dos niveles. */
-.sleep-now__more {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-inline: auto;
-  min-width: var(--tap);
-  min-height: var(--tap);
-  border: 0;
-  background: none;
-  color: var(--night-ink-2);
-}
-
-/*
- * La flecha de «Ahora» enseña que deslizando hacia abajo pasa algo (pedido de la familia, 25/10/2026): dos
- * bajadas cada vez más cortas al entrar, cuando ha terminado el fundido, y quieta. La del día no se mueve. Una vez por montaje, y solo
- * hasta que ya se ha deslizado tres veces (`hint.ts`). Todos los tiempos son tokens, tal cual (las dos bajadas en
- * `--dur-wide`): con «menos animaciones» valen 0 y la flecha no se mueve.
- */
-.sleep-now__more.is-hinting .icon {
-  animation: sleep-hint var(--dur-wide) var(--ease-enter) var(--dur) 1 both;
-}
-
-@keyframes sleep-hint {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(6px); }
-  80% { transform: translateY(3px); }
-}
-
-/*
- * Al cambiar de nivel o de vista, un fundido (D61). Sin escalar ni mover: el arco está a la misma
- * altura en «Ahora» y en el día (AN-04), y así se queda quieto mientras cambia lo de alrededor.
- */
-.sleep-view-enter,
-.sleep-day-view__body {
-  animation: sleep-view-in var(--dur) var(--ease-enter);
-}
-
-@keyframes sleep-view-in {
-  from {
-    opacity: 0;
-  }
-}
-
-.sleep-day-view__body {
-  flex: 1;
-  /* Deslizar a los lados es cambiar de día: que el navegador no lo tome por «atrás». */
-  touch-action: pan-y;
-  overscroll-behavior-x: none;
-  padding-bottom: calc(var(--tap) + var(--s-8));
-}
-
-.sleep-day-view__arc {
-  display: flex;
-  justify-content: center;
-  padding-top: var(--s-4);
-}
-
-/* Barra flotante: volver a ahora, las tres vistas y apuntar uno pasado. */
-.sleep-tools {
-  position: sticky;
-  bottom: calc(var(--s-4) + var(--safe-bottom));
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-2);
-  margin-top: auto;
-}
-
-.sleep-tools__round,
-.sleep-tools__views {
-  border: 1px solid color-mix(in srgb, var(--night-glow) 26%, transparent);
-  background: color-mix(in srgb, var(--night-2) 97%, transparent);
-  box-shadow: var(--night-float);
-}
-
-.sleep-tools__round {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: var(--r-full);
-  color: var(--night-ink);
-}
-
-.sleep-tools__views {
-  display: flex;
-  gap: var(--s-1);
-  padding: 4px;
-  border-radius: var(--r-full);
-}
-
-.sleep-tools__views button {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 48px;
-  border: 0;
-  border-radius: var(--r-full);
-  background: none;
-  color: var(--night-ink-2);
-}
-
-.sleep-tools__views button[aria-selected='true'] {
-  background: var(--night-3);
-  color: var(--night-seg-night);
-  box-shadow: var(--night-glow-on);
-}
-
-/* Lista del día */
-.sleep-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sleep-list__none {
-  margin: var(--s-6) 0;
-  text-align: center;
-  color: var(--night-ink-2);
-}
-
-.sleep-list__card {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 2px var(--s-3);
-  width: 100%;
-  min-height: 60px;
-  padding: var(--s-3) var(--s-4) var(--s-3) var(--s-5);
-  border: 1px solid color-mix(in srgb, var(--night-glow) 14%, transparent);
-  border-radius: var(--r-md);
-  background: color-mix(in srgb, var(--night-2) 88%, transparent);
-  color: var(--night-ink);
-  font: inherit;
-  text-align: left;
-}
-
-.sleep-list__card::before {
-  content: '';
-  position: absolute;
-  left: 6px;
-  top: 10px;
-  bottom: 10px;
-  width: 4px;
-  border-radius: var(--r-xs);
-  background: var(--night-seg-nap);
-  box-shadow: var(--night-glow-nap);
-}
-
-.sleep-list__card.is-night::before {
-  background: var(--night-seg-night);
-  box-shadow: var(--night-glow-mark);
-}
-
-.sleep-list__name {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  font-weight: 700;
-}
-
-.sleep-list__card.is-night .sleep-list__name .icon {
-  color: var(--night-seg-night);
-}
-
-.sleep-list__card:not(.is-night) .sleep-list__name .icon {
-  color: var(--night-seg-nap);
-}
-
-.sleep-list__time {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.sleep-list__sub {
-  grid-column: 1 / -1;
-  font-size: var(--fs-body-s);
-  color: var(--night-ink-2);
-}
-
-/* «Revisad este sueño» (D100): en la tinta de la noche, con la marca arena de lo que hay que mirar. */
-.sleep-list__review {
-  grid-column: 1 / -1;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-1);
-  font-size: var(--fs-body-s);
-  font-weight: var(--fw-label-l);
-  color: var(--night-ink);
-}
-
-.sleep-list__review .icon {
-  color: var(--night-seg-nap);
-}
-
-.sleep-list__wakes {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: var(--s-1);
-  padding-top: var(--s-2);
-  border-top: 1px solid var(--night-line);
-  font-size: var(--fs-body-s);
-  color: var(--night-ink-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.sleep-list__awake {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-2);
-  margin: 0;
-  padding: var(--s-1) 0;
-  font-size: var(--fs-body-s);
-  color: var(--night-ink-2);
-}
-
-.sleep-list__awake .icon {
-  color: var(--night-seg-nap);
-}
-
-/* Resumen del día */
-.sleep-sum {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-}
-
-.sleep-sum__title {
-  margin: 0;
-  font-size: var(--fs-body-l);
-  font-weight: 700;
-}
-
-.sleep-sum__sub {
-  margin: 2px 0 0;
-  font-size: var(--fs-body-s);
-  color: var(--night-ink-2);
-}
-
-.sleep-sum__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-  padding: var(--s-4);
-  border: 1px solid color-mix(in srgb, var(--night-glow) 14%, transparent);
-  border-radius: var(--r-lg);
-  background: color-mix(in srgb, var(--night-2) 88%, transparent);
-}
-
-.sleep-sum__ring-row {
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  align-items: center;
-  gap: var(--s-4);
-}
-
-.sleep-sum__name {
-  margin: 0;
-  font-weight: 700;
-}
-
-.sleep-sum__text {
-  margin: 2px 0 0;
-  font-size: var(--fs-body-s);
-  color: var(--night-ink-2);
-}
-
-.sleep-sum__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-3) var(--s-4);
-  margin: 0;
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--night-line);
-}
-
-.sleep-sum__grid dt {
-  font-size: var(--fs-body-s);
-  color: var(--night-ink-2);
-}
-
-.sleep-sum__grid dd {
-  margin: 2px 0 0;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.ring {
-  width: 96px;
-  height: 96px;
-  overflow: visible;
-}
-
-.ring circle {
-  fill: none;
-}
-
-.ring__track {
-  stroke: var(--night-line);
-  stroke-width: 8;
-}
-
-.ring__band {
-  stroke: var(--night-seg-night);
-  stroke-opacity: 0.45;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.ring__value {
-  stroke: var(--night-seg-night);
-  stroke-width: 8;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--night-glow) 80%, transparent));
-}
-
-.ring__value.is-nap {
-  stroke: var(--night-seg-nap);
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--night-seg-nap) 60%, transparent));
-}
-
-.ring__label {
-  fill: var(--night-ink);
-  font-family: var(--font-ui);
-  font-size: var(--fs-title-m);
-  font-weight: 700;
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-
-/* ── Tendencias y estadísticas (D54) ──────────────────────────────────── */
-
-.tperiod {
-  position: sticky;
-  top: var(--s-2);
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: var(--s-1);
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto var(--s-4);
-  padding: 4px;
-  border: 1px solid color-mix(in srgb, var(--night-glow) 26%, transparent);
-  border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--night-2) 98%, transparent);
-}
-
-/* Se ve de 40 px y se toca en 48: el hueco es el relleno de 4 px de la píldora, sin pisar a nadie (zona táctil de 48). */
-.tperiod__step::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-}
-
-.tperiod__step {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: var(--r-full);
-  background: none;
-  color: var(--night-ink);
-}
-
-.tperiod__step:disabled {
-  opacity: 0.3;
-}
-
-.tperiod__range {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  padding: 0 var(--s-1);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* Se ve de 40 px y se toca en 48, solo en vertical (zona táctil de 48). */
-.tperiod__mode::after {
-  content: '';
-  position: absolute;
-  inset: -4px 0;
-}
-
-.tperiod__mode {
-  position: relative;
-  min-height: 40px;
-  margin-left: var(--s-1);
-  padding: 0 var(--s-3);
-  border: 0;
-  border-left: 1px solid var(--night-line);
-  border-radius: 0 var(--r-full) var(--r-full) 0;
-  background: none;
-  color: var(--night-ink);
-  font: inherit;
-  font-weight: 700;
-}
-
-/* Con la letra muy grande no cabe en una línea: «Días» baja debajo de las fechas. */
-:root[data-text='xl'] .tperiod {
-  flex-wrap: wrap;
-  justify-content: center;
-  border-radius: var(--r-lg);
-}
-
-:root[data-text='xl'] .tperiod__range {
-  font-size: var(--fs-label-l);
-}
-
-:root[data-text='xl'] .tperiod__mode {
-  flex: 1 0 100%;
-  margin-left: 0;
-  border-left: 0;
-  border-radius: var(--r-full);
-}
-
-.tchips {
-  display: flex;
-  gap: var(--s-2);
-  margin: 0 calc(var(--gutter) * -1) var(--s-4);
-  padding: 2px var(--gutter);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.tchips::-webkit-scrollbar {
-  display: none;
-}
-
-/* Se ve de 44 px y se toca en 48: los 2 px de arriba y abajo son el relleno de la fila (zona táctil de 48). */
-.tchips button::after {
-  content: '';
-  position: absolute;
-  inset: -2px 0;
-}
-
-.tchips button {
-  position: relative;
-  flex: none;
-  min-height: 44px;
-  padding: 0 var(--s-4);
-  border: 1.5px solid transparent;
-  border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--night-2) 90%, transparent);
-  color: var(--night-ink);
-  font: inherit;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.tchips button[aria-selected='true'] {
-  border-color: var(--night-seg-night);
-  box-shadow: var(--night-glow-on);
-}
-
-.trends__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-5);
-  animation: sleep-view-in var(--dur) var(--ease-enter);
-  touch-action: pan-y;
-}
-
-.tcard__title {
-  margin: 0 0 var(--s-2);
-  font-size: var(--fs-body-m);
-  font-weight: 700;
-  color: var(--night-ink-2);
-}
-
-.tcard__box {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  padding: var(--s-4) var(--s-3);
-  border: 1px solid color-mix(in srgb, var(--night-glow) 14%, transparent);
-  border-radius: var(--r-lg);
-  background: color-mix(in srgb, var(--night-2) 82%, transparent);
-}
-
-.tcard__avg {
-  margin: 0;
-  text-align: center;
-  font-weight: 700;
-}
-
-.tcard__note {
-  margin: 0;
-  text-align: center;
-  font-size: var(--fs-body-s);
-  color: var(--night-ink-2);
-}
-
-.tchart {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.tchart__empty {
-  margin: var(--s-4) 0;
-  text-align: center;
-  color: var(--night-ink-2);
-}
-
-.tchart__grid {
-  stroke: var(--night-line);
-  stroke-width: 1;
-}
-
-.tchart text {
-  font-family: var(--font-ui);
-  /* A su tamaño real aunque el dibujo se estire (--svg-k, `svgScale.ts`; 011): los ejes, a 11. */
-  font-size: calc(var(--fs-label-s) * var(--svg-k, 1));
-  font-weight: 700;
-  fill: var(--night-ink-3);
-}
-
-/* Los datos (el nombre de cada línea y la media), a 12. */
-.tchart .tchart__name,
-.tchart__avg text {
-  font-size: calc(var(--fs-label-m) * var(--svg-k, 1));
-  dominant-baseline: central;
-}
-
-.tchart .tchart__name {
-  fill: var(--night-ink-2);
-}
-
-/* La media del periodo, como línea de referencia (011). */
-.tchart__avg line {
-  stroke: var(--night-ink-2);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 4;
-}
-
-.tchart__avg text {
-  fill: var(--night-ink-2);
-  text-anchor: end;
-  dominant-baseline: auto;
-}
-
-.tchart__y {
-  text-anchor: end;
-  dominant-baseline: central;
-}
-
-.tchart__x {
-  text-anchor: middle;
-}
-
-.tchart__line {
-  fill: none;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-.tchart__area {
-  stroke: none;
-}
-
-/*
- * Dos colores, cada uno con su significado (Cristal 1.4 §4; 011): la noche y lo de día (las siestas). Lo que va por
- * orden (la 2.ª, 3.ª y 4.ª siesta o rato despierta), en tonos del mismo color, más apagados hacia el fondo.
- */
-.tchart .is-night, .tdonut__part.is-night, .tlegend__dot.is-night { --tone: var(--night-seg-night); }
-.tchart .is-nap, .tdonut__part.is-nap, .tlegend__dot.is-nap { --tone: var(--night-seg-nap); }
-.tchart .is-nap2, .tlegend__dot.is-nap2 { --tone: color-mix(in srgb, var(--night-seg-nap) var(--chart-tone-2), var(--night-2)); }
-.tchart .is-nap3, .tlegend__dot.is-nap3 { --tone: color-mix(in srgb, var(--night-seg-nap) var(--chart-tone-3), var(--night-2)); }
-.tchart .is-nap4, .tlegend__dot.is-nap4 { --tone: color-mix(in srgb, var(--night-seg-nap) var(--chart-tone-4), var(--night-2)); }
-
-.tchart__line {
-  stroke: var(--tone);
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tone) 70%, transparent));
-}
-
-.tchart__dot {
-  fill: var(--tone);
-  stroke: var(--night-2);
-  stroke-width: 1.5;
-}
-
-.tchart__bar {
-  fill: var(--tone);
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tone) 50%, transparent));
-}
-
-.tchart__stop {
-  stop-color: var(--tone);
-}
-
-.tdonut {
-  display: block;
-  width: 170px;
-  height: 170px;
-  margin: 0 auto;
-}
-
-:root[data-text='xl'] .tdonut {
-  width: 240px;
-  height: 240px;
-}
-
-.tdonut circle {
-  fill: none;
-  stroke-width: 14;
-}
-
-.tdonut__track {
-  stroke: var(--night-line);
-}
-
-.tdonut__part {
-  stroke: var(--tone);
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tone) 60%, transparent));
-}
-
-.tdonut text {
-  font-family: var(--font-ui);
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-
-.tdonut__big {
-  fill: var(--night-ink);
-  font-size: calc(var(--fs-headline-s) * var(--svg-k, 1));
-  font-weight: 700;
-}
-
-.tdonut__sub {
-  fill: var(--night-ink-2);
-  font-size: calc(var(--fs-label-m) * var(--svg-k, 1));
-  font-weight: 700;
-}
-
-.tlegend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--s-1) var(--s-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-body-s);
-  color: var(--night-ink-2);
-}
-
-.tlegend li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-}
-
-.tlegend__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--tone);
-  /* El brillo, como las líneas y los puntos del gráfico (filter: su color sale de --tone, que cambia por fila). */
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--tone) 70%, transparent));
-}
-
-/* Se ve de 44 px y se toca en 48 (zona táctil de 48). */
-.trel::after {
-  content: '';
-  position: absolute;
-  inset: -2px 0;
-}
-
-.trel {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding: 0 var(--s-1);
-  border: 0;
-  background: none;
-  color: var(--night-ink-2);
-  font: inherit;
-  font-weight: 700;
-  text-align: left;
-}
-
-.trel__knob {
-  flex: none;
-  position: relative;
-  width: 44px;
-  height: 26px;
-  border-radius: var(--r-full);
-  background: var(--night-3);
-}
-
-.trel__knob::after {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--night-ink);
-  /* 003 P1: el pulgar cambia de sitio, así que va con muelle (D83). */
-  transition: transform var(--dur-spring-fast) var(--ease-spring-fast);
-}
-
-.trel[aria-checked='true'] .trel__knob {
-  background: var(--night-seg-night);
-}
-
-.trel[aria-checked='true'] .trel__knob::after {
-  transform: translateX(18px);
 }

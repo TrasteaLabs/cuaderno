@@ -3,7 +3,7 @@
  * Vacunas con el calendario de su comunidad (018): quién lo publica, el aviso de fuente, la campaña de la temporada
  * y lo puesto que el calendario elegido no tiene. Un cuaderno de antes (sin valor) sigue con el andaluz.
  */
-import { cleanup, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { VaccinesScreen } from './VaccinesScreen'
 import { renderScreen, testServices } from '../../test/render'
@@ -32,7 +32,8 @@ describe('Vacunas por comunidad (018)', { timeout: 20_000 }, () => {
     await mount(undefined)
     expect(await screen.findByText('Calendario de Andalucía 2026', undefined, WAIT)).toBeInTheDocument()
     expect(screen.getByText(/^Junta de Andalucía · comprobado el/)).toBeInTheDocument()
-    expect(screen.getByText('Campaña 2026-27')).toBeInTheDocument()
+    // La campaña, plegada (029): el título basta y el detalle se abre.
+    fireEvent.click(screen.getByRole('button', { name: /^Campaña 2026-27/ }))
     expect(screen.getByText(/Del 21 de septiembre de 2026/)).toBeInTheDocument()
   })
 
@@ -51,6 +52,7 @@ describe('Vacunas por comunidad (018)', { timeout: 20_000 }, () => {
     await mount('ceuta')
     expect(await screen.findByText(/Ceuta solo tiene publicado el calendario de 2025/, undefined, WAIT)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /^Ver su página ?\(se abre en el navegador\)$/ })).toHaveAttribute('href', 'https://www.ceuta.es/ceuta/programas/calendario-vacunaciones')
+    fireEvent.click(screen.getByRole('button', { name: /^Campaña/ }))
     expect(screen.getByText(/os los da vuestro centro de salud/)).toBeInTheDocument()
     expect(screen.getByText(/Desde el 30 de octubre de 2026/)).toBeInTheDocument()
   })

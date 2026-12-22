@@ -29,7 +29,7 @@
 | **Sobre la foto** | `--photo-ink` sobre `--photo-veil` (55 %) y `--photo-veil-strong` (75 %), los dos con 4,5:1 sobre una foto blanca; `--photo-viewer`, `--photo-black`, `--photo-fade-top`, `--photo-crop-veil`, `--photo-lift`, `--photo-glint`; la lente o el zoom elegidos de la cámara, `--camera-zoom-on-ink` (el dorado de `--night-seg-nap`) sobre `--camera-zoom-on-bg` (negro al 45 % encima de la pastilla), con 4,5:1 sobre una foto blanca o negra, y su aro por dentro, `--ring-camera-on` (2 px del mismo dorado: sobre algo negro el círculo no se distingue de la pastilla; 3:1) | Visor, cámara, recortar y las insignias de las losetas. Iguales en claro y en oscuro: lo de debajo es la foto. |
 | **Cristal de su color** (003 P2) | El `--c-*` de su categoría (`--cat`) mezclado con `color-mix()`: chips, `--chip-tint` (18 %) sobre `--tint-base`, borde `--chip-edge` (36 %) y el brillo `--tint-sheen` arriba (`--cat-chip-*`); losetas de Apuntar, `--tile-tint` (22 %, a `--tile-tint-low` arriba) sobre `--surface`, brillo en diagonal, borde de luz `--tint-sheen-edge` y sombra de su color (`--cat-tile-*`). Durmiendo, la loseta del sueño en cristal de noche (`--night-tile-*`: de `--night-2` a `--night-3`, borde y sombra de `--night-glow`). Lo que depende de `--cat` se calcula en cada `.cat-*` (`tokens.css`) | Los filtros del Diario (sin el punto al lado) y las tres losetas de «Apuntar». Lo elegido, en tinta (`--action`); el chip guarda un filo de su color. **Sin desenfoque** (la fila se desplaza, la hoja se arrastra) y sobre la hoja opaca: no es cristal sobre cristal. Texto en `--ink`, con 4,5:1 en claro y oscuro (`tokens.contrast.test.ts`). |
 | **Opaco** | `--opaque`, `--sheet` y `--sheet-edge` (95–97 %) | Hojas, diálogos, avisos, el visor y el texto largo (guías, cartas): se mueven al nacer y al arrastrarse, y el texto largo no va sobre cristal. |
-| **Noche** | los mismos nombres dentro de `[data-night]` | El bloque del sueño, su hoja, Sueño de hoy, Sueño, la cámara de Recuerdos y «Mirar juntas». Nunca en `:root` ni en la escena. |
+| **Noche** | los mismos nombres dentro de `[data-night]` | El bloque del sueño, su hoja, Sueño y su guía, la cámara de Recuerdos y «Mirar juntas». Nunca en `:root` ni en la escena. |
 
 - **Nunca cristal sobre cristal** ni cristal detrás de texto largo.
 - **Reducir transparencia** (Ajustes › Apariencia, `prefers-reduced-transparency` o un navegador sin `backdrop-filter`): `--glass-blur: none` y todo el cristal pasa a su material opaco, también la base del cristal de su color de los chips (`--tint-base`). La app se lee igual.
@@ -46,7 +46,7 @@
 
 ### Letra
 - **Google Sans Flex** en toda la interfaz (`--font-ui`), dentro de la app y recortada (`src/ui/fonts/`, `npm run build:fonts`). Redondez 50 en el texto (`--rond-text`) y 100 en las cifras (`--rond-figure`). Espaciado entre letras −0,02 em solo en los display (`--ls-display`: `.figure--display-m`, `.figure--display-l`, `.nudge__clock`), 0 en el resto; Cuaderno no tiene cifra fuera de escala y su nombre en DM Serif queda fuera.
-- **Escala por rol** (`--fs-*`, `--lh-*`, `--fw-*`), la de **Material 3** en px de CSS (= dp), con los valores de la maqueta del encargo 002 (D84; antes eran los tamaños de iOS con nombres de M3): `display-l` 57/64 (300, la cifra protagonista), `display-m` 45/52 (la cifra destacada), `display-s` 36/44, `headline-l` 32/40 (700: los títulos grandes, un mes, Tendencias), `headline-m` 28/36 (700: el título de pantalla), `headline-s` 24/32 (500: el título de un diálogo, las cifras de 24), `title-l` 22/28 (500: la barra superior y el título de una hoja), `title-m` 16/24 (600: las secciones), `title-s` 14/20, `body-l` 16/24 (el titular de fila y los campos), `body-m` 14/20 (el apoyo y la línea de datos), `body-s` 12/16 (pie y ayuda), `label-l` 14/20 (500: botones y chips; `label-xl` 16 el botón grande), `label-m` 12/16 (500: la barra de pestañas, que a 360 dp cabe sin relleno), `label-s` 11/16. Su nombre, `name` 40/44, el mismo en Hoy y en su pestaña. Una sola escala para Android y el iPhone. Pesos de M3 (500, `--fw-medium`) y la negrita de la casa en los títulos; nada de 590 ni 510. Espaciado entre letras, 0. `--font-mono`, solo la muestra del archivo exportado. Lo vigila `src/ui/typeScale.test.ts`.
+- **Escala por rol** (`--fs-*`, `--lh-*`, `--fw-*`), la de **Material 3** en px de CSS (= dp), con los valores de la maqueta del encargo 002 (D84; antes eran los tamaños de iOS con nombres de M3): `display-l` 57/64 (300, la cifra protagonista), `display-m` 45/52 (la cifra destacada), `display-s` 36/44, `headline-l` 32/40 (700: los títulos grandes, un mes, las horas del sueño), `headline-m` 28/36 (700: el título de pantalla), `headline-s` 24/32 (500: el título de un diálogo, las cifras de 24), `title-l` 22/28 (500: la barra superior y el título de una hoja), `title-m` 16/24 (600: las secciones), `title-s` 14/20, `body-l` 16/24 (el titular de fila y los campos), `body-m` 14/20 (el apoyo y la línea de datos), `body-s` 12/16 (pie y ayuda), `label-l` 14/20 (500: botones y chips; `label-xl` 16 el botón grande), `label-m` 12/16 (500: la barra de pestañas, que a 360 dp cabe sin relleno), `label-s` 11/16. Su nombre, `name` 40/44, el mismo en Hoy y en su pestaña. Una sola escala para Android y el iPhone. Pesos de M3 (500, `--fw-medium`) y la negrita de la casa en los títulos; nada de 590 ni 510. Espaciado entre letras, 0. `--font-mono`, solo la muestra del archivo exportado. Lo vigila `src/ui/typeScale.test.ts`.
 - **Los campos nunca bajan de 16** (Safari del iPhone amplía la página con menos; test en `typeScale.test.ts`).
 - **La letra del sistema grande:** el cuerpo (16 y menos) crece entero; lo de más de 16 va como `1rem` más lo que pasa de 16 por `--big-k`, que baja con el zoom, así que crece menos sin que se invierta el orden de la escala (como la curva de Android 14; el WebView la aumenta en línea recta y `textScale.ts` apunta el zoom en `--text-zoom`). Al 200 %, lo de 32 o más no pasa de 1,25 veces.
 - Pesos finos (menos de 400) solo en cifras de 45 px o más. Títulos en 700, a la izquierda. Unidades al 50 % del tamaño y al 70 % de opacidad. Cifras tabulares solo cuando cambian o van en columna. Nunca mayúsculas con espaciado.
@@ -144,7 +144,7 @@ El detalle, con sus medidas y estados, estaba en el diseño del encargo 007 (ret
 | Tratamiento | Pantallas |
 |---|---|
 | **Luz de su foto** | Hoy, el Diario, su pestaña, Recuerdos y su perfil (el Diario, desde el encargo 002). |
-| **Noche** (`[data-night]`) | El bloque del sueño de Hoy, la hoja del sueño, Sueño de hoy, Sueño, la cámara de Recuerdos y «Mirar juntas». |
+| **Noche** (`[data-night]`) | El bloque del sueño de Hoy, la hoja del sueño, Sueño y su guía, la cámara de Recuerdos y «Mirar juntas». |
 | **Trabajo** (`[data-scene='work']`) | El resto: Buscar, Calendario, Salud y sus pantallas, Alimentación, Papeles y Ayudas, las guías, Mes a mes, Momentos, Hitos, Cartas, Su voz, Palabras, Entrevistas, Ajustes y los suyos (Asistente y su aviso), la conversación del asistente, Dudas y la bienvenida. |
 | **Hojas** (opaco; suben desde abajo y se bajan con el dedo; los diálogos, también opacos, crecen de 0,94 y se funden) | Registro, el formulario, Apuntar, Nacimiento, Elegir de una lista, Saltar a un día o un mes y las demás hojas. |
 | **Cubiertas** (a pantalla completa con su barra; suben y bajan, se cierran con su cruz) | La cámara, Recortar, Recortar vídeo y el visor (este, desde su miniatura). |
@@ -160,7 +160,7 @@ Lo mismo se pinta siempre con la misma pieza; una pantalla nueva o que se toque 
 
 | Para | Pieza | Cómo es |
 |---|---|---|
-| El título de una pantalla | `PageHead` (`src/ui/Screen.tsx`) | El título grande (`page-title`, headline-m, la barra lo pliega al desplazar) y, solo si orienta, una línea con el dato que la resume. Toda pantalla de lista o de datos empieza así; las que son una cosa a pantalla completa (un mes, una guía, una ayuda, el visor, Sueño de hoy, Mirar juntas) llevan la suya. |
+| El título de una pantalla | `PageHead` (`src/ui/Screen.tsx`) | El título grande (`page-title`, headline-m, la barra lo pliega al desplazar) y, solo si orienta, una línea con el dato que la resume. Toda pantalla de lista o de datos empieza así; las que son una cosa a pantalla completa (un mes, una guía, una ayuda, el visor, Mirar juntas) llevan la suya. |
 | Un grupo | `Section` con `kicker` | El rótulo en title-m, en frase normal, y a la derecha como mucho un enlace. |
 | Una lista de cosas que se abren | lista en tarjeta: `ul.list.group` con `Row`, `HubRow` o `ThumbRow` (`src/ui/rows.tsx`) | Cristal sin desenfoque, filas de 64 px (72 con miniatura, 68 en el índice de su pestaña), icono en su pastilla, título, una línea y la flecha. **Nada de filas planas sueltas sobre la escena.** |
 | Datos que se consultan | ficha de datos: `FactList` con `Fact` | Lista en tarjeta de pares: la etiqueta pequeña encima y el valor debajo; un número que se copia, más grande; su acción (copiar, llamar) a la derecha. |
@@ -293,7 +293,7 @@ Las categorías (`--c-health`, `--c-growth`, `--c-food`, `--c-sleep`, `--c-paper
   - Listas agrupadas sobre `--surface` con divisores, no una tarjeta por fila.
   - Bloques propios solo para lo que es una unidad: el sueño, una gráfica, un aviso.
 - **Fechas concretas.** Nunca «estos días» ni «pronto»: el día («26 oct») o «en 14 días». Lo que no tiene fecha y está pendiente muestra «ya».
-- **De noche también.** Todo lo del sueño va en tonos noche (D52): Hoy, Sueño de hoy, la hoja, la barra, el widget y la pantalla de Sueño con sus pestañas.
+- **De noche también.** Todo lo del sueño va en tonos noche (D52): Hoy, la hoja, el widget, Sueño y su guía.
 - **Accesible.**
   - Contraste AA y botones de 44–48 px.
   - El salvia claro (`#a8c3ac`) es decorativo, nunca color de texto.
@@ -331,13 +331,8 @@ Referencias: las transiciones de iOS (los valores de Ionic: 540 ms, `cubic-bezie
 - **Título de sección** (`.section__kicker`): frase normal, 17 px, en negrita; nunca en mayúsculas.
 - **Lista agrupada**: `--surface`, radio 22, divisores `--line` y filas de 64 px como mínimo.
 - **Fila de agenda** (`.next__row`): día y mes en el margen izquierdo; título y detalle a la derecha.
-- **Bloque de sueño** (`.sleep-day`, D30): fondo `--night`, arco pequeño del día (`SleepArc` en tamaño `mini`), la cifra en `--fs-2xl` y los botones «Se ha dormido» (arena, `--night-seg-nap`) y «Uno pasado».
-- **Arco de sueño** (`SleepArc`, `.arc`, D30): 270° abierto por abajo sobre `--night`; pista `--night-line`, siestas `--night-seg-nap`, noche `--night-seg-night`, lo habitual sombreado con rayas, sol y luna en los extremos (punteados si es su hora habitual). La cifra del centro en `--fs-display`; el interruptor día / noche, en `--night-2` con la opción elegida en `--night-3`.
-- **Su día tipo** (`RhythmTab`, D31): `SleepArc` con `tone="light"` y franjas (`bands`). El centro va con el color pleno; de lo más pronto a lo más tarde, el mismo color al 30 %. Al tocar una franja se abre una hoja con una línea por día (`.napdays`).
-- **Cómo cambia** (`ChangesTab`, D31):
-  - los cambios, en una lista agrupada; el elegido, sobre `--accent-soft`;
-  - las medidas, en botones de una fila que se desliza (`.chips--scroll`), con un punto melocotón en las que han cambiado;
-  - la gráfica de rangos por semana usa `--c-sleep-soft` para la barra, `--chart-night` para el punto y `--guide-bg` para la referencia.
+- **Bloque de sueño** (`.sleep-day`, D30): fondo `--night`, arco pequeño del día (`SleepArc` en tamaño `mini`), lo que lleva durmiendo o sin dormir, lo que viene debajo y los botones «Se ha dormido» (arena, `--night-seg-nap`) y «Sueño pasado».
+- **Arco de sueño** (`SleepArc`, `.arc`, D30): 270° abierto por abajo sobre `--night`; pista `--night-line`, siestas `--night-seg-nap`, noche `--night-seg-night`, lo que viene sombreado con rayas, sol y luna en los extremos (punteados si es su hora habitual). La cifra del centro en `--fs-display-m`, que cabe entre los dos lados.
 - **Icono en pastilla** (`.cat-icon`): icono de la categoría sobre su `-soft`.
 - **Pendiente** (`.next--late`): la misma agenda, con la fecha en que tocaba en melocotón y una línea fina a la izquierda. Llama la atención sin alarmar.
 - **Guías como artículos** (`Article.tsx`, `src/ui/guides.css`, D29):
@@ -397,7 +392,6 @@ Referencias: las transiciones de iOS (los valores de Ionic: 540 ms, `cubic-bezie
 ### Estado (revisión del 17/10/2026)
 
 - Todas las pantallas siguen ya esta guía: se revisaron las 58, a 375–390 px, en claro y en oscuro.
-- **Toques**: lo que queda por debajo de 44 px son las flechas de semana en Sueño de hoy, que se dibujan en 28 px y se tocan en 44 (P-05 en TAREAS).
 - **Cifras en rango** («4 h 50 – 5 h 10»): cada cifra va con espacios que no se parten, y el bloque de sueño de Hoy baja a `--fs-xl` si el texto es largo.
 
 ### Hoja del sueño (D52)
@@ -420,17 +414,12 @@ Referencias: las transiciones de iOS (los valores de Ionic: 540 ms, `cubic-bezie
 - **La notificación del sueño** (la que se queda mientras duerme o está despierta): la luna (`bedtime`) o el sol (`light_mode`) de Material Symbols Rounded, rellenos, en el índigo del widget, con el reloj que cuenta Android.
 - **Icono de app**: la «J.» con el acabado de Cristal. Tile salvia, de `--accent-text` arriba a `--accent` abajo, con la luz entrando desde abajo (el salvia claro del tema oscuro al 55 %); la J en `--paper` y el punto en `--dot`. En Android, adaptativo (`ic_launcher_background` y `_foreground`) y temático (`_monochrome`, una tinta); en la web, `public/icon.svg` (con esquinas y la firma más grande, para la pestaña) y los PNG a sangre (`any maskable`) y el del iPhone, que salen de `scripts/build-app-icon.mjs`. Si cambia uno, cambia el otro.
 
-### Sueño de hoy en dos niveles (D53)
+### Sueño: Día, Semana y Evolución (D115)
 
-- **Ahora** (`.sleep-now`): «Ahora» arriba en `--night-ink-2`, el arco grande a la misma altura que el del día (deja el hueco de la semana, AN-04), los botones y «Ver el día · desliza hacia abajo» con una flecha que se mueve un poco (quieta si se piden menos animaciones).
-- **El día** (`.sleep-day-view`): la cabecera y la semana de siempre; abajo, la barra flotante (`.sleep-tools`): dos botones redondos de 56 px y, en medio, la píldora con las tres vistas (48 px), la elegida en `--night-3` con brillo.
-- **Lista** (`.sleep-list`): tarjetas en cristal (`--night-2` al 88 %) con una raya de neón a la izquierda (arena para siestas y la mañana, azul para la noche); los ratos despierta, una línea centrada y pequeña con el sol.
-- **Resumen** (`.sleep-sum`, `Ring`): anillos de 96 px con trazo de 8 y brillo; la cifra del centro en formato reloj («11:38») para que quepa. Las cifras, en una rejilla de dos columnas.
-- Al cambiar de nivel o de vista, aparece con un acercamiento corto (`sleep-view-in`).
-
-### Tendencias (D54)
-
-- **Periodo**: píldora en cristal fija arriba (`.tperiod`), con las flechas, el rango y «Días / Semanas» separados por una línea.
-- **Título** «Tendencias y estadísticas» en DM Serif Display, centrado, con una línea de explicación; las pestañas, en una fila que se desliza (`.tchips`), la elegida con borde `--night-seg-night` y brillo.
-- **Tarjetas** (`.tcard`): título fuera en `--night-ink-2`; dentro, la gráfica, la leyenda y «Promedio: …» en negrita.
-- **Gráficas** (`trends/charts.tsx`): líneas suaves de 2,5 px con brillo y un degradado debajo cuando es una sola; barras redondeadas; donut de 14 px; filas por día de 8 px. Colores por serie: noche `--night-seg-night`, siesta `--night-seg-nap`, despertarse `--night-sun`, tercera `--night-chart-3` y cuarta `--night-chart-4`; por orden de siesta o de rato despierta, arena, azul, rosa y verde agua. Las duraciones de los ejes, del donut y del arco van como «2 h 30», para no confundirlas con horas; en frases, filas y promedios, «2 h 30 min».
+- **Una pantalla** (`SleepScreen`, `src/app/sleep/sleep.css`): el título, el `.segmented` con las tres vistas y, debajo, el control de fechas (`.sleep-period`): `‹`, las fechas y `›`, siempre en el mismo sitio. Deslizar a los lados hace lo mismo que las flechas. Al cambiar de vista o de fechas, un fundido.
+- **Día** (`DayPanel`): el arco grande con su estado en el centro, los botones, dos cifras (`.sleep-sums`) y «Lo apuntado», una lista agrupada como las demás. Los ratos sin dormir, en una línea pequeña entre las filas.
+- **Semana** (`WeekPanel`): la media con `Figure` y la barra de su edad (`HoursBar`, su media en tinta y la guía hueca, con su leyenda y sus fuentes), «Sus días» con una tira por día (se toca y lo abre) y «Lo habitual» en una lista de rangos.
+- **Evolución** (`ChangePanel`): una tarjeta por medida con una barra por semana. La cifra, solo en la primera y en la última, que es lo que se compara.
+- **Colores**: la noche en `--chart-night` y las siestas en `--chart-nap`, siempre los mismos dos. Lo que aguanta sin dormir no es sueño, y va en gris de tinta.
+- **Con la letra al 200 %**, el centro del arco va debajo de él, las horas del arco salen si caben y la tira de cada día ocupa su propia línea.
+- **Reglas**: el día es el de D52. Una cifra que necesita el día entero solo sale si está entero apuntado; si no, queda vacía y no cuenta como cero. Nada se compara con «otros bebés» (D19).

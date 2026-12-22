@@ -258,9 +258,11 @@ function Sections({ s, from, date, onOpen }: { s: PediatricianSummary; from: Iso
             <li>
               <Stat value={num(sleep.napsPerDay, 1)} label={num(sleep.napsPerDay, 1) === '1' ? 'siesta al día' : 'siestas al día'} />
             </li>
-            <li>
-              <Stat value={num(sleep.wakesPerNight, 1)} label={num(sleep.wakesPerNight, 1) === '1' ? 'despertar por noche' : 'despertares por noche'} />
-            </li>
+            {sleep.wakesPerNight != null && (
+              <li>
+                <Stat value={num(sleep.wakesPerNight, 1)} label={num(sleep.wakesPerNight, 1) === '1' ? 'despertar por noche' : 'despertares por noche'} />
+              </li>
+            )}
           </ul>
         )}
       </SummarySection>

@@ -21,7 +21,7 @@ describe('turtleRules', () => {
     for (const p of ['/vacunas', '/crecimiento', '/sueno', '/alimentacion', '/dudas', '/pediatra']) expect(ROUTES.some((r) => r.path === p), p).toBe(true)
     expect(NO_TURTLE_ROUTES).toContain('/asistente')
     expect(NO_TURTLE_ROUTES).toContain('/ajustes')
-    expect(NO_TURTLE_ROUTES).toContain('/sueno-hoy')
+    expect(NO_TURTLE_ROUTES).toContain('/sueno/guia')
     // P7: Ajustes › Asistente y su aviso son de Ajustes, sin tortuga (la de Ajustes › Asistente apagado es un dibujo).
     expect(NO_TURTLE_ROUTES).toContain('/ajustes/asistente')
     expect(NO_TURTLE_ROUTES).toContain('/ajustes/asistente/aviso/:provider')

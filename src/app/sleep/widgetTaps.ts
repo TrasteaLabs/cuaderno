@@ -1,9 +1,47 @@
-import { planTap, snapshotFrom, widgetSnapshot, type WidgetSnapshot, type WidgetTap } from '../../domain/sleepWidget'
-import { sleepPlacement } from '../../domain/sleep'
+import { planTap, snapshotFrom, widgetSnapshot, type TapPlan, type WidgetSnapshot, type WidgetTap } from '../../domain/sleepWidget'
+import { openWake, sleepPlacement } from '../../domain/sleep'
+import type { SleepFinish } from '../../domain/sleepEdit'
+import { readSleeps } from '../../domain/sleepKinds'
 import { listChildren } from '../../domain/children'
 import type { Store } from '../../store/records'
-import type { Entry } from '../../domain/types'
+import type { Entry, SleepData } from '../../domain/types'
 import { readWidgetNotify } from './widgetPrefs'
+
+/**
+ * Apunta un sueño nuevo. Si el anterior se quedó abierto al despertarse (D115), lo cierra en esa hora. Las dos cosas
+ * van en una transacción: si se cortara entre las dos, el toque repetido creería que ya está hecho y ese sueño se
+ * perdería. Devuelve cómo deshacer las dos.
+ */
+export async function createSleep(store: Store, childId: string, data: SleepData, finish: SleepFinish | null): Promise<() => Promise<void>> {
+  const id = crypto.randomUUID()
+  await store.batch(async (tx) => {
+    if (finish) await store.update<'sleep'>(finish.entry.id, { data: finish.data }, tx)
+    await store.create({ id, type: 'sleep', childId, ...sleepPlacement(new Date(data.start)), data }, tx)
+  }, ['sleep'])
+  return () =>
+    store.batch(async (tx) => {
+      await store.markDeleted(id, tx)
+      if (finish) await store.update<'sleep'>(finish.entry.id, { data: finish.entry.data }, tx)
+    }, ['sleep'])
+}
+
+/** Guarda lo que hace un toque. Devuelve cómo deshacerlo, o null si no ha cambiado nada. */
+async function applyPlan(store: Store, childId: string, plan: TapPlan): Promise<(() => Promise<void>) | null> {
+  if (plan.kind === 'create') return createSleep(store, childId, plan.data, plan.finish)
+  if (plan.kind !== 'update') return null
+  await store.update<'sleep'>(plan.entry.id, { data: plan.data })
+  return async () => void (await store.update<'sleep'>(plan.entry.id, { data: plan.entry.data }))
+}
+
+/** Lo que haría el botón grande de Hoy, sin abrir la hoja: el acceso directo del icono (IDEA-01). */
+export async function tapMainAction(store: Store, child: Entry<'child'>, now = new Date()): Promise<{ tap: WidgetTap; plan: TapPlan; undo: (() => Promise<void>) | null }> {
+  const sessions = await recentSleep(store, child)
+  const running = readSleeps(sessions, now).find((s) => !s.data.end)
+  const action = !running ? 'sleep' : openWake(running.data) ? 'backToSleep' : running.data.kind === 'noche' ? 'nightWake' : 'wake'
+  const tap: WidgetTap = { id: '', action, at: now.getTime(), child: child.id }
+  const plan = planTap(sessions, tap, now)
+  return { tap, plan, undo: await applyPlan(store, child.id, plan) }
+}
 
 /**
  * Pasa al cuaderno lo tocado en el widget o en la notificación (D51), en el orden en que se tocó y con
@@ -15,15 +53,8 @@ async function applyWidgetTaps(store: Store, child: Entry<'child'>, taps: Widget
   const skipped: string[] = []
   for (const tap of [...taps].sort((a, b) => a.at - b.at)) {
     const plan = planTap(await recentSleep(store, child), tap)
-    if (plan.kind === 'create') {
-      await store.create({ type: 'sleep', childId: child.id, ...sleepPlacement(new Date(tap.at)), data: plan.data })
-      applied.push(tap)
-    } else if (plan.kind === 'update') {
-      await store.update<'sleep'>(plan.entry.id, { data: plan.data })
-      applied.push(tap)
-    } else if (plan.kind === 'skip') {
-      skipped.push(plan.reason)
-    }
+    if (await applyPlan(store, child.id, plan)) applied.push(tap)
+    if (plan.kind === 'skip') skipped.push(plan.reason)
   }
   return { applied, skipped }
 }

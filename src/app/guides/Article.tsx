@@ -514,7 +514,7 @@ function HoursBlock({ band }: { band: string }) {
   const r = inBand && data ? sleepRhythm(data, day, diffDays(child.data.birthDate, day)) : null
   return (
     <div className="art-figure">
-      <HoursRange min={h.min} max={h.max} her={r?.ok ? r.rhythm.total : null} name={child.data.name} />
+      <HoursRange min={h.min} max={h.max} rhythm={r} name={child.data.name} day={day} />
       <p className="art-figure__note">
         Es la referencia general para su edad, siestas incluidas.
         <Ref ids={h.sources} />

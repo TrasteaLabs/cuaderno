@@ -422,17 +422,12 @@ button.hoy-sync::after {
   line-height: var(--lh-headline-m);
 }
 
-/* Un rango de horas («4 h 50 – 5 h 10»), a 22 (M3 no tiene 20, encargo 002): en el móvil de pruebas y a 360 dp no cabe en la
-   columna, así que se parte tras la raya, con cada mitad entera (`keep`), en dos líneas iguales. */
-.sleep-day__big.is-long {
-  font-size: var(--fs-title-l);
-  line-height: var(--lh-title-l);
-  text-wrap: balance;
-}
-
 .sleep-day__small {
-  font-size: var(--fs-body-s);
+  font-size: var(--fs-body-m);
+  line-height: var(--lh-body-m);
   color: var(--night-ink-2);
+  /* «Siesta hacia las 15:05–15:50» se parte antes de las horas, no entre ellas. */
+  text-wrap: balance;
 }
 
 .sleep-day__actions {
@@ -443,11 +438,10 @@ button.hoy-sync::after {
 }
 
 /* Con el sueño en marcha los botones dicen más («Se ha vuelto a dormir»): parten línea y el icono no se encoge.
-   Con la letra grande, «Se ha dormido» no cabe al lado de «Uno pasado» sin cortarse: con 9 em de base, el botón
-   principal va en su propia fila y el otro debajo, centrado. En Android los em no crecen con la letra del sistema
-   (textScale.ts): ahí lo decide su tramo, más abajo. */
+   Con la letra grande, el principal va en su propia fila y el otro debajo, centrado. En Android los em no crecen con
+   la letra del sistema (textScale.ts): ahí lo decide su tramo, más abajo. */
 .sleep-day__main {
-  flex: 1 1 9em;
+  flex: 1 1 auto;
   min-width: 0;
   padding-inline: var(--s-3);
   white-space: normal;
@@ -465,7 +459,7 @@ button.hoy-sync::after {
 .sleep-day__past {
   flex: none;
   margin-inline: auto;
-  padding: 0 var(--s-4);
+  padding: 0 var(--s-3);
   white-space: normal;
   line-height: 1.15;
   text-align: center;
@@ -477,6 +471,11 @@ button.hoy-sync::after {
 
 :root[data-text='xl'] .sleep-day__main {
   flex-basis: 100%;
+}
+
+/* Y sin el arco pequeño, que es un dibujo: su sitio es para lo que dice. */
+:root[data-text='xl'] .sleep-day .arc--mini {
+  display: none;
 }
 
 /* Cronómetro olvidado (S3). */

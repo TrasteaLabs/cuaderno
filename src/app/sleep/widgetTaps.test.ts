@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { twoSiblings } from '../../test/siblings'
 import { memoryStore } from '../../test/memoryStore'
-import { applyAllWidgetTaps, currentWidgetSnapshot, tapsByChild } from './widgetTaps'
+import { applyAllWidgetTaps, currentWidgetSnapshot, tapMainAction, tapsByChild } from './widgetTaps'
 import type { WidgetTap } from '../../domain/sleepWidget'
 import { sleepProfile, sleepsAsOf } from '../../dev/sleepProfiles'
 import { addDays, toIsoDate } from '../../domain/dates'
@@ -78,5 +78,46 @@ describe('El widget, tras tocar «Se ha despertado» (D111)', () => {
     expect(awake.expected).toHaveLength(1)
     expect(awake.expected[0].kind).toBe('siesta')
     expect(awake.expected[0].lo).toBeGreaterThan(nap.end.getTime())
+  })
+})
+
+describe('El acceso directo del icono y la noche que se dejó abierta (D115)', () => {
+  const at = (day: number, h: number, m = 0) => new Date(2027, 2, day, h, m)
+  const setup = async (kind: 'siesta' | 'noche', start: Date, wake: Date | null) => {
+    const store = await memoryStore()
+    const id = crypto.randomUUID()
+    const child = await store.create({ id, type: 'child', childId: id, date: '2026-10-01', data: { name: 'Lucía', sex: 'f', born: true, birthDate: '2026-10-01', ids: [], vaccinePlan: 'andalucia', photoFileId: null } })
+    const sleep = await store.create({ type: 'sleep', childId: id, date: toIsoDate(start), time: '20:00', data: { start: start.toISOString(), end: null, kind, wakes: wake ? [{ start: wake.toISOString(), end: null }] : [] } })
+    const list = async () => (await store.list<'sleep'>({ types: ['sleep'], childId: id })).sort((a, b) => a.data.start.localeCompare(b.data.start))
+    return { store, child, sleep, list }
+  }
+
+  it('de noche abre un despertar, como el botón de Hoy; «Deshacer» lo quita', async () => {
+    const { store, child, sleep, list } = await setup('noche', at(19, 21), null)
+    const r = await tapMainAction(store, child, at(20, 3))
+    expect(r.tap.action).toBe('nightWake')
+    expect((await list())[0].data).toMatchObject({ end: null, wakes: [{ start: at(20, 3).toISOString(), end: null }] })
+    await r.undo!()
+    expect((await list()).map((s) => s.data)).toEqual([sleep.data])
+  })
+
+  it('por la mañana, con la noche abierta, la cierra al despertarse y empieza la siesta; «Deshacer», las dos cosas', async () => {
+    const { store, child, sleep, list } = await setup('noche', at(19, 21), at(20, 7))
+    const r = await tapMainAction(store, child, at(20, 9, 30))
+    expect((await list()).map((s) => [s.data.kind, s.data.start, s.data.end])).toEqual([
+      ['noche', at(19, 21).toISOString(), at(20, 7).toISOString()],
+      ['siesta', at(20, 9, 30).toISOString(), null],
+    ])
+    await r.undo!()
+    expect((await list()).map((s) => s.data)).toEqual([sleep.data])
+  })
+
+  it('si se corta entre cerrar la noche y apuntar la siesta, no queda ninguna de las dos: el toque se repite entero', async () => {
+    const { store, child, sleep, list } = await setup('noche', at(19, 21), at(20, 7))
+    vi.spyOn(store, 'create').mockRejectedValueOnce(new Error('corte'))
+    await expect(tapMainAction(store, child, at(20, 9, 30))).rejects.toThrow('corte')
+    expect((await list()).map((s) => s.data)).toEqual([sleep.data])
+    await tapMainAction(store, child, at(20, 9, 30))
+    expect(await list()).toHaveLength(2)
   })
 })
