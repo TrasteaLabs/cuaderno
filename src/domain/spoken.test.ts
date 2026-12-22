@@ -178,7 +178,7 @@ describe('lo que no cuadra no pasa calladamente (H4): la fila con su motivo y de
   it('más de 16 h seguidas (el límite de su formulario)', () => {
     const r = only([{ kind: 'sleep', start: { day: 'yesterday', time: '8:00', part: 'morning' }, end: { day: 'today', time: '7:00', part: 'morning' } }])
     flagged(r, 'too_long')
-    expect(r.problem?.text).toBe('Más de 16 horas seguidas: revisa las horas')
+    expect(r.problem?.text).toBe('Más de 16 horas seguidas: revisad las horas')
   })
 
   it('se solapa con la siesta de 14:05 a 15:10, ya apuntada', () => {

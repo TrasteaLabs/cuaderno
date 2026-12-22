@@ -77,15 +77,6 @@ export const UNBORN = { born: false, note: 'Aún no ha nacido: no hay edades ni 
 /** «4,2», «1», «57,5»: como se escribe en español, sin ceros de más. */
 export const formatNumber = (n: number, decimals = 2) => n.toLocaleString('es-ES', { maximumFractionDigits: decimals, useGrouping: false })
 
-/** «1 h 30 min», «45 min», «13 h». */
-export function formatMinutes(min: number): string {
-  const m = Math.round(min)
-  const h = Math.floor(m / 60)
-  const r = m % 60
-  if (!h) return `${r} min`
-  return r ? `${h} h ${r} min` : `${h} h`
-}
-
 /** Los argumentos de fecha o de edad que comparten `growth` y `photos`. */
 export const DATE_OR_AGE = {
   date: { type: 'string', description: 'Un día, en formato AAAA-MM-DD' },

@@ -2,6 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Onboarding } from './Onboarding'
+import { addDays, today } from '../../domain/dates'
 import { ServicesProvider, type Services } from '../services'
 import { memoryStore } from '../../test/memoryStore'
 import { memoryFileStore } from '../../store/files'
@@ -107,5 +108,20 @@ describe('La mudanza, desde el alta (022)', { timeout: 60_000 }, () => {
     fireEvent.click(screen.getByRole('button', { name: 'Traer datos' }))
     await waitFor(async () => expect(await services.store.count({ types: ['child'] })).toBe(1), { timeout: 20_000 })
     expect((await services.store.list({ includeDeleted: true })).length).toBe(expected.records)
+  })
+})
+
+describe('Ha nacido ya', { timeout: 30_000 }, () => {
+  it('no admite una fecha futura', async () => {
+    await mount()
+    fireEvent.change(screen.getByLabelText('¿Cómo se llama?'), { target: { value: 'Pablo' } })
+    fireEvent.click(screen.getByRole('radio', { name: 'Sí' }))
+    fireEvent.click(screen.getByRole('radio', { name: /^Niño$/ }))
+    const date = screen.getByLabelText('Fecha de nacimiento')
+    expect(date).toHaveAttribute('max', today())
+    fireEvent.change(date, { target: { value: addDays(today(), 1) } })
+    expect(screen.getByRole('button', { name: 'Crear el cuaderno' })).toBeDisabled()
+    fireEvent.change(date, { target: { value: today() } })
+    expect(screen.getByRole('button', { name: 'Crear el cuaderno' })).toBeEnabled()
   })
 })

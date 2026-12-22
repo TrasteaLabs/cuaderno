@@ -100,11 +100,19 @@ describe('Para el pediatra (H16)', () => {
 })
 
 describe('El periodo (H17)', () => {
-  it('por defecto, desde la última revisión, con sus días y «no valora nada»', async () => {
+  it('con una revisión sin asunto, dice «Revisión»', async () => {
+    const { store, ctx } = await mount({ data: false })
+    await act(async () => {
+      await store.create({ type: 'health', childId: ctx.child.id, date: day(-5), time: '10:00', data: { kind: 'revision', title: '', files: [] } })
+    })
+    await waitFor(() => expect(screen.getByRole('button', { name: /^Periodo:/ })).toHaveTextContent(/· Revisión$/), { timeout: 5000 })
+  })
+
+  it('por defecto, desde la última revisión, dice su inicio y la línea de las cifras', async () => {
     await mount()
     const chip = screen.getByRole('button', { name: /^Periodo:/ })
     expect(chip).toHaveTextContent(/Desde el \d{1,2} \w{3} · Revisión de los 6 meses/)
-    expect(screen.getByText(/Lo calcula la app con lo apuntado hasta hoy, .* \(60 días\)\. No valora nada\./)).toBeInTheDocument()
+    expect(screen.getByText('Cifras de lo apuntado hasta hoy, sin valoraciones.')).toBeInTheDocument()
   })
 
   it('la hoja tiene tres radios; «Desde que nació» cambia el periodo y cierra la hoja', async () => {
@@ -116,7 +124,6 @@ describe('El periodo (H17)', () => {
     expect(radios[0]).toHaveAttribute('aria-checked', 'true')
     fireEvent.click(radios[1])
     await waitFor(() => expect(screen.getByRole('button', { name: /^Periodo:/ })).toHaveTextContent(/Desde que nació/))
-    expect(screen.getByText(/\(250 días\)/)).toBeInTheDocument()
   })
 
   it('«Desde otra fecha»: el campo de fecha, entre el nacimiento y hoy', async () => {
@@ -128,8 +135,7 @@ describe('El periodo (H17)', () => {
     expect(input.min).toBe(ctx.child.data.birthDate)
     expect(input.max).toBe(today())
     fireEvent.change(input, { target: { value: day(-30) } })
-    await waitFor(() => expect(screen.getByText(/\(30 días\)/)).toBeInTheDocument())
-    expect(screen.getByRole('button', { name: /^Periodo:/ })).toHaveTextContent(/una fecha elegida/)
+    await waitFor(() => expect(screen.getByRole('button', { name: /^Periodo:/ })).toHaveTextContent(/una fecha elegida/))
   })
 
   it('sin revisión ni consulta pasada, desde que nació (y la opción lo dice)', async () => {
@@ -178,7 +184,7 @@ describe('Los cinco estados (H21)', () => {
     const { nav, ids } = await mount()
     const growth = screen.getByRole('list', { name: 'Medidas' })
     expect(within(growth).getByText('Peso · 8,14 kg')).toBeInTheDocument()
-    expect(growth).toHaveTextContent(/p\d+/)
+    expect(growth).toHaveTextContent(/P\d+/)
     expect(growth).toHaveTextContent(/\+0,84 kg desde el /)
     expect(screen.getByText(/^Percentiles: OMS · Patrones de crecimiento infantil/)).toBeInTheDocument()
     expect(screen.getByText(/Calendario de Andalucía 2026/)).toBeInTheDocument()

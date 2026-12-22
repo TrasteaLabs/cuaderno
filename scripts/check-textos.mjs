@@ -16,7 +16,7 @@ import ts from 'typescript'
 /** Línea base medida el 27/11/2026 en la etiqueta `antes-013`: 5.238 palabras en 346 textos. El 013 la dejó en 2.307 (el 44 %), con «Su desarrollo» fuera del encargo. */
 export const BASELINE = 5238
 // 021: +46 por Ajustes › Actualizaciones, una pantalla nueva (lo que se baja, el permiso de Android y la privacidad).
-export const MAX_WORDS = 2304
+export const MAX_WORDS = 2267
 
 const ROOT = 'src/app'
 const SKIP_DIRS = ['src/app/demo/', 'src/app/guides/']

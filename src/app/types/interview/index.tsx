@@ -5,6 +5,7 @@ import { memoryView } from '../memoryView'
 import type { TypeModule } from '../registry'
 import { icon, withAuthor } from '../shared'
 import { draftBase, entryDraft } from '../../../domain/draft'
+import { plural } from '../../../domain/plural'
 import { interviewSpec } from '../../../domain/types/interview'
 import { INTERVIEW_QUESTIONS } from '../../../content/memoryPrompts'
 import { TextArea } from '../../../ui/fields'
@@ -30,7 +31,7 @@ function InterviewForm({ draft, setData, setDraft, child }: FormProps<'interview
           <button type="button" className="icon-btn" aria-label="Un año menos" disabled={age <= 1} onClick={() => setData({ age: age - 1 })}>
             <Icon name="remove" size="md" />
           </button>
-          <span className="stepper__value">{age} años</span>
+          <span className="stepper__value">{plural(age, 'año', 'años')}</span>
           <button type="button" className="icon-btn" aria-label="Un año más" onClick={() => setData({ age: age + 1 })}>
             <Icon name="add" size="md" />
           </button>

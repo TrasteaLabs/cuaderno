@@ -34,7 +34,7 @@ export function DailyScreen() {
     <Screen title="">
       <h1 className="page-title">Su primer mes</h1>
       <p className="page-subtitle">
-        Una foto cada día · {days.size} de {DAILY_DAYS} días.
+        Una foto cada día · {days.size} de {DAILY_DAYS} días
       </p>
       {days.size > 1 && (
         <button className="btn btn--secondary btn--block daily__play" onClick={() => setPlaying(true)}>

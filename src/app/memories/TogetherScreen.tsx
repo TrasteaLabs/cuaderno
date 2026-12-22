@@ -92,8 +92,8 @@ export function TogetherScreen() {
           <Slide key={e.id} entry={e} file={firstVisual(e, files)!} birth={birth} near={Math.abs(i - index) <= 1} />
         ))}
         {more && slides.length > 0 && (
-          <section className="together__slide together__end" aria-label="Ya está">
-            <p className="together__age">Ya está por hoy</p>
+          <section className="together__slide together__end" aria-label="Habéis visto los de hoy">
+            <p className="together__age">Habéis visto los de hoy</p>
             <p className="together__text">Mañana habrá otros {TOGETHER_COUNT}.</p>
             <button
               className="together__more"

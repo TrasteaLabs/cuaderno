@@ -69,15 +69,15 @@ describe('vaccineSummary (la línea de Vacunas en su expediente)', () => {
 
   it('resume el estado de las vacunas en una línea, con la fecha de la siguiente', () => {
     const at = '2027-01-03'
-    expect(vaccineSummary(doseStates(plan, birth, at, []), at)).toBe('Sin registrar: Hexavalente 1, Neumococo 1, Meningococo B 1, Rotavirus 1 · desde el 26 dic 2026')
+    expect(vaccineSummary(doseStates(plan, birth, at, []), at)).toBe('Sin apuntar: Hexavalente (1.ª), Neumococo (1.ª), Meningococo B (1.ª), Rotavirus (1.ª) · desde el 26 dic 2026')
     expect(vaccineSummary(doseStates(plan, birth, at, put(dueBy(at))), at)).toBe('Al día · las de los 4 meses, el 26 feb')
   })
 
-  it('el día en que tocan no dice «Sin registrar… desde» hoy, como si llegaran tarde: dice que tocan hoy', () => {
+  it('el día en que tocan no dice «Sin apuntar… desde» hoy, como si llegaran tarde: dice que tocan hoy', () => {
     const at = addMonths(birth, 2)
-    expect(vaccineSummary(doseStates(plan, birth, at, put((d) => dueBy(at)(d) && d.ageMonths < 2)), at)).toBe('Tocan hoy: Hexavalente 1, Neumococo 1, Meningococo B 1, Rotavirus 1')
+    expect(vaccineSummary(doseStates(plan, birth, at, put((d) => dueBy(at)(d) && d.ageMonths < 2)), at)).toBe('Tocan hoy: Hexavalente (1.ª), Neumococo (1.ª), Meningococo B (1.ª), Rotavirus (1.ª)')
     // Con alguna atrasada, sí: desde la más antigua.
-    expect(vaccineSummary(doseStates(plan, birth, addMonths(birth, 4), []), addMonths(birth, 4))).toMatch(/^Sin registrar: .* · desde el 26 dic 2026$/)
+    expect(vaccineSummary(doseStates(plan, birth, addMonths(birth, 4), []), addMonths(birth, 4))).toMatch(/^Sin apuntar: .* · desde el 26 dic 2026$/)
   })
 
   it('el VRS al nacer sin apuntar no impide «Al día»; la gripe no sale nunca como pendiente', () => {
@@ -92,7 +92,7 @@ describe('vaccineSummary (la línea de Vacunas en su expediente)', () => {
     const at = addMonths(birth, 15)
     const states = doseStates(plan, birth, at, put((d) => dueBy(at)(d) && d.id !== 'hexa-3'))
     expect(dueSoon(states, at).map((s) => s.dose.id)).not.toContain('hexa-3')
-    expect(vaccineSummary(states, at)).toBe('Sin registrar: Hexavalente 3 · desde el 26 sep 2027')
+    expect(vaccineSummary(states, at)).toBe('Sin apuntar: Hexavalente (3.ª) · desde el 26 sep 2027')
   })
 
   it('a los 2 años, la siguiente es la de los 6 años con su fecha (y su año, que no es este)', () => {

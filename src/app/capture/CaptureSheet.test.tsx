@@ -104,7 +104,7 @@ describe('La hoja «+»', () => {
     renderScreen(<CaptureSheet open onClose={() => undefined} />, ctx)
     expect(await tiles()).toEqual(['Foto o momento', 'Hito', 'Se ha despertado'])
     fireEvent.click(screen.getByRole('button', { name: 'Se ha despertado' }))
-    expect(await screen.findByRole('dialog', { name: 'Un desvelo' })).toBeInTheDocument()
+    expect(await screen.findByRole('dialog', { name: 'Un despertar' })).toBeInTheDocument()
   })
 
   it('despierta a mitad de la noche, la loseta vuelve a ser «Se ha dormido» y sin pulsar', async () => {

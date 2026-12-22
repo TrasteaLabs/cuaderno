@@ -102,7 +102,7 @@ describe('Añadir otro hijo', { timeout: 30_000 }, () => {
     fireEvent.change(screen.getByLabelText('¿Cómo se llama el otro?'), { target: { value: 'Vera' } })
     fireEvent.click(screen.getAllByRole('radio', { name: /^Niña$/ })[1])
     expect(screen.getByRole('button', { name: 'Añadir' })).toBeDisabled()
-    expect(screen.getByRole('note').textContent).toMatch(/Solo cabe uno más/)
+    expect(screen.getByRole('note').textContent).toMatch(/Solo se puede añadir uno más/)
     r.unmount()
 
     const id = crypto.randomUUID()
@@ -110,7 +110,7 @@ describe('Añadir otro hijo', { timeout: 30_000 }, () => {
     expect((await children(store)).length).toBe(MAX_CHILDREN)
     renderScreen(<AddChildScreen />, { services: ctx.services, child: ctx.a })
     // Lleno: solo lo dice, sin un formulario que no se puede enviar.
-    await waitFor(() => expect(screen.getByRole('note').textContent).toMatch('El cuaderno está lleno'), WAIT)
+    await waitFor(() => expect(screen.getByRole('note').textContent).toMatch('El cuaderno ya tiene el máximo de hijos'), WAIT)
     expect(screen.queryByRole('button', { name: 'Añadir' })).toBeNull()
   })
   it('si falla a medias, reintentar no lo añade dos veces', async () => {

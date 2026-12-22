@@ -26,7 +26,7 @@ function HealthFactForm({ draft, setData, setDraft }: FormProps<'health_fact'>) 
         label="Estado"
         options={[
           { value: 'activa', label: 'Vigente' },
-          { value: 'resuelta', label: 'Ya no' },
+          { value: 'resuelta', label: 'Ya no la tiene' },
         ]}
         value={draft.data.status}
         onChange={(status) => status && setData({ status })}

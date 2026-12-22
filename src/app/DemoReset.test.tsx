@@ -58,7 +58,7 @@ async function expectHoy(antes: string[] = []) {
 }
 
 /** Ajustes › Cuaderno de prueba, pulsar el botón de empezar de cero y confirmar. */
-async function reset(button: 'Con datos' | 'Antes de nacer'): Promise<string[]> {
+async function reset(button: 'Rehacer con datos' | 'Rehacer antes de nacer'): Promise<string[]> {
   const antes = await childIds()
   // `__nav` lo deja el enrutador en desarrollo (y en Vitest); se vuelve a leer porque Root se monta de nuevo al vaciar.
   const nav = () => (window as unknown as { __nav?: { push: (p: string) => void } }).__nav
@@ -74,28 +74,28 @@ describe('«Empezar de cero» del cuaderno de prueba', { timeout: 30_000 }, () =
   it('con datos llega a Hoy', async () => {
     render(<App />)
     await expectHoy()
-    await expectHoy(await reset('Con datos'))
+    await expectHoy(await reset('Rehacer con datos'))
     expect((holder.services as Services).notebook).toBe('prueba')
   })
 
   it('antes de nacer llega a Hoy', async () => {
     render(<App />)
     await expectHoy()
-    await expectHoy(await reset('Antes de nacer'))
+    await expectHoy(await reset('Rehacer antes de nacer'))
   })
 
   it('dos veces seguidas con datos llega a Hoy', async () => {
     render(<App />)
     await expectHoy()
-    await expectHoy(await reset('Con datos'))
-    await expectHoy(await reset('Con datos'))
+    await expectHoy(await reset('Rehacer con datos'))
+    await expectHoy(await reset('Rehacer con datos'))
   })
 
   it('antes de nacer y después con datos llega a Hoy', async () => {
     render(<App />)
     await expectHoy()
-    await expectHoy(await reset('Antes de nacer'))
-    await expectHoy(await reset('Con datos'))
+    await expectHoy(await reset('Rehacer antes de nacer'))
+    await expectHoy(await reset('Rehacer con datos'))
   })
 
   // Arreglo defensivo (decidido por la coordinación): Hoy no depende de que a Root le llegue el aviso del almacén
@@ -104,6 +104,6 @@ describe('«Empezar de cero» del cuaderno de prueba', { timeout: 30_000 }, () =
     render(<App />)
     await expectHoy()
     vi.spyOn(store(), 'emit').mockImplementation(() => undefined)
-    await expectHoy(await reset('Con datos'))
+    await expectHoy(await reset('Rehacer con datos'))
   })
 })

@@ -3,7 +3,7 @@ import type { TypeModule } from '../registry'
 import { icon } from '../shared'
 import { procedureView } from './view'
 import { draftBase, entryDraft } from '../../../domain/draft'
-import { PROCEDURE_STATUS_LABEL } from '../../../domain/kinds'
+import { statusLabel } from '../../../domain/procedures'
 import { to } from '../../../domain/paths'
 import type { ProcedureStatus } from '../../../domain/types'
 import { procedureSpec } from '../../../domain/types/procedure'
@@ -17,7 +17,7 @@ function ProcedureForm({ draft, setData }: FormProps<'procedure'>) {
     <>
       {/* Con su etiqueta, como los demás títulos de formulario (014: antes, solo el ejemplo, sin nombre para el lector). */}
       <TextField label="Nombre" className="input input--title" value={draft.data.title} onChange={(title) => setData({ title })} placeholder="Empadronamiento, DNI…" />
-      <ChoiceChips label="Estado" options={STATUSES.map((s) => ({ value: s, label: PROCEDURE_STATUS_LABEL[s] }))} value={draft.data.status} onChange={(status) => status && setData({ status })} />
+      <ChoiceChips label="Estado" options={STATUSES.map((s) => ({ value: s, label: statusLabel(draft.data, s) }))} value={draft.data.status} onChange={(status) => status && setData({ status })} />
       <DateField label="Plazo (opcional)" value={draft.data.dueDate ?? ''} onChange={(dueDate) => setData({ dueDate: dueDate || null })} />
       <TextField label="Próximo paso" value={draft.data.nextStep ?? ''} onChange={(nextStep) => setData({ nextStep })} placeholder="Pedir cita, llevar el libro de familia…" />
       <TextField label="Resultado (opcional)" value={draft.data.result ?? ''} onChange={(result) => setData({ result })} placeholder="Nº de expediente, de DNI, de afiliación…" />

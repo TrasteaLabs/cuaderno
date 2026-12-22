@@ -20,6 +20,12 @@ function memoryText(e: AnyEntry): string {
   return own ? `«${own}»` : summarize(e).title
 }
 
+/** La edad en el pie: el día que nació se dice así; de antes, sin edad. */
+function ageThen(birth: string, day: string): string | null {
+  if (day < birth) return null
+  return day === birth ? 'el día que nació' : `tenía ${formatAge(birth, day)}`
+}
+
 export function PhotoCard({ card }: { card: Extract<Card, { kind: 'photo' }> }) {
   const nav = useNav()
   const child = useChild()
@@ -28,7 +34,7 @@ export function PhotoCard({ card }: { card: Extract<Card, { kind: 'photo' }> }) 
   const file = files?.[0] ?? null
   const gone = entry === null || !!entry?.deletedAt
   const born = child.data.born !== false
-  const caption = [`Recuerdo del ${formatLongDate(card.day)}`, born ? `tenía ${formatAge(child.data.birthDate, card.day)}` : null, entry && !gone ? memoryText(entry) : null]
+  const caption = [`Recuerdo del ${formatLongDate(card.day)}`, born ? ageThen(child.data.birthDate, card.day) : null, entry && !gone ? memoryText(entry) : null]
     .filter(Boolean)
     .join(' · ')
   const body = (

@@ -334,6 +334,7 @@ export const PAIS_VASCO: TerritoryContent = {
       when: 'En los 3 meses siguientes al nacimiento, para cobrarla desde el nacimiento (más, si estuvo 10 días o más en el hospital). Pedida más tarde, se cobra desde el mes de la solicitud.',
       // 3 meses: 89 días es el plazo más corto que pueden ser (con febrero), para que el aviso nunca llegue tarde.
       deadlineDays: 89,
+      lateOk: true,
       notes: [
         'Primero se cobra de una vez lo acumulado y después cada mes; solo meses completos.',
         'No se puede sumar a otra ayuda de otro país o de una administración extranjera con el mismo fin. Cuenta como ingreso para la RGI.',

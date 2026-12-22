@@ -502,6 +502,12 @@ img {
   flex: 1;
 }
 
+/* Uno debajo de otro, cuando el nombre de cada uno no cabe en media pantalla. */
+.btn-row--stack {
+  flex-direction: column;
+  margin: var(--s-3) 0 var(--s-2);
+}
+
 /* ── Formularios ──────────────────────────────────────────────────────── */
 
 .field {
@@ -780,13 +786,24 @@ textarea.input {
   color: var(--ink-3);
 }
 
-/* Una fila de los pliegues que abre una hoja: el resumen y una flecha. */
+/* El final de un pliegue: el resumen y la flecha, que gira al abrirse; hacia el lado, si lo que abre es una hoja. */
 .fold__end {
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: 4px;
   min-width: 0;
   max-width: 65%;
+}
+
+/* Con la letra muy grande, si no caben juntos, el resumen baja a su línea (028). */
+:root[data-text='xl'] .fold__head {
+  flex-wrap: wrap;
+}
+
+:root[data-text='xl'] .fold__end {
+  max-width: 100%;
+  margin-left: auto;
 }
 
 .fold__end .fold__summary {
@@ -1634,7 +1651,6 @@ textarea.input {
   font-size: var(--fs-body-m);
   line-height: var(--lh-body-m);
   color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
 }
 
 .agenda-row__go {
@@ -1649,6 +1665,11 @@ textarea.input {
   color: var(--guide-ink);
   border-radius: var(--r-lg);
   padding: var(--s-4) var(--s-4) var(--s-3);
+}
+
+/* Una nota suelta tras una sección, separada como si fuera otra (028). */
+.section + .guide {
+  margin-top: var(--s-8);
 }
 
 .guide__label {
@@ -1755,6 +1776,10 @@ textarea.input {
   color: var(--ink);
   margin: 0 0 var(--s-2);
   font-weight: var(--fw-title-l);
+}
+
+.empty__title + .btn {
+  margin-top: var(--s-3);
 }
 
 .empty__text {

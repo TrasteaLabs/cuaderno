@@ -1,9 +1,9 @@
-import { addDays, diffDays } from '../../domain/dates'
+import { addDays, diffDays, formatDuration } from '../../domain/dates'
 import { asleepMinutes } from '../../domain/sleep'
 import { sleepDayDetail } from '../../domain/sleepDay'
 import { mean, statsRange, type DayStats } from '../../domain/sleepTrends'
 import type { Tool } from '.'
-import { ArgsError, EMPTY, formatMinutes, isIsoDate, UNBORN } from './args'
+import { ArgsError, EMPTY, isIsoDate, UNBORN } from './args'
 
 /**
  * `sleep_day` y `sleep_period`: el sueño de un día (`sleepDayDetail`) y de un periodo (`statsRange`), con las
@@ -24,7 +24,7 @@ const clock = (min: number, noon = false) => {
   const m = (Math.round(min) + (noon ? 720 : 0)) % 1440
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
 }
-const dur = (min: number | null) => (min == null ? null : formatMinutes(min))
+const dur = (min: number | null) => (min == null ? null : formatDuration(min))
 
 function checkDate(v: unknown, name: string): string {
   if (!isIsoDate(v)) throw new ArgsError(`${name}: tiene que ser una fecha AAAA-MM-DD que exista`)
@@ -52,11 +52,11 @@ export const sleepDayTool: Tool = {
         naps: d.naps.map((n) => {
           const from = new Date(n.data.start).getTime()
           const to = n.data.end ? new Date(n.data.end).getTime() : null
-          return { from: hhmm(from), to: to != null ? hhmm(to) : 'sigue durmiendo', duration: to != null ? formatMinutes(asleepMinutes([n.data])) : null }
+          return { from: hhmm(from), to: to != null ? hhmm(to) : 'sigue durmiendo', duration: to != null ? formatDuration(asleepMinutes([n.data])) : null }
         }),
         totals: {
-          sleep: formatMinutes(t.sleepMinutes),
-          naps: formatMinutes(t.napMinutes),
+          sleep: formatDuration(t.sleepMinutes),
+          naps: formatDuration(t.napMinutes),
           napCount: t.napCount,
           night: dur(t.nightMinutes),
           nightWakes: t.nightWakes,
@@ -64,7 +64,7 @@ export const sleepDayTool: Tool = {
           awake: dur(t.awakeMinutes),
         },
         // Lo raro de lo apuntado (D100): la familia tiene que revisarlo; no es un dato de ella.
-        ...(d.issues.size ? { toReview: [...d.issues.values()].map((i) => (i.kind === 'overlap' ? 'un sueño se pisa con otro' : 'un sueño apuntado de más horas de lo plausible')) } : {}),
+        ...(d.issues.size ? { toReview: [...d.issues.values()].map((i) => (i.kind === 'overlap' ? 'un sueño se solapa con otro' : 'un sueño apuntado de más horas de lo plausible')) } : {}),
       },
       origin: NOTEBOOK,
       status: STATUS,

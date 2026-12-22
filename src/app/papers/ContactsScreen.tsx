@@ -1,6 +1,6 @@
 import type { IconName } from '../../ui/icons/names'
 import { Icon } from '../../ui/icons/Icon'
-import { useLive } from '../services'
+import { useLiveOrFail } from '../services'
 import { useNav } from '../router'
 import { Screen, EmptyState, PageHead, Section } from '../../ui/Screen'
 import { contactKind, contactLabel, groupContacts } from '../../domain/contacts'
@@ -10,7 +10,7 @@ import { to } from '../../domain/paths'
 export function ContactsScreen() {
   const nav = useNav()
   // De la casa (017): los contactos son de todos los hermanos.
-  const { data } = useLive(({ store }) => store.list<'contact'>({ types: ['contact'], order: 'asc' }), [], ['contact'])
+  const { data } = useLiveOrFail(({ store }) => store.list<'contact'>({ types: ['contact'], order: 'asc' }), [], ['contact'])
   return (
     <Screen
       title="Médicos y centros"
@@ -24,7 +24,7 @@ export function ContactsScreen() {
       {data && data.length === 0 ? (
         <EmptyState
           icon={<Icon name="person" size="xl" />}
-          title="Nadie todavía"
+          title="Sin médicos ni centros apuntados"
           text="Pediatra, matrona, centro de salud, escuela infantil…"
           action={
             <button className="btn btn--primary" onClick={() => nav.push(to.create('contact'))}>

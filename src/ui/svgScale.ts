@@ -32,3 +32,6 @@ export function useSvgTextScale(ref: RefObject<Element | null>) {
     return () => ro.disconnect()
   })
 }
+
+/** El zoom de la letra que apunta `watchTextScale` (`textScale.ts`), de 1 a 2: lo que crecen los márgenes de una gráfica, que son letra (028). */
+export const textZoom = () => Math.min(2, Math.max(1, Number(document.documentElement.style.getPropertyValue('--text-zoom')) || 1))

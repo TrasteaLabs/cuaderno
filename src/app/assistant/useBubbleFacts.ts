@@ -61,7 +61,17 @@ export function useBubbleFacts(screen: TurtleScreen): BubbleFacts | null {
         const shown = entries.filter((e) => hasPhoto(e) && (e.type === 'daily' || (isMemory(e) && !isLetter(e) && !memoryFields(e).hideFromPast)))
         const monthAgo = addMonths(day, -1)
         if (shown.some((e) => e.date === monthAgo)) facts.photoAnniversary = 'month'
-        else if (onThisDay(shown, day).length || shown.some((e) => e.type === 'daily' && e.date && e.date < day && e.date.slice(5) === day.slice(5))) facts.photoAnniversary = 'year'
+        else {
+          // Los años de la más reciente de ese día.
+          const years = [
+            ...onThisDay(shown, day).map((p) => p.yearsAgo),
+            ...shown.flatMap((e) => (e.type === 'daily' && e.date && e.date < day && e.date.slice(5) === day.slice(5) ? [Number(day.slice(0, 4)) - Number(e.date.slice(0, 4))] : [])),
+          ].filter((n) => n > 0)
+          if (years.length) {
+            facts.photoAnniversary = 'year'
+            facts.photoYearsAgo = Math.min(...years)
+          }
+        }
       }
       if (screen === 'expediente') facts.hasMeasurements = (await store.count({ types: ['measurement'], childId: child.id })) > 0
       return facts

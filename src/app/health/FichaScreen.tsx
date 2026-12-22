@@ -1,7 +1,7 @@
 import { Icon } from '../../ui/icons/Icon'
 import { useState } from 'react'
 import { useChild, useSiblings } from '../child'
-import { useLive, useServices } from '../services'
+import { useLiveOrFail, useServices } from '../services'
 import { useNav } from '../router'
 import { AddCard, PageHead, Screen, Section } from '../../ui/Screen'
 import { Sheet } from '../../ui/Sheet'
@@ -11,16 +11,13 @@ import { copyText } from '../../ui/clipboard'
 import { Fact, FactList, Row } from '../../ui/rows'
 import type { ChildData, FactKind, IdValue } from '../../domain/types'
 import { groupContacts, healthContacts } from '../../domain/contacts'
-import { fichaIds, ID_LABELS } from '../../domain/procedures'
+import { fichaIds, idLabels, isHealthCard } from '../../domain/procedures'
 import { ContactRow } from '../papers/ContactsScreen'
 import { to } from '../../domain/paths'
 import { fromSexChoice, SexChips, sexLabel, toSexChoice } from '../SexChips'
 import { HomeField } from '../HomeField'
 import { homeLabel, homeOf, inheritedHome, saveHome, type Territory } from '../../domain/region'
 import { TERRITORY_NAMES } from '../../content/aids'
-
-/** Etiquetas habituales en Andalucía (se pueden escribir otras). */
-const ID_SUGGESTIONS: readonly string[] = ID_LABELS
 
 const factLabel = (kind: FactKind) => (kind === 'alergia' ? 'Alergia' : kind === 'intolerancia' ? 'Intolerancia' : 'Condición')
 const FACT_ORDER: FactKind[] = ['alergia', 'intolerancia', 'condicion', 'otro']
@@ -32,7 +29,7 @@ export function FichaScreen() {
   const { toast } = useFeedback()
   const [editing, setEditing] = useState(false)
   const d = child.data
-  const { data } = useLive(
+  const { data } = useLiveOrFail(
     async ({ store }) => ({
       facts: await store.list<'health_fact'>({ types: ['health_fact'], childId: child.id }),
       // Sus médicos y centros: la escuela infantil no es sanitaria (tarea 12).
@@ -65,7 +62,7 @@ export function FichaScreen() {
 
       <Section kicker="Identificación">
         {ids.length === 0 ? (
-          <AddCard title="Añadid sus números" text="NUHSA, Seguridad Social, DNI…" onClick={() => setEditing(true)} />
+          <AddCard title="Añadid sus números" text={`${homeOf(child).region === 'andalucia' ? 'NUHSA' : 'Tarjeta sanitaria'}, Seguridad Social, DNI…`} onClick={() => setEditing(true)} />
         ) : (
           <FactList label="Identificación">
             {ids.map((id, i) => (
@@ -103,7 +100,7 @@ export function FichaScreen() {
                 key={f.id}
                 icon={<Icon name="warning" size="md" className={f.data.status === 'activa' ? 'ficha-facts__active' : undefined} />}
                 title={f.data.title}
-                sub={`${factLabel(f.data.kind)}${f.data.status === 'resuelta' ? ' · ya no' : ''}`}
+                sub={`${factLabel(f.data.kind)}${f.data.status === 'resuelta' ? ' · ya no la tiene' : ''}`}
                 onClick={() => nav.push(to.entry(f.id))}
               />
             ))}
@@ -111,7 +108,7 @@ export function FichaScreen() {
         )}
         <FactList label="Salud">
           <Fact label="Sexo" value={sexLabel(d.sex)} quiet={!d.sex} />
-          {facts.length === 0 && <Fact label="Alergias" value="Ninguna registrada" quiet />}
+          {facts.length === 0 && <Fact label="Alergias" value="Ninguna apuntada" quiet />}
           <Fact label="Grupo sanguíneo" value={d.bloodType || 'Sin indicar'} quiet={!d.bloodType} />
         </FactList>
       </Section>
@@ -143,7 +140,7 @@ export function FichaScreen() {
       </Section>
 
       <Section kicker="Seguro médico privado">
-        {d.insurance?.company || d.insurance?.policy || d.insurance?.memberNumber ? (
+        {d.insurance?.company || d.insurance?.policy || d.insurance?.memberNumber || d.insurance?.phone ? (
           <FactList label="Seguro médico privado">
             {d.insurance.company && <Fact label="Compañía" value={d.insurance.company} />}
             {d.insurance.policy && <Fact label="Nº de póliza" value={d.insurance.policy} mono action={<CopyButton label="número de póliza" value={d.insurance.policy} onCopy={doCopy} />} />}
@@ -168,7 +165,7 @@ export function FichaScreen() {
       {/* De la casa (018): el mismo en todos los hijos; de él sale su calendario de vacunas. */}
       <Section kicker="Dónde vivís">
         <FactList label="Dónde vivís">
-          <Fact label="Comunidad" value={homeLabel(child)} quiet={homeLabel(child) === 'Sin decir'} />
+          <Fact label="Comunidad" value={homeLabel(child)} quiet={homeLabel(child) === 'Sin indicar'} />
           {homeOf(child).region === 'pais-vasco' && <Fact label="Territorio histórico" value={territoryLabel(homeOf(child).territory)} quiet={!homeOf(child).territory} />}
         </FactList>
       </Section>
@@ -191,7 +188,9 @@ function FichaEditor({ onClose }: { onClose: () => void }) {
   const child = useChild()
   const { store } = useServices()
   const d = child.data
-  const [ids, setIds] = useState<IdValue[]>(d.ids.length ? d.ids : [{ label: ID_SUGGESTIONS[0], value: '' }])
+  // Etiquetas habituales donde viven (se pueden escribir otras).
+  const suggestions = idLabels(homeOf(child).region)
+  const [ids, setIds] = useState<IdValue[]>(d.ids.length ? d.ids : [{ label: suggestions[0], value: '' }])
   const [blood, setBlood] = useState(d.bloodType ?? '')
   const [sex, setSex] = useState(toSexChoice(d.sex))
   const { children } = useSiblings()
@@ -232,11 +231,11 @@ function FichaEditor({ onClose }: { onClose: () => void }) {
         </div>
       ))}
       <datalist id="id-labels">
-        {ID_SUGGESTIONS.map((s) => (
+        {suggestions.map((s) => (
           <option key={s} value={s} />
         ))}
       </datalist>
-      <button type="button" className="link-btn" onClick={() => setIds([...ids, { label: ID_SUGGESTIONS.find((s) => !ids.some((i) => i.label === s)) ?? '', value: '' }])}>
+      <button type="button" className="link-btn" onClick={() => setIds([...ids, { label: suggestions.find((s) => !ids.some((i) => i.label === s || (isHealthCard(s) && isHealthCard(i.label)))) ?? '', value: '' }])}>
         + Otro número
       </button>
 
@@ -265,5 +264,5 @@ function FichaEditor({ onClose }: { onClose: () => void }) {
 }
 
 function territoryLabel(t: Territory | null): string {
-  return t ? TERRITORY_NAMES[t] : 'Sin decir'
+  return t ? TERRITORY_NAMES[t] : 'Sin indicar'
 }

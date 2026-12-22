@@ -259,4 +259,14 @@ export function useLive<T>(
   return state
 }
 
+/**
+ * Como `useLive`, pero si no se puede leer y no hay nada leído de antes, la pantalla lo dice (`ErrorBoundary`): vacía daría
+ * por cierto que no hay nada apuntado (028).
+ */
+export function useLiveOrFail<T>(fn: (s: Services) => Promise<T>, deps: unknown[], types: (RecordType | 'file')[] | 'all') {
+  const live = useLive(fn, deps, types)
+  if (live.error && live.data === undefined) throw live.error
+  return live
+}
+
 const sameDeps = (a: unknown[] | null, b: unknown[]) => !!a && a.length === b.length && a.every((d, i) => Object.is(d, b[i]))

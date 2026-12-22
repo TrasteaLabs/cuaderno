@@ -3,9 +3,9 @@
  * Papeles › Ayudas por territorio (019): lo del Estado y lo suyo, las líneas que piden decir dónde viven y, aparte,
  * lo apuntado que ya no se propone aquí (el Cheque Bebé retirado, una ayuda de otra comunidad tras mudarse).
  */
-import { cleanup, screen } from '@testing-library/react'
+import { act, cleanup, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { AidsTab } from './Aids'
+import { AidScreen, AidsTab } from './Aids'
 import { PapersScreen, firstSentence } from './PapersScreen'
 import { renderScreen, testServices } from '../../test/render'
 import { procedureFromTemplate } from '../../domain/procedures'
@@ -79,5 +79,45 @@ describe('Ayudas de cada territorio (019)', { timeout: 20_000 }, () => {
     expect(firstSentence('Solo si sois mutualistas.')).toBe('Solo si sois mutualistas.')
     expect(firstSentence('En 15 días. Después, en el registro')).toBe('En 15 días.')
     expect(firstSentence('Cuando os lo pidan')).toBe('Cuando os lo pidan.')
+  })
+})
+
+describe('La guía de una ayuda que ya no se puede pedir', { timeout: 20_000 }, () => {
+  async function guide(id: string, ageDays = 60) {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-11-30T10:00:00'))
+    const ctx = await testServices({ ageDays })
+    renderScreen(<AidScreen />, ctx, { params: { id } })
+    await screen.findByRole('heading', { level: 1 }, WAIT)
+    await act(() => new Promise((r) => setTimeout(r, 40)))
+  }
+
+  it('retirada o con el plazo pasado, sin «La vamos a pedir» ni la solicitud', async () => {
+    await guide('cheque-bebe-cordoba')
+    expect(screen.queryByRole('button', { name: 'La vamos a pedir' })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Rellenar la solicitud/ })).toBeNull()
+    expect(screen.getByText(/Ayuntamiento de Córdoba · /)).toBeInTheDocument()
+  })
+
+  it('con el plazo desde el nacimiento pasado, tampoco; en los días dudosos del final, sí', async () => {
+    await guide('melilla-bono-bebe', 70)
+    expect(screen.queryByRole('button', { name: 'La vamos a pedir' })).toBeNull()
+    cleanup()
+    // «2 meses» son de 59 a 62 días.
+    await guide('melilla-bono-bebe', 61)
+    expect(screen.getByRole('button', { name: 'La vamos a pedir' })).toBeInTheDocument()
+  })
+
+  it('la que se admite tarde se sigue pudiendo pedir, y lo dice', async () => {
+    await guide('pais-vasco-ayuda-hijos', 130)
+    expect(screen.getByRole('button', { name: 'La vamos a pedir' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Ir a la sede del Gobierno Vasco/ })).toBeInTheDocument()
+    expect(screen.getByText('Aún se puede pedir')).toBeInTheDocument()
+    expect(screen.queryByText(/El plazo acabó/)).toBeNull()
+  })
+
+  it('con el plazo extraordinario abierto, se sigue pudiendo pedir', async () => {
+    await guide('comunitat-valenciana-bono-infantil')
+    expect(screen.getByRole('button', { name: 'La vamos a pedir' })).toBeInTheDocument()
   })
 })

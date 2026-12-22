@@ -20,7 +20,7 @@ describe('Su desarrollo (D56)', () => {
   })
 
   it('«contento/a» se dice para ella', () => {
-    expect(gendered('Parece contento/a cuando te acercas', 'f')).toBe('Parece contenta cuando te acercas')
+    expect(gendered('Parece contento/a cuando os acercáis', 'f')).toBe('Parece contenta cuando os acercáis')
     expect(gendered('Se mantiene sentado/a sin apoyo', 'm')).toBe('Se mantiene sentado sin apoyo')
     expect(gendered('Parece contento/a', null)).toBe('Parece contento/a')
   })
@@ -50,7 +50,7 @@ describe('Su desarrollo (D56)', () => {
     expect(all).not.toContain('m2-social-4')
     expect(groups.map((g) => g.label)).toEqual(['Lo más apuntado', 'Hacia los 2 meses', 'Hacia los 4 meses'])
     expect(milestoneIdeas(1, 'f', done).map((g) => g.label)).toEqual(['Hacia los 2 meses'])
-    expect(ideaTitle('m2-social-3', 'f')).toBe('Parece contenta cuando te acercas')
+    expect(ideaTitle('m2-social-3', 'f')).toBe('Parece contenta cuando os acercáis')
   })
 
   it('los hitos de antes con otro nombre siguen contando (primera carcajada, se sienta)', () => {

@@ -1061,7 +1061,6 @@
   font-size: var(--fs-body-m);
   line-height: var(--lh-body-m);
   color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 

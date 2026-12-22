@@ -35,11 +35,25 @@ export function visitKindLabel(v: { date: string | null; time: string | null; da
   return v.date && isAppointment(v.date, v.time) ? 'Cita' : HEALTH_KIND_LABEL[v.data.kind]
 }
 
+/** Lo mismo para la segunda línea de una fila: `null` si su título ya lo dice («Revisión de los 2 meses») o no tiene. */
+export function visitKindNote(v: { date: string | null; time: string | null; data: { kind: HealthKind; title?: string } }): string | null {
+  const label = visitKindLabel(v)
+  return !v.data.title || v.data.title.toLowerCase().startsWith(label.toLowerCase()) ? null : label
+}
+
 export const PROCEDURE_STATUS_LABEL: Record<ProcedureStatus, string> = {
   pendiente: 'Pendiente',
   en_curso: 'En curso',
   hecho: 'Hecho',
   no_aplica: 'No aplica',
+}
+
+/** El mismo estado cuando el trámite sigue una ayuda (028): con estas palabras en Papeles, en su ficha y en el Diario. */
+export const AID_STATUS_LABEL: Record<ProcedureStatus, string> = {
+  pendiente: 'Por pedir',
+  en_curso: 'Pedida',
+  hecho: 'Concedida',
+  no_aplica: 'No nos corresponde',
 }
 
 export const REACTION_LABEL: Record<Reaction, string> = {
@@ -51,13 +65,20 @@ export const REACTION_LABEL: Record<Reaction, string> = {
   grave: 'Reacción grave',
 }
 
-const num = (n: number | null | undefined, d: number) => (n == null ? null : n.toLocaleString('es-ES', { maximumFractionDigits: d }))
+/**
+ * Una medida con sus decimales, siempre los mismos, para que las de una lista se comparen de un vistazo (028): el peso con
+ * dos («6,40»), o tres si se apuntó en gramos («3,125»); los centímetros y el IMC, con uno («62,0»).
+ */
+export function formatMeasure(kind: 'weight' | 'length' | 'head' | 'bmi', n: number): string {
+  const [min, max] = kind === 'weight' ? [2, 3] : [1, 1]
+  return n.toLocaleString('es-ES', { minimumFractionDigits: min, maximumFractionDigits: max })
+}
 
 export function measurementSummary(d: { weightKg?: number | null; lengthCm?: number | null; headCm?: number | null }): string {
   const parts: string[] = []
-  if (d.weightKg != null) parts.push(`${num(d.weightKg, 3)} kg`)
-  if (d.lengthCm != null) parts.push(`${num(d.lengthCm, 1)} cm`)
-  if (d.headCm != null) parts.push(`PC ${num(d.headCm, 1)} cm`)
+  if (d.weightKg != null) parts.push(`${formatMeasure('weight', d.weightKg)} kg`)
+  if (d.lengthCm != null) parts.push(`${formatMeasure('length', d.lengthCm)} cm`)
+  if (d.headCm != null) parts.push(`PC ${formatMeasure('head', d.headCm)} cm`)
   return parts.join(' · ')
 }
 

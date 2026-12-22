@@ -1,4 +1,4 @@
-import { addDays, diffDays, today, toIsoTime } from './dates'
+import { addDays, diffDays, today, toIsoTime, theHour } from './dates'
 import { asleepMinutes, classifySleep, openWake, sleepConflict, sleepToday, wakeCount } from './sleep'
 import { currentSleepDay } from './sleepEdit'
 import { dayArc, nightArc } from './sleepArc'
@@ -120,7 +120,7 @@ export function planTap(sessions: Entry<'sleep'>[], tap: WidgetTap, now = new Da
   }
 
   if (!running) return { kind: 'done' }
-  if (startedAt(running) >= tap.at) return { kind: 'skip', reason: `El sueño en marcha empezó a las ${hm(startedAt(running))}, después de tocar el widget` }
+  if (startedAt(running) >= tap.at) return { kind: 'skip', reason: `El sueño en marcha empezó a ${theHour(hm(startedAt(running)))}, después de tocar el widget` }
   const open = openWake(running.data)
   const wakes = running.data.wakes ?? []
 
@@ -145,14 +145,14 @@ export function describeTap(tap: WidgetTap): string {
   const t = hm(tap.at)
   switch (tap.action) {
     case 'sleep':
-      return `se ha dormido a las ${t}`
+      return `se ha dormido a ${theHour(t)}`
     case 'wake':
-      return `se ha despertado a las ${t}`
+      return `se ha despertado a ${theHour(t)}`
     case 'nightWake':
-      return `se ha despertado a las ${t}, de noche`
+      return `se ha despertado a ${theHour(t)}, de noche`
     case 'backToSleep':
-      return `se ha vuelto a dormir a las ${t}`
+      return `se ha vuelto a dormir a ${theHour(t)}`
     case 'endNight':
-      return `fin de la noche a las ${t}`
+      return `fin de la noche a ${theHour(t)}`
   }
 }

@@ -8,7 +8,7 @@ import { Sheet } from '../../ui/Sheet'
 import { Switch } from '../../ui/Switch'
 import { useFeedback } from '../../ui/feedback'
 import { haptic } from '../../native/haptics'
-import { addDays, formatDuration, today } from '../../domain/dates'
+import { addDays, formatDuration, today, theHour } from '../../domain/dates'
 import { classifySleep, openWake, sleepConflict, sleepMinutes, sleepPlacement } from '../../domain/sleep'
 import { closeWakeAt, finishAt, floorMinute, openWakeAt, startAt, wakesProblem, wasFed, withFed } from '../../domain/sleepEdit'
 import type { Entry, SleepData, SleepWake } from '../../domain/types'
@@ -70,7 +70,7 @@ export interface SleepAction {
  *   la hoja del sueño.
  */
 export function sleepActions(running: Entry<'sleep'> | null): { main: SleepAction; second: SleepAction | null } {
-  if (!running) return { main: { label: 'Se ha dormido', icon: <Icon name="bed" size="md" />, req: { step: 'start' } }, second: { label: 'Uno pasado', icon: null, req: { step: 'past' } } }
+  if (!running) return { main: { label: 'Se ha dormido', icon: <Icon name="bed" size="md" />, req: { step: 'start' } }, second: { label: 'Sueño pasado', icon: null, req: { step: 'past' } } }
   const night = running.data.kind === 'noche'
   const end: SleepAction = { label: night ? 'Se ha levantado' : 'Fin de la siesta', icon: null, req: { step: 'end', id: running.id } }
   if (openWake(running.data)) return { main: { label: 'Se ha dormido', icon: <Icon name="bedtime" size="md" />, req: { step: 'back', id: running.id } }, second: end }
@@ -133,13 +133,15 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
       case 'start':
         return 'Se ha dormido'
       case 'past':
-        return 'Un sueño pasado'
+        return 'Apuntar un sueño pasado'
       case 'detail':
         return shownKind === 'noche' ? 'La noche' : 'La siesta'
       case 'end':
+        // Ya terminado, se está corrigiendo su final.
+        if (entry!.data.end) return entry!.data.kind === 'noche' ? 'Corregir cuándo se levantó' : 'Corregir cuándo se despertó'
         return entry!.data.kind === 'noche' ? 'Se ha levantado' : 'Se ha despertado'
       case 'wake':
-        return 'Un desvelo'
+        return 'Un despertar'
       case 'back':
         return 'Se ha vuelto a dormir'
       case 'editStart':
@@ -160,7 +162,7 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
             const kind = classifySleep(start, end)
             const e = await store.create({ type: 'sleep', childId: child.id, ...sleepPlacement(start), data: { start: start.toISOString(), end: end?.toISOString() ?? null, kind, wakes: [] } })
             done()
-            toast(end ? `Apuntada: ${kind === 'noche' ? 'noche' : 'siesta'} de ${formatDuration(sleepMinutes(e.data))}` : `Durmiendo desde las ${arcClock(start)}`, { label: 'Deshacer', run: () => void store.remove(e.id) })
+            toast(end ? `Apuntada: ${kind === 'noche' ? 'noche' : 'siesta'} de ${formatDuration(sleepMinutes(e.data))}` : `Durmiendo desde ${theHour(arcClock(start))}`, { label: 'Deshacer', run: () => void store.remove(e.id) })
           }}
         />
       ) : step.step === 'detail' ? (
@@ -169,7 +171,7 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
         <OneTime
           e={entry!}
           label={entry!.data.kind === 'noche' ? 'Se levantó a las' : 'Se despertó a las'}
-          initial={openWake(entry!.data) ? new Date(openWake(entry!.data)!.start) : new Date()}
+          initial={entry!.data.end ? new Date(entry!.data.end) : openWake(entry!.data) ? new Date(openWake(entry!.data)!.start) : new Date()}
           min={new Date(entry!.data.start)}
           build={(t) => finishAt(entry!.data, t)}
           check={(next) => sleepConflict(next, sessions, entry!.id)}
@@ -185,9 +187,9 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
           min={lastWakeEnd(entry!.data)}
           build={(t) => openWakeAt(entry!.data, t)}
           check={(next) => wakesProblem(next)}
-          note="Luego, «Se ha dormido» en Hoy."
+          note="Cuando se vuelva a dormir, tocad «Se ha dormido»."
           aside={{ label: entry!.data.kind === 'noche' ? 'Se ha levantado: termina la noche' : 'Se ha despertado del todo', run: () => setStep({ step: 'end', id: entry!.id }) }}
-          onSave={(next) => save(entry!, next, `Desvelo desde las ${arcClock(openWake(next)!.start)}`)}
+          onSave={(next) => save(entry!, next, `Despertar desde ${theHour(arcClock(openWake(next)!.start))}`)}
         />
       ) : step.step === 'back' ? (
         <BackToSleep e={entry!} onSave={(next) => save(entry!, next, 'Se ha vuelto a dormir')} />
@@ -199,7 +201,7 @@ function SleepSheet({ req, open, onClose, onExited }: { req: SleepStep; open: bo
           max={firstWakeStart(entry!.data) ?? (entry!.data.end ? new Date(entry!.data.end) : new Date())}
           build={(t) => startAt(entry!.data, t)}
           check={(next) => sleepConflict(next, sessions, entry!.id)}
-          onSave={(next) => save(entry!, next, `Ahora, durmiendo desde las ${arcClock(next.start)}`)}
+          onSave={(next) => save(entry!, next, `Hora corregida, duerme desde ${theHour(arcClock(next.start))}`)}
         />
       ) : entry!.data.wakes?.[step.index] ? (
         <EditWake key={step.index} e={entry!} index={step.index} onSave={(next, msg) => save(entry!, next, msg)} />
@@ -221,7 +223,7 @@ function NewSleep({ past, sessions, onSave }: { past: boolean; sessions: Entry<'
   const [end, setEnd] = useState(() => floorMinute(new Date()))
   const now = new Date()
   const data = { start: start.toISOString(), end: withEnd ? end.toISOString() : null }
-  const problem = (withEnd && end <= start ? 'Se despertó antes de dormirse: revisa las horas' : null) ?? sleepConflict(data, sessions, null, now)
+  const problem = (withEnd && end <= start ? 'Se despertó antes de dormirse: revisad las horas' : null) ?? sleepConflict(data, sessions, null, now)
   const kind = classifySleep(start, withEnd ? end : null)
   return (
     <div className="sleep-sheet__body">
@@ -301,7 +303,7 @@ function BackToSleep({ e, onSave }: { e: Entry<'sleep'>; onSave: (next: SleepDat
       <TimeNudge label="Se volvió a dormir a las" value={t} onChange={setT} min={from} max={new Date()} />
       <FedSwitch value={fed} onChange={setFed} />
       <p className="sleep-sheet__hint" aria-live="polite">
-        {problem ?? `Desvelo de ${arcClock(from)} a ${arcClock(t)}: ${formatDuration((t.getTime() - from.getTime()) / 60000)}`}
+        {problem ?? `Despertar de ${arcClock(from)} a ${arcClock(t)}: ${formatDuration((t.getTime() - from.getTime()) / 60000)}`}
       </p>
       <button className="sleep-sheet__go" disabled={!!problem} onClick={() => void onSave(next)}>
         Guardar
@@ -326,7 +328,7 @@ function EditWake({ e, index, onSave }: { e: Entry<'sleep'>; index: number; onSa
       {b && <TimeNudge label="Se volvió a dormir a las" value={b} onChange={setB} min={a} max={sleepEnd} />}
       <FedSwitch value={fed} onChange={setFed} />
       <p className="sleep-sheet__hint" aria-live="polite">
-        {problem ?? (b ? `Desvelo ${formatDuration((b.getTime() - a.getTime()) / 60000)}` : 'Sigue sin dormir')}
+        {problem ?? (b ? `Despertar de ${formatDuration((b.getTime() - a.getTime()) / 60000)}` : 'Sigue sin dormir')}
       </p>
       <button className="sleep-sheet__go" disabled={!!problem} onClick={() => void onSave(next, 'Despertar cambiado')}>
         Guardar
@@ -361,8 +363,8 @@ function Detail({ e, go, more }: { e: Entry<'sleep'>; go: (s: Inner) => void; mo
         </li>
         {wakes.map((w, i) => (
           <li key={w.start}>
-            <button onClick={() => go({ step: 'editWake', id: e.id, index: i })} aria-label={`Despertar de las ${arcClock(w.start)}${w.end ? ` a las ${arcClock(w.end)}` : ', sigue sin dormir'}${wasFed(w) ? ', ha tomado' : ''}. Cambiar`}>
-              <span>Desvelo{wasFed(w) ? ' · ha tomado' : ''}</span>
+            <button onClick={() => go({ step: 'editWake', id: e.id, index: i })} aria-label={`Despertar de ${theHour(arcClock(w.start))}${w.end ? ` a ${theHour(arcClock(w.end))}` : ', sigue sin dormir'}${wasFed(w) ? ', ha tomado' : ''}. Cambiar`}>
+              <span>Despertar{wasFed(w) ? ' · ha tomado' : ''}</span>
               <strong>
                 {arcClock(w.start)}–{w.end ? arcClock(w.end) : 'ahora'}
               </strong>
@@ -395,13 +397,13 @@ function Detail({ e, go, more }: { e: Entry<'sleep'>; go: (s: Inner) => void; mo
             </button>
           ) : (
             <button className="sleep-sheet__second" onClick={() => go({ step: 'wake', id: e.id })}>
-              Un desvelo (sigue la siesta)
+              Un despertar (sigue la siesta)
             </button>
           )}
         </div>
       )}
       <button className="sleep-sheet__link" onClick={more}>
-        Cómo se durmió, notas o borrarlo
+        Cómo se durmió, notas y eliminar
       </button>
     </div>
   )

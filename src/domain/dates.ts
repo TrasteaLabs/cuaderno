@@ -128,3 +128,6 @@ export function combine(date: IsoDate, time: IsoTime | null | undefined): Date {
   const [hh, mm] = (time ?? '12:00').split(':').map(Number)
   return new Date(y, m - 1, d, hh, mm)
 }
+
+/** La hora con su artículo: «las 20:40», y «la 01:10» o «la 1:10», que es una. */
+export const theHour = (clock: string) => `${/^0?1:/.test(clock) ? 'la' : 'las'} ${clock}`

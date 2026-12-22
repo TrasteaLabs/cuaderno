@@ -67,8 +67,7 @@ describe('Las filas de «+»', () => {
     const groups = captureRows(0, false, ['photo', 'milestone', 'letter'])
     expect(groups.map((g) => g.label)).toEqual(['Salud y crecimiento', 'Recuerdos y papeles'])
     const rows = kindsOf(groups)
-    for (const k of ['sleep', 'past-sleep', 'food', 'voice', 'letter', 'milestone']) expect(rows, k).not.toContain(k)
-    expect(rows).toContain('monthly')
+    for (const k of ['sleep', 'past-sleep', 'food', 'voice', 'letter', 'milestone', 'monthly']) expect(rows, k).not.toContain(k)
   })
 
   it('los grupos, en su orden y con sus filas en el suyo', () =>

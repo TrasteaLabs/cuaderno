@@ -153,7 +153,7 @@ export function SleepArc({
 
   return (
     <div className={`arc arc--${size}`}>
-      <svg ref={svg} viewBox={`0 0 ${g.w} ${g.h}`} role="img" aria-label={label}>
+      <svg ref={svg} viewBox={`0 0 ${g.w} ${g.h}`} role={onItem ? 'group' : 'img'} aria-label={label}>
         {/* El halo de luz detrás del arco (D52). */}
         {big && <path d={path(arc.start, arc.end)} className="arc__halo" strokeWidth={g.stroke * 2.6} />}
         <defs>

@@ -1,5 +1,6 @@
 import { Icon } from '../../ui/icons/Icon'
 import { useState } from 'react'
+import { Capacitor } from '@capacitor/core'
 import { useChild } from '../child'
 import { useLive } from '../services'
 import { useNav } from '../router'
@@ -27,6 +28,7 @@ import { updateSummary } from './UpdatesScreen'
 
 import { META_LAST_BACKUP, META_PASSPHRASE } from '../../store/backup/backup'
 import { to } from '../../domain/paths'
+import { joinAnd } from '../../domain/plural'
 import { useAssistant } from '../assistant/AssistantContext'
 import type { ProviderId } from '../../assistant/provider'
 import './settings.css'
@@ -101,18 +103,18 @@ export function SettingsScreen() {
           <Row
             icon={<Icon name="notifications" size="md" />}
             title="Notificaciones"
-            sub={child.data.born === false ? 'Cuando nazca' : meta ? (meta.reminders.length ? capitalize(meta.reminders.join(', ')) : 'Ninguna activada') : unread}
+            sub={!Capacitor.isNativePlatform() ? 'Sueño sin cerrar' : child.data.born === false ? 'Cuando nazca' : meta ? (meta.reminders.length ? capitalize(meta.reminders.join(', ')) : 'Ninguna activada') : unread}
             onClick={() => nav.push(to.notifications)}
           />
           <Row
             icon={<Icon name="smartphone" size="md" />}
             title="Este móvil"
-            sub={meta ? `${meta.author ? `Apunta ${authorName(meta.author)}` : 'Sin decir quién apunta'} · ${meta.geo ? 'con ubicación' : 'sin ubicación'}` : unread}
+            sub={meta ? `${meta.author ? `Apunta ${authorName(meta.author)}` : 'Sin indicar quién apunta'} · ${meta.geo ? 'con ubicación' : 'sin ubicación'}` : unread}
             onClick={() => nav.push(to.device)}
           />
           {showUpdates && <Row icon={<Icon name="system_update" size="md" />} title="Actualizaciones" sub={updateSummary(update)} onClick={() => nav.push(to.updates)} />}
           <Row icon={<Icon name="chat_bubble" size="md" />} title="Asistente" sub={assistantSub} onClick={() => nav.push(to.assistantSettings())} />
-          <Row icon={<Icon name="person" size="md" />} title={`Datos de ${child.data.name}`} sub="Nombre, nacimiento y foto" onClick={() => nav.push(to.profile)} />
+          <Row icon={<Icon name="person" size="md" />} title={`Perfil de ${child.data.name}`} sub="Nombre, nacimiento y foto" onClick={() => nav.push(to.profile)} />
           <Row icon={<Icon name="add" size="md" />} title="Añadir otro hijo" onClick={() => nav.push(to.addChild)} />
           <Row icon={<Icon name="science" size="md" />} title="Cuaderno de prueba" sub={demo ? 'Abierto ahora' : undefined} onClick={() => nav.push(to.demo)} />
         </ul>
@@ -182,7 +184,7 @@ function Revision() {
       {r.stale.length ? (
         <>
           {' · '}
-          <strong className="settings__stale">{all ? 'todas revisadas hace más de un año' : `${LIST.format(r.stale)}, revisadas hace más de un año`}</strong>
+          <strong className="settings__stale">{all ? 'todas revisadas hace más de un año' : `${joinAnd(r.stale)}, revisadas hace más de un año`}</strong>
         </>
       ) : r.pending ? (
         ` · la revisión de ${formatMonthYear(`${r.next}-01`)}, pendiente`
@@ -192,8 +194,6 @@ function Revision() {
     </p>
   )
 }
-
-const LIST = new Intl.ListFormat('es', { type: 'conjunction' })
 
 const UPDATE_TEXT = {
   checking: 'Buscando…',

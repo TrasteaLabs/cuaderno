@@ -2,7 +2,7 @@ import { ALL_SPECS, specOf, withFallback } from './types/registry'
 import type { AnyEntry, RecordType } from './types'
 import type { Category } from './labels'
 
-export { CATEGORY_LABEL, firstLine, HEALTH_KIND_LABEL, measurementSummary, PROCEDURE_STATUS_LABEL, REACTION_LABEL, visitKindLabel, type Category } from './labels'
+export { CATEGORY_LABEL, firstLine, formatMeasure, HEALTH_KIND_LABEL, measurementSummary, REACTION_LABEL, visitKindLabel, visitKindNote, type Category } from './labels'
 
 /**
  * Lo que la app sabe de cada tipo de registro, sacado de su descripción (`types/registry.ts`). Para un tipo
@@ -12,6 +12,9 @@ export { CATEGORY_LABEL, firstLine, HEALTH_KIND_LABEL, measurementSummary, PROCE
 export const TYPE_CATEGORY: Record<RecordType, Category> = withFallback(Object.fromEntries(ALL_SPECS.map((s) => [s.type, s.category])) as Record<RecordType, Category>, specOf('').category)
 
 export const TYPE_LABEL: Record<RecordType, string> = withFallback(Object.fromEntries(ALL_SPECS.map((s) => [s.type, s.label])) as Record<RecordType, string>, specOf('').label)
+
+/** El aviso al eliminar uno: «Vacuna eliminada», «Hito eliminado». */
+export const removedMessage = (type: RecordType) => `${TYPE_LABEL[type]} ${specOf(type).feminine ? 'eliminada' : 'eliminado'}`
 
 /** Tipos que aparecen en el Diario. */
 export const TIMELINE_TYPES: RecordType[] = ALL_SPECS.filter((s) => s.inTimeline).map((s) => s.type)

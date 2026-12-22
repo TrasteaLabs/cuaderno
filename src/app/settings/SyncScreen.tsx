@@ -40,12 +40,18 @@ export function sinceText(iso: string, now = new Date()): string {
 
 /** Una línea para Ajustes. */
 export function syncSummary(s: SyncStatus | null): string {
-  if (!s?.backend) return 'Sin conectar: cada móvil va por su cuenta'
+  if (!s?.backend) return 'Sin conectar. Cada móvil guarda lo suyo.'
   if (s.running) return 'Sincronizando…'
   if (needsReconnect(s)) return 'Hay que volver a conectar'
   if (s.error && s.error.code !== 'red') return 'Hay que revisarla'
-  if (s.lastAt) return `Al día ${sinceText(s.lastAt)}`
-  return 'Conectada'
+  return syncTitle(s)
+}
+
+/** El estado sin fallo que arreglar, como en Hoy: ni «Al día» sin red ni con algo por enviar. */
+export function syncTitle(s: SyncStatus): string {
+  if (s.error) return syncProblem(s.error).title
+  if (s.unsent) return 'Queda algo por enviar'
+  return s.lastAt ? `Al día · ${sinceText(s.lastAt)}` : 'Conectada'
 }
 
 /** El estado de la sincronización en Hoy (D65, D112). */
@@ -209,10 +215,10 @@ function Connected({ sync, status }: { sync: SyncService; status: SyncStatus }) 
     <>
       <Section>
         <div className="backup-card" role={problem ? 'alert' : 'status'}>
-          {problem ? <Icon name="error" size="xl" className="backup-card__icon sync-icon--warn" /> : err ? <Icon name="cloud_off" size="xl" className="backup-card__icon" /> : <Icon name="cloud_done" size="xl" className="backup-card__icon" />}
+          {problem ? <Icon name="error" size="xl" className="backup-card__icon sync-icon--warn" /> : err ? <Icon name="cloud_off" size="xl" className="backup-card__icon" /> : status.unsent ? <Icon name="cloud_upload" size="xl" className="backup-card__icon" /> : <Icon name="cloud_done" size="xl" className="backup-card__icon" />}
           <div>
             <p className="backup-card__title">
-              {status.running ? (status.progress?.label ?? 'Sincronizando…') : problem ? problem.title : err ? syncProblem(err).title : status.lastAt ? `Al día ${sinceText(status.lastAt)}` : 'Conectada'}
+              {status.running ? (status.progress?.label ?? 'Sincronizando…') : problem ? problem.title : syncTitle(status)}
             </p>
             {(!status.running || (status.progress && status.progress.total > 0)) && (
               <p className="muted backup-card__text">{status.running ? `${status.progress!.done} de ${status.progress!.total}` : err ? syncProblem(err).help : sentText(status)}</p>
@@ -249,14 +255,14 @@ function Connected({ sync, status }: { sync: SyncService; status: SyncStatus }) 
           <ol className="sync-facts">
             <li>Cada móvil envía y recibe con la app abierta.</li>
             <li>
-              Va cifrado a la carpeta «Cuaderno» de {status.account ? <strong>{status.account}</strong> : 'vuestro Google Drive'}: Google no puede ver nada.
+              Va cifrado a la carpeta «Cuaderno» de {status.account ? <strong>{status.account}</strong> : 'vuestro Google Drive'}: Google no puede leer su contenido.
             </li>
             <li>{native ? 'Este móvil guarda todas las fotos.' : 'Aquí, miniaturas: cada foto llega al abrirla.'}</li>
           </ol>
         </Fold>
         <Fold title="Añadir el otro móvil" summary="3 pasos">
           <ol className="sync-facts">
-            <li>En el otro móvil, abrid la app y tocad «Traerlo de Drive».</li>
+            <li>En el otro móvil, abrid la app (en Android, tocad «Traerlo de Drive»).</li>
             <li>Poned la frase de paso: está en Ajustes › Copia de seguridad.</li>
             <li>
               Entrad con la misma cuenta de Google{status.account ? <>: <strong>{status.account}</strong></> : ''}.
@@ -335,7 +341,7 @@ export function ConnectForm({ sync, status, firstRun = false }: { sync: SyncServ
             value={pass}
             onChange={setPass}
             autoComplete="current-password"
-            hint={firstRun ? 'La del otro móvil, en Ajustes › Copia de seguridad.' : 'La del otro móvil, o una nueva de 10 caracteres.'}
+            hint={firstRun ? 'La de Ajustes › Copia de seguridad del otro móvil. Mínimo 10 caracteres.' : 'La del otro móvil, o una nueva, de 10 caracteres como mínimo.'}
           />
           <button type="button" className="link-btn" onClick={() => setShow((s) => !s)}>
             {show ? <Icon name="visibility_off" size="sm" /> : <Icon name="visibility" size="sm" />} {show ? 'Ocultar' : 'Mostrar'}

@@ -109,7 +109,7 @@ Tablas de puntuación z (DE0 / DE−2 / DE+2, publicado → calculado):
 
 - **Fuente:** los mismos ficheros `.xlsx` de la OMS, cambiando `girls` por `boys` en la URL (lista en `source.files` del JSON de niñas). Se descargaron 19: las tablas de z y de percentiles, mensuales y semanales. `bmi_boys_0-to-2-years_zscores.xlsx` da 404 en la web de la OMS; las LMS del IMC de 0 a 23 meses salen de `tab_bmi_boys_p_0_2.xlsx`, que tiene las mismas L, M y S (en las otras 9 parejas z/percentiles de niños, 0 diferencias).
 - **Longitud e IMC:** meses 0-23 de la tabla tumbada (0-2 años) y 24-60 de la de pie (2-5 años), como en niñas.
-- **Cómo se hizo:** `scripts/who/build_boys.py <carpeta de los xlsx> <carpeta de anthro> src/content/who-boys.json` (lee los `.xlsx` con `scripts/who/xl.py`, sin librerías). Ningún número de memoria.
+- **Cómo se hizo:** con un script desde los `.xlsx`, hasta el 028; ahora, las dos tablas salen de las diarias (abajo). Ningún número de memoria.
 
 ### Verificación
 
@@ -119,3 +119,31 @@ Tablas de puntuación z (DE0 / DE−2 / DE+2, publicado → calculado):
 4. **Tests** (`src/domain/growth.test.ts`, «curvas OMS (niños, 016)»): P3, P15, P50 y P97 de las tablas de percentiles a 0 días, 4 semanas, 6, 12, 24, 36 y 48 meses, distintos de las LMS de las tablas de z con las que se escribió el JSON.
 
 Sin sexo (`sex: null`), la app no usa ninguna curva: no hay una tabla mixta en los patrones de la OMS.
+
+## Tablas diarias (028, 22/12/2026)
+
+La familia notó que los percentiles de la app no coincidían con los de la consulta. Se comparó la app, día a día, con las tablas diarias del programa oficial de la OMS (`raw-who/anthro-github/`, descargadas otra vez ese día e idénticas). Las cifras eran las publicadas, pero la app unía con una recta las filas mensuales y semanales, y eso se separaba en dos sitios:
+
+| Dónde | Por qué | Error máximo, en puntos de percentil |
+|---|---|---|
+| Peso, días 1 a 6 | El peso baja al nacer y se recupera en la primera semana; la recta entre el día 0 y el 7 no lo ve | 4,5 |
+| Longitud e IMC, entre los 23 y los 24 meses | La recta mezclaba la última fila tumbada (0-23 meses) con la primera de pie (24-60) | 8,5 |
+| Lo demás | Interpolación | Menos de 1 |
+
+Desde el 028, `src/content/who-girls.json` y `who-boys.json` tienen filas `[día, L, M, S]` sacadas de las tablas diarias con `scripts/who/build_daily.py`: solo los días que hacen falta para que la recta entre dos filas no se separe más de 0,05 puntos de percentil. El salto de tumbada a de pie son dos filas seguidas, los días 730 y 731, como en el programa de la OMS.
+
+**Verificación:** los 1.827 días, los cuatro indicadores y los dos sexos, en 11 puntos de -3 a +3 DE (unas 160.000 comparaciones con el código de la app). La peor diferencia con la tabla diaria es de 0,05 puntos de percentil. En los tests quedan diez filas de la tabla oficial, los días del salto incluidos.
+
+## Otras curvas (028, 22/12/2026)
+
+Pregunta: ¿por qué el percentil de la consulta puede ser otro con la misma medida?
+
+- **En España se usan varias curvas, y no dan lo mismo.** Solidez: consenso.
+  - Junta de Andalucía, Programa de Salud Infantil y Adolescente (2014), crecimiento físico: «Los más utilizados son las tablas de la Fundación Orbegozo y las tablas de la OMS». https://si.easp.es/psiaa/wp-content/uploads/2014/07/crecimiento_fisico_desarrollo_puberal.pdf · Independiente.
+  - Labarta y de Arriba, «Gráficas de crecimiento en España. Cuál y cómo utilizarlas», Pediatría Integral (SEPEAP), 2025: hay diferencias entre los estudios españoles y los de la OMS; reúne los de Bilbao (Fundación Orbegozo), Zaragoza, Barcelona, Madrid y Andalucía, y los estudios españoles de 2008 y 2010. https://www.pediatriaintegral.es/publicacion-2025-07/graficas-de-crecimiento-en-espana-cual-y-como-utilizarlas/ · Declaran no tener conflicto de intereses; uno de los autores firma también el estudio de Zaragoza.
+- **Las de la OMS dicen cómo crecen los niños criados en buenas condiciones y con lactancia materna; las españolas, cómo crecían los niños de aquí.** El mismo artículo considera idóneas las de la OMS hasta los 2 años con lactancia materna, sobre todo para el peso, y prefiere las españolas para lo demás. Solidez: recomendación. No se cuenta en la app, que no elige por el pediatra.
+- **Cuánto cambian** (Orbegozo 2004, longitudinal, niñas, frente a la OMS): con 12 meses, 8,95 kg es P50 en la OMS y cerca de P27 en Orbegozo; 44,9 cm de perímetro craneal, P50 y cerca de P18. Es una cuenta nuestra con las tablas publicadas; no se enseña.
+- **Las tablas de Orbegozo no están en la app**: su libro prohíbe reproducirlas sin permiso. Para añadirlas habría que pedirlo a la Fundación.
+- **NO VERIFICADO:** qué curvas usa el programa de historia clínica de cada comunidad.
+
+En la app: el apartado «Si no coincide con el del pediatra» de Crecimiento (`src/content/growth.ts`).

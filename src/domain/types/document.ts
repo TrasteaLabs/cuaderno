@@ -7,5 +7,5 @@ export const documentSpec: TypeSpec<'document'> = {
   summarize: (e) => ({ title: e.data.title, subtitle: e.data.number }),
   inTimeline: true,
   capture: [{ kind: 'document', group: 'recuerdos' }],
-  validate: (d) => (String(d.data.title ?? '').trim() ? null : 'Ponle un nombre'),
+  validate: (d) => (String(d.data.title ?? '').trim() ? null : 'Falta el nombre'),
 }

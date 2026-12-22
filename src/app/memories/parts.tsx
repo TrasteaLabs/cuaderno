@@ -7,7 +7,7 @@ import { AudioPlayer, Photo, useFiles } from '../../ui/photos'
 import { formatAgeShort } from '../../domain/age'
 import { formatShortDate, today } from '../../domain/dates'
 import { firstLine } from '../../domain/kinds'
-import { altText, isLetter, isSealed, MEMORY_TYPES, memoryFields, memoryFiles, type MemoryEntry } from '../../domain/memories'
+import { altText, isLetter, isSealed, MEMORY_TYPES, memoryFields, memoryFiles, ofAge, type MemoryEntry } from '../../domain/memories'
 import { INTERVIEW_QUESTIONS } from '../../content/memoryPrompts'
 import type { AnyEntry, FileMeta } from '../../domain/types'
 import { isAudio, isVisual } from '../../store/media'
@@ -15,6 +15,13 @@ import { to } from '../../domain/paths'
 
 /** Todos sus recuerdos, del más antiguo al más reciente. Unos pocos miles: se cargan de una vez. */
 export function useMemories() {
+  const live = useMemoriesLive()
+  if (live.error && !live.data) throw live.error
+  return live
+}
+
+/** Los mismos para quien ya dice por su cuenta que no se han podido leer. */
+export function useMemoriesLive() {
   const child = useChild()
   return useLive(async ({ store }) => (await store.list({ types: MEMORY_TYPES, childId: child.id, order: 'asc' })) as MemoryEntry[], [child.id], [...MEMORY_TYPES, 'file'])
 }
@@ -67,7 +74,7 @@ export function memoryTitle(e: MemoryEntry): string {
     case 'monthly':
       return 'Foto del mes'
     case 'interview':
-      return `Su entrevista de los ${e.data.age} años`
+      return `Su entrevista ${ofAge(e.data.age, 'de los')}`
     case 'note':
       return e.data.title || firstLine(e.data.text, 70) || (e.data.letter ? 'Carta' : 'Momento')
   }

@@ -1,6 +1,6 @@
 import { Icon } from '../../ui/icons/Icon'
 import { useChild } from '../child'
-import { useLive } from '../services'
+import { useLiveOrFail } from '../services'
 import { useNav } from '../router'
 import { EmptyState, Screen } from '../../ui/Screen'
 import { buildTimeline } from '../timeline/buildTimeline'
@@ -15,7 +15,7 @@ import { to } from '../../domain/paths'
 export function ConsultationsScreen() {
   const child = useChild()
   const nav = useNav()
-  const { data } = useLive(
+  const { data } = useLiveOrFail(
     ({ store }) => store.list({ types: ['health', 'vaccine', 'measurement'], childId: child.id, to: today() }),
     [child.id],
     ['health', 'vaccine', 'measurement', 'file'],

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { Capacitor } from '@capacitor/core'
 import { NotificationsScreen } from './NotificationsScreen'
 import { renderScreen, testServices } from '../../test/render'
 import { META_CALENDAR_REMINDERS } from '../reminders/prefs'
@@ -11,6 +12,11 @@ import { META_SLEEP_WIDGET } from '../../domain/sleepWidget'
 
 // «Sueño a la vista» solo sale en Android: aquí se finge para probarlo también.
 vi.mock('../../native/sleepWidget', async (orig) => ({ ...(await orig<object>()), sleepWidgetAvailable: () => true }))
+vi.mock('@capacitor/local-notifications', () => {
+  const granted = async () => ({ display: 'granted' })
+  const none = async () => ({ notifications: [] })
+  return { LocalNotifications: { checkPermissions: granted, requestPermissions: granted, getPending: none, cancel: none, schedule: none, registerActionTypes: none } }
+})
 
 /**
  * Notificaciones por tema (014): la pantalla cambia de forma, no lo que guarda. Cada interruptor y cada opción escribe
@@ -29,12 +35,22 @@ const sw = (name: string) => screen.getAllByRole('switch', { name }).at(-1)!
 const until = (fn: () => Promise<unknown>) => waitFor(fn, { timeout: 5000 })
 
 describe('Notificaciones por tema (014)', { timeout: 20000 }, () => {
+  beforeEach(() => void vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true))
+
+  it('en la web dice que solo llegan en Android y deja únicamente el aviso que sale en Hoy', async () => {
+    vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(false)
+    await setup()
+    expect(await screen.findByText('Solo llegan en Android.')).toBeInTheDocument()
+    expect((await screen.findAllByRole('switch')).map((s) => s.getAttribute('aria-label') ?? s.closest('label')?.textContent)).toHaveLength(1)
+    expect(screen.getByRole('switch', { name: /^Sueño sin cerrar/ })).toBeInTheDocument()
+  })
+
   it('mientras lee, la forma de sus grupos; después, sus filas', async () => {
     const ctx = await testServices()
     renderScreen(<NotificationsScreen />, ctx)
-    expect(screen.getByLabelText('Llegando')).toHaveAttribute('aria-busy', 'true')
+    expect(screen.getByLabelText('Abriendo')).toHaveAttribute('aria-busy', 'true')
     expect(await screen.findByRole('heading', { name: 'Salud y citas' })).toBeInTheDocument()
-    expect(screen.queryByLabelText('Llegando')).toBeNull()
+    expect(screen.queryByLabelText('Abriendo')).toBeNull()
   })
 
   it('si no puede leer sus preferencias, lo dice en lugar de quedarse en el esqueleto', async () => {
@@ -42,7 +58,7 @@ describe('Notificaciones por tema (014)', { timeout: 20000 }, () => {
     vi.spyOn(ctx.services.store, 'getMeta').mockRejectedValue(new Error('disco'))
     renderScreen(<NotificationsScreen />, ctx)
     expect(await screen.findByRole('alert', {}, { timeout: 5000 })).toHaveTextContent('No se han podido leer los avisos')
-    expect(screen.queryByLabelText('Llegando')).toBeNull()
+    expect(screen.queryByLabelText('Abriendo')).toBeNull()
   })
 
   it('tres grupos, y sin hoja abierta no hay opciones en la lista', async () => {
@@ -53,7 +69,7 @@ describe('Notificaciones por tema (014)', { timeout: 20000 }, () => {
     // Lo elegido, en la fila, encendido o no.
     expect(screen.getByRole('button', { name: /^Citas/ })).toHaveTextContent('2 días antes')
     expect(screen.getByRole('button', { name: /^Recordad apuntar el sueño/ })).toHaveTextContent('Después de 4 h sin apuntar')
-    expect(screen.getByRole('button', { name: /^Si duerme más de/ })).toHaveTextContent('solo si os lo ha indicado vuestro pediatra')
+    expect(screen.getByRole('button', { name: /^Sueño muy largo/ })).toHaveTextContent('solo si os lo ha indicado vuestro pediatra')
   })
 
   it('los interruptores sueltos guardan lo mismo que antes', async () => {
@@ -63,10 +79,10 @@ describe('Notificaciones por tema (014)', { timeout: 20000 }, () => {
       ['Vacunas que tocan', META_CALENDAR_REMINDERS, { vaccines: false }],
       ['La foto del mes y la del día', META_CALENDAR_REMINDERS, { photos: false }],
       ['Plazos de trámites', META_CALENDAR_REMINDERS, { procedures: false }],
-      ['Cronómetro olvidado', META_SLEEP_REMINDERS, { forgotten: false }],
+      ['Sueño sin cerrar', META_SLEEP_REMINDERS, { forgotten: false }],
       ['Citas', META_CALENDAR_REMINDERS, { appointments: false }],
       ['Recordad apuntar el sueño', META_SLEEP_REMINDERS, { noLogHours: 4 }],
-      ['Si duerme más de…', META_SLEEP_REMINDERS, { longSleepHours: 3 }],
+      ['Sueño muy largo', META_SLEEP_REMINDERS, { longSleepHours: 3 }],
       ['¿Qué tal le sentó?', META_FOOD_REMINDERS, { followUp: true }],
       ['Una idea para probar, cada semana', META_FOOD_REMINDERS, { weekly: true }],
     ]
@@ -122,9 +138,9 @@ describe('Notificaciones por tema (014)', { timeout: 20000 }, () => {
     fireEvent.keyDown(document, { key: 'Escape' })
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull(), { timeout: 5000 })
 
-    fireEvent.click(sw('Si duerme más de…'))
+    fireEvent.click(sw('Sueño muy largo'))
     await until(async () => expect(await meta(META_SLEEP_REMINDERS)).toMatchObject({ longSleepHours: 3 }))
-    await pick(/^Si duerme más de/, 'Si duerme más de…', 'Avisar al pasar de', '4 h')
+    await pick(/^Sueño muy largo/, 'Sueño muy largo', 'Avisar al pasar de', '4 h')
     await until(async () => expect(await meta(META_SLEEP_REMINDERS)).toMatchObject({ longSleepHours: 4 }))
 
     fireEvent.click(sw('¿Qué tal le sentó?'))

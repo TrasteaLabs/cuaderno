@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { ExpedienteScreen } from './ExpedienteScreen'
 import { renderScreen, testServices } from '../../test/render'
 import { addDays, today } from '../../domain/dates'
+import { procedureFromTemplate } from '../../domain/procedures'
 import { activate } from '../../assistant/settings'
 import { AssistantProvider } from '../assistant/AssistantContext'
 
@@ -37,6 +38,17 @@ describe('Lucía es su expediente', () => {
     for (const [t, d] of [['Inscripción en el Registro Civil', '2026-12-04'], ['Cheque Bebé', '2026-11-16'], ['Empadronamiento', null]] as const) await ctx.services.store.create({ type: 'procedure', childId: ctx.child.id, date: '2026-10-20', time: null, data: proc(t, d) as never })
     renderScreen(<ExpedienteScreen />, ctx)
     expect(await screen.findByRole('button', { name: /^Papeles/ })).toHaveTextContent(/3 trámites abiertos · el plazo más cercano, el 16.nov$/)
+  })
+
+  it('las ayudas no cuentan como trámites: van aparte, como en Papeles', async () => {
+    vi.setSystemTime(new Date('2026-10-25T10:00:00'))
+    const ctx = await testServices({ ageDays: 11 })
+    const add = (templateId: string) => ctx.services.store.create({ type: 'procedure', childId: ctx.child.id, date: '2026-10-20', time: null, data: procedureFromTemplate(templateId) })
+    await add('cheque-bebe-cordoba')
+    await add('andalucia-tercer-hijo')
+    await ctx.services.store.create({ type: 'procedure', childId: ctx.child.id, date: '2026-10-20', time: null, data: { ...procedureFromTemplate('empadronamiento'), dueDate: '2026-12-04' } })
+    renderScreen(<ExpedienteScreen />, ctx)
+    expect(await screen.findByRole('button', { name: /^Papeles/ })).toHaveTextContent(/1 trámite abierto · su plazo, el 4.dic · 2 ayudas en curso$/)
   })
 
   it('Crecimiento, Consultas y Médicos, también a un toque', async () => {

@@ -93,7 +93,7 @@ describe('Los tres territorios patrón: País Vasco, Madrid y Murcia (019)', () 
 
   it('Madrid ve su ayuda de 500 € al mes', () => {
     const a = aidsFor(home('madrid')).aids.find((x) => x.id === 'madrid-ayuda-natalidad')
-    expect(a?.amount).toMatch(/500 € al mes/)
+    expect(a?.amount).toMatch(/500\s€ al mes/)
     expect(a?.group).toBe('mes')
   })
 

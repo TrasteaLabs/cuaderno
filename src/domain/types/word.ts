@@ -7,6 +7,7 @@ export const WORD_FROM_MONTHS = 9
 export const wordSpec: TypeSpec<'word'> = {
   type: 'word',
   label: 'Palabra',
+  feminine: true,
   category: 'memory',
   // «Palabra nueva: agua» · «la dice «aba» · Señalando el vaso».
   summarize: (e) => {

@@ -100,3 +100,14 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
 - **En el Diario**, la fila del episodio dice cuántas temperaturas lleva («3 temperaturas»), sin la máxima.
 - **Cómo está hecho**: `src/domain/episode.ts` (`openEpisode`, `episodeTimeline`, `saveTemperature`, que guarda la temperatura y, si hace falta, su episodio en una sola transacción). Sin migración: la tabla es genérica y el tipo va al final de `RecordType`. Las temperaturas y las tomas son hijas y nietas de la visita (`childTypes`), así que su hoja se entera de las dos. La curva, «Cuándo consultar» y la fila de Hoy son de la tarea siguiente; hasta entonces, la hoja del episodio dice cuántas temperaturas lleva.
 - **Un móvil con la 2.0.0** no conoce el tipo y no tiene el genérico de la 2.2.0 (punto de revisión 8 del plan): una búsqueda que encuentre una temperatura rompe su pantalla. No tiene arreglo hacia atrás: el móvil Android se actualiza el mismo día que la web (guía de instalación, tarea 17).
+
+---
+
+## D114. Los percentiles, día a día y solo con las curvas de la OMS · Tomada (22/12/2026)
+
+- **Contexto**: a la familia no le coincidían los percentiles de la app con los de la consulta. Las cifras de la OMS eran las publicadas, pero la app unía con una recta las filas mensuales y se separaba de la tabla oficial en la primera semana (peso) y justo antes de los 24 meses (longitud e IMC). Lo que de verdad explica la diferencia es otra cosa: en España se usan varias curvas, y con las de la Fundación Orbegozo la misma medida da percentiles bastante distintos (`docs/investigacion/who-crecimiento.md`).
+- **Decisión**:
+  - la app calcula con las **tablas diarias** de la OMS, las de su programa oficial, a menos de 0,05 puntos de percentil cualquier día;
+  - sigue usando **solo las de la OMS**, y lo dice: Crecimiento explica por qué el percentil puede no ser el de la consulta y qué preguntar;
+  - las curvas de Orbegozo no entran: sus autores no permiten reproducirlas sin permiso. Pedirlo, o apuntar a mano el percentil que da el pediatra, lo decide quien mantiene la app.
+- **Cómo está hecho**: `scripts/who/build_daily.py` escribe `who-girls.json` y `who-boys.json` con filas `[día, L, M, S]`; `lmsAt` (`src/domain/growth.ts`) interpola entre ellas. El salto de la longitud tumbada a la talla de pie son dos filas seguidas (días 730 y 731).

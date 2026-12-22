@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { useLive, useServices } from '../services'
 import { CATALOG, customFoods, foodHistories, FOOD_STATUS_LABEL, searchFoods, type CatalogFood } from '../../domain/food'
 import { Sheet } from '../../ui/Sheet'
+import { normalizeText } from '../../store/text'
 
 /** Elegir alimento: buscador sobre el catálogo + los personalizados, con su estado. */
 export function FoodPicker({ childId, value, onChange }: { childId: string; value: { foodId: string; foodName: string }; onChange: (v: { foodId: string; foodName: string }) => void }) {
@@ -39,7 +40,7 @@ function FoodSearchSheet({ open, onClose, childId, onPick }: { open: boolean; on
   const all = useMemo(() => [...CATALOG, ...customFoods(data?.custom ?? [])], [data?.custom])
   const histories = useMemo(() => foodHistories(data?.tries ?? []), [data?.tries])
   const results = searchFoods(all, q).slice(0, q ? 40 : 60)
-  const exact = all.some((f) => f.name.toLowerCase() === q.trim().toLowerCase())
+  const exact = all.some((f) => normalizeText(f.name) === normalizeText(q))
 
   async function createCustom() {
     const name = q.trim()

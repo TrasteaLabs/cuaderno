@@ -12,6 +12,7 @@ import { HomeField } from '../HomeField'
 import { inheritedHome, inheritedTerritory, type PlanId, type Territory } from '../../domain/region'
 import { RestoreSheet } from '../settings/BackupScreen'
 import { useFeedback } from '../../ui/feedback'
+import { today } from '../../domain/dates'
 import { openPicker } from '../../ui/filePicker'
 
 /**
@@ -48,6 +49,8 @@ function Arriving() {
   const err = status?.error
   const wrongPass = err?.code === 'clave' || err?.code === 'frase'
   const first = err ? syncProblem(err).exits[0] : undefined
+  // Conectado y ya sincronizado, sin ningún niño en la carpeta.
+  const empty = !err && !status?.running && !!status?.lastAt
   // Aún no hay cuaderno en este móvil: volver atrás no pierde nada, y la frase se vuelve a pedir.
   const back = async () => {
     if (wrongPass) await store.setMeta(META_PASSPHRASE, null)
@@ -57,11 +60,14 @@ function Arriving() {
     <div className="screen onboarding" data-root="false">
       <div className="screen__body">
         <p className="onboarding__kicker">Cuaderno</p>
-        <h1 className="onboarding__title">{err ? 'No ha llegado su cuaderno' : 'Trayendo su cuaderno…'}</h1>
-        <p className="page-subtitle" role={err ? 'alert' : 'status'}>
-          {err ? `${syncProblem(err).title}. ${syncProblem(err).help}` : (status?.progress?.label ?? 'Buscando la carpeta en Drive…')}
-          {!err && status?.progress && status.progress.total > 0 ? ` ${status.progress.done} de ${status.progress.total}` : ''}
-        </p>
+        <h1 className="onboarding__title">{err || empty ? 'No ha llegado su cuaderno' : 'Trayendo su cuaderno…'}</h1>
+        {!empty && (
+          <p className="page-subtitle" role={err ? 'alert' : 'status'}>
+            {/* En el alta no hay «Copia de seguridad» todavía: la frase se corrige con el botón de abajo. */}
+            {err ? `${syncProblem(err).title}. ${wrongPass ? 'Poned la del otro móvil.' : syncProblem(err).help}` : (status?.progress?.label ?? 'Buscando la carpeta en Drive…')}
+            {!err && status?.progress && status.progress.total > 0 ? ` ${status.progress.done} de ${status.progress.total}` : ''}
+          </p>
+        )}
         {err &&
           (wrongPass ? (
             <button className="btn btn--primary btn--block" onClick={() => void back()}>
@@ -80,7 +86,7 @@ function Arriving() {
               </button>
             </>
           ))}
-        {!err && !status?.running && status?.lastAt && (
+        {empty && (
           <>
             <p className="muted">Aún no hay ningún cuaderno en Drive. Conectad primero el móvil que lo tiene.</p>
             <button className="link-btn onboarding__switch" onClick={() => void back()}>
@@ -99,7 +105,7 @@ function NewNotebook({ onConnect }: { onConnect?: () => void }) {
       <div className="screen__body">
         <p className="onboarding__kicker">Cuaderno</p>
         <h1 className="onboarding__title">Empecemos su cuaderno</h1>
-        <p className="page-subtitle">Se queda en este móvil.</p>
+        <p className="page-subtitle">Lo que apuntéis se guarda en este móvil.</p>
         <ChildForm submit="Crear el cuaderno" />
         {onConnect && (
           <button className="link-btn onboarding__switch" onClick={onConnect}>
@@ -188,7 +194,8 @@ export function ChildForm({ submit, onCreated, room = Infinity }: { submit: stri
   const written = useRef<{ ids: string[]; births: Set<string> } | null>(null)
 
   const full = room < (twins ? 2 : 1)
-  const valid = name.trim() !== '' && born !== null && sex !== null && /^\d{4}-\d{2}-\d{2}$/.test(date) && (!twins || (name2.trim() !== '' && sex2 !== null))
+  const future = born === 'si' && date > today()
+  const valid = name.trim() !== '' && born !== null && sex !== null && /^\d{4}-\d{2}-\d{2}$/.test(date) && !future && (!twins || (name2.trim() !== '' && sex2 !== null))
 
   async function create() {
     if (!valid || saving || full || !sex) return
@@ -242,7 +249,7 @@ export function ChildForm({ submit, onCreated, room = Infinity }: { submit: stri
   if (room <= 0)
     return (
       <p className="muted" role="note">
-        El cuaderno está lleno.
+        El cuaderno ya tiene el máximo de hijos.
       </p>
     )
 
@@ -285,7 +292,7 @@ export function ChildForm({ submit, onCreated, room = Infinity }: { submit: stri
       {born === 'si' && (
         <>
           <div className="field-row">
-            <DateField label="Fecha de nacimiento" value={date} onChange={setDate} />
+            <DateField label="Fecha de nacimiento" value={date} onChange={setDate} max={today()} hint={future ? 'Aún no ha llegado' : undefined} />
             <TimeField label="Hora (opcional)" value={birth.time} onChange={(time) => set({ time })} />
           </div>
           {/* Con gemelos, la foto y los datos al nacer de cada uno van después en su perfil. */}
@@ -309,7 +316,7 @@ export function ChildForm({ submit, onCreated, room = Infinity }: { submit: stri
       <div className="onboarding__gap" />
       {full && room > 0 && (
         <p className="muted" role="note">
-          Solo cabe uno más.
+          Solo se puede añadir uno más.
         </p>
       )}
       {failed && (

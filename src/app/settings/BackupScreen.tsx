@@ -11,7 +11,8 @@ import { useFeedback } from '../../ui/feedback'
 import { createBackup, restoreBackup, type Progress } from '../../store/backup/backup'
 import { BackupError, blobSource } from '../../store/backup/crypto'
 import { backupFileName, createBackupTarget } from '../../native/backupIo'
-import { formatLongDate, toIsoDate } from '../../domain/dates'
+import { formatLongDate, formatShortDate, toIsoDate } from '../../domain/dates'
+import { plural } from '../../domain/plural'
 import { META_LAST_BACKUP, META_PASSPHRASE } from './SettingsScreen'
 import { META_SYNC_PUSHED } from '../../sync/engine'
 import { backupSource } from '../../sync/service'
@@ -35,6 +36,8 @@ export function BackupScreen() {
   )
   const sync = useSyncStatus()
   const synced = !!sync?.backend
+  // Cambiar la frase con la carpeta conectada rompe la sincronización: se ve, y solo si es ella la que falla se puede poner.
+  const passLocked = synced && !!meta?.pass && sync.error?.code !== 'clave' && sync.error?.code !== 'frase'
   const [passOpen, setPassOpen] = useState(false)
   const [busy, setBusy] = useState<{ label: string; p?: Progress } | null>(null)
   const [restoreFile, setRestoreFile] = useState<File | null>(null)
@@ -49,11 +52,12 @@ export function BackupScreen() {
       // Con la sincronización, lo que solo está en Drive se trae para que la copia vaya completa (D40).
       const source = services.sync?.getStatus().backend ? await backupSource(files, services.sync) : files
       const res = await createBackup(store, source, meta.pass, target.sink, { app: __APP_VERSION__, onProgress: (p) => setBusy({ label: 'Cifrando fotos y documentos…', p }) })
+      setBusy(null)
+      // Primero se entrega: si se cancela «Compartir», no hay copia que apuntar.
+      await target.deliver()
       await store.setMeta(META_LAST_BACKUP, new Date().toISOString())
       store.emit(['child'])
-      setBusy(null)
-      await target.deliver()
-      toast(`Copia lista: ${res.records} registros y ${res.files} archivos`)
+      toast(`Copia lista: ${plural(res.records, 'registro', 'registros')} y ${plural(res.files, 'archivo', 'archivos')}`)
     } catch (e) {
       console.error(e)
       setBusy(null)
@@ -69,9 +73,9 @@ export function BackupScreen() {
           <div className="backup-card">
             <Icon name="verified_user" size="xl" className="backup-card__icon" />
             <div>
-              <p className="backup-card__title">Vuestra copia está en Drive{sync?.lastAt ? `, al día ${sinceText(sync.lastAt)}` : ''}</p>
+              <p className="backup-card__title">Vuestra copia está en Drive{sync?.lastAt ? ` · ${sinceText(sync.lastAt)}` : ''}</p>
               <p className="muted backup-card__text">
-                Una copia completa es opcional{meta?.last ? ` (la última, el ${formatLongDate(toIsoDate(new Date(meta.last)))})` : ''}.
+                Una copia completa es opcional{meta?.last ? ` (la última, el ${formatShortDate(toIsoDate(new Date(meta.last)))})` : ''}.
               </p>
             </div>
           </div>
@@ -79,7 +83,7 @@ export function BackupScreen() {
           <div className="backup-card">
             <Icon name="verified_user" size="xl" className="backup-card__icon" />
             <div>
-              <p className="backup-card__title">{meta?.last ? `Última copia: ${formatLongDate(toIsoDate(new Date(meta.last)))}` : 'Aún no habéis hecho ninguna copia'}</p>
+              <p className="backup-card__title">{meta?.last ? `Última copia: ${formatShortDate(toIsoDate(new Date(meta.last)))}` : 'Aún no habéis hecho ninguna copia'}</p>
               <p className="muted backup-card__text">
                 Guardada fuera, os protege si se pierde el móvil.
               </p>
@@ -129,14 +133,14 @@ export function BackupScreen() {
                 <Icon name="key" size="md" />
               </span>
               <span className="row__main">
-                <span className="row__title">Frase de paso de las copias</span>
+                <span className="row__title">Frase de paso de la familia</span>
                 <span className="row__sub">{meta?.pass ? 'Configurada' : 'Sin configurar'}</span>
               </span>
             </button>
           </li>
         </ul>
       </Section>
-      {passOpen && <PassphraseSheet current={meta?.pass ?? null} onClose={() => setPassOpen(false)} />}
+      {passOpen && <PassphraseSheet current={meta?.pass ?? null} locked={passLocked} onClose={() => setPassOpen(false)} />}
       {restoreFile && (
         <RestoreSheet
           file={restoreFile}
@@ -164,7 +168,8 @@ export function BackupScreen() {
   )
 }
 
-function PassphraseSheet({ current, onClose }: { current: string | null; onClose: () => void }) {
+/** `locked`: con la sincronización conectada solo se lee, para ponerla en el otro móvil. */
+function PassphraseSheet({ current, locked, onClose }: { current: string | null; locked: boolean; onClose: () => void }) {
   const { store } = useServices()
   const { toast } = useFeedback()
   const [a, setA] = useState(current ?? '')
@@ -181,17 +186,27 @@ function PassphraseSheet({ current, onClose }: { current: string | null; onClose
   }
 
   return (
-    <Sheet open onClose={onClose} title="Frase de paso" full footer={<button className="btn btn--primary btn--block" disabled={!ok} onClick={() => void save()}>Guardar</button>}>
+    <Sheet open onClose={onClose} title="Frase de paso" full footer={!locked && <button className="btn btn--primary btn--block" disabled={!ok} onClick={() => void save()}>Guardar</button>}>
       <p className="muted" style={{ marginTop: 0 }}>
         Sin frase <strong>nadie puede abrir las copias, tampoco vosotros</strong>: guardadla bien y usad la misma en los dos móviles.
       </p>
-      <TextField label="Frase" type={show ? 'text' : 'password'} value={a} onChange={setA} autoComplete="new-password" hint="Mínimo 10 caracteres." />
-      <TextField label="Repetidla" type={show ? 'text' : 'password'} value={b} onChange={setB} autoComplete="new-password" error={b && a !== b ? 'No coinciden' : undefined} />
+      <TextField label="Frase" type={show ? 'text' : 'password'} value={a} onChange={setA} readOnly={locked} autoComplete="new-password" hint={locked ? 'No se cambia mientras sincronizáis.' : 'Mínimo 10 caracteres.'} />
+      {!locked && <TextField label="Repetidla" type={show ? 'text' : 'password'} value={b} onChange={setB} autoComplete="new-password" error={b && a !== b ? 'No coinciden' : undefined} />}
       <button type="button" className="link-btn" onClick={() => setShow((s) => !s)}>
         {show ? <Icon name="visibility_off" size="sm" /> : <Icon name="visibility" size="sm" />} {show ? 'Ocultar' : 'Mostrar'}
       </button>
     </Sheet>
   )
+}
+
+/** Lo que ha dejado traer una copia: registros, o solo archivos que faltaban, o nada. */
+export function restoreMessage(date: string, records: number, files: number): string {
+  const what = records
+    ? plural(records, 'registro nuevo o actualizado', 'registros nuevos o actualizados')
+    : files
+      ? plural(files, 'archivo recuperado', 'archivos recuperados')
+      : 'no había nada nuevo'
+  return `Copia del ${date}: ${what}`
 }
 
 /** «Traer datos de una copia»: en Ajustes › Copia de seguridad y, sin cuaderno aún, en el alta (la mudanza, 022). */
@@ -212,7 +227,7 @@ export function RestoreSheet({ file, defaultPass, onClose, onDone }: { file: Fil
       // Lo que trae la copia puede ser anterior a lo ya enviado a Drive: la próxima vez se envía todo (D39).
       if (r.applied || r.files) await store.setMeta(META_SYNC_PUSHED, null)
       const date = formatLongDate(toIsoDate(new Date(r.createdAt)))
-      onDone(r.applied ? `Copia del ${date}: ${r.applied} registros nuevos o actualizados` : `Copia del ${date}: no había nada nuevo`)
+      onDone(restoreMessage(date, r.applied, r.filesWritten))
     } catch (e) {
       setRunning(false)
       setError(e instanceof BackupError || e instanceof Error ? e.message : 'No se ha podido leer la copia')

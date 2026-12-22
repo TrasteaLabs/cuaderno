@@ -65,7 +65,7 @@ function DailyForm({ draft, setData, setDraft, child }: FormProps<'daily'>) {
       )}
       <AttachmentsEditor label="Foto del día" value={draft.data.files} onChange={(files, r) => setData({ files, ...(r && r.from === cover ? { coverFileId: r.to } : {}) })} />
       {visuals.length > 1 && <CoverPicker files={visuals} cover={cover} onChange={(coverFileId) => setData({ coverFileId })} />}
-      <TextArea label="Cómo está hoy (opcional)" value={draft.data.text ?? ''} onChange={(text) => setData({ text })} placeholder="Ha abierto los ojos un rato, ya no está tan hinchada…" />
+      <TextArea label="Cómo está hoy (opcional)" value={draft.data.text ?? ''} onChange={(text) => setData({ text })} placeholder="Abre los ojos un rato y mueve mucho las manos…" />
     </>
   )
 }

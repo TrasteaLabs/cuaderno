@@ -1,7 +1,7 @@
 {
   "meta": {
     "kind": "informacion-general",
-    "disclaimer": "Información general. Cada niño tiene su ritmo; estas listas no son pruebas diagnósticas ni describen a nuestra hija.",
+    "disclaimer": "Información general. Cada niño tiene su ritmo; estas listas no son pruebas diagnósticas ni describen a vuestro bebé.",
     "generated": "2026-10-08",
     "areas": {
       "social": "Social y emocional",
@@ -153,17 +153,17 @@
         {
           "id": "m2-social-2",
           "area": "social",
-          "text": "Te mira a la cara"
+          "text": "Os mira a la cara"
         },
         {
           "id": "m2-social-3",
           "area": "social",
-          "text": "Parece contento/a cuando te acercas"
+          "text": "Parece contento/a cuando os acercáis"
         },
         {
           "id": "m2-social-4",
           "area": "social",
-          "text": "Sonríe cuando le hablas o le sonríes"
+          "text": "Sonríe cuando le habláis o le sonreís"
         },
         {
           "id": "m2-lenguaje-1",
@@ -178,7 +178,7 @@
         {
           "id": "m2-cognitivo-1",
           "area": "cognitivo",
-          "text": "Te sigue con la mirada cuando te mueves"
+          "text": "Os sigue con la mirada cuando os movéis"
         },
         {
           "id": "m2-cognitivo-2",
@@ -216,17 +216,17 @@
         {
           "id": "m4-social-1",
           "area": "social",
-          "text": "Sonríe por sí solo/a para llamar tu atención"
+          "text": "Sonríe por sí solo/a para llamar vuestra atención"
         },
         {
           "id": "m4-social-2",
           "area": "social",
-          "text": "Suelta una risita (aún no una carcajada) cuando intentas hacerle reír"
+          "text": "Suelta una risita (aún no una carcajada) cuando intentáis hacerle reír"
         },
         {
           "id": "m4-social-3",
           "area": "social",
-          "text": "Te mira, se mueve o hace sonidos para llamar o mantener tu atención"
+          "text": "Os mira, se mueve o hace sonidos para llamar o mantener vuestra atención"
         },
         {
           "id": "m4-lenguaje-1",
@@ -236,12 +236,12 @@
         {
           "id": "m4-lenguaje-2",
           "area": "lenguaje",
-          "text": "Responde con sonidos cuando le hablas"
+          "text": "Responde con sonidos cuando le habláis"
         },
         {
           "id": "m4-lenguaje-3",
           "area": "lenguaje",
-          "text": "Gira la cabeza hacia el sonido de tu voz"
+          "text": "Gira la cabeza hacia el sonido de vuestra voz"
         },
         {
           "id": "m4-cognitivo-1",
@@ -256,12 +256,12 @@
         {
           "id": "m4-movimiento-1",
           "area": "movimiento",
-          "text": "Mantiene la cabeza firme, sin apoyo, cuando le sostienes en brazos"
+          "text": "Mantiene la cabeza firme, sin apoyo, cuando le sostenéis en brazos"
         },
         {
           "id": "m4-movimiento-2",
           "area": "movimiento",
-          "text": "Sujeta un juguete cuando se lo pones en la mano"
+          "text": "Sujeta un juguete cuando se lo ponéis en la mano"
         },
         {
           "id": "m4-movimiento-3",
@@ -309,7 +309,7 @@
         {
           "id": "m6-lenguaje-1",
           "area": "lenguaje",
-          "text": "Se turna contigo para hacer sonidos"
+          "text": "Se turna con vosotros para hacer sonidos"
         },
         {
           "id": "m6-lenguaje-2",
@@ -367,7 +367,7 @@
         {
           "id": "m9-social-1",
           "area": "social",
-          "text": "Es tímido/a, se aferra a ti o tiene miedo ante extraños"
+          "text": "Es tímido/a, se aferra a vosotros o tiene miedo ante extraños"
         },
         {
           "id": "m9-social-2",
@@ -377,12 +377,12 @@
         {
           "id": "m9-social-3",
           "area": "social",
-          "text": "Mira cuando le llamas por su nombre"
+          "text": "Mira cuando le llamáis por su nombre"
         },
         {
           "id": "m9-social-4",
           "area": "social",
-          "text": "Reacciona cuando te vas (te busca con la mirada, te echa los brazos o llora)"
+          "text": "Reacciona cuando os vais (os busca con la mirada, os echa los brazos o llora)"
         },
         {
           "id": "m9-social-5",
@@ -397,7 +397,7 @@
         {
           "id": "m9-lenguaje-2",
           "area": "lenguaje",
-          "text": "Levanta los brazos para que le cojas"
+          "text": "Levanta los brazos para que le cojáis"
         },
         {
           "id": "m9-cognitivo-1",
@@ -445,7 +445,7 @@
         {
           "id": "m12-social-1",
           "area": "social",
-          "text": "Juega contigo a juegos como «palmas, palmitas»"
+          "text": "Juega con vosotros a juegos como «palmas, palmitas»"
         },
         {
           "id": "m12-lenguaje-1",
@@ -470,7 +470,7 @@
         {
           "id": "m12-cognitivo-2",
           "area": "cognitivo",
-          "text": "Busca cosas que ve que escondes, como un juguete bajo una manta"
+          "text": "Busca cosas que ve que escondéis, como un juguete bajo una manta"
         },
         {
           "id": "m12-movimiento-1",
@@ -485,7 +485,7 @@
         {
           "id": "m12-movimiento-3",
           "area": "movimiento",
-          "text": "Bebe de un vaso sin tapa mientras se lo sujetas"
+          "text": "Bebe de un vaso sin tapa mientras se lo sujetáis"
         },
         {
           "id": "m12-movimiento-4",
@@ -513,7 +513,7 @@
         {
           "id": "m15-social-2",
           "area": "social",
-          "text": "Te enseña un objeto que le gusta"
+          "text": "Os enseña un objeto que le gusta"
         },
         {
           "id": "m15-social-3",
@@ -528,7 +528,7 @@
         {
           "id": "m15-social-5",
           "area": "social",
-          "text": "Te muestra cariño (abrazos, caricias o besos)"
+          "text": "Os muestra cariño (abrazos, caricias o besos)"
         },
         {
           "id": "m15-lenguaje-1",
@@ -538,12 +538,12 @@
         {
           "id": "m15-lenguaje-2",
           "area": "lenguaje",
-          "text": "Mira un objeto conocido cuando lo nombras"
+          "text": "Mira un objeto conocido cuando lo nombráis"
         },
         {
           "id": "m15-lenguaje-3",
           "area": "lenguaje",
-          "text": "Sigue instrucciones dadas con gesto y palabras (te da un juguete si tiendes la mano y dices «dámelo»)"
+          "text": "Sigue instrucciones dadas con gesto y palabras (os da un juguete si tendéis la mano y decís «dámelo»)"
         },
         {
           "id": "m15-lenguaje-4",
@@ -586,27 +586,27 @@
         {
           "id": "m18-social-1",
           "area": "social",
-          "text": "Se aleja de ti pero mira para asegurarse de que estás cerca"
+          "text": "Se aleja de vosotros pero mira para asegurarse de que estáis cerca"
         },
         {
           "id": "m18-social-2",
           "area": "social",
-          "text": "Señala para enseñarte algo interesante"
+          "text": "Señala para enseñaros algo interesante"
         },
         {
           "id": "m18-social-3",
           "area": "social",
-          "text": "Te tiende las manos para que se las laves"
+          "text": "Os tiende las manos para que se las lavéis"
         },
         {
           "id": "m18-social-4",
           "area": "social",
-          "text": "Mira algunas páginas de un libro contigo"
+          "text": "Mira algunas páginas de un libro con vosotros"
         },
         {
           "id": "m18-social-5",
           "area": "social",
-          "text": "Ayuda cuando le vistes (mete el brazo en la manga o levanta el pie)"
+          "text": "Ayuda cuando le vestís (mete el brazo en la manga o levanta el pie)"
         },
         {
           "id": "m18-lenguaje-1",
@@ -616,12 +616,12 @@
         {
           "id": "m18-lenguaje-2",
           "area": "lenguaje",
-          "text": "Sigue instrucciones de un paso sin gestos (te da el juguete cuando dices «dámelo»)"
+          "text": "Sigue instrucciones de un paso sin gestos (os da el juguete cuando decís «dámelo»)"
         },
         {
           "id": "m18-cognitivo-1",
           "area": "cognitivo",
-          "text": "Imita tareas que haces, como barrer"
+          "text": "Imita tareas que hacéis, como barrer"
         },
         {
           "id": "m18-cognitivo-2",
@@ -679,12 +679,12 @@
         {
           "id": "m24-social-2",
           "area": "social",
-          "text": "Te mira a la cara para ver cómo reaccionar ante algo nuevo"
+          "text": "Os mira a la cara para ver cómo reaccionar ante algo nuevo"
         },
         {
           "id": "m24-lenguaje-1",
           "area": "lenguaje",
-          "text": "Señala cosas de un libro cuando le preguntas («¿dónde está el oso?»)"
+          "text": "Señala cosas de un libro cuando le preguntáis («¿dónde está el oso?»)"
         },
         {
           "id": "m24-lenguaje-2",
@@ -694,7 +694,7 @@
         {
           "id": "m24-lenguaje-3",
           "area": "lenguaje",
-          "text": "Señala al menos dos partes del cuerpo cuando se lo pides"
+          "text": "Señala al menos dos partes del cuerpo cuando se lo pedís"
         },
         {
           "id": "m24-lenguaje-4",
@@ -757,7 +757,7 @@
         {
           "id": "m30-social-2",
           "area": "social",
-          "text": "Te enseña lo que sabe hacer diciendo «¡mírame!»"
+          "text": "Os enseña lo que sabe hacer diciendo «¡mírame!»"
         },
         {
           "id": "m30-social-3",
@@ -777,7 +777,7 @@
         {
           "id": "m30-lenguaje-3",
           "area": "lenguaje",
-          "text": "Nombra cosas de un libro cuando las señalas y preguntas «¿qué es esto?»"
+          "text": "Nombra cosas de un libro cuando las señaláis y preguntáis «¿qué es esto?»"
         },
         {
           "id": "m30-lenguaje-4",
@@ -802,7 +802,7 @@
         {
           "id": "m30-cognitivo-4",
           "area": "cognitivo",
-          "text": "Conoce al menos un color (señala la cera roja si le preguntas cuál es roja)"
+          "text": "Conoce al menos un color (señala la cera roja si le preguntáis cuál es roja)"
         },
         {
           "id": "m30-movimiento-1",
@@ -822,7 +822,7 @@
         {
           "id": "m30-movimiento-4",
           "area": "movimiento",
-          "text": "Pasa las páginas de un libro, de una en una, cuando le lees"
+          "text": "Pasa las páginas de un libro, de una en una, cuando le leéis"
         }
       ],
       "url": "https://www.cdc.gov/act-early/es/milestones/30-months.html",
@@ -840,7 +840,7 @@
         {
           "id": "m36-social-1",
           "area": "social",
-          "text": "Se calma en 10 minutos o menos después de que te vas (p. ej., al dejarle en la escuela infantil)"
+          "text": "Se calma en 10 minutos o menos después de que os vais (p. ej., al dejarle en la escuela infantil)"
         },
         {
           "id": "m36-social-2",
@@ -850,7 +850,7 @@
         {
           "id": "m36-lenguaje-1",
           "area": "lenguaje",
-          "text": "Conversa contigo con al menos dos intercambios"
+          "text": "Conversa con vosotros con al menos dos intercambios"
         },
         {
           "id": "m36-lenguaje-2",
@@ -875,12 +875,12 @@
         {
           "id": "m36-cognitivo-1",
           "area": "cognitivo",
-          "text": "Dibuja un círculo si le enseñas cómo"
+          "text": "Dibuja un círculo si le enseñáis cómo"
         },
         {
           "id": "m36-cognitivo-2",
           "area": "cognitivo",
-          "text": "Evita tocar objetos calientes, como la cocina, cuando le avisas"
+          "text": "Evita tocar objetos calientes, como la cocina, cuando le avisáis"
         },
         {
           "id": "m36-movimiento-1",
@@ -1016,7 +1016,7 @@
         {
           "id": "m60-social-2",
           "area": "social",
-          "text": "Canta, baila o actúa para ti"
+          "text": "Canta, baila o actúa para vosotros"
         },
         {
           "id": "m60-social-3",
@@ -1051,7 +1051,7 @@
         {
           "id": "m60-cognitivo-2",
           "area": "cognitivo",
-          "text": "Nombra algunos números del 1 al 5 cuando los señalas"
+          "text": "Nombra algunos números del 1 al 5 cuando los señaláis"
         },
         {
           "id": "m60-cognitivo-3",
@@ -1071,7 +1071,7 @@
         {
           "id": "m60-cognitivo-6",
           "area": "cognitivo",
-          "text": "Nombra algunas letras cuando las señalas"
+          "text": "Nombra algunas letras cuando las señaláis"
         },
         {
           "id": "m60-movimiento-1",

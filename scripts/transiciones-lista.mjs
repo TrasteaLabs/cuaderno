@@ -64,7 +64,7 @@ export const TRANSITIONS = [
   screen('Lucía → Médicos y centros', ['Lucía'], r('Médicos y centros')),
   screen('Lucía → Papeles', ['Lucía'], r('Papeles')),
   screen('Lucía → Alimentación', ['Lucía'], r('Alimentación')),
-  screen('Lucía → Vacunas → Registrar vacuna (hoja)', ['Lucía', r('Vacunas')], 'Registrar vacuna'),
+  screen('Lucía → Vacunas → Apuntar vacuna (hoja)', ['Lucía', r('Vacunas')], 'Apuntar vacuna'),
   screen('Lucía → Crecimiento → Nueva medida (hoja)', ['Lucía', r('Crecimiento')], 'Nueva medida'),
   screen('Lucía → Consultas → nueva visita (hoja)', ['Lucía', r('Consultas')], 'Apuntar una visita al médico'),
   screen('Lucía → Médicos y centros → añadir (hoja)', ['Lucía', r('Médicos y centros')], 'Añadir médico o centro'),

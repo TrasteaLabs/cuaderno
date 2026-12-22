@@ -22,20 +22,42 @@ import { TogetherScreen } from './memories/TogetherScreen'
 import { SyncScreen } from './settings/SyncScreen'
 import { CameraScreen } from './memories/CameraScreen'
 import { photoTitle } from './memories/photoTitle'
+import { SleepScreen } from './sleep/SleepScreen'
+import { SleepTodayScreen } from './sleep/SleepTodayScreen'
+import { ContactsScreen } from './papers/ContactsScreen'
+import { FeedingScreen } from './food/FeedingScreen'
+import { ConsultationsScreen } from './health/ConsultationsScreen'
+import { FichaScreen } from './health/FichaScreen'
+import { MedicationsScreen } from './health/MedicationsScreen'
+import { MonthsScreen } from './memories/MonthsScreen'
+import { AlbumsScreen } from './albums/AlbumsScreen'
 
 const BANNED = [/Cargando(…|\.\.\.)/i, /¿Estás segur[oa]/i, /¡Ups/i, /\bpronto\b/i, /\berror\b/i, /undefined|NaN/]
 
 const SCREENS: [string, () => ReactNode, RegExp][] = [
   ['Diario', () => <DiarioScreen />, /Nace Lucía/],
   ['Calendario', () => <CalendarScreen />, /Nada apuntado este día\. Apuntar una cita hoy/],
-  ['Vacunas', () => <VaccinesScreen />, /Lo siguiente.*Sin registrar/],
-  ['Crecimiento', () => <GrowthScreen />, /Aún no hay medidas.*Añadir medida/],
+  ['Vacunas', () => <VaccinesScreen />, /Lo siguiente.*Sin apuntar/],
+  ['Crecimiento', () => <GrowthScreen />, /Aún no hay medidas.*Apuntar medida/],
   ['Su primer mes', () => <DailyScreen />, /Una foto cada día.*0 de 30 días/],
   ['Cartas', () => <LettersScreen />, /Escribidle algo para cuando sea mayor/],
-  ['Su voz', () => <VoiceScreen />, /Se graban desde aquí/],
+  ['Su voz', () => <VoiceScreen />, /Sus ruidos, su risa, su primera palabra/],
   ['Palabras', () => <WordsScreen />, /apuntadla aquí.*Apuntar la primera/],
   ['Mirar juntos', () => <TogetherScreen />, /Aquí saldrán sus fotos/],
   ['Perfil', () => <ProfileScreen />, /Foto de perfil.*Fecha de nacimiento/],
+]
+
+/** Las que, si no se podía leer, se pintaban vacías o decían que no hay nada apuntado (028). */
+const MUST_FAIL: [string, () => ReactNode][] = [
+  ['Tendencias', () => <SleepScreen />],
+  ['Sueño de hoy', () => <SleepTodayScreen />],
+  ['Médicos y centros', () => <ContactsScreen />],
+  ['Alimentación', () => <FeedingScreen />],
+  ['Consultas', () => <ConsultationsScreen />],
+  ['Ficha', () => <FichaScreen />],
+  ['Medicación', () => <MedicationsScreen />],
+  ['Mes a mes', () => <MonthsScreen />],
+  ['Álbumes', () => <AlbumsScreen />],
 ]
 
 describe('P7: el vacío de cada pantalla «completa», con la voz de la casa', { timeout: 20_000 }, () => {
@@ -57,7 +79,7 @@ describe('P7: el vacío de cada pantalla «completa», con la voz de la casa', {
   }
 
   // El Perfil solo lee la niña, que ya está en memoria. Crecimiento entra desde el encargo 003 (P3, fila 14).
-  for (const [name, ui] of SCREENS.filter(([n]) => n !== 'Perfil')) {
+  for (const [name, ui] of [...SCREENS.filter(([n]) => n !== 'Perfil'), ...MUST_FAIL]) {
     it(`${name}: si no se puede leer, la causa y la salida`, async () => {
       vi.setSystemTime(new Date('2027-01-03T10:00:00'))
       const ctx = await testServices({ ageDays: 69 })
@@ -86,7 +108,8 @@ describe('P7: el vacío de cada pantalla «completa», con la voz de la casa', {
     expect(alert).toHaveClass('notice', 'notice--warn')
     expect(alert).toHaveTextContent(/No se han podido leer sus medidas.*Vuestros datos no se han tocado/)
     expect(r.container.textContent).not.toMatch(/Aún no hay medidas/)
-    expect(r.queryByRole('button', { name: 'Añadir medida' })).toBeNull()
+    // El «+» de la cabecera sigue; el botón del vacío, no.
+    expect(r.container.querySelector('.empty')).toBeNull()
   })
 
   it('Sincronizar, en el cuaderno de prueba (sin servicio), no sale en blanco: dice por qué', async () => {
@@ -114,13 +137,11 @@ describe('P7: el vacío de cada pantalla «completa», con la voz de la casa', {
   })
 
   it('el título de la foto de un mes se lee bien (visto en el móvil de pruebas: «Foto de sus Recién nacida»)', () => {
-    expect(photoTitle(0, null, 'f')).toBe('Foto de recién nacida')
-    expect(photoTitle(0, null, 'm')).toBe('Foto de recién nacido')
-    expect(photoTitle(0, null, null)).toBe('Foto de recién nacido')
-    expect(photoTitle(-1, null, 'f')).toBe('Foto de antes de nacer')
-    expect(photoTitle(1, null, 'f')).toBe('Foto de su primer mes')
-    expect(photoTitle(3, null, 'f')).toBe('Foto de sus 3 meses')
-    expect(photoTitle(0, 12, 'f')).toBe('Foto del día 12')
+    expect(photoTitle(0, null)).toBe('Foto de los primeros días')
+    expect(photoTitle(-1, null)).toBe('Foto de antes de nacer')
+    expect(photoTitle(1, null)).toBe('Foto de su primer mes')
+    expect(photoTitle(3, null)).toBe('Foto de sus 3 meses')
+    expect(photoTitle(0, 12)).toBe('Foto del día 12')
   })
 
   it('la cámara del mes en que nace no dice «sus Recién nacida»', async () => {

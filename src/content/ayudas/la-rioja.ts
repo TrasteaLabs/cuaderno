@@ -178,6 +178,7 @@ export const LA_RIOJA: TerritoryContent = {
       ],
       when: 'Se convoca cada curso, en junio. La de 2026-27: plazo ordinario del 12 al 25 de junio de 2026 (cerrado); las altas de alumnado nuevo, cada mes, por el centro. La de 2027-28, sin publicar.',
       closed: 'Abre cada año; la de 2026-27, plazo ordinario cerrado y altas mensuales por el centro',
+      stillOpen: '9999-12-31',
       notes: ['Orden EDU/23/2019, de 24 de mayo (bases); Resolución 49/2026, de 5 de junio, de la Consejería de Educación y Empleo (BOR n.º 108, de 10/06/2026; BDNS 911024).'],
       infoUrl: BONO_FICHA,
       sources: [

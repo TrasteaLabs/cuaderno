@@ -227,7 +227,10 @@ export function Fold({ title, summary, children, open: initial = false }: { titl
     <div className="fold">
       <button type="button" className="fold__head" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
         <span>{title}</span>
-        <span className="fold__summary">{open ? 'Ocultar' : summary || 'Añadir'}</span>
+        <span className="fold__end">
+          <span className="fold__summary">{open ? 'Ocultar' : summary || 'Añadir'}</span>
+          <Icon name="expand_more" size="sm" className={open ? 'icon--turned' : undefined} />
+        </span>
       </button>
       {open && (
         <div className="fold__body" id={id} role="region" aria-label={title}>

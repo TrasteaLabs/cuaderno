@@ -3,6 +3,7 @@ import { formatDuration, parseDate } from '../../../domain/dates'
 import { typicalRange } from '../../../domain/sleep'
 import { byNapCount, mean, napsByOrdinal, type DayStats } from '../../../domain/sleepTrends'
 import { napName } from '../../../domain/sleepDay'
+import { durShort } from '../format'
 import { BarChart, DayRows, Donut, Legend, LineChart, ORDINAL_NAMES, ORDINAL_TONES, StackedBars, type Axis, type Tone } from './charts'
 
 /**
@@ -22,13 +23,12 @@ export interface Period {
   groups: { label: [string, string]; days: DayStats[] }[]
 }
 
-const WD = ['dom.', 'lun.', 'mar.', 'mié.', 'jue.', 'vie.', 'sáb.']
+const WD = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb']
 export const dayLabel = (date: string): [string, string] => {
   const d = parseDate(date)
   return [WD[d.getDay()], `${d.getDate()}/${d.getMonth() + 1}`]
 }
 
-const hm = (m: number) => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}h`
 const clock = (m: number) => {
   const v = ((Math.round(m) % 1440) + 1440) % 1440
   return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`
@@ -86,14 +86,14 @@ function Summary({ period, axis, avgOf }: PanelProps) {
   return (
     <>
       <Chart title="Todo el sueño" avg={total == null ? null : dur(total)}>
-        <LineChart axis={axis} series={[{ tone: 'night', values: series(period, (d) => d.totalSleep) }]} avg={total} fmt={hm} label="Todo el sueño de cada día" />
+        <LineChart axis={axis} series={[{ tone: 'night', values: series(period, (d) => d.totalSleep) }]} avg={total} fmt={durShort} label="Todo el sueño de cada día" />
       </Chart>
       <Chart title="Distribución del sueño total">
-        <Donut parts={[{ tone: 'night', value: night ?? 0 }, { tone: 'nap', value: day ?? 0 }]} center={total == null ? '—' : hm(total)} sub="al día" label="Sueño de noche y de día" />
+        <Donut parts={[{ tone: 'night', value: night ?? 0 }, { tone: 'nap', value: day ?? 0 }]} center={total == null ? '—' : durShort(total)} sub="al día" label="Sueño de noche y de día" />
         <Legend
           items={[
-            { tone: 'night', text: `De noche: ${dur(night)}${both ? ` (${Math.round(((night ?? 0) / both) * 100)} %)` : ''}` },
-            { tone: 'nap', text: `De día: ${dur(day)}${both ? ` (${Math.round(((day ?? 0) / both) * 100)} %)` : ''}` },
+            { tone: 'night', text: `De noche: ${dur(night)}${both ? ` (${Math.round(((night ?? 0) / both) * 100)}\u00a0%)` : ''}` },
+            { tone: 'nap', text: `De día: ${dur(day)}${both ? ` (${Math.round(((day ?? 0) / both) * 100)}\u00a0%)` : ''}` },
           ]}
         />
       </Chart>
@@ -146,11 +146,11 @@ function Naps({ period, axis, avgOf }: PanelProps) {
   return (
     <>
       <Chart title="Sueño de día" avg={daySleep == null ? null : dur(daySleep)}>
-        <LineChart axis={axis} series={[{ tone: 'nap', values: series(period, (d) => d.daySleep) }]} avg={daySleep} fmt={hm} label="Sueño de día de cada día" />
+        <LineChart axis={axis} series={[{ tone: 'nap', values: series(period, (d) => d.daySleep) }]} avg={daySleep} fmt={durShort} label="Sueño de día de cada día" />
       </Chart>
       <Chart title="Duración de cada siesta">
-        <LineChart axis={axis} series={ords.map((o) => ({ tone: ORDINAL_TONES[(o.ordinal - 1) % ORDINAL_TONES.length], name: ORDINAL_NAMES[(o.ordinal - 1) % ORDINAL_NAMES.length], values: period.mode === 'dias' ? o.perDay : period.groups.map((g) => mean(g.days.map((d) => d.naps[o.ordinal - 1]?.minutes ?? null))) }))} fmt={hm} label="Duración de cada siesta por orden" />
-        <Legend items={ords.map((o) => ({ tone: ORDINAL_TONES[(o.ordinal - 1) % ORDINAL_TONES.length], text: `${napName(o.ordinal)}: ${dur(o.mean)} (${Math.round(o.share * 100)} %)` }))} />
+        <LineChart axis={axis} series={ords.map((o) => ({ tone: ORDINAL_TONES[(o.ordinal - 1) % ORDINAL_TONES.length], name: ORDINAL_NAMES[(o.ordinal - 1) % ORDINAL_NAMES.length], values: period.mode === 'dias' ? o.perDay : period.groups.map((g) => mean(g.days.map((d) => d.naps[o.ordinal - 1]?.minutes ?? null))) }))} fmt={durShort} label="Duración de cada siesta por orden" />
+        <Legend items={ords.map((o) => ({ tone: ORDINAL_TONES[(o.ordinal - 1) % ORDINAL_TONES.length], text: `${napName(o.ordinal)}: ${dur(o.mean)} (${Math.round(o.share * 100)}\u00a0%)` }))} />
       </Chart>
       <Chart title="Patrón de sueño de día">
         <RelToggle on={rel} set={setRel} />
@@ -172,7 +172,7 @@ function Naps({ period, axis, avgOf }: PanelProps) {
         <Legend items={[...ords.slice(0, 3).map((o) => ({ tone: ORDINAL_TONES[o.ordinal - 1], text: napName(o.ordinal) })), { tone: 'night', text: 'Despertar (izquierda) y dormirse (derecha)' }]} />
       </Chart>
       <Chart title="Duración media de las siestas" avg={stackedAvg == null ? null : dur(stackedAvg)} note="Según cuántas siestas hizo ese día.">
-        <StackedBars groups={groups.map((g) => ({ label: [`${g.count} ${g.count === 1 ? 'siesta' : 'siestas'}`, `${g.days} ${g.days === 1 ? 'día' : 'días'}`], parts: g.parts }))} fmt={hm} label="Duración media de las siestas según cuántas hizo" />
+        <StackedBars groups={groups.map((g) => ({ label: [`${g.count} ${g.count === 1 ? 'siesta' : 'siestas'}`, `${g.days} ${g.days === 1 ? 'día' : 'días'}`], parts: g.parts }))} fmt={durShort} label="Duración media de las siestas según cuántas hizo" />
         <Legend items={stackLegend(groups, napName)} />
       </Chart>
     </>
@@ -191,7 +191,7 @@ function Awake({ period, axis, avgOf }: PanelProps) {
   return (
     <>
       <Chart title="Tiempo total sin dormir" avg={total == null ? null : dur(total)}>
-        <LineChart axis={axis} series={[{ tone: 'nap', values: series(period, (d) => d.awakeTotal) }]} avg={total} fmt={hm} label="Tiempo sin dormir de cada día" />
+        <LineChart axis={axis} series={[{ tone: 'nap', values: series(period, (d) => d.awakeTotal) }]} avg={total} fmt={durShort} label="Tiempo sin dormir de cada día" />
       </Chart>
       <Chart title="Ratos sin dormir">
         <RelToggle on={rel} set={setRel} />
@@ -209,7 +209,7 @@ function Awake({ period, axis, avgOf }: PanelProps) {
         <Legend items={Array.from({ length: maxW }, (_, i) => ({ tone: ORDINAL_TONES[i], text: ordWin(i) }))} />
       </Chart>
       <Chart title="Ratos sin dormir de media" avg={winAvg == null ? null : dur(winAvg)} note="Según cuántas siestas hizo ese día.">
-        <StackedBars groups={groups.map((g) => ({ label: [`${g.count} ${g.count === 1 ? 'siesta' : 'siestas'}`, `${g.days} ${g.days === 1 ? 'día' : 'días'}`], parts: g.parts }))} fmt={hm} label="Ratos sin dormir de media según cuántas siestas hizo" />
+        <StackedBars groups={groups.map((g) => ({ label: [`${g.count} ${g.count === 1 ? 'siesta' : 'siestas'}`, `${g.days} ${g.days === 1 ? 'día' : 'días'}`], parts: g.parts }))} fmt={durShort} label="Ratos sin dormir de media según cuántas siestas hizo" />
         <Legend items={stackLegend(groups, (n) => ordWin(n - 1))} />
       </Chart>
     </>
@@ -223,10 +223,10 @@ function Night({ period, axis, avgOf }: PanelProps) {
   return (
     <>
       <Chart title="Sueño nocturno" avg={night == null ? null : dur(night)}>
-        <LineChart axis={axis} series={[{ tone: 'night', values: series(period, (d) => d.nightSleep) }]} avg={night} fmt={hm} label="Sueño de cada noche" />
+        <LineChart axis={axis} series={[{ tone: 'night', values: series(period, (d) => d.nightSleep) }]} avg={night} fmt={durShort} label="Sueño de cada noche" />
       </Chart>
       <Chart title="Sin dormir por la noche" avg={awake == null ? null : dur(awake)} note="Solo los despertares apuntados con hora.">
-        <LineChart axis={axis} series={[{ tone: 'night', values: series(period, (d) => d.nightAwake) }]} avg={awake} fmt={hm} zero label="Tiempo sin dormir cada noche" />
+        <LineChart axis={axis} series={[{ tone: 'night', values: series(period, (d) => d.nightAwake) }]} avg={awake} fmt={durShort} zero label="Tiempo sin dormir cada noche" />
       </Chart>
       <Chart title="Despertares por la noche" avg={wakes == null ? null : wakes.toFixed(1).replace('.', ',')}>
         <BarChart axis={axis} values={series(period, (d) => d.nightWakes)} tone="night" avg={wakes} fmt={(v) => String(v)} label="Despertares de cada noche" />

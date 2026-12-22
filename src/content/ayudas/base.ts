@@ -63,6 +63,8 @@ export interface AidGuide {
   deadline?: string
   /** Plazo en días desde el nacimiento. */
   deadlineDays?: number
+  /** Pasado ese plazo se puede pedir igual, cobrando menos (028). */
+  lateOk?: boolean
   /** Desde qué edad (meses) se puede pedir. */
   fromMonths?: number
   /** Solo para los nacidos en este periodo (ambos incluidos). */
@@ -71,6 +73,10 @@ export interface AidGuide {
   notes?: string[]
   /** Convocatoria cerrada o pendiente, con su año a la vista: «Abre cada año; la de 2026, cerrada». */
   closed?: string
+  /** Cerrada en plazo ordinario pero con otro abierto: el último día en que aún se puede pedir. */
+  stillOpen?: string
+  /** Quién la da, si no es la administración de su nivel (las municipales retiradas). */
+  authority?: string
   /** Ficha fiscal del Estado que no se aplica con IRPF foral (País Vasco y Navarra). */
   notForal?: boolean
   /** Ya no se propone (municipal, extinguida): solo pinta el trámite de quien la apuntó. Dice por qué. */

@@ -121,8 +121,8 @@ export function App() {
       <div className="center-fill">
         <div>
           <p className="empty__title">No se ha podido abrir el cuaderno</p>
-          <p className="muted">{String((error as Error)?.message ?? error)}</p>
-          <p className="faint">Vuestros datos no se han tocado. Cerrad la app y volved a abrirla.</p>
+          <p className="muted">Vuestros datos no se han tocado. Cerrad la app y volved a abrirla.</p>
+          <p className="faint">Detalle: {String((error as Error)?.message ?? error)}</p>
           {notebook === 'prueba' && (
             <button className="btn btn--primary" onClick={() => switchTo('real')}>
               Volver al cuaderno real
@@ -165,7 +165,7 @@ function DemoBanner({ onExit, onRefresh }: { onExit: () => void; onRefresh: () =
       </span>
       {outdated && (
         <button className="demo-banner__exit" onClick={() => void refresh()}>
-          Datos nuevos
+          Actualizar ejemplo
         </button>
       )}
       <button className="demo-banner__exit" onClick={onExit}>

@@ -176,7 +176,7 @@ const COMER_6_8: Article = {
         {
           type: 'p',
           parts: [
-            { text: 'Purés, trozos (BLW) o una mezcla: ningún método respetuoso es mejor que otro. El BLW no se recomienda si hay fallo de medro o dificultades neurológicas o motoras.', from: 'BLW, purés o mixto' },
+            { text: 'Purés, trozos (BLW, la alimentación guiada por el bebé) o una mezcla: ningún método respetuoso es mejor que otro. El BLW no se recomienda si hay fallo de medro o dificultades neurológicas o motoras.', from: 'BLW, purés o mixto' },
             { text: 'Se avanza según lo que maneja, no por el mes.', from: 'Ningún método es mejor que otro' },
           ],
         },
@@ -229,7 +229,7 @@ const COMER_9_11: Article = {
   module: 'alimentacion',
   kicker: 'Por etapas · 9–11 meses',
   title: 'Más texturas y autonomía',
-  deck: 'Toca avanzar en texturas, que coma con la mano y que el hierro siga presente cada día.',
+  deck: 'Es momento de avanzar en texturas, que coma con la mano y que el hierro siga presente cada día.',
   summary: 'Grumos, comer con la mano y hierro cada día',
   months: [9, 12],
   sections: [

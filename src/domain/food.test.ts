@@ -65,8 +65,10 @@ describe('Mapa de alimentos', () => {
     // Los registros antiguos con «leve» cuentan como «notasteis algo».
     expect(h([t('2026-01-20', 'leve')]).status).toBe('reaccion')
     expect(h([t('2026-01-20', 'ninguna'), t('2026-03-01', 'diagnosticada')]).status).toBe('diagnosticada')
-    expect(historyLine(h([t('2026-01-20', null)]), fmt)).toBe('Probado el 01-20 · falta anotar cómo fue')
+    expect(historyLine(h([t('2026-01-20', null)]), fmt)).toBe('Probado el 01-20 · falta apuntar cómo fue')
     expect(likedLine(h([t('2026-01-20', 'ninguna', 1), t('2026-02-01', 'ninguna', 0), t('2026-03-01', 'ninguna', 1)]))).toBe('Le gustó 2 veces · indiferente 1 vez')
     expect(likedLine(h([t('2026-01-20', 'ninguna')]))).toBeNull()
+    // La fecha es la de la última sin reacción, no la de una prueba sin anotar.
+    expect(historyLine(h([t('2026-03-01', 'ninguna'), t('2026-03-05', null)]), fmt)).toBe('1 vez sin reacción · la última, el 03-01')
   })
 })

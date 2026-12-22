@@ -47,7 +47,7 @@ export function ShareButton({ getText }: { getText(): string }) {
     if (!(await confirm(SHARE_DIALOG))) return
     const r = await shareSummaryText(getText())
     if (r === 'copied') toast('Copiado: pegadlo donde queráis mandarlo.')
-    else if (r === 'failed') toast('No he podido abrir el menú de compartir ni copiarlo. Probad con «Enseñar».')
+    else if (r === 'failed') toast('No se ha podido abrir el menú de compartir ni copiar el texto. Probad con «Enseñar».')
   }
   return (
     <button type="button" className="btn btn--primary" onClick={() => void share()}>

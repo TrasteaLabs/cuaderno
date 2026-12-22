@@ -2,7 +2,7 @@ import { formatAge } from './age'
 import { diffDays, formatShortDate } from './dates'
 import { ALLERGENS, CATALOG, foodHistories, isNoticed } from './food'
 import { assess } from './growth'
-import { REACTION_LABEL } from './labels'
+import { formatMeasure, REACTION_LABEL } from './labels'
 import { mean, statsRange } from './sleepTrends'
 import { doseStates, outsidePlan, planForChild, type DoseState } from './vaccines'
 import type { Entry, IsoDate } from './types'
@@ -182,7 +182,7 @@ function foodRows(input: SummaryInput): PediatricianSummary['foods'] {
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.name.localeCompare(b.name, 'es')))
 }
 
-export const MEASURE_NAME: Record<Measured, string> = { weight: 'Peso', length: 'Longitud', head: 'Perímetro de la cabeza' }
+export const MEASURE_NAME: Record<Measured, string> = { weight: 'Peso', length: 'Longitud', head: 'Perímetro craneal' }
 export const DECIMALS: Record<Measured, number> = { weight: 2, length: 1, head: 1 }
 export const UNIT: Record<Measured, string> = { weight: 'kg', length: 'cm', head: 'cm' }
 /** La última línea del texto que se comparte (diseño §20). */
@@ -232,18 +232,17 @@ export function summaryText(s: PediatricianSummary, child: Entry<'child'>, opts:
   lines.push('', 'Medidas')
   if (!s.growth.length) lines.push(`No hay medidas apuntadas ${since}.`)
   for (const g of s.growth) {
-    const dec = DECIMALS[g.indicator]
     const unit = UNIT[g.indicator]
     const ref = [d(g.date), g.percentile != null ? percentileText(g.percentile) : null].filter(Boolean).join(' · ')
-    const diff = g.diff != null && g.diffFrom ? `; ${g.diff >= 0 ? '+' : '−'}${fixed(Math.abs(g.diff), dec)} ${unit} desde el ${d(g.diffFrom)} (${fixed(g.value - g.diff, dec)} ${unit})` : ''
-    lines.push(`- ${MEASURE_NAME[g.indicator]}: ${fixed(g.value, dec)} ${unit} (${ref})${diff}`)
+    const diff = g.diff != null && g.diffFrom ? `; ${g.diff >= 0 ? '+' : '−'}${formatMeasure(g.indicator, Math.abs(g.diff))} ${unit} desde el ${d(g.diffFrom)} (${formatMeasure(g.indicator, g.value - g.diff)} ${unit})` : ''
+    lines.push(`- ${MEASURE_NAME[g.indicator]}: ${formatMeasure(g.indicator, g.value)} ${unit} (${ref})${diff}`)
   }
   if (s.growth.some((g) => g.percentile != null)) lines.push('  Percentiles de la OMS.')
 
   lines.push('', 'Vacunas')
   if (!s.vaccines.given.length) lines.push(`Ninguna puesta ${since}.`)
   for (const v of s.vaccines.given) lines.push(`- ${v.names.join(', ')}: ${d(v.date)}`)
-  for (const v of s.vaccines.next) lines.push(`- Siguientes: ${v.names.join(', ')}, ${v.date <= s.to ? `sin registrar desde el ${d(v.date)}` : `a partir del ${d(v.date)}`}`)
+  for (const v of s.vaccines.next) lines.push(`- Siguientes: ${v.names.join(', ')}, ${v.date <= s.to ? `sin apuntar desde el ${d(v.date)}` : `a partir del ${d(v.date)}`}`)
   if (s.vaccines.next.length) lines.push(`  ${/[.!?]$/.test(s.vaccines.source) ? s.vaccines.source : `${s.vaccines.source}.`}`)
 
   const sl = s.sleep
@@ -252,7 +251,7 @@ export function summaryText(s: PediatricianSummary, child: Entry<'child'>, opts:
     lines.push(sl.days === 0 ? `No hay sueño apuntado ${since}.` : `Pocos datos: solo ${sl.days} ${sl.days === 1 ? 'día' : 'días'} con el sueño apuntado ${since} (hacen falta ${MIN_SLEEP_DAYS}).`)
   } else {
     lines.push('', `Sueño, de media (${sl.days} días apuntados)`)
-    lines.push(`- ${hoursText(sl.hoursPerDay * 60)} de sueño al día`, `- ${upTo(sl.napsPerDay, 1)} siestas al día`, `- ${upTo(sl.wakesPerNight, 1)} despertares por noche`)
+    lines.push(`- ${hoursText(sl.hoursPerDay * 60)} de sueño al día`, `- ${upTo(sl.napsPerDay, 1)} ${upTo(sl.napsPerDay, 1) === '1' ? 'siesta' : 'siestas'} al día`, `- ${upTo(sl.wakesPerNight, 1)} ${upTo(sl.wakesPerNight, 1) === '1' ? 'despertar' : 'despertares'} por noche`)
   }
 
   lines.push('', 'Alimentos nuevos')

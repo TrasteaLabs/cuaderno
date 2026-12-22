@@ -31,10 +31,10 @@ export function draftProblemMessage(p: Pick<Props, 'state' | 'providerName' | 'w
   const source = what === 'párrafo' ? 'el resumen' : 'lo apuntado'
   // El modelo dejó su razonamiento en el texto (varias frases o en inglés): no hay cifra que enseñar.
   if (state.kind === 'rejected' && state.reason === 'reasoning') {
-    return { icon: 'error' as const, text: `La propuesta salió revuelta y no os la enseño; pedid otra. ${keep}` }
+    return { icon: 'error' as const, text: `La propuesta no ha salido bien y no se muestra; pedid otra. ${keep}` }
   }
   if (state.kind === 'rejected') {
-    return { icon: 'error' as const, text: `No os lo enseño: ${what === 'párrafo' ? 'el párrafo' : 'el borrador'} traía una cifra que no está en ${source} (${state.figure}). ${keep}` }
+    return { icon: 'error' as const, text: `No se muestra: ${what === 'párrafo' ? 'el párrafo' : 'el borrador'} traía una cifra que no está en ${source} (${state.figure}). ${keep}` }
   }
   if (state.kind === 'offline') return { icon: 'cloud_off' as const, text: `Sin conexión: para redactar hace falta internet. ${p.keepOffline ?? keep}` }
   if (state.kind === 'cut') return { icon: 'info' as const, text: `Se ha cortado antes de acabar ${the}. Probad otra vez: ${lower(keep)}` }

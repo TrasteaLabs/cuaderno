@@ -31,7 +31,7 @@ export function BirthSheet({ open, onClose }: { open: boolean; onClose: () => vo
       toast(`¡Ya está aquí ${child.data.name}!`)
     } catch (e) {
       console.error(e)
-      setError('No se ha podido guardar el nacimiento. Inténtalo de nuevo.')
+      setError('No se ha podido guardar el nacimiento. Probad otra vez.')
     } finally {
       setSaving(false)
     }

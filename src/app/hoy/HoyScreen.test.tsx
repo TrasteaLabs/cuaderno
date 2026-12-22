@@ -157,7 +157,7 @@ describe('Hoy: los cuatro estados (encargo 001)', () => {
     renderScreen(<HoyScreen />, ctx)
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveClass('glass')
-    expect(alert).toHaveTextContent('No se ha podido leer lo de hoy. Vuestros datos no se han tocado: reabrid la app.')
+    expect(alert).toHaveTextContent('No se ha podido leer lo de hoy. Vuestros datos no se han tocado: cerrad la app y volved a abrirla.')
     quiet.mockRestore()
   })
 

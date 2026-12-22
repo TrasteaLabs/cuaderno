@@ -9,6 +9,7 @@ import type { TypeSpec } from './registry'
 export const questionSpec: TypeSpec<'question'> = {
   type: 'question',
   label: 'Duda',
+  feminine: true,
   category: 'health',
   summarize: (e) => {
     // Una duda de otra versión puede traer otros campos: sin pregunta, «Duda».

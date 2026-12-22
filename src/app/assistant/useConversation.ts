@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { AlarmNotice } from '../../assistant/alarms'
 import type { AskEvent, AskInput, AskDeps, Card, FichaCard, Origin } from '../../assistant/ask'
 import { readActiveChild } from '../../domain/children'
@@ -326,8 +326,10 @@ export function useConversation(deps: ConversationDeps = {}): Conversation {
     [patch],
   )
   // La tarjeta tal como está ahora: «Deshacer» llega desde el aviso, creado cuando la tarjeta aún no estaba apuntada.
+  // Al pintarla y no en un efecto de después: con el móvil cargado, un toque en «Apuntar» nada más guardar desde «Corregir»
+  // veía la tarjeta de antes, con esa fila aún por apuntar, y no se apuntaba nada (028).
   const latest = useRef(turns)
-  useEffect(() => {
+  useLayoutEffect(() => {
     latest.current = turns
   }, [turns])
   const cardOf = useCallback((turnId: number, pid: string) => latest.current.find((t) => t.id === turnId)?.entries[pid] ?? null, [])

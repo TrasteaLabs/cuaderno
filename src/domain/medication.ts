@@ -1,4 +1,4 @@
-import { combine, formatCompactDate, toIsoDate } from './dates'
+import { combine, formatCompactDate, toIsoDate, theHour } from './dates'
 import type { Entry, IsoDate, MedicationData } from './types'
 
 /**
@@ -195,17 +195,22 @@ export function atText(d: Date, now: Date): string {
   const day = toIsoDate(d)
   const today = toIsoDate(now)
   const tomorrow = toIsoDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1))
-  if (day === today) return `a las ${hhmm(d)}`
-  if (day === tomorrow) return `mañana a las ${hhmm(d)}`
-  return `el ${formatCompactDate(day, now)} a las ${hhmm(d)}`
+  if (day === today) return `a ${theHour(hhmm(d))}`
+  if (day === tomorrow) return `mañana a ${theHour(hhmm(d))}`
+  return `el ${formatCompactDate(day, now)} a ${theHour(hhmm(d))}`
+}
+
+/** Cuánto y cada cuánto: «2,5 ml cada 8 h». */
+export function doseText(m: Pick<Entry<'medication'>, 'data'>): string {
+  const d = m.data
+  return [d.dose, d.everyHours === 24 ? 'una vez al día' : d.everyHours ? `cada ${d.everyHours} h` : 'si hace falta'].filter(Boolean).join(' ')
 }
 
 /** La pauta en pocas palabras: «2,5 ml cada 8 h · 7 días». */
 export function scheduleText(m: Pick<Entry<'medication'>, 'data'>): string {
   const d = m.data
-  const how = d.everyHours === 24 ? 'una vez al día' : d.everyHours ? `cada ${d.everyHours} h` : 'si hace falta'
   const span = d.days ? `${d.days} ${d.days === 1 ? 'día' : 'días'}` : d.endDate ? `hasta el ${formatCompactDate(d.endDate)}` : d.everyHours ? 'sin fecha de fin' : ''
-  return [[d.dose, how].filter(Boolean).join(' '), span].filter(Boolean).join(' · ')
+  return [doseText(m), span].filter(Boolean).join(' · ')
 }
 
 /** La línea de estado para Hoy y el expediente. */
@@ -213,11 +218,11 @@ export function statusText(m: Entry<'medication'>, s: MedStatus, now: Date): str
   const lastText = s.last ? `Dada ${atText(new Date(s.last.at), now)}${s.last.by ? ` (${s.last.by})` : ''}` : ''
   if (!m.data.everyHours) {
     if (!s.last) return 'Ninguna toma apuntada'
-    return s.notBefore ? `${lastText} · según la pauta, no antes de las ${hhmm(s.notBefore)}` : lastText
+    return s.notBefore ? `${lastText} · según la pauta, no antes de ${theHour(hhmm(s.notBefore))}` : lastText
   }
   if (s.ended) return 'Terminada'
   if (s.startsAt) return `Empieza ${atText(s.startsAt, now)}`
-  if (s.due) return s.due.getTime() <= now.getTime() ? `Toca ahora, la de las ${hhmm(s.due)}` : `Toca ${atText(s.due, now)}`
+  if (s.due) return s.due.getTime() <= now.getTime() ? `Toca ahora, la de ${theHour(hhmm(s.due))}` : `Toca ${atText(s.due, now)}`
   const nextText = s.next ? `la siguiente, ${atText(s.next, now)}` : 'era la última'
   return lastText ? `${lastText} · ${nextText}` : nextText.charAt(0).toUpperCase() + nextText.slice(1)
 }

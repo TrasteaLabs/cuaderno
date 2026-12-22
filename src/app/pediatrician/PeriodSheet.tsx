@@ -1,4 +1,5 @@
 import { formatCompactDate } from '../../domain/dates'
+import { visitKindLabel } from '../../domain/kinds'
 import type { Entry, IsoDate } from '../../domain/types'
 import { DateField } from '../../ui/fields'
 import { Icon } from '../../ui/icons/Icon'
@@ -39,7 +40,7 @@ export function PeriodSheet({
     {
       value: 'visit',
       label: 'Desde la última revisión',
-      sub: visit ? `${visit.data.title}, el ${formatCompactDate(visit.date!, now)}` : 'Ninguna apuntada',
+      sub: visit ? `${visit.data.title || visitKindLabel(visit)}, el ${formatCompactDate(visit.date!, now)}` : 'Ninguna apuntada',
       disabled: !visit,
     },
     { value: 'birth', label: 'Desde que nació', sub: `El ${formatCompactDate(birth, now)}` },

@@ -1,13 +1,14 @@
-import { visitKindLabel } from '../labels'
+import { visitKindLabel, visitKindNote } from '../labels'
 import { hasMeasure, measurementFromStrings, sanityMeasurement } from './measurement'
 import { medicationError } from './medication'
 import type { TypeSpec } from './registry'
 
 export const healthSpec: TypeSpec<'health'> = {
   type: 'health',
-  label: 'Salud',
+  label: 'Visita al médico',
+  feminine: true,
   category: 'health',
-  summarize: (e) => ({ title: e.data.title || visitKindLabel(e), subtitle: [visitKindLabel(e), e.data.place].filter(Boolean).join(' · ') }),
+  summarize: (e) => ({ title: e.data.title || visitKindLabel(e), subtitle: [visitKindNote(e), e.data.place].filter(Boolean).join(' · ') }),
   childTypes: ['measurement', 'vaccine', 'medication'],
   inTimeline: true,
   capture: [

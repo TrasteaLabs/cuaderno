@@ -87,6 +87,8 @@ function MonthlyForm({ draft, setData, setDraft, child }: FormProps<'monthly'>) 
   const params = useParams()
   const m = draft.data.month
   const birthday = monthBirthday(child.data.birthDate, m)
+  // No se elige un mes que aún no ha llegado.
+  const current = Math.max(0, ageAt(child.data.birthDate, today()).months)
   const { data: metas } = useFiles(draft.data.files)
   const visuals = (metas ?? []).filter(isVisual)
   const cover = draft.data.coverFileId && draft.data.files.includes(draft.data.coverFileId) ? draft.data.coverFileId : draft.data.files[0]
@@ -104,7 +106,7 @@ function MonthlyForm({ draft, setData, setDraft, child }: FormProps<'monthly'>) 
             {m === 0 ? 'Primeros días' : `${m} ${m === 1 ? 'mes' : 'meses'}`}
             <Icon name="expand_more" size="sm" />
           </button>
-          <button type="button" className="icon-btn" aria-label="Mes siguiente" onClick={() => setData({ month: m + 1 })}>
+          <button type="button" className="icon-btn" aria-label="Mes siguiente" disabled={m >= current} onClick={() => setData({ month: m + 1 })}>
             <Icon name="add" size="md" />
           </button>
         </div>
@@ -115,7 +117,7 @@ function MonthlyForm({ draft, setData, setDraft, child }: FormProps<'monthly'>) 
         onClose={() => setJump(false)}
         title="Qué mes"
         value={m}
-        items={Array.from({ length: Math.max(12, ageAt(child.data.birthDate, today()).months + 1, m + 1) }, (_, n) => ({ value: n, label: n === 0 ? 'RN' : String(n), name: n === 0 ? 'Primeros días' : `${n} ${n === 1 ? 'mes' : 'meses'}`, done: !!taken?.has(n) }))}
+        items={Array.from({ length: Math.max(12, current + 1, m + 1) }, (_, n) => ({ value: n, label: String(n), name: n === 0 ? 'Primeros días' : `${n} ${n === 1 ? 'mes' : 'meses'}`, done: !!taken?.has(n), disabled: n > current }))}
         onPick={(month) => setData({ month })}
         legend="Con punto, los meses que ya tienen su foto."
       />

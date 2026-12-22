@@ -88,7 +88,7 @@ export function ConversationScreen({ deps }: { deps?: ConversationDeps } = {}) {
                 </li>
               ))}
             </ul>
-            <p className="faint">Solo sale del móvil lo que pide la pregunta; nunca fotos ni la Ficha.</p>
+            <p className="faint">Solo sale del móvil lo que pide la pregunta; nunca las fotos ni los números de la Ficha.</p>
           </div>
         ) : (
           c.turns.map((t) => (

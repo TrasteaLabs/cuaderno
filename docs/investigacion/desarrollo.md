@@ -19,63 +19,63 @@ Etiquetas: **consenso** · **recomendación de X** · **orientativo / poca evide
 Áreas: social y emocional · habla y comunicación · cognitiva · motora y desarrollo físico.
 
 ### 2 meses
-- **Social y emocional:** Se calma cuando le hablan o le cogen en brazos; Te mira a la cara; Parece contento/a cuando te acercas; Sonríe cuando le hablas o le sonríes.
+- **Social y emocional:** Se calma cuando le hablan o le cogen en brazos; Os mira a la cara; Parece contento/a cuando os acercáis; Sonríe cuando le habláis o le sonreís.
 - **Habla y comunicación:** Hace sonidos distintos del llanto, como «agú» o «aahh»; Reacciona a los ruidos fuertes.
-- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Te sigue con la mirada cuando te mueves; Mira fijamente un juguete durante varios segundos.
+- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Os sigue con la mirada cuando os movéis; Mira fijamente un juguete durante varios segundos.
 - **Motora y desarrollo físico:** Mantiene la cabeza levantada cuando está boca abajo; Mueve los dos brazos y las dos piernas; Abre las manos brevemente.
 
 ### 4 meses
-- **Social y emocional:** Sonríe por sí solo/a para llamar tu atención; Suelta una risita (aún no una carcajada) cuando intentas hacerle reír; Te mira, se mueve o hace sonidos para llamar o mantener tu atención.
-- **Habla y comunicación:** Hace gorjeos («agú», «aahh»); Responde con sonidos cuando le hablas; Gira la cabeza hacia el sonido de tu voz.
+- **Social y emocional:** Sonríe por sí solo/a para llamar vuestra atención; Suelta una risita (aún no una carcajada) cuando intentáis hacerle reír; Os mira, se mueve o hace sonidos para llamar o mantener vuestra atención.
+- **Habla y comunicación:** Hace gorjeos («agú», «aahh»); Responde con sonidos cuando le habláis; Gira la cabeza hacia el sonido de vuestra voz.
 - **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Si tiene hambre, abre la boca al ver el pecho o el biberón; Se mira las manos con interés.
-- **Motora y desarrollo físico:** Mantiene la cabeza firme, sin apoyo, cuando le sostienes en brazos; Sujeta un juguete cuando se lo pones en la mano; Usa el brazo para dar manotazos a los juguetes; Se lleva las manos a la boca; Boca abajo, se levanta apoyándose en codos y antebrazos.
+- **Motora y desarrollo físico:** Mantiene la cabeza firme, sin apoyo, cuando le sostenéis en brazos; Sujeta un juguete cuando se lo ponéis en la mano; Usa el brazo para dar manotazos a los juguetes; Se lleva las manos a la boca; Boca abajo, se levanta apoyándose en codos y antebrazos.
 
 ### 6 meses
 - **Social y emocional:** Reconoce a las personas conocidas; Le gusta mirarse en el espejo; Se ríe.
-- **Habla y comunicación:** Se turna contigo para hacer sonidos; Hace pedorretas (saca la lengua y sopla); Hace grititos de alegría.
+- **Habla y comunicación:** Se turna con vosotros para hacer sonidos; Hace pedorretas (saca la lengua y sopla); Hace grititos de alegría.
 - **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Se mete cosas en la boca para explorarlas; Estira el brazo para coger un juguete que quiere; Cierra los labios para indicar que no quiere más comida.
 - **Motora y desarrollo físico:** Se da la vuelta de boca abajo a boca arriba; Boca abajo, se levanta con los brazos estirados; Se apoya en las manos cuando está sentado/a.
 
 ### 9 meses
-- **Social y emocional:** Es tímido/a, se aferra a ti o tiene miedo ante extraños; Pone varias expresiones con la cara, como contento, triste, enfadado y sorprendido; Mira cuando le llamas por su nombre; Reacciona cuando te vas (te busca con la mirada, te echa los brazos o llora); Sonríe o se ríe cuando jugáis al «cucú-tras».
-- **Habla y comunicación:** Hace muchos sonidos diferentes, como «mamamama» y «babababa»; Levanta los brazos para que le cojas.
+- **Social y emocional:** Es tímido/a, se aferra a vosotros o tiene miedo ante extraños; Pone varias expresiones con la cara, como contento, triste, enfadado y sorprendido; Mira cuando le llamáis por su nombre; Reacciona cuando os vais (os busca con la mirada, os echa los brazos o llora); Sonríe o se ríe cuando jugáis al «cucú-tras».
+- **Habla y comunicación:** Hace muchos sonidos diferentes, como «mamamama» y «babababa»; Levanta los brazos para que le cojáis.
 - **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Busca objetos que se le caen fuera de la vista (cuchara, juguete); Golpea dos cosas entre sí.
 - **Motora y desarrollo físico:** Llega a sentarse sin ayuda; Se pasa objetos de una mano a otra; Usa los dedos para arrastrar la comida hacia sí; Se mantiene sentado/a sin apoyo.
 
 ### 12 meses
-- **Social y emocional:** Juega contigo a juegos como «palmas, palmitas».
+- **Social y emocional:** Juega con vosotros a juegos como «palmas, palmitas».
 - **Habla y comunicación:** Dice adiós con la mano; Llama a sus padres «mamá», «papá» u otro nombre especial; Entiende «no» (se para un momento o deja de hacerlo).
-- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Mete algo en un recipiente, como un bloque en una taza; Busca cosas que ve que escondes, como un juguete bajo una manta.
-- **Motora y desarrollo físico:** Se pone de pie agarrándose a algo; Camina agarrándose a los muebles; Bebe de un vaso sin tapa mientras se lo sujetas; Coge cosas entre el pulgar y el índice (pinza), como trocitos de comida.
+- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Mete algo en un recipiente, como un bloque en una taza; Busca cosas que ve que escondéis, como un juguete bajo una manta.
+- **Motora y desarrollo físico:** Se pone de pie agarrándose a algo; Camina agarrándose a los muebles; Bebe de un vaso sin tapa mientras se lo sujetáis; Coge cosas entre el pulgar y el índice (pinza), como trocitos de comida.
 
 ### 15 meses
-- **Social y emocional:** Copia a otros niños mientras juega (saca juguetes de una caja cuando otro niño lo hace); Te enseña un objeto que le gusta; Aplaude cuando está emocionado/a; Abraza un muñeco o un peluche; Te muestra cariño (abrazos, caricias o besos).
-- **Habla y comunicación:** Intenta decir una o dos palabras además de «mamá» o «papá» (p. ej., «ota» por pelota); Mira un objeto conocido cuando lo nombras; Sigue instrucciones dadas con gesto y palabras (te da un juguete si tiendes la mano y dices «dámelo»); Señala para pedir algo o pedir ayuda.
+- **Social y emocional:** Copia a otros niños mientras juega (saca juguetes de una caja cuando otro niño lo hace); Os enseña un objeto que le gusta; Aplaude cuando está emocionado/a; Abraza un muñeco o un peluche; Os muestra cariño (abrazos, caricias o besos).
+- **Habla y comunicación:** Intenta decir una o dos palabras además de «mamá» o «papá» (p. ej., «ota» por pelota); Mira un objeto conocido cuando lo nombráis; Sigue instrucciones dadas con gesto y palabras (os da un juguete si tendéis la mano y decís «dámelo»); Señala para pedir algo o pedir ayuda.
 - **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Intenta usar las cosas de forma correcta (teléfono, taza, libro); Apila al menos dos objetos pequeños, como bloques.
 - **Motora y desarrollo físico:** Da unos pasos solo/a; Come algunos alimentos con los dedos.
 
 ### 18 meses
-- **Social y emocional:** Se aleja de ti pero mira para asegurarse de que estás cerca; Señala para enseñarte algo interesante; Te tiende las manos para que se las laves; Mira algunas páginas de un libro contigo; Ayuda cuando le vistes (mete el brazo en la manga o levanta el pie).
-- **Habla y comunicación:** Intenta decir tres o más palabras además de «mamá» o «papá»; Sigue instrucciones de un paso sin gestos (te da el juguete cuando dices «dámelo»).
-- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Imita tareas que haces, como barrer; Juega de forma sencilla con juguetes (empuja un coche de juguete).
+- **Social y emocional:** Se aleja de vosotros pero mira para asegurarse de que estáis cerca; Señala para enseñaros algo interesante; Os tiende las manos para que se las lavéis; Mira algunas páginas de un libro con vosotros; Ayuda cuando le vestís (mete el brazo en la manga o levanta el pie).
+- **Habla y comunicación:** Intenta decir tres o más palabras además de «mamá» o «papá»; Sigue instrucciones de un paso sin gestos (os da el juguete cuando decís «dámelo»).
+- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Imita tareas que hacéis, como barrer; Juega de forma sencilla con juguetes (empuja un coche de juguete).
 - **Motora y desarrollo físico:** Camina sin agarrarse a nada ni a nadie; Hace garabatos; Bebe de un vaso sin tapa (a veces derrama); Come solo/a con los dedos; Intenta usar la cuchara; Se sube y se baja de un sofá o una silla sin ayuda.
 
 ### 2 años
-- **Social y emocional:** Se da cuenta cuando alguien está herido o triste (se para o pone cara triste cuando alguien llora); Te mira a la cara para ver cómo reaccionar ante algo nuevo.
-- **Habla y comunicación:** Señala cosas de un libro cuando le preguntas («¿dónde está el oso?»); Dice al menos dos palabras juntas, como «más leche»; Señala al menos dos partes del cuerpo cuando se lo pides; Usa más gestos además de decir adiós y señalar (lanzar besos, asentir).
+- **Social y emocional:** Se da cuenta cuando alguien está herido o triste (se para o pone cara triste cuando alguien llora); Os mira a la cara para ver cómo reaccionar ante algo nuevo.
+- **Habla y comunicación:** Señala cosas de un libro cuando le preguntáis («¿dónde está el oso?»); Dice al menos dos palabras juntas, como «más leche»; Señala al menos dos partes del cuerpo cuando se lo pedís; Usa más gestos además de decir adiós y señalar (lanzar besos, asentir).
 - **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Sujeta algo con una mano mientras usa la otra (sujeta un recipiente y le quita la tapa); Intenta usar interruptores, botones o mandos de los juguetes; Juega con más de un juguete a la vez (pone comida de juguete en un plato de juguete).
 - **Motora y desarrollo físico:** Da patadas a una pelota; Corre; Sube algunos escalones andando (no gateando), con o sin ayuda; Come con cuchara.
 
 ### 30 meses
-- **Social y emocional:** Juega junto a otros niños y a veces con ellos; Te enseña lo que sabe hacer diciendo «¡mírame!»; Sigue rutinas sencillas cuando se le pide (ayuda a recoger juguetes).
-- **Habla y comunicación:** Dice unas 50 palabras; Dice dos o más palabras juntas, una de ellas una acción («perrito corre»); Nombra cosas de un libro cuando las señalas y preguntas «¿qué es esto?»; Dice palabras como «yo», «mí» o «nosotros».
-- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Juega a imaginar (da de comer a un muñeco con un bloque como si fuera comida); Resuelve problemas sencillos (se sube a un taburete para alcanzar algo); Sigue instrucciones de dos pasos («deja el juguete y cierra la puerta»); Conoce al menos un color (señala la cera roja si le preguntas cuál es roja).
-- **Motora y desarrollo físico:** Usa las manos para girar cosas (pomos, tapas de rosca); Se quita alguna ropa solo/a (pantalón suelto, chaqueta abierta); Salta despegando los dos pies del suelo; Pasa las páginas de un libro, de una en una, cuando le lees.
+- **Social y emocional:** Juega junto a otros niños y a veces con ellos; Os enseña lo que sabe hacer diciendo «¡mírame!»; Sigue rutinas sencillas cuando se le pide (ayuda a recoger juguetes).
+- **Habla y comunicación:** Dice unas 50 palabras; Dice dos o más palabras juntas, una de ellas una acción («perrito corre»); Nombra cosas de un libro cuando las señaláis y preguntáis «¿qué es esto?»; Dice palabras como «yo», «mí» o «nosotros».
+- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Juega a imaginar (da de comer a un muñeco con un bloque como si fuera comida); Resuelve problemas sencillos (se sube a un taburete para alcanzar algo); Sigue instrucciones de dos pasos («deja el juguete y cierra la puerta»); Conoce al menos un color (señala la cera roja si le preguntáis cuál es roja).
+- **Motora y desarrollo físico:** Usa las manos para girar cosas (pomos, tapas de rosca); Se quita alguna ropa solo/a (pantalón suelto, chaqueta abierta); Salta despegando los dos pies del suelo; Pasa las páginas de un libro, de una en una, cuando le leéis.
 
 ### 3 años
-- **Social y emocional:** Se calma en 10 minutos o menos después de que te vas (p. ej., al dejarle en la escuela infantil); Se fija en otros niños y se une a jugar.
-- **Habla y comunicación:** Conversa contigo con al menos dos intercambios; Hace preguntas con «quién», «qué», «dónde» o «por qué»; Dice qué acción ocurre en un dibujo o libro («corriendo», «comiendo»); Dice su nombre cuando se lo preguntan; Habla lo bastante bien para que otros le entiendan la mayor parte del tiempo.
-- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Dibuja un círculo si le enseñas cómo; Evita tocar objetos calientes, como la cocina, cuando le avisas.
+- **Social y emocional:** Se calma en 10 minutos o menos después de que os vais (p. ej., al dejarle en la escuela infantil); Se fija en otros niños y se une a jugar.
+- **Habla y comunicación:** Conversa con vosotros con al menos dos intercambios; Hace preguntas con «quién», «qué», «dónde» o «por qué»; Dice qué acción ocurre en un dibujo o libro («corriendo», «comiendo»); Dice su nombre cuando se lo preguntan; Habla lo bastante bien para que otros le entiendan la mayor parte del tiempo.
+- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Dibuja un círculo si le enseñáis cómo; Evita tocar objetos calientes, como la cocina, cuando le avisáis.
 - **Motora y desarrollo físico:** Ensarta objetos (cuentas grandes, macarrones); Se pone alguna ropa solo/a (pantalón suelto, chaqueta); Usa el tenedor.
 
 ### 4 años
@@ -85,9 +85,9 @@ Etiquetas: **consenso** · **recomendación de X** · **orientativo / poca evide
 - **Motora y desarrollo físico:** Coge una pelota grande la mayoría de las veces; Se sirve comida o agua con supervisión; Desabrocha algunos botones; Sujeta la cera o el lápiz entre los dedos y el pulgar (no con el puño).
 
 ### 5 años
-- **Social y emocional:** Sigue normas o respeta turnos en juegos con otros niños; Canta, baila o actúa para ti; Hace tareas sencillas en casa (emparejar calcetines, recoger la mesa).
+- **Social y emocional:** Sigue normas o respeta turnos en juegos con otros niños; Canta, baila o actúa para vosotros; Hace tareas sencillas en casa (emparejar calcetines, recoger la mesa).
 - **Habla y comunicación:** Cuenta una historia oída o inventada con al menos dos sucesos; Responde preguntas sencillas sobre un cuento después de oírlo; Mantiene una conversación de más de tres intercambios; Usa o reconoce rimas sencillas.
-- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Cuenta hasta 10; Nombra algunos números del 1 al 5 cuando los señalas; Usa palabras de tiempo («ayer», «mañana», «por la mañana», «por la noche»); Presta atención 5-10 minutos en una actividad (cuento, manualidades; las pantallas no cuentan); Escribe algunas letras de su nombre; Nombra algunas letras cuando las señalas.
+- **Cognitiva (aprendizaje, razonamiento, resolución de problemas):** Cuenta hasta 10; Nombra algunos números del 1 al 5 cuando los señaláis; Usa palabras de tiempo («ayer», «mañana», «por la mañana», «por la noche»); Presta atención 5-10 minutos en una actividad (cuento, manualidades; las pantallas no cuentan); Escribe algunas letras de su nombre; Nombra algunas letras cuando las señaláis.
 - **Motora y desarrollo físico:** Se abrocha algunos botones; Salta a la pata coja.
 
 ## 3. Ventanas de logro motor (OMS)
@@ -233,12 +233,12 @@ La mayoría de los textos eran fieles. Se han corregido 11 que se apartaban algo
 
 | Edad | Antes | Ahora | Por qué |
 |---|---|---|---|
-| 2 meses | Mira a la cara | Te mira a la cara | «Looks at your face» |
+| 2 meses | Mira a la cara | Os mira a la cara | «Looks at your face» |
 | 2 meses | Levanta la cabeza cuando está boca abajo | Mantiene la cabeza levantada cuando está boca abajo | «Holds head up»: mantenerla, no solo levantarla |
-| 4 meses | Agarra un juguete si se lo pones en la mano | Sujeta un juguete cuando se lo pones en la mano | «Holds a toy» / «Sujeta» |
+| 4 meses | Agarra un juguete si se lo pones en la mano | Sujeta un juguete cuando se lo ponéis en la mano | «Holds a toy» / «Sujeta» |
 | 9 meses | Pone varias expresiones (…) | Pone varias expresiones con la cara, como contento, triste, enfadado y sorprendido | «facial expressions» |
 | 15 meses | Copia a otros niños mientras juega | … (saca juguetes de una caja cuando otro niño lo hace) | faltaba el ejemplo que da la fuente |
-| 18 meses | Ayuda a vestirse (…) | Ayuda cuando le vistes (…) | «Helps you dress him»: le visten; no se viste solo |
+| 18 meses | Ayuda a vestirse (…) | Ayuda cuando le vestís (…) | «Helps you dress him»: le visten; no se viste solo |
 | 2 años | … (se para o pone cara triste) | … (se para o pone cara triste cuando alguien llora) | faltaba el contexto del ejemplo |
 | 30 meses | diciendo «¡mira!» | diciendo «¡mírame!» | «Look at me!» |
 | 30 meses | Salta con los dos pies | Salta despegando los dos pies del suelo | «Jumps off the ground with both feet» |

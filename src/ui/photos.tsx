@@ -385,7 +385,7 @@ export function Recorder({ onRecorded, onCancel }: { onRecorded: (f: FileMeta) =
     try {
       stream.current = await navigator.mediaDevices.getUserMedia({ audio: true })
     } catch {
-      toast('Sin permiso para el micrófono. Se puede dar en los ajustes de Android.')
+      toast('Sin permiso para el micrófono. Se puede dar en los ajustes del móvil.')
       onCancel()
       return
     }
@@ -406,7 +406,7 @@ export function Recorder({ onRecorded, onCancel }: { onRecorded: (f: FileMeta) =
         onRecorded(meta)
       } catch (e) {
         console.error(e)
-        toast('No se pudo guardar la grabación')
+        toast('No se ha podido guardar la grabación')
         onCancel()
       }
     }
@@ -522,7 +522,7 @@ export function AttachmentsEditor({
         added.push(await importFile(services.store, services.files, f, { clip, onProgress: (p) => setProgress(Math.round(p)) }))
       } catch (e) {
         console.error(e)
-        toast(e instanceof MediaTooLongError ? `${e.message}. Elegid un fragmento más corto.` : `No se pudo añadir «${f.name}»`)
+        toast(e instanceof MediaTooLongError ? `${e.message}. Elegid un fragmento más corto.` : `No se ha podido añadir «${f.name}»`)
       }
       setProgress(null)
       setBusy((b) => b - 1)

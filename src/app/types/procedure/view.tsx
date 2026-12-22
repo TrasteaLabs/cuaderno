@@ -4,7 +4,7 @@ import type { TypeView } from '../registry'
 import { Block, Facts, Text } from '../view'
 import { aidById } from '../../../content/aids'
 import { formatLongDate } from '../../../domain/dates'
-import { PROCEDURE_STATUS_LABEL } from '../../../domain/kinds'
+import { statusLabel } from '../../../domain/procedures'
 import { procedureSpec } from '../../../domain/types/procedure'
 
 export const procedureView: TypeView<'procedure'> = {
@@ -27,7 +27,7 @@ export const procedureView: TypeView<'procedure'> = {
           <ul className="history">
             {e.data.history.map((h, i) => (
               <li key={i}>
-                <span>{PROCEDURE_STATUS_LABEL[h.status]}</span>
+                <span>{statusLabel(e.data, h.status)}</span>
                 <span className="faint">{new Date(h.at).toLocaleDateString('es-ES', { dateStyle: 'medium' })}</span>
               </li>
             ))}

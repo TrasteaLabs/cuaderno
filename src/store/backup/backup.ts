@@ -82,7 +82,7 @@ export async function restoreBackup(store: Store, files: FileStore, source: Byte
   for await (const entry of readPack(decryptStream(source, passphrase))) {
     if (entry.type === ENTRY_MANIFEST) {
       manifest = JSON.parse(new TextDecoder().decode(entry.bytes)) as Manifest
-      if (manifest.schema > SCHEMA_VERSION) throw new Error('La copia es de una versión más nueva de la app: actualízala primero')
+      if (manifest.schema > SCHEMA_VERSION) throw new Error('La copia es de una versión más nueva de la app: actualizad Cuaderno en este móvil')
       continue
     }
     if (entry.type === ENTRY_FILE) {

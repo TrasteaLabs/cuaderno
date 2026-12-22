@@ -82,20 +82,20 @@ describe('Ajustes', () => {
     const ctx = await testServices()
     renderScreen(<SettingsScreen />, ctx)
     const line = await screen.findByText(/^Guías revisadas/)
-    expect(line).toHaveTextContent('Guías revisadas entre el 8 oct y el 30 nov 2026 · la próxima revisión, en enero de 2027')
+    expect(line).toHaveTextContent('Guías revisadas entre el 8 oct y el 22 dic 2026 · la próxima revisión, en enero de 2027')
     expect(line.querySelector('strong')).toBeNull()
     vi.useRealTimers()
   })
 
   it('con una guía de hace más de un año, la línea dice cuáles y las destaca', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
-    // 15 oct 2027: las del 8 y el 9 oct 2026 pasan del año; desarrollo (19 oct) y las vacunas (30 nov), no.
+    // 15 oct 2027: las del 8 y el 9 oct 2026 pasan del año; desarrollo (19 oct), las vacunas (30 nov) y crecimiento (22 dic), no.
     vi.setSystemTime(new Date(2027, 9, 15, 10))
     const ctx = await testServices()
     renderScreen(<SettingsScreen />, ctx)
     const line = await screen.findByText(/^Guías revisadas/)
     const stale = line.querySelector('strong')
-    expect(stale).toHaveTextContent(/crecimiento/)
+    expect(stale).toHaveTextContent(/sueño/)
     expect(stale).not.toHaveTextContent(/vacunas/)
     expect(stale).toHaveTextContent(/revisadas hace más de un año/)
     expect(stale).not.toHaveTextContent(/desarrollo/)
@@ -103,9 +103,9 @@ describe('Ajustes', () => {
     vi.useRealTimers()
   })
 
-  it('un año y un día después de la más reciente (los calendarios de vacunas, 30 nov 2026), todas pasan del año y lo dice una vez', async () => {
+  it('un año y un día después de la más reciente (las tablas de crecimiento, 22 dic 2026), todas pasan del año y lo dice una vez', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
-    vi.setSystemTime(new Date(2027, 11, 1, 10))
+    vi.setSystemTime(new Date(2027, 11, 23, 10))
     const ctx = await testServices()
     renderScreen(<SettingsScreen />, ctx)
     const line = await screen.findByText(/^Guías revisadas/)

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { AIDS } from '../content/aids'
 import { PROCEDURE_TEMPLATES } from '../content/procedures'
 import { plannedItems } from './calendar'
-import { aidOpensOn, bornInWindow, effectiveDue, fichaIds, ID_LABELS, isAidProcedure, isRetired, missingStarterTemplates, procedureFromTemplate } from './procedures'
+import { aidOpensOn, bornInWindow, effectiveDue, fichaIds, idLabels, isAidProcedure, isRetired, missingStarterTemplates, procedureFromTemplate } from './procedures'
 import { procedureItems } from './upcoming'
 import type { ChildData, Entry } from './types'
 
@@ -111,7 +111,7 @@ describe('Los trámites alimentan la Ficha (D57)', () => {
   })
 
   it('los nombres son los que ofrece la Ficha al editarla', () => {
-    expect(fichaIds(withIds([]), [done('a', 'tarjeta-sanitaria-pediatra', '1'), done('b', 'dni', '2'), done('c', 'pasaporte', '3'), done('d', 'registro-civil', '4'), done('e', 'alta-beneficiaria-ss', '5')]).map((i) => i.label).sort()).toEqual([...ID_LABELS].sort())
+    expect(fichaIds(withIds([]), [done('a', 'tarjeta-sanitaria-pediatra', '1'), done('b', 'dni', '2'), done('c', 'pasaporte', '3'), done('d', 'registro-civil', '4'), done('e', 'alta-beneficiaria-ss', '5')]).map((i) => i.label).sort()).toEqual(idLabels('andalucia').sort())
   })
 })
 
@@ -133,5 +133,26 @@ describe('La escuela infantil, una sola vez (tarea 12)', () => {
     expect(a.sources.map((s) => s.url)).toContain('https://www.juntadeandalucia.es/boja/2025/45/1')
     expect(JSON.stringify(a)).not.toMatch(/abril de 2027/)
     expect(JSON.stringify(a)).not.toMatch(/bonificaci/i)
+  })
+})
+
+describe('El número de la tarjeta sanitaria según dónde viven', () => {
+  const card = { ...entry('a', 'tarjeta-sanitaria-pediatra', 'hecho') }
+  card.data = { ...card.data, result: '123' }
+  const at = (vaccinePlan: string, ids: { label: string; value: string }[] = []) => fichaIds({ ...child, vaccinePlan, ids } as ChildData, [card])
+
+  it('NUHSA solo en Andalucía; fuera, el CIP; sin decirlo, sin siglas', () => {
+    expect(at('andalucia')[0].label).toBe('NUHSA (tarjeta sanitaria)')
+    expect(at('madrid')[0].label).toBe('Tarjeta sanitaria (CIP)')
+    expect(at('comun')[0].label).toBe('Tarjeta sanitaria')
+    expect(idLabels('galicia').join()).not.toContain('NUHSA')
+  })
+
+  it('si la Ficha ya tiene su tarjeta con otro nombre, no se repite', () => {
+    expect(at('madrid', [{ label: 'NUHSA (tarjeta sanitaria)', value: '999' }])).toHaveLength(1)
+  })
+
+  it('la europea es otra tarjeta: no esconde la suya', () => {
+    expect(at('madrid', [{ label: 'Tarjeta sanitaria europea', value: '999' }]).map((i) => i.value)).toEqual(['999', '123'])
   })
 })

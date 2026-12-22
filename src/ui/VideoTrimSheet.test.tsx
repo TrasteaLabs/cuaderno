@@ -84,3 +84,18 @@ describe('VideoTrimSheet · cuenta del fragmento (H13)', () => {
     expect(line()?.replace(/\s+/g, ' ').trim()).toBe('0:00 – 0:06 · 6 s')
   })
 })
+
+describe('VideoTrimSheet · con teclado', () => {
+  it('las asas se enfocan y se mueven con las flechas, y dicen el tiempo', () => {
+    open(10)
+    const start = document.querySelector('.trim__grip.is-start') as HTMLElement
+    const end = document.querySelector('.trim__grip.is-end') as HTMLElement
+    expect(start.tabIndex).toBe(0)
+    expect(end.tabIndex).toBe(0)
+    fireEvent.keyDown(start, { key: 'ArrowRight' })
+    fireEvent.keyDown(end, { key: 'ArrowLeft' })
+    expect(line()?.replace(/\s+/g, ' ').trim()).toBe('0:01 – 0:09 · 8 s')
+    expect(start).toHaveAttribute('aria-valuetext', '0:01')
+    expect(end).toHaveAttribute('aria-valuetext', '0:09')
+  })
+})

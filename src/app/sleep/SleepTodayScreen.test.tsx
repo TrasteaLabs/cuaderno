@@ -106,7 +106,7 @@ describe('Su día: lo raro, marcado (013, D100)', () => {
     await screen.findByRole('heading', { level: 1 })
     fireEvent.click(screen.getByRole('button', { name: /^Sábado 2/ }))
     fireEvent.click(screen.getByRole('tab', { name: 'Lo apuntado, en lista' }))
-    const marked = await screen.findAllByRole('button', { name: /Revisad este sueño: se pisa con otro/ })
+    const marked = await screen.findAllByRole('button', { name: /Revisad este sueño: se solapa con otro/ })
     expect(marked).toHaveLength(2)
     expect(document.querySelectorAll('.sleep-list__review')).toHaveLength(2)
     expect(screen.getByRole('button', { name: /de 16:00 a 16:45/ })).not.toHaveAccessibleName(/Revisad/)

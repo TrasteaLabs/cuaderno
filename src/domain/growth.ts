@@ -26,35 +26,38 @@ export function whoSource(sex: Sex | undefined): { title: string; url: string; r
 
 export const INDICATORS: Record<Indicator, { label: string; unit: string; decimals: number }> = {
   weight: { label: 'Peso', unit: 'kg', decimals: 2 },
-  length: { label: 'Longitud / talla', unit: 'cm', decimals: 1 },
+  length: { label: 'Longitud', unit: 'cm', decimals: 1 },
   head: { label: 'Perímetro craneal', unit: 'cm', decimals: 1 },
   bmi: { label: 'IMC', unit: 'kg/m²', decimals: 1 },
 }
 
-type Tables = Record<Indicator, { months: Row[]; weeks: Row[] }>
+type Tables = Record<Indicator, Row[]>
 const TABLES: Record<'f' | 'm', Tables> = { f: whoGirls as unknown as Tables, m: whoBoys as unknown as Tables }
 
 /** Edad máxima cubierta por las tablas (meses). */
 export const MAX_MONTHS = 60
 
-/** LMS interpolado linealmente para una edad en días. Semanal hasta la semana 13, mensual después. */
-export function lmsAt(indicator: Indicator, ageDays: number, sex: Sex | undefined): { L: number; M: number; S: number } | null {
-  if (ageDays < 0 || (sex !== 'f' && sex !== 'm')) return null
-  const t = TABLES[sex][indicator]
-  const weeks = ageDays / 7
-  if (weeks <= 13) return interpolate(t.weeks, weeks)
-  const months = ageDays / 30.4375
-  if (months > MAX_MONTHS) return null
-  return interpolate(t.months, months)
-}
+/** Días de un mes de la OMS: el año de 365,25 días, entre doce. */
+export const DAYS_PER_MONTH = 30.4375
 
-function interpolate(rows: Row[], x: number) {
-  const i = Math.min(rows.length - 2, Math.max(0, Math.floor(x)))
-  const [x0, L0, M0, S0] = rows[i]
-  const [x1, L1, M1, S1] = rows[i + 1]
-  const f = (x - x0) / (x1 - x0)
+/**
+ * LMS para una edad en días, de las tablas diarias de la OMS (028). El contenido guarda solo los días que hacen falta para
+ * que la recta entre dos filas no se separe de la tabla más de 0,05 puntos de percentil (`scripts/who/build_daily.py`).
+ * Entre el día 730 y el 731 la OMS pasa de la longitud tumbada a la talla de pie: son dos filas seguidas.
+ */
+export function lmsAt(indicator: Indicator, ageDays: number, sex: Sex | undefined): { L: number; M: number; S: number } | null {
+  if (ageDays < 0 || ageDays > MAX_MONTHS * DAYS_PER_MONTH || (sex !== 'f' && sex !== 'm')) return null
+  const rows = TABLES[sex][indicator]
+  // La primera fila de ese día o posterior; pasada la última (el 1826), la última.
+  const i = rows.findIndex((r) => r[0] >= ageDays)
+  if (i <= 0) return toLms(rows[i === 0 ? 0 : rows.length - 1])
+  const [d0, L0, M0, S0] = rows[i - 1]
+  const [d1, L1, M1, S1] = rows[i]
+  const f = (ageDays - d0) / (d1 - d0)
   return { L: L0 + (L1 - L0) * f, M: M0 + (M1 - M0) * f, S: S0 + (S1 - S0) * f }
 }
+
+const toLms = ([, L, M, S]: Row) => ({ L, M, S })
 
 /** Valor de la curva para una puntuación z dada. */
 export function valueAtZ(lms: { L: number; M: number; S: number }, z: number): number {
@@ -95,11 +98,11 @@ export function percentileFromZ(z: number): number {
   return normalCdf(z) * 100
 }
 
-/** «p45», «<p1», «>p99» */
+/** «P45», «<P1», «>P99»: siempre con la P mayúscula, como en las curvas y en las hojas de las revisiones. */
 export function formatPercentile(p: number): string {
-  if (p < 1) return '<p1'
-  if (p > 99) return '>p99'
-  return `p${Math.round(p)}`
+  if (p < 1) return '<P1'
+  if (p > 99) return '>P99'
+  return `P${Math.round(p)}`
 }
 
 export interface Assessment {
@@ -161,7 +164,7 @@ export function curve(indicator: Indicator, sex: Sex | undefined, z: number, fro
   const out: { months: number; value: number }[] = []
   for (let i = 0; i <= steps; i++) {
     const months = fromMonths + ((toMonths - fromMonths) * i) / steps
-    const lms = lmsAt(indicator, months * 30.4375, sex)
+    const lms = lmsAt(indicator, months * DAYS_PER_MONTH, sex)
     if (lms) out.push({ months, value: valueAtZ(lms, z) })
   }
   return out

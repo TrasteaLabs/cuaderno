@@ -14,7 +14,7 @@ import { TurtlePerch } from '../assistant/TurtlePerch'
 import { TabHeader } from '../../ui/TabHeader'
 import { JumpSheet } from '../../ui/JumpSheet'
 import { Row } from '../../ui/rows'
-import { keep } from '../../ui/text'
+import { keep, READ_FAILED } from '../../ui/text'
 import { useCapture } from '../capture/context'
 import { useFeedback } from '../../ui/feedback'
 import { useToday } from '../../ui/clock'
@@ -213,7 +213,7 @@ export function DiarioScreen() {
         {!!error && !data && (
           <div className="diario__error glass" role="alert">
             <Icon name="error" size="lg" />
-            <p>No se ha podido leer el diario. Vuestros datos no se han tocado: reabrid la app.</p>
+            <p>No se ha podido leer el diario. {READ_FAILED}</p>
           </div>
         )}
         {!error && !data && <DiarioSkeletons />}

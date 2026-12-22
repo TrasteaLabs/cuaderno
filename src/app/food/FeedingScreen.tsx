@@ -1,7 +1,7 @@
 import { Icon } from '../../ui/icons/Icon'
 import { useMemo, useState } from 'react'
 import { useChild } from '../child'
-import { useLive } from '../services'
+import { useLiveOrFail } from '../services'
 import { useNav } from '../router'
 import { useTabSwipe } from '../tabSwipe'
 import { Screen, Section } from '../../ui/Screen'
@@ -10,6 +10,7 @@ import {
   ALLERGENS,
   AVAILABILITY_LABEL,
   CATALOG,
+  COMPLEMENTARY_START,
   FOOD_GROUPS,
   FOOD_STATUS_LABEL,
   foodAvailability,
@@ -43,7 +44,7 @@ export function FeedingScreen() {
   const child = useChild()
   const nav = useNav()
   const months = child.data.born === false ? -1 : ageAt(child.data.birthDate, today()).months
-  const { data } = useLive(({ store }) => store.list<'food_try'>({ types: ['food_try'], childId: child.id }), [child.id], ['food_try'])
+  const { data } = useLiveOrFail(({ store }) => store.list<'food_try'>({ types: ['food_try'], childId: child.id }), [child.id], ['food_try'])
   const histories = useMemo(() => foodHistories(data ?? []), [data])
   const [q, setQ] = useState('')
   const [tab, setTab] = useState<Tab>('pendientes')
@@ -150,11 +151,12 @@ export function FeedingScreen() {
 }
 
 /** Lo que le falta por probar en una frase: solo lo que importa (todavía no, con cuidado, hierro, alérgeno). */
-function untriedNote(f: CatalogFood, months: number): string {
+function untriedNote(f: CatalogFood, months: number, inList = false): string {
   const av = foodAvailability(f, Math.max(months, 0))
   const allergen = f.allergens.map((a) => ALLERGENS.find((x) => x.id === a)?.name.split(' (')[0]).filter(Boolean)[0]
   return [
-    av.status === 'todavia' ? `Todavía no · desde los ${ageLimitLabel(av.from)}` : av.status !== 'puede' ? AVAILABILITY_LABEL[av.status] : null,
+    // En la lista, antes de los 6 meses, la edad común se dice una vez arriba.
+    av.status === 'todavia' ? (inList && months < COMPLEMENTARY_START && av.from === COMPLEMENTARY_START ? null : `Todavía no · desde los ${ageLimitLabel(av.from)}`) : av.status !== 'puede' ? AVAILABILITY_LABEL[av.status] : null,
     av.status !== 'todavia' && isIronRich(f) ? 'rico en hierro' : null,
     allergen ? `alérgeno: ${allergen.toLowerCase()}` : null,
   ]
@@ -180,7 +182,7 @@ function UntriedList({ foods, months, onOpen }: { foods: CatalogFood[]; months: 
           <span className={`food-map__badge is-${st}`} aria-hidden />
           <span className="row__main">
             <span className="row__title">{f.name}</span>
-            {untriedNote(f, months) && <span className="row__sub">{untriedNote(f, months)}</span>}
+            {untriedNote(f, months, true) && <span className="row__sub">{untriedNote(f, months, true)}</span>}
           </span>
         </button>
       </li>
@@ -188,6 +190,7 @@ function UntriedList({ foods, months, onOpen }: { foods: CatalogFood[]; months: 
   }
   return (
     <>
+      {months < COMPLEMENTARY_START && <p className="ficha-group__title">Todavía no · desde los {ageLimitLabel(COMPLEMENTARY_START)}</p>}
       <ul className="list group food-list">{now.map(row)}</ul>
       {later.length > 0 && (
         <>
@@ -233,7 +236,7 @@ function Tried({ histories, onOpen }: { histories: Map<string, FoodHistory>; onO
   if (!list.length) return <p className="muted">Sin alimentos apuntados.</p>
   return (
     <>
-      <p className="muted food-tried__note">No indica si tiene alergia.</p>
+      <p className="muted food-tried__note">Es lo que habéis apuntado, no indica si tiene alergia.</p>
       {STATUS_ORDER.map((st) => {
         const items = list.filter((h) => h.status === st).sort((a, b) => (b.last ?? '').localeCompare(a.last ?? ''))
         if (!items.length) return null
@@ -289,7 +292,7 @@ function AllergenSummary({ histories, months, onOpen }: { histories: Map<string,
       </button>
       {open && (
         <>
-          <p className="muted allergen-summary__intro">Desde los ~6 meses.</p>
+          <p className="muted allergen-summary__intro">Desde los 6 meses, aproximadamente.</p>
           <ul className="list group allergen-list">
             {rows.map(({ item, first, last, noticed, example }) => {
               const target = first ? CATALOG.find((f) => f.id === first.foodId) : example

@@ -6,7 +6,7 @@ import { useFeedback } from '../../ui/feedback'
 import { useNow } from '../../ui/clock'
 import { haptic } from '../../native/haptics'
 import { atText, doseTarget, givenDoses, graceMs, isActive, LATE_MS, medStatus, pickSlot, shiftFrom, slotsBetween, statusText, type GivenDose } from '../../domain/medication'
-import { combine, toIsoDate, toIsoTime } from '../../domain/dates'
+import { combine, toIsoDate, toIsoTime, theHour } from '../../domain/dates'
 import { Sheet } from '../../ui/Sheet'
 import { TimeField } from '../../ui/fields'
 import type { Entry } from '../../domain/types'
@@ -66,7 +66,7 @@ export function MedicationRows({ items }: { items: MedNow[] }) {
     if (tooSoon && last) {
       const ok = await confirm({
         title: '¿Apuntar otra toma?',
-        text: `Ya hay una a las ${toIsoTime(new Date(last.at))}${last.by ? ` (${last.by})` : ''}.${s.notBefore ? ` Según vuestra pauta, no antes de las ${toIsoTime(s.notBefore)}.` : ''}`,
+        text: `Ya hay una a ${theHour(toIsoTime(new Date(last.at)))}${last.by ? ` (${last.by})` : ''}.${s.notBefore ? ` Según vuestra pauta, no antes de ${theHour(toIsoTime(s.notBefore))}.` : ''}`,
         confirm: 'Apuntarla',
         cancel: 'No',
       })
@@ -94,7 +94,7 @@ export function MedicationRows({ items }: { items: MedNow[] }) {
       await store.remove(dose.id)
       if (moved) await store.update<'medication'>(med.id, { data: med.data })
     }
-    toast(moved ? `Apuntada a las ${toIsoTime(at)}: las siguientes se mueven` : `Toma de ${med.data.name} apuntada`, { label: 'Deshacer', run: () => void undo() })
+    toast(moved ? `Apuntada a ${theHour(toIsoTime(at))}: las siguientes tomas cambian de hora` : `Toma de ${med.data.name} apuntada`, { label: 'Deshacer', run: () => void undo() })
   }
 
   return (
@@ -155,7 +155,7 @@ function DoseTimeSheet({ med, slot, at, onClose, onPick }: { med: Entry<'medicat
     if (otherAt.getTime() > at.getTime()) otherAt.setDate(otherAt.getDate() - 1)
   }
   return (
-    <Sheet open onClose={onClose} title={`${med.data.name}: la de las ${toIsoTime(slot)}`}>
+    <Sheet open onClose={onClose} title={`${med.data.name}: la de ${theHour(toIsoTime(slot))}`}>
       <ul className="list">
         <li>
           <button className="row" onClick={() => onPick(at)}>

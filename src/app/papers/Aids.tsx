@@ -7,24 +7,18 @@ import { useFeedback } from '../../ui/feedback'
 import { GuideBlock, GuideSource } from '../guides/Guide'
 import { Fold } from '../memories/memoryFields'
 import { AID_GROUPS, AID_WHO_LABEL, aidAuthority, aidById, aidReviewedAt, type AidGuide, type AidWho } from '../../content/aids'
-import { aidsFor, amountFor } from '../../domain/aids'
+import { aidsFor, amountFor, keepMoney } from '../../domain/aids'
 import { homeOf } from '../../domain/region'
+import { AID_STATUS_LABEL } from '../../domain/labels'
 import { aidOpensOn, bornInWindow, effectiveDue, procedureFromTemplate } from '../../domain/procedures'
-import { diffDays, formatLongDate, formatShortDate, today } from '../../domain/dates'
-import type { Entry, ProcedureStatus } from '../../domain/types'
+import { addDays, diffDays, formatLongDate, formatShortDate, today } from '../../domain/dates'
+import type { ChildData, Entry, ProcedureStatus } from '../../domain/types'
 import { haptic } from '../../native/haptics'
 import { to } from '../../domain/paths'
 import { contactKind, SCHOOL_ROLE } from '../../domain/contacts'
 import { Row } from '../../ui/rows'
 import { ContactRow } from './ContactsScreen'
 
-/** Cómo se llama el estado de un trámite cuando sigue una ayuda. */
-const AID_STATUS_LABEL: Record<ProcedureStatus, string> = {
-  pendiente: 'Por pedir',
-  en_curso: 'Pedida',
-  hecho: 'Ya está',
-  no_aplica: 'No nos toca',
-}
 const AID_STATUSES: ProcedureStatus[] = ['pendiente', 'en_curso', 'hecho', 'no_aplica']
 const WHO_SHORT: Record<AidWho, string> = { madre: 'Madre', padre: 'Padre', ambos: 'Los dos', familia: 'Familia' }
 
@@ -38,6 +32,19 @@ function trackedBy(procs: Entry<'procedure'>[]) {
 function deadlineText(due: string, day: string): string {
   const d = diffDays(day, due)
   return d < 0 ? `El plazo acabó el ${formatShortDate(due)}` : d === 0 ? 'El plazo acaba hoy' : d === 1 ? 'El plazo acaba mañana' : `Hasta el ${formatShortDate(due)} · quedan ${d} días`
+}
+
+/**
+ * Si ya no se puede pedir: retirada, cerrada o con su plazo pasado (el de la convocatoria, no la fecha que la familia se
+ * apunte). Las cerradas con un plazo extraordinario aún abierto (`stillOpen`) y las que se admiten tarde (`lateOk`) se siguen pudiendo pedir.
+ */
+function isOver(a: AidGuide, child: ChildData, day: string): boolean {
+  if (a.retired || (a.closed && !(a.stillOpen && day <= a.stillOpen))) return true
+  if (a.lateOk) return false
+  const due = effectiveDue(procedureFromTemplate(a.id), child)
+  if (!due) return false
+  // Los plazos en días son los más cortos que pueden ser («3 meses» son de 89 a 92): no se quita el botón antes de tiempo.
+  return (a.deadline ? due : addDays(due, 3)) < day
 }
 
 /**
@@ -119,7 +126,7 @@ export function AidsTab({ procs }: { procs: Entry<'procedure'>[] }) {
           {fam.sets.flatMap((set) =>
             (set.notes ?? []).map((n) => (
               <div key={n.title} style={{ marginBottom: 12 }}>
-                <GuideBlock title={n.title} footer={<GuideSource sources={[{ title: `${set.authority} · investigación de ayudas y trámites` }]} reviewedAt={set.aidsReviewedAt} />}>
+                <GuideBlock title={n.title} footer={<GuideSource sources={[{ title: set.authority }]} reviewedAt={set.aidsReviewedAt} />}>
                   <p style={{ margin: 0 }}>{n.text}</p>
                 </GuideBlock>
               </div>
@@ -224,11 +231,12 @@ export function AidScreen() {
   const due = p ? effectiveDue(p.data, child.data) : a.deadline ?? (a.deadlineDays != null && child.data.born !== false ? effectiveDue(procedureFromTemplate(a.id), child.data) : null)
   const opens = aidOpensOn(a.id, child.data)
   const inWindow = bornInWindow(a.id, child.data)
+  const over = isOver(a, child.data, day)
 
   async function track(status: ProcedureStatus) {
     const e = await store.create({ type: 'procedure', childId: child.id, date: day, data: procedureFromTemplate(a!.id, status) })
     haptic()
-    toast(status === 'no_aplica' ? 'Apuntado: no os toca' : 'Apuntada en vuestras ayudas', { label: 'Notas y archivos', run: () => nav.push(to.entry(e.id)) })
+    toast(status === 'no_aplica' ? 'Apuntado: no os corresponde' : 'Apuntada en vuestras ayudas', { label: 'Notas y archivos', run: () => nav.push(to.entry(e.id)) })
   }
 
   return (
@@ -239,7 +247,7 @@ export function AidScreen() {
             {aidAuthority(a)} · {AID_WHO_LABEL[a.who].toLowerCase()}
           </p>
           <h1 className="art__title">{a.title}</h1>
-          <p className="art__deck">{a.what}</p>
+          <p className="art__deck">{keepMoney(a.what)}</p>
         </header>
 
         <div className="art-essentials aid-key">
@@ -247,11 +255,11 @@ export function AidScreen() {
           {a.amounts && a.amounts.length > 0 && (
             <ul className="art-list aid-key__amounts">
               {a.amounts.map((x) => (
-                <li key={x}>{x}</li>
+                <li key={x}>{keepMoney(x)}</li>
               ))}
             </ul>
           )}
-          {due && <p className={`aid-key__when ${diffDays(day, due) <= 7 && due >= day ? 'is-soon' : ''}`}>{deadlineText(due, day)}</p>}
+          {due && <p className={`aid-key__when ${diffDays(day, due) <= 7 && due >= day ? 'is-soon' : ''}`}>{a.lateOk && due < day ? 'Aún se puede pedir' : deadlineText(due, day)}</p>}
           {!due && opens && <p className="aid-key__when">Se puede pedir desde el {formatLongDate(opens)}</p>}
           {a.retired && <p className="aid-key__when">{a.retired}</p>}
           {a.closed && <p className="aid-key__when">{a.closed}</p>}
@@ -264,7 +272,7 @@ export function AidScreen() {
             </p>
           )}
           <div className="aid-key__actions">
-            {a.applyUrl && (
+            {a.applyUrl && !over && (
               <a className="btn btn--primary" href={a.applyUrl} target="_blank" rel="noopener noreferrer">
                 {a.applyLabel ?? 'Solicitar'} <Icon name="open_in_new" size="sm" />
               </a>
@@ -275,7 +283,7 @@ export function AidScreen() {
           </div>
         </div>
 
-        <section className="aid-track" aria-label="Vuestra ayuda">
+        {(p || !over) && <section className="aid-track" aria-label="Vuestra ayuda">
           {p ? (
             <>
               <p className="aid-track__title">Vuestra ayuda</p>
@@ -286,18 +294,18 @@ export function AidScreen() {
             </>
           ) : (
             <>
-              <p className="aid-track__title">¿Os toca?</p>
+              <p className="aid-track__title">¿Os corresponde?</p>
               <div className="btn-row">
                 <button className="btn btn--secondary" onClick={() => void track('pendiente')}>
                   La vamos a pedir
                 </button>
                 <button className="btn btn--ghost" onClick={() => void track('no_aplica')}>
-                  No nos toca
+                  No nos corresponde
                 </button>
               </div>
             </>
           )}
-        </section>
+        </section>}
 
         {a.id === 'escuela-infantil' && <SchoolRows />}
 
@@ -363,7 +371,7 @@ export function AidProcedureGuide({ p, a }: { p: Entry<'procedure'>; a: AidGuide
           footer={
             <>
               <div className="aid-key__actions">
-                {a.applyUrl && (
+                {a.applyUrl && !isOver(a, child.data, today()) && (
                   <a className="guide__link" href={a.applyUrl} target="_blank" rel="noopener noreferrer">
                     {a.applyLabel ?? 'Solicitar'} <Icon name="open_in_new" size="sm" />
                   </a>

@@ -14,8 +14,7 @@ export { setDraftProvider }
  * (`onBusy`, para quien la pinta).
  */
 
-const KEEP = 'Lo de abajo está completo sin él.'
-const KEEP_OFFLINE = 'El resumen de abajo está completo sin él.'
+const KEEP = 'El resumen de abajo está completo sin este párrafo.'
 
 export function DraftBlock({ text, draft, onDraft, onBusy }: { text: string; draft: string | null; onDraft(t: string | null): void; onBusy?(busy: boolean): void }) {
   const { state, run, enabled, providerName: name } = useDraftRun('draftSummary', { onBusy, onDone: onDraft, current: text })
@@ -51,7 +50,7 @@ export function DraftBlock({ text, draft, onDraft, onBusy }: { text: string; dra
       </>
     )
   } else if (state.kind === 'rejected' || state.kind === 'offline' || state.kind === 'cut' || state.kind === 'problem') {
-    body = <DraftProblem state={state} providerName={name} what="párrafo" keep={KEEP} keepOffline={KEEP_OFFLINE} onRetry={() => run(text)} />
+    body = <DraftProblem state={state} providerName={name} what="párrafo" keep={KEEP} onRetry={() => run(text)} />
   } else {
     body = (
       <>
@@ -69,7 +68,7 @@ export function DraftBlock({ text, draft, onDraft, onBusy }: { text: string; dra
   }
   // Una sola región viva, montada siempre, para que el lector de pantalla anuncie cada cambio (una que nace ya con su
   // texto no se anuncia en muchos).
-  const live = state.kind === 'busy' ? 'Redactando con las cifras de abajo' : draft !== null || state.kind === 'idle' || state.kind === 'done' ? '' : draftProblemMessage({ state, providerName: name, what: 'párrafo', keep: KEEP, keepOffline: KEEP_OFFLINE }).text
+  const live = state.kind === 'busy' ? 'Redactando con las cifras de abajo' : draft !== null || state.kind === 'idle' || state.kind === 'done' ? '' : draftProblemMessage({ state, providerName: name, what: 'párrafo', keep: KEEP }).text
   return (
     <section className="ped-draft glass" aria-label="Redactar con la tortuga" aria-busy={state.kind === 'busy' || undefined}>
       <p className="visually-hidden" role="status">

@@ -28,7 +28,7 @@ export function PhotoChoiceScreen() {
   const [busy, setBusy] = useState(false)
   const dia = params.dia != null ? Number(params.dia) : null
   const mes = Number(params.mes ?? 0)
-  const title = photoTitle(mes, dia, child.data.sex)
+  const title = photoTitle(mes, dia)
   const when = dia != null ? formatLongDate(dateOfDay(child.data.birthDate, dia)) : mes <= 0 ? `Nació el ${formatLongDate(child.data.birthDate)}` : `Cumple ${monthLabel(mes)} el ${formatLongDate(monthRange(child.data.birthDate, mes).from)}`
   const camera = to.camera(dia != null ? { dia } : { mes })
 

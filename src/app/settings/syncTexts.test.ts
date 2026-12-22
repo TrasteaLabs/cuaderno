@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, afterEach } from 'vitest'
-import { ERROR_HELP, sentText, syncBadge, syncProblem } from './SyncScreen'
+import { ERROR_HELP, sentText, syncBadge, syncProblem, syncSummary, syncTitle } from './SyncScreen'
 import type { SyncStatus } from '../../sync/service'
 
 // Encargo 013: Sincronización es el patrón del texto corto.
@@ -21,6 +21,21 @@ describe('los textos de Sincronización', () => {
     vi.setSystemTime(new Date('2026-11-27T10:00:00'))
     expect(sentText({ unsent: false, peers: {} })).toBe('Todo enviado')
     expect(sentText({ unsent: true, peers: { b: { at: '2026-11-27T09:55:00', author: 'Mamá' } } as never })).toBe('Falta enviar lo de este móvil · lo último de Mamá, hace 5 min')
+  })
+
+  it('no dice «Al día» con algo por enviar o sin red', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-11-27T10:00:00'))
+    const calm = { backend: 'google', running: false, checking: false, unsent: false, error: null, lastAt: '2026-11-27T09:55:00' } as unknown as SyncStatus
+    expect(syncSummary(calm)).toBe('Al día · hace 5 min')
+    expect(syncTitle(calm)).toBe('Al día · hace 5 min')
+    for (const [s, want] of [
+      [{ ...calm, unsent: true }, 'Queda algo por enviar'],
+      [{ ...calm, error: { code: 'red', message: '' } }, 'Sin conexión'],
+    ] as [SyncStatus, string][]) {
+      expect(syncSummary(s)).toBe(want)
+      expect(syncTitle(s)).toBe(want)
+    }
   })
 
   it('cada fallo de la nube dice lo suyo en palabras llanas y tiene su salida (020)', () => {

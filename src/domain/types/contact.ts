@@ -9,6 +9,6 @@ export const contactSpec: TypeSpec<'contact'> = {
   validate(d) {
     if (!String(d.data.name ?? '').trim()) return 'Falta el nombre'
     if (d.data.kind === 'escuela') return null
-    return String(d.data.role ?? '').trim() ? null : 'Escribe qué es (en «Otro»)'
+    return String(d.data.role ?? '').trim() ? null : 'Falta indicar qué es'
   },
 }

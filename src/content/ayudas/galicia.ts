@@ -223,6 +223,7 @@ export const GALICIA: TerritoryContent = {
       ],
       when: 'Plaza en las escuelas de la Xunta, curso 2026-27: plazo ordinario del 17 de marzo al 7 de abril de 2026 (cerrado). Plazo excepcional de la Axencia (BS402A) hasta el 12 de marzo de 2027; en el Consorcio, las solicitudes fuera de plazo se valoran en baremos extraordinarios de septiembre y diciembre. La convocatoria 2027-28, sin publicar (lo normal es que salga en el DOG a mediados de marzo).',
       closed: 'Abre cada año; la de 2026-27, plazo ordinario cerrado y excepcional hasta el 12 de marzo de 2027',
+      stillOpen: '2027-03-12',
       notes: [
         'Ayuda BS420C para centros privados: convocatoria del 28 de julio al 30 de octubre de 2026 (cerrada), para el periodo del 1 de septiembre de 2026 al 31 de julio de 2027 (Orde do 22 de xullo de 2026, DOG n.º 139, de 27/07/2026).',
         'Resolución del 10 de marzo de 2026 del Consorcio y de la Axencia (DOG n.º 50, de 16/03/2026).',

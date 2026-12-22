@@ -5,3 +5,6 @@
  */
 const NBSP = String.fromCharCode(0xa0)
 export const keep = (s: string) => s.replace(/(\d|PC) /g, `$1${NBSP}`).replace(/(\p{L}) (\d+)(?=,|\s·|$)/gu, `$1${NBSP}$2`)
+
+/** Lo que sigue a «No se ha podido leer…» en cualquier pantalla: los datos están bien y qué se hace. */
+export const READ_FAILED = 'Vuestros datos no se han tocado: cerrad la app y volved a abrirla.'

@@ -166,7 +166,7 @@ describe('EntryProposalCard (006 P3, H5)', { timeout: 20_000 }, () => {
     expect(await m.records()).toBe(before + 3)
     const snack = document.querySelector('.snackbar')!
     expect(snack).toHaveTextContent(committedText(['word', 'measurement', 'note']))
-    expect(snack).toHaveTextContent('3 apuntes en el cuaderno: palabra, medida, nota')
+    expect(snack).toHaveTextContent('3 apuntes en el cuaderno: palabra, medida, momento')
     const section = done.closest('section')!
     const links = within(section).getAllByRole('button')
     expect(links).toHaveLength(3)
@@ -255,7 +255,7 @@ describe('EntryProposalCard: los cinco estados (H5)', () => {
     const kinds = [
       ['vaccine', /La vacuna no se apunta hablando/, 'Ir a Vacunas', '#/vacunas'],
       ['visit', /La visita no se apunta hablando/, 'Apuntar la visita', '#/nuevo/health'],
-      ['medication', /La medicina no se apunta hablando/, 'Ir a Medicinas', '#/medicacion'],
+      ['medication', /La medicina no se apunta hablando/, 'Ir a Medicación', '#/medicacion'],
       ['allergy', /La alergia no se apunta hablando/, 'Ir a la Ficha', '#/ficha'],
       ['paper', /El papel no se apunta hablando/, 'Ir a Papeles', '#/papeles'],
       ['sleep_start', /se pone en marcha en Hoy/, 'Ir a Hoy', '#/'],
@@ -291,7 +291,7 @@ describe('EntryProposalCard: los cinco estados (H5)', () => {
     expect(within(c).queryByRole('checkbox')).toBeNull()
     expect(within(c).queryByRole('button', { name: /^Apuntar|Descartar/ })).toBeNull()
     expect(within(c).getAllByRole('button')).toHaveLength(2)
-    expect(c).toHaveTextContent('La toma no se apunta hablando: se marca en Medicinas.')
+    expect(c).toHaveTextContent('La toma no se apunta hablando: se marca en Medicación.')
   })
 
   it('error y sin conexión: la tarjeta de problema de la casa, lo dicho a la vista y nada apuntado', async () => {

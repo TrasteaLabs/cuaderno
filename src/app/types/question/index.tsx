@@ -65,7 +65,6 @@ function OriginLine({ o }: { o: QuestionOrigin }) {
 
 const questionView: TypeView<'question'> = {
   editable: () => false,
-  removedText: () => 'Duda eliminada',
   Body: ({ entry: e }) => {
     const origin = Array.isArray(e.data.origin) ? e.data.origin : []
     return (

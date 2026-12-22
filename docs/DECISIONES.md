@@ -144,3 +144,4 @@ Cada decisión tiene un estado:
 - [D111. Lo que propone el sueño sale del rato despierta, y la noche se decide mirando el día · Tomada (10/12/2026)](decisiones/sueno.md)
 - [D112. Lo apuntado llega solo: reintentos, permiso renovado a tiempo y un estado discreto · Tomada (11/12/2026)](decisiones/datos-y-sincronizacion.md)
 - [D113. La carpeta de Drive, ligera: se pide solo lo nuevo y lo viejo va a la papelera · Tomada (11/12/2026)](decisiones/datos-y-sincronizacion.md)
+- [D114. Los percentiles, día a día y solo con las curvas de la OMS · Tomada (22/12/2026)](decisiones/salud.md)

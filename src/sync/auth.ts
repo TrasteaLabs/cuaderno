@@ -60,7 +60,7 @@ function nativeAuthError(e: unknown, interactive: boolean): RemoteError {
   // 10 = DEVELOPER_ERROR: el proyecto de Google no conoce esta app (paquete o firma sin registrar).
   if (/^10:|DEVELOPER_ERROR/.test(msg)) return new RemoteError('sin-configurar', NOT_CONFIGURED)
   if (/^7:|network|red\b/i.test(msg)) return new RemoteError('red', 'Sin conexión con Google')
-  return new RemoteError('auth', interactive ? `Google no ha dado permiso: ${msg}` : 'Google pide volver a conectar la cuenta')
+  return new RemoteError('auth', interactive ? `Google no ha dado permiso (${msg})` : 'Google pide volver a conectar la cuenta')
 }
 
 export async function nativeAccessToken(force = false, interactive = false): Promise<string> {

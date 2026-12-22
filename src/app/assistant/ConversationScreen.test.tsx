@@ -72,7 +72,7 @@ describe('ConversationScreen (005 P6)', { timeout: 30_000 }, () => {
     await mount([[{ text: 'ok' }]])
     expect(await screen.findByRole('heading', { name: '¿Qué queréis saber de Vera?' })).toBeInTheDocument()
     for (const q of EXAMPLES) expect(screen.getByRole('button', { name: q })).toBeInTheDocument()
-    expect(screen.getByText(/Solo sale del móvil lo que pide la pregunta; nunca fotos ni la Ficha\./)).toBeInTheDocument()
+    expect(screen.getByText(/Solo sale del móvil lo que pide la pregunta; nunca las fotos ni los números de la Ficha\./)).toBeInTheDocument()
     expect(document.querySelectorAll('.turtle')).toHaveLength(1)
     expect(perchTurtle()).toHaveAttribute('data-state', 'idle')
     expect(perchTurtle().closest('[data-flight-target]')).not.toBeNull()

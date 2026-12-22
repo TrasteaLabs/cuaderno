@@ -1,3 +1,4 @@
+import { keep } from '../../ui/text'
 import { Icon } from '../../ui/icons/Icon'
 import { useId, useState, type ReactNode } from 'react'
 import { formatShortDate, formatSourceDate, today } from '../../domain/dates'
@@ -15,7 +16,7 @@ export function GuideRow({ article, thumb, tone, onOpen }: { article: Article; t
         <span className="row__main">
           <span className="row__title">{article.title}</span>
           <span className="row__sub">
-            {article.summary} · {readingMinutes(article)} min
+            {article.summary} · {keep(`${readingMinutes(article)} min`)}
           </span>
         </span>
         <Icon name="chevron_right" size="md" className="faint" />

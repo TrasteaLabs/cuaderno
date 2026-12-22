@@ -21,9 +21,9 @@ export const sleepSpec: TypeSpec<'sleep'> = {
   validate(d) {
     const s: SleepData = d.data
     if (!s.start) return 'Falta cuándo se durmió'
-    if (s.end && s.end <= s.start) return 'Se despertó antes de dormirse: revisa las horas'
-    if (s.end && new Date(s.end).getTime() - new Date(s.start).getTime() > 16 * 3600_000) return 'Más de 16 horas seguidas: revisa las horas'
-    if (s.end && (s.wakes ?? []).some((w) => w.start < s.start || (w.end ?? w.start) > s.end!)) return 'Hay un despertar fuera de este sueño: revisa las horas'
+    if (s.end && s.end <= s.start) return 'Se despertó antes de dormirse: revisad las horas'
+    if (s.end && new Date(s.end).getTime() - new Date(s.start).getTime() > 16 * 3600_000) return 'Más de 16 horas seguidas: revisad las horas'
+    if (s.end && (s.wakes ?? []).some((w) => w.start < s.start || (w.end ?? w.start) > s.end!)) return 'Hay un despertar fuera de este sueño: revisad las horas'
     return null
   },
   // El día y la hora son los de cuando se durmió; noche o siesta lo deciden las horas (D20).

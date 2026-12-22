@@ -1,7 +1,7 @@
 import { memoryFiles, monthOf, type MemoryEntry } from '../../domain/memories'
 import type { FileMeta, IsoDate } from '../../domain/types'
 import { isAudio } from '../../store/media'
-import { useFileMap, useMemories } from './parts'
+import { useFileMap, useMemoriesLive } from './parts'
 
 export interface VoiceRecording {
   entry: MemoryEntry
@@ -13,7 +13,7 @@ export interface VoiceRecording {
  * cuando ya se han leído los recuerdos. Lo usan Su voz y, para la voz de cada mes, Sus palabras.
  */
 export function useVoiceRecordings(): { loaded: boolean; items: VoiceRecording[]; error: unknown } {
-  const { data: entries, error } = useMemories()
+  const { data: entries, error } = useMemoriesLive()
   const files = useFileMap(entries)
   const items: VoiceRecording[] = []
   for (const e of [...(entries ?? [])].reverse()) {

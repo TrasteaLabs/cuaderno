@@ -264,6 +264,7 @@ export const COMUNITAT_VALENCIANA: TerritoryContent = {
       documents: ['Acreditación oficial de la fecha de nacimiento', 'Tarjeta SIP de la Comunitat Valenciana', 'Código de matrícula del centro'],
       when: 'Se convoca cada curso, a mediados de julio. La del curso 2026-27: plazo ordinario cerrado el 30 de julio de 2026. La solicitud extraordinaria sigue abierta hasta el 31 de mayo de 2027, si queda presupuesto, en casos tasados: entre ellos, nacidos en 2026 después del plazo ordinario, acogimiento o guarda, traslado de residencia, incorporación de un progenitor al trabajo o discapacidad sobrevenida. La ayuda surte efecto desde el mes siguiente a la solicitud. La de 2027-28, sin publicar.',
       closed: 'Abre cada año; la de 2026-27, plazo ordinario cerrado y extraordinario abierto hasta el 31 de mayo de 2027',
+      stillOpen: '2027-05-31',
       notes: [
         'Cubre el coste que declara el centro hasta el máximo mensual: lo que pase de ese precio no lo cubre.',
         'Interacciona con la deducción por guardería: si la plaza es gratis, no hay gasto que deducir.',

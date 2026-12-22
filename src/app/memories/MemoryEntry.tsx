@@ -12,6 +12,7 @@ import { haptic } from '../../native/haptics'
 import { formatAge } from '../../domain/age'
 import { formatLongDate, today, weekday } from '../../domain/dates'
 import { altText, isLetter, isSealed, memoryFields, memoryFiles, monthLabel, monthOf, type MemoryEntry } from '../../domain/memories'
+import { photoTitle } from './photoTitle'
 import type { Entry, FileMeta } from '../../domain/types'
 import { mediaPath } from '../../store/files'
 import { isAudio, isVisual } from '../../store/media'
@@ -83,7 +84,7 @@ export function MemoryEntryView({ e }: { e: MemoryEntry }) {
     } else {
       await services.store.create({ type: 'monthly', childId: child.id, date: e.date, data: { month, files: [file.id], ...(f.author ? { author: f.author } : {}) } })
     }
-    toast(`Es la foto de sus ${monthLabel(month)}`)
+    toast(`Es la ${photoTitle(month, null).replace('Foto', 'foto')}`)
   }
 
   /**

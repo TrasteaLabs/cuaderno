@@ -26,7 +26,7 @@ describe('bubbleLine: la frase por reglas fijas (H7)', () => {
     expect(line('hoy', { upcomingToday: true })).toEqual({ id: 'hoy-proximo', text: '¿Os cuento lo que tenéis hoy?', question: '¿Qué tenemos hoy?' })
     expect(line('hoy', { monthsBirthdayToday: { n: 2, unit: 'mes' } })).toEqual({ id: 'hoy-cumple', text: 'Hoy cumple 2 meses. ¿Repasamos su mes?', question: '¿Qué hemos apuntado este mes?' })
     expect(line('hoy', { monthsBirthdayToday: { n: 1, unit: 'mes' } })?.text).toBe('Hoy cumple 1 mes. ¿Repasamos su mes?')
-    expect(line('hoy', { monthsBirthdayToday: { n: 2, unit: 'semana' } })?.text).toBe('Hoy cumple 2 semanas. ¿Repasamos su mes?')
+    expect(line('hoy', { monthsBirthdayToday: { n: 1, unit: 'semana' } })).toEqual({ id: 'hoy-cumple', text: 'Hoy cumple 1 semana. ¿Repasamos su semana?', question: '¿Qué hemos apuntado esta semana?' })
     expect(line('hoy')).toEqual({ id: 'hoy', text: '¿Qué queréis saber de Lucía?', question: '' })
   })
 
@@ -41,6 +41,7 @@ describe('bubbleLine: la frase por reglas fijas (H7)', () => {
     expect(line('diario', { entriesToday: 2 })).toEqual({ id: 'diario', text: '¿Busco algo de lo apuntado?', question: '' })
     expect(line('recuerdos', { photoAnniversary: 'month' })).toEqual({ id: 'recuerdos-foto', text: 'Hoy hace un mes de una foto suya. ¿La veis?', question: 'Enséñame la foto de hace un mes' })
     expect(line('recuerdos', { photoAnniversary: 'year' })).toEqual({ id: 'recuerdos-foto', text: 'Hoy hace un año de una foto suya. ¿La veis?', question: 'Enséñame la foto de hace un año' })
+    expect(line('recuerdos', { photoAnniversary: 'year', photoYearsAgo: 2 })).toEqual({ id: 'recuerdos-foto', text: 'Hoy hace 2 años de una foto suya. ¿La veis?', question: 'Enséñame la foto de hace 2 años' })
     expect(line('recuerdos')).toEqual({ id: 'recuerdos', text: '¿Busco alguna foto suya?', question: '' })
     expect(line('expediente', { hasMeasurements: true })).toEqual({ id: 'expediente-medidas', text: '¿Os busco alguna de sus medidas?', question: '¿Cuáles son sus últimas medidas?' })
     // Lucía no tiene «por defecto» en la tabla: sin medidas, no habla.

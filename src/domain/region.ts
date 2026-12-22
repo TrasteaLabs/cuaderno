@@ -56,10 +56,10 @@ export const REGION_NAMES: Record<Region, string> = {
   melilla: 'Melilla',
 }
 
-/** Lo que enseña la app de dónde viven: el territorio o, si no lo han dicho, «Sin decir». */
+/** Lo que enseña la app de dónde viven: el territorio o, si no lo han dicho, «Sin indicar». */
 export function homeLabel(child: Pick<Entry<'child'>, 'data'>): string {
   const r = regionOf(child)
-  return r ? REGION_NAMES[r] : 'Sin decir'
+  return r ? REGION_NAMES[r] : 'Sin indicar'
 }
 
 /**

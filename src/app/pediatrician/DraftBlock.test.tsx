@@ -84,7 +84,7 @@ describe('DraftBlock (H19)', () => {
     expect(live).toBeEmptyDOMElement()
     go()
     await waitFor(() => expect(live).toHaveTextContent('Redactando con las cifras de abajo'))
-    await waitFor(() => expect(live).toHaveTextContent(/^No os lo enseño/))
+    await waitFor(() => expect(live).toHaveTextContent(/^No se muestra/))
     expect(screen.getByRole('status')).toBe(live)
   })
 
@@ -128,7 +128,7 @@ describe('DraftBlock (H19)', () => {
   it('con la cifra inventada: no se enseña, se dice cuál y «Volver a redactar»', async () => {
     await mount(DRAFT_SCRIPTS.cifra)
     go()
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('No os lo enseño: el párrafo traía una cifra que no está en el resumen (9,2 kg). Lo de abajo está completo sin él.'))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('No se muestra: el párrafo traía una cifra que no está en el resumen (9,2 kg). El resumen de abajo está completo sin este párrafo.'))
     expect(screen.queryByRole('textbox')).toBeNull()
     expect(screen.getByTestId('draft')).toBeEmptyDOMElement()
     expect(screen.getByRole('button', { name: 'Volver a redactar' })).toBeInTheDocument()
@@ -137,7 +137,7 @@ describe('DraftBlock (H19)', () => {
   it('sin conexión: su texto y «Reintentar», que vuelve a pedirlo', async () => {
     const { provider } = await mount([[{ error: 'offline' }], ...DRAFT_SCRIPTS.sinCifras])
     go()
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Sin conexión: para redactar hace falta internet. El resumen de abajo está completo sin él.'))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Sin conexión: para redactar hace falta internet. El resumen de abajo está completo sin este párrafo.'))
     go()
     expect(await screen.findByRole('textbox', { name: 'Para leerlo de un vistazo' })).toBeInTheDocument()
     expect(provider!.requests).toHaveLength(2)
@@ -156,9 +156,9 @@ describe('DraftBlock (H19)', () => {
   it('cortada a medias (max_tokens): su propio aviso, no «No entiendo lo que ha respondido», y «Reintentar»', async () => {
     const { provider } = await mount([...DRAFT_SCRIPTS.pensoDemasiado, ...DRAFT_SCRIPTS.sinCifras])
     go()
-    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Se ha cortado antes de acabar el párrafo. Probad otra vez: lo de abajo está completo sin él.'))
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Se ha cortado antes de acabar el párrafo. Probad otra vez: el resumen de abajo está completo sin este párrafo.'))
     expect(screen.queryByText(/No entiendo/)).toBeNull()
-    expect(screen.getAllByText('Se ha cortado antes de acabar el párrafo. Probad otra vez: lo de abajo está completo sin él.')).toHaveLength(2)
+    expect(screen.getAllByText('Se ha cortado antes de acabar el párrafo. Probad otra vez: el resumen de abajo está completo sin este párrafo.')).toHaveLength(2)
     expect(screen.queryByRole('textbox')).toBeNull()
     go()
     expect(await screen.findByRole('textbox', { name: 'Para leerlo de un vistazo' })).toBeInTheDocument()

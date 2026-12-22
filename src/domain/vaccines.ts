@@ -117,11 +117,14 @@ export function dueSoon(states: DoseState[], at: IsoDate): DoseState[] {
 /** «Neumococo (VNC20)» → «Neumococo»: en una línea basta el nombre de siempre. */
 const shortName = (dose: PlannedDose) => dose.name.replace(/\s*\(.*\)$/, '')
 
+/** Lo que cubre, para la segunda línea de una fila: `null` si solo repite el nombre («Varicela»). */
+export const doseCovers = (dose: PlannedDose): string | null => (dose.covers === shortName(dose) ? null : dose.covers)
+
 /**
  * Una línea para el expediente. Cuenta solo las dosis del calendario (`!dose.seasonal && !dose.optional`:
  * ni VRS ni gripe ni la tercera del rotavirus) y sin ventana: una dosis `pendiente` lo es aunque lleve
  * cuatro meses de retraso.
- *  - alguna pendiente → «Sin registrar: Hexavalente 1, Neumococo 1 · desde el 26 dic» (desde cuándo tocaba la
+ *  - alguna pendiente → «Sin apuntar: Hexavalente (1.ª), Neumococo (1.ª) · desde el 26 dic» (desde cuándo tocaba la
  *    más antigua)
  *  - si no, las siguientes (`proxima`/`futura`) → «Al día · las de los 4 meses, el 26 feb», como en el lienzo
  *    (fecha concreta, D68; con su año si no es el de `at`); «la de los 6 años» si es una sola
@@ -133,9 +136,9 @@ export function vaccineSummary(states: DoseState[], at: IsoDate, { born = true }
   const calendar = states.filter((s) => !s.dose.seasonal && !s.dose.optional)
   const pending = calendar.filter((s) => s.status === 'pendiente')
   if (pending.length) {
-    const names = pending.map((s) => `${shortName(s.dose)} ${s.dose.doseNumber}`).join(', ')
+    const names = pending.map((s) => `${shortName(s.dose)} (${s.dose.doseNumber}.ª)`).join(', ')
     // El mismo día en que tocan no llegan tarde (Hoy dice «tocan hoy»): solo con alguna de antes, «desde el…».
-    return pending.every((s) => s.dueDate === at) ? `Tocan hoy: ${names}` : `Sin registrar: ${names} · desde el ${formatCompactDate(pending[0].dueDate, now)}`
+    return pending.every((s) => s.dueDate === at) ? `Tocan hoy: ${names}` : `Sin apuntar: ${names} · desde el ${formatCompactDate(pending[0].dueDate, now)}`
   }
   const open = calendar.filter((s) => s.status === 'proxima' || s.status === 'futura')
   const next = [...open].sort((a, b) => a.dueDate.localeCompare(b.dueDate))[0]

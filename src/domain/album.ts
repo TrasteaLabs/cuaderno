@@ -1,6 +1,6 @@
 import { ageAt, monthBirthday } from './age'
 import { gendered } from './gender'
-import { addDays, diffDays, formatLongDate, MONTHS, parseDate } from './dates'
+import { addDays, diffDays, formatLongDate, MONTHS, parseDate, theHour } from './dates'
 import { chapterLabel, isLetter, isMemory, isSealed, memoryFields, monthLabel, monthOf, monthRange, yearRange } from './memories'
 import { CLOSING_PHRASE, BACK_PHRASE, DAY_PHRASES, FAVORITES_TITLE, FIRSTS_TITLE, LATER_PHRASES, MONTH_PHRASES, MORE_TITLE, OPENING_PHRASES, phrase } from '../content/albumFrases'
 import { DOODLE_THEMES, geometry, hashOf, innerBox, templatesFor, type DoodleKind, type Paper, type TemplateId } from './albumTemplates'
@@ -558,7 +558,7 @@ export function layoutAlbum(input: AlbumInput): AlbumLayout {
       paper: 'paper',
       photos: [],
       label: 'Apertura',
-      suggested: { text: phrase(OPENING_PHRASES[openingKey] ?? OPENING_PHRASES.custom, sex), sub: album.recommended === 'year:0' ? `Llegaste el ${formatLongDate(birth)}${input.birthTime ? `, a las ${input.birthTime}` : ''}` : rangeLabel(album.from, album.to) },
+      suggested: { text: phrase(OPENING_PHRASES[openingKey] ?? OPENING_PHRASES.custom, sex), sub: album.recommended === 'year:0' ? `Llegaste el ${formatLongDate(birth)}${input.birthTime ? `, a ${theHour(input.birthTime)}` : ''}` : rangeLabel(album.from, album.to) },
       removable: true,
       editable: { text: true, sub: true },
     }),

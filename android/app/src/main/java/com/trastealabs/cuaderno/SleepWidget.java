@@ -93,8 +93,13 @@ final class SleepWidget {
         long lastNightMinutes = -1;
         int lastNightWakes;
 
+        /** La foto es de otro día (la app no se ha abierto desde entonces). */
+        boolean stale;
+        /** Desde cuándo, según esa foto: un aviso quitado ayer sigue siendo el mismo aviso. */
+        long noted;
+
         String signature() {
-            return mode + "|" + kind + "|" + since;
+            return mode + "|" + kind + "|" + (stale && noted > 0 ? noted : since);
         }
     }
 
@@ -307,10 +312,41 @@ final class SleepWidget {
                 break;
             }
         }
+        if (otherDay(snap.optLong("at"), now)) forget(s, now);
         return s;
     }
 
+    static boolean otherDay(long a, long b) {
+        Calendar x = Calendar.getInstance();
+        x.setTimeInMillis(a);
+        Calendar y = Calendar.getInstance();
+        y.setTimeInMillis(b);
+        return x.get(Calendar.YEAR) != y.get(Calendar.YEAR) || x.get(Calendar.DAY_OF_YEAR) != y.get(Calendar.DAY_OF_YEAR);
+    }
+
+    /** Con una foto de otro día y sin sueño en marcha, sus cuentas y un rato despierto de hace más de 12 h no se dan como de hoy. */
+    static void forget(State s, long now) {
+        if (s.mode != Mode.AWAKE) return;
+        s.stale = true;
+        s.noted = s.since;
+        s.hasDay = false;
+        s.dayNaps = 0;
+        s.dayNapMinutes = 0;
+        s.lastNightMinutes = -1;
+        s.lastNightWakes = 0;
+        // Despierto desde las 23:40 y ya son las 00:10: sigue siendo el mismo rato. Más de 12 h despierto no puede ser.
+        if (now - s.since < 12 * 3_600_000L) return;
+        s.since = 0;
+        s.nextKind = null;
+    }
+
     // ── Textos ───────────────────────────────────────────────────────────────
+
+    /** «desde las 20:40», y «desde la 1:10», que es una. */
+    static String since(long ms) {
+        String t = clock(ms);
+        return (t.startsWith("01:") ? "desde la " : "desde las ") + t;
+    }
 
     static String clock(long ms) {
         Calendar c = Calendar.getInstance();
@@ -323,6 +359,13 @@ final class SleepWidget {
         String a = clock(lo);
         String b = clock(hi);
         return a.equals(b) ? a : a + "–" + b;
+    }
+
+    /** «hacia las 15:10», «hacia la 01:10». */
+    static String toward(long ms) {
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(ms);
+        return c.get(Calendar.HOUR_OF_DAY) == 1 ? "hacia la" : "hacia las";
     }
 
     /** Lo que hace, en una palabra, como en Napper (D52): «Siesta», «Noche» o «Sin dormir» (016: en neutro, sin saber si es niña o niño). */
@@ -345,17 +388,17 @@ final class SleepWidget {
         }
     }
 
-    /** «4 h 10», «45 min». */
+    /** «4 h 05», «45 min». */
     static String duration(long minutes) {
         long h = minutes / 60;
         long m = minutes % 60;
         if (h == 0) return m + " min";
-        return m == 0 ? h + " h" : h + " h " + m;
+        return m == 0 ? h + " h" : String.format(Locale.ROOT, "%d h %02d", h, m);
     }
 
     /** El resumen del widget ancho: siestas de hoy, la noche y la siguiente siesta. */
     static String[] panel(State s) {
-        String naps = !s.hasDay ? "Abre Cuaderno" : s.dayNaps == 0 ? "Sin siestas aún" : s.dayNaps + (s.dayNaps == 1 ? " siesta · " : " siestas · ") + duration(s.dayNapMinutes);
+        String naps = !s.hasDay ? "Abrid Cuaderno" : s.dayNaps == 0 ? "Sin siestas aún" : s.dayNaps + (s.dayNaps == 1 ? " siesta · " : " siestas · ") + duration(s.dayNapMinutes);
         String night;
         if ((s.mode == Mode.ASLEEP || s.mode == Mode.NIGHT_WAKE) && "noche".equals(s.kind)) {
             night = "Esta noche, " + (s.wakes == 0 ? "sin despertares" : s.wakes + (s.wakes == 1 ? " despertar" : " despertares"));
@@ -364,29 +407,29 @@ final class SleepWidget {
         } else {
             night = s.hasDay ? "Anoche, sin apuntar" : "";
         }
-        String next = s.mode == Mode.AWAKE && s.nextKind != null ? ("noche".equals(s.nextKind) ? "Noche hacia " : "Siesta hacia ") + range(s.nextLo, s.nextHi) : null;
+        String next = s.mode == Mode.AWAKE && s.nextKind != null ? ("noche".equals(s.nextKind) ? "Noche " : "Siesta ") + toward(s.nextLo) + " " + range(s.nextLo, s.nextHi) : null;
         return new String[] { naps, night, next };
     }
 
     static String nextText(State s) {
-        return ("noche".equals(s.nextKind) ? "noche hacia " : "siesta hacia ") + range(s.nextLo, s.nextHi);
+        return ("noche".equals(s.nextKind) ? "noche " : "siesta ") + toward(s.nextLo) + " " + range(s.nextLo, s.nextHi);
     }
 
     static String sinceText(State s) {
         switch (s.mode) {
             case AWAKE:
-                return s.since > 0 ? "desde las " + clock(s.since) : "Aún no hay nada apuntado";
+                return s.since > 0 ? since(s.since) : s.stale ? "Abrid Cuaderno" : "Aún no hay nada apuntado";
             case ASLEEP: {
-                String t = "desde las " + clock(s.since);
+                String t = since(s.since);
                 if ("noche".equals(s.kind) && s.wakes > 0) t += " · " + s.wakes + (s.wakes == 1 ? " despertar" : " despertares");
                 return t;
             }
             case NIGHT_WAKE:
-                return "desde las " + clock(s.since);
+                return since(s.since);
             case UNBORN:
                 return "Cuando nazca";
             default:
-                return "Abre Cuaderno para empezar";
+                return "Abrid Cuaderno para empezar";
         }
     }
 
@@ -505,7 +548,7 @@ final class SleepWidget {
                 v.setChronometer(R.id.widget_label_chrono, base, "Sin dormir · %s", true);
             }
             v.setViewVisibility(R.id.widget_pre, View.VISIBLE);
-            v.setTextViewText(R.id.widget_pre, "noche".equals(s.nextKind) ? "noche hacia" : "siesta hacia");
+            v.setTextViewText(R.id.widget_pre, ("noche".equals(s.nextKind) ? "noche " : "siesta ") + toward(s.nextLo));
             v.setViewVisibility(R.id.widget_big_text, View.VISIBLE);
             v.setTextViewText(R.id.widget_big_text, range(s.nextLo, s.nextHi));
         } else {

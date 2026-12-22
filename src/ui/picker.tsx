@@ -148,7 +148,7 @@ export function OptionSheet<T extends string>({
           </div>
         </div>
       ))}
-      {shown.length === 0 && (q.trim() ? <p className="picker__none">Nada con «{q.trim()}».</p> : empty)}
+      {shown.length === 0 && (q.trim() ? <p className="picker__none">Sin resultados para «{q.trim()}».</p> : empty)}
       {after}
     </Sheet>
   )

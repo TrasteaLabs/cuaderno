@@ -28,7 +28,7 @@ export function MeasurementPercentiles({ m }: { m: Entry<'measurement'> }) {
           <span className="pctl__value">{formatPercentile(r.a!.percentile)}</span>
         </div>
       ))}
-      <p className="pctl__note">Referencia de población (OMS), no una valoración: la interpreta vuestro pediatra.</p>
+      <p className="pctl__note">Según las curvas de la OMS. No es una valoración, la interpreta vuestro pediatra.</p>
     </div>
   )
 }

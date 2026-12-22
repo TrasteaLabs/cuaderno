@@ -20,8 +20,13 @@ export class ErrorBoundary extends Component<{ children: ReactNode; onBack?: () 
     return (
       <div className="screen-error" role="alert">
         <p className="empty__title">Esta pantalla no se ha podido abrir</p>
-        <p className="muted">Vuestros datos están bien. Volved atrás e intentadlo de nuevo; si se repite, contádselo a quien mantiene la app.</p>
-        <p className="faint screen-error__detail">{this.state.error.message}</p>
+        <p className="muted">
+          Vuestros datos están bien. {this.props.onBack ? 'Volved atrás e intentadlo de nuevo' : 'Cerrad la app y volved a abrirla'}; si se repite, contádselo a quien mantiene la app.
+        </p>
+        <details className="faint screen-error__detail">
+          <summary>Detalle</summary>
+          {this.state.error.message}
+        </details>
         {this.props.onBack && (
           <button className="btn btn--primary" onClick={this.props.onBack}>
             Volver

@@ -18,7 +18,7 @@ export function DevelopmentBlock({ idea }: { idea: { id: string; title: string }
           cat="memory"
           icon={<Icon name="star" size="lg" />}
           title={idea.title}
-          sub={`${ideaSource(idea.id) ?? 'Una idea para su edad'} · si ya lo hace, apuntadlo`}
+          sub={`${ideaSource(idea.id) ?? 'Una idea para su edad'}. Si ya lo hace, apuntadlo.`}
           onClick={() => nav.push(to.create('milestone', { suggestion: idea.id, title: idea.title }))}
         />
       </ul>

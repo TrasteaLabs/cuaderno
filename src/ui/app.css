@@ -529,6 +529,11 @@ button.stepper__value .icon {
   box-shadow: var(--ring-hair);
 }
 
+/* En la cabecera, por dentro: el título recorta lo que se sale (028). */
+.search-field--bar:has(.search-field__input:focus-visible) {
+  outline-offset: -2px;
+}
+
 .search-field__input {
   flex: 1;
   min-width: 0;
@@ -1123,6 +1128,17 @@ button.stepper__value .icon {
   color: var(--ink);
 }
 
+.guide__p {
+  margin: 0;
+}
+
+/* Un segundo apartado dentro de la misma nota (028). */
+.guide__subtitle {
+  margin: var(--s-4) 0 var(--s-1);
+  font-weight: 500;
+  color: var(--ink);
+}
+
 /* ── Papeles ──────────────────────────────────────────────────────────── */
 
 .segmented {
@@ -1310,6 +1326,15 @@ button.stepper__value .icon {
 
 /* ── Gráfica de crecimiento ───────────────────────────────────────────── */
 
+/* La gráfica, en su tarjeta como la tabla de debajo (028). */
+.group.chart-card {
+  padding: var(--s-4);
+}
+
+.chart-card .gc-legend {
+  margin-top: var(--s-3);
+}
+
 .growth-chart {
   position: relative;
   width: 100%;
@@ -1355,7 +1380,7 @@ button.stepper__value .icon {
   fill: none;
   stroke: var(--c-growth);
   stroke-width: 1.5;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 .gc-line {
@@ -1411,7 +1436,7 @@ button.stepper__value .icon {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 4px 16px;
   margin: var(--s-2) 0 0;
   font-size: var(--fs-label-m);
   color: var(--ink-2);
@@ -1448,7 +1473,7 @@ button.stepper__value .icon {
 }
 
 .data-table td {
-  padding: 12px 4px;
+  padding: 14px 4px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1461,6 +1486,29 @@ button.stepper__value .icon {
   cursor: pointer;
 }
 
+/* La fecha abre su registro con el teclado y el lector; con el dedo, la fila entera. */
+.data-table__open {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+/* Con la letra muy grande, la edad baja debajo de la fecha y el percentil cabe sin desplazar (028). */
+.data-table__sub {
+  display: none;
+}
+
+:root[data-text='xl'] .data-table__age {
+  display: none;
+}
+
+:root[data-text='xl'] .data-table__sub {
+  display: block;
+  color: var(--ink-3);
+  font-size: var(--fs-label-m);
+}
+
 /* Una tabla, en su tarjeta como las listas (015); si no cabe a lo ancho, se desplaza dentro. */
 .group.table-card {
   padding: var(--s-2) var(--s-4);
@@ -1469,10 +1517,6 @@ button.stepper__value .icon {
 
 .table-card tbody tr:last-child td {
   border-bottom: 0;
-}
-
-.gc-legend {
-  gap: 4px 16px;
 }
 
 .gc-legend__item {
@@ -2021,6 +2065,11 @@ button.stepper__value .icon {
 .screen-error__detail {
   font-size: var(--fs-label-m);
   overflow-wrap: anywhere;
+}
+
+.screen-error__detail summary {
+  min-height: var(--tap);
+  align-content: center;
 }
 
 /* Sueño: horas al día frente a la referencia de su edad (MEJ-08) */
@@ -3856,6 +3905,24 @@ button.stepper__value .icon {
   font-weight: 700;
 }
 
+/* Con la letra muy grande no cabe en una línea: «Días» baja debajo de las fechas. */
+:root[data-text='xl'] .tperiod {
+  flex-wrap: wrap;
+  justify-content: center;
+  border-radius: var(--r-lg);
+}
+
+:root[data-text='xl'] .tperiod__range {
+  font-size: var(--fs-label-l);
+}
+
+:root[data-text='xl'] .tperiod__mode {
+  flex: 1 0 100%;
+  margin-left: 0;
+  border-left: 0;
+  border-radius: var(--r-full);
+}
+
 .tchips {
   display: flex;
   gap: var(--s-2);
@@ -4039,6 +4106,11 @@ button.stepper__value .icon {
   margin: 0 auto;
 }
 
+:root[data-text='xl'] .tdonut {
+  width: 240px;
+  height: 240px;
+}
+
 .tdonut circle {
   fill: none;
   stroke-width: 14;
@@ -4118,9 +4190,11 @@ button.stepper__value .icon {
   color: var(--night-ink-2);
   font: inherit;
   font-weight: 700;
+  text-align: left;
 }
 
 .trel__knob {
+  flex: none;
   position: relative;
   width: 44px;
   height: 26px;

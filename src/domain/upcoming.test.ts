@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { backupReminder, visitFollowUps } from './upcoming'
+import { backupReminder, birthdayItems, nextMonthly, visitFollowUps } from './upcoming'
+import { specOf } from './types/registry'
 import type { Entry, HealthData } from './types'
 import { to } from './paths'
 
@@ -59,5 +60,24 @@ describe('Aviso de copia con la sincronización (P-06)', () => {
   })
   it('sin sincronización, el aviso de siempre', () => {
     expect(backupReminder(null, 50, now)).toMatchObject({ title: 'Haced vuestra primera copia de seguridad', path: to.settings })
+  })
+})
+
+describe('edades de un mes y de un año, en singular', () => {
+  it('la foto del primer mes, pasado el día', () => {
+    expect(nextMonthly('2026-01-10', '2026-02-11', [])?.title).toBe('Foto de su primer mes')
+  })
+
+  it('el día que cumple, sin exclamaciones', () => {
+    expect(nextMonthly('2026-01-10', '2026-02-10', [])).toMatchObject({ title: 'Hoy cumple 1 mes', detail: 'Haced la foto del mes' })
+  })
+
+  it('la carta del primer cumpleaños', () => {
+    expect(birthdayItems('2026-01-10', '2027-01-10', [], [])[0].title).toBe('La carta del primer año')
+  })
+
+  it('la entrevista de 1 año', () => {
+    const e = { data: { age: 1, answers: [{ questionId: 'a', text: 'Agua' }], files: [] } } as never
+    expect(specOf('interview').summarize(e)).toEqual({ title: 'Su entrevista del primer año', subtitle: '1 respuesta' })
   })
 })

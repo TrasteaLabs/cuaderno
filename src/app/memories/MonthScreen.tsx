@@ -1,18 +1,19 @@
 import { Icon } from '../../ui/icons/Icon'
 import { useState } from 'react'
 import { useChild } from '../child'
-import { gendered } from '../../domain/gender'
 import { useLive } from '../services'
 import { useNav, useParams, useScreenSwipe, type SwipeDir } from '../router'
 import { Screen } from '../../ui/Screen'
 import { Photo } from '../../ui/photos'
 import { ageAt } from '../../domain/age'
+import { rangeLabel } from '../../domain/album'
 import { formatLongDate, today } from '../../domain/dates'
 import { measurementSummary } from '../../domain/kinds'
 import { altText, monthCover, monthLabel, monthOfEntry, monthRange, type MemoryEntry } from '../../domain/memories'
 import type { Entry, FileMeta } from '../../domain/types'
 import { Mosaic, useFileMap, useMemories } from './parts'
 import { to } from '../../domain/paths'
+import { photoTitle } from './photoTitle'
 
 /** La página de un mes (D32): su foto, cómo estaba, todo lo de ese mes y cómo ha cambiado. */
 export function MonthScreen() {
@@ -24,6 +25,9 @@ export function MonthScreen() {
   const day = today()
   const current = ageAt(birth, day).months
   const range = monthRange(birth, n)
+  // Un mes que aún no ha llegado dice cuándo empieza y no ofrece hacer la foto.
+  const unborn = child.data.born === false
+  const future = unborn || range.from > day
   const { data: entries } = useMemories()
   const files = useFileMap(entries)
   const { data: measures } = useLive(({ store }) => store.list<'measurement'>({ types: ['measurement'], childId: child.id, from: range.from, to: range.to }), [child.id, range.from], ['measurement'])
@@ -53,14 +57,18 @@ export function MonthScreen() {
       }
     >
       <section className="month-top">
-        {coverFile && cover?.isMonthly ? (
+        {future ? (
+          <div className="month-top__missing">
+            <p className="month-top__ask">{unborn ? 'Empieza cuando nazca.' : `Empieza el ${formatLongDate(range.from)}.`}</p>
+          </div>
+        ) : coverFile && cover?.isMonthly ? (
           <button className="month-top__photo" onClick={() => nav.push(to.entry(monthly!.id))}>
             <Photo file={coverFile} full alt={altText(monthly!, coverFile.id, birth)} />
           </button>
         ) : (
           <div className="month-top__missing">
             {coverFile && <Photo file={coverFile} className="month-top__fallback" alt={altText(all.find((e) => e.id === cover!.entryId)!, coverFile.id, birth)} />}
-            <p className="month-top__ask">{n === 0 ? gendered('Sin foto de recién {nacida|nacido|nacido}', child.data.sex) : `Sin la foto de sus ${monthLabel(n)}`}</p>
+            <p className="month-top__ask">{`Sin la ${photoTitle(n, null).replace('Foto', 'foto')}`}</p>
             <div className="btn-row">
               {n > 0 && (
                 <button className="btn btn--primary" onClick={() => nav.push(to.camera({ mes: n }))}>
@@ -75,9 +83,7 @@ export function MonthScreen() {
         )}
         <div className="month-top__titles">
           <h1 className="month-top__title">{monthLabel(n)}</h1>
-          <p className="month-top__range">
-            Del {formatLongDate(range.from).replace(/ de \d{4}$/, '')} al {formatLongDate(range.to)}
-          </p>
+          <p className="month-top__range">{rangeLabel(range.from, range.to)}</p>
         </div>
       </section>
 
@@ -106,7 +112,7 @@ export function MonthScreen() {
         </section>
       )}
 
-      <section className="section" aria-labelledby="mes-este">
+      {!future && <section className="section" aria-labelledby="mes-este">
         <div className="section__head section__head--kicker">
           <h2 id="mes-este" className="section__kicker">
             Este mes
@@ -123,7 +129,7 @@ export function MonthScreen() {
             </button>
           </div>
         )}
-      </section>
+      </section>}
 
       {monthly && coverFile && <Changes n={n} monthly={monthly} coverFile={coverFile} all={all} files={files} />}
     </Screen>
@@ -166,7 +172,7 @@ function CompareSlider({ before, after, beforeLabel, afterLabel }: { before: Fil
   const [pos, setPos] = useState(50)
   return (
     <div className="compare">
-      <div className="compare__stage" role="img" aria-label={`Foto de los ${beforeLabel} y de los ${afterLabel}, una junto a otra`}>
+      <div className="compare__stage" role="img" aria-label={`Fotos de dos edades, ${beforeLabel} y ${afterLabel}, una junto a otra`}>
         <Photo file={before} full className="compare__img" />
         <div className="compare__after" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
           <Photo file={after} full className="compare__img" />

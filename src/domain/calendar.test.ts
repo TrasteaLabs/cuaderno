@@ -36,7 +36,7 @@ describe('Calendario (D44)', () => {
     const later = plannedItems(child, '2026-12-14', '2026-12-14', '2027-01-10', given, [])
     const vac = later.find((i) => i.id === 'vac-2')!
     expect(vac.detail).not.toContain('Hexavalente')
-    expect(vac.detail).toContain('sin registrar')
+    expect(vac.detail).toContain('sin apuntar')
   })
 
   it('después de los 3 años, solo los cumpleaños', () => {

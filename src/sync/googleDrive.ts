@@ -50,7 +50,7 @@ async function uploadedSoFar(session: string, size: number): Promise<number> {
     return next
   }
   if (res.status >= 500 || res.status === 429) throw new RemoteError('red', 'Google Drive no responde')
-  throw new RemoteError('otro', `Google Drive ha respondido ${res.status} al preguntar por la subida`)
+  throw new RemoteError('otro', `Google Drive no ha podido completar el envío (${res.status})`)
 }
 
 /**
@@ -93,7 +93,7 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
     // Un límite de Google que no pasa: se reintenta en la vuelta siguiente, sin pedir volver a conectar.
     if (retry) throw new RemoteError('otro', `Google Drive no responde (${res.status})`)
     if (res.status === 403) throw new RemoteError('auth', 'Google Drive no da permiso a la app')
-    throw new RemoteError('otro', `Google Drive ha respondido ${res.status}`)
+    throw new RemoteError('otro', `Google Drive no ha podido completar la operación (${res.status})`)
   }
 
   const json = async <T>(url: string, init?: RequestInit) => (await (await call(url, init)).json()) as T
@@ -191,7 +191,7 @@ export function googleDriveRemote(token: TokenSource, label = 'Google Drive', ca
         // Un 308 sin `Range` legible a una parte que no es la última: como antes de 026, la parte ha llegado entera.
         // En la última, solo cuenta el 200 (Drive crea el archivo al tener todos los bytes).
         if (res && (res.ok || res.status === 308)) next = res.ok ? size : (nextByte(res) ?? (sent + len < size ? sent + len : null))
-        else if (res && !(res.status >= 500 || res.status === 429)) throw new RemoteError(res.status === 403 ? 'lleno' : 'otro', `Google Drive ha respondido ${res.status} a una parte de la subida`)
+        else if (res && !(res.status >= 500 || res.status === 429)) throw new RemoteError(res.status === 403 ? 'lleno' : 'otro', `Google Drive no ha podido completar el envío (${res.status})`)
         // Lo guardado llega hasta el final de esta parte: la siguiente.
         if (next !== null && next >= sent + len) break
         if (++tries > 3) throw new RemoteError('red', 'Sin conexión con Google Drive')

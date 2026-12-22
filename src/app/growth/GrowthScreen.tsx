@@ -11,11 +11,16 @@ import { TurtlePerch } from '../assistant/TurtlePerch'
 import { assess, bmi, formatPercentile, INDICATORS, whoSource, type Indicator } from '../../domain/growth'
 import { ageInMonthsExact, formatAgeShort } from '../../domain/age'
 import { formatShortDate } from '../../domain/dates'
+import { formatMeasure } from '../../domain/kinds'
+import { OTHER_CURVES, PERCENTILE_TEXT } from '../../content/growth'
 import type { Entry } from '../../domain/types'
 import { to } from '../../domain/paths'
+import { READ_FAILED } from '../../ui/text'
 
 const TABS: Indicator[] = ['weight', 'length', 'head', 'bmi']
 const TAB_LABEL: Record<Indicator, string> = { weight: 'Peso', length: 'Longitud', head: 'P. craneal', bmi: 'IMC' }
+/** Lo que falta para que una pestaña tenga algo que enseñar. */
+const NONE_YET: Record<Indicator, string> = { weight: 'Todavía no hay ningún peso.', length: 'Todavía no hay ninguna longitud.', head: 'Todavía no hay ningún perímetro craneal.', bmi: 'El IMC sale cuando se apuntan el peso y la longitud a la vez.' }
 
 function valueOf(m: Entry<'measurement'>, ind: Indicator): number | null {
   const d = m.data
@@ -48,13 +53,12 @@ export function GrowthScreen() {
     return [{ id: m.parentId ?? m.id, months: ageInMonthsExact(birth, m.date!), value: v, date: m.date!, percentile: assess(ind, birth, m.date!, v, sex)?.percentile ?? null }]
   })
   const unit = INDICATORS[ind].unit
-  const fmt = (v: number) => v.toLocaleString('es-ES', { maximumFractionDigits: INDICATORS[ind].decimals })
 
   return (
     <Screen
       title="Crecimiento"
       actions={
-        <button className="icon-btn" aria-label="Nueva medida" onClick={() => nav.push(to.create('measurement'))}>
+        <button className="icon-btn" aria-label="Apuntar medida" onClick={() => nav.push(to.create('measurement'))}>
           <Icon name="add" size="lg" />
         </button>
       }
@@ -65,19 +69,19 @@ export function GrowthScreen() {
         <TurtlePerch screen="crecimiento">
         <div className="notice notice--warn" role="alert">
           <Icon name="error" size="lg" />
-          <p>No se han podido leer sus medidas. Vuestros datos no se han tocado: cerrad la app y volved a abrirla.</p>
+          <p>No se han podido leer sus medidas. {READ_FAILED}</p>
         </div>
         </TurtlePerch>
       ) : !data ? null : child.data.born === false || ms.length === 0 ? (
         <TurtlePerch screen="crecimiento">
         <EmptyState
           icon={<Icon name="straighten" size="xl" />}
-          title={child.data.born === false ? 'Empezará el día que nazca' : 'Aún no hay medidas'}
-          text="Salen de cada revisión."
+          title={child.data.born === false ? 'Las medidas empiezan cuando nazca' : 'Aún no hay medidas'}
+          text="El peso, la longitud y el perímetro craneal de cada revisión."
           action={
             child.data.born !== false && (
               <button className="btn btn--primary" onClick={() => nav.push(to.create('measurement'))}>
-                Añadir medida
+                Apuntar medida
               </button>
             )
           }
@@ -95,29 +99,33 @@ export function GrowthScreen() {
 
           {/* Fuera de la clave de la pestaña: al cambiar de pestaña se queda, sin animarse. */}
           <TurtlePerch screen="crecimiento">
-            <div key={ind} className={pane.cls}>
-              {points.length === 0 ? (
-                <p className="muted">Todavía no hay medidas de {INDICATORS[ind].label.toLowerCase()}.</p>
-              ) : (
-                <GrowthChart indicator={ind} sex={sex} points={points} onSelect={(id) => nav.push(to.entry(id))} />
+            <div className="group chart-card">
+              <div key={ind} className={pane.cls}>
+                {points.length === 0 ? (
+                  <p className="muted">{NONE_YET[ind]}</p>
+                ) : (
+                  <GrowthChart indicator={ind} sex={sex} points={points} onSelect={(id) => nav.push(to.entry(id))} />
+                )}
+              </div>
+              {points.length > 0 && (
+                <div className="gc-legend">
+                  <span className="gc-legend__item">
+                    <span className="gc-legend__dot" /> {child.data.name}
+                  </span>
+                  {withCurves && (
+                    <span className="gc-legend__item">
+                      <span className="gc-legend__band" /> Percentiles 3 a 97 de la OMS
+                    </span>
+                  )}
+                </div>
               )}
             </div>
           </TurtlePerch>
-          <div className="gc-legend">
-            <span className="gc-legend__item">
-              <span className="gc-legend__dot" /> {child.data.name}
-            </span>
-            {withCurves && (
-              <span className="gc-legend__item">
-                <span className="gc-legend__band" /> Referencia OMS: percentiles 3–97, 15–85 y mediana
-              </span>
-            )}
-          </div>
           {!withCurves && (
             <>
-              <p className="muted">Sin percentiles todavía.</p>
+              <p className="muted">Faltan los percentiles, que van por sexo.</p>
               <button className="link-btn" onClick={() => nav.push(to.ficha)}>
-                Decid en la Ficha si es niña o niño
+                Indicarlo en la Ficha
               </button>
             </>
           )}
@@ -129,7 +137,7 @@ export function GrowthScreen() {
                 <thead>
                   <tr>
                     <th>Fecha</th>
-                    <th>Edad</th>
+                    <th className="data-table__age">Edad</th>
                     <th className="num">{unit}</th>
                     {withCurves && <th className="num">Percentil</th>}
                   </tr>
@@ -137,9 +145,15 @@ export function GrowthScreen() {
                 <tbody>
                   {[...points].reverse().map((p) => (
                     <tr key={`${p.id}-${p.date}`} onClick={() => nav.push(to.entry(p.id))}>
-                      <td>{formatShortDate(p.date)}</td>
-                      <td>{formatAgeShort(birth, p.date)}</td>
-                      <td className="num">{fmt(p.value)}</td>
+                      <td>
+                        {/* La fila entera se toca con el dedo; el teclado y el lector entran por la fecha. */}
+                        <button className="data-table__open" onClick={(e) => (e.stopPropagation(), nav.push(to.entry(p.id)))}>
+                          {formatShortDate(p.date)}
+                        </button>
+                        <span className="data-table__sub">{formatAgeShort(birth, p.date)}</span>
+                      </td>
+                      <td className="data-table__age">{formatAgeShort(birth, p.date)}</td>
+                      <td className="num">{formatMeasure(ind, p.value)}</td>
                       {withCurves && <td className="num">{p.percentile != null ? formatPercentile(p.percentile) : '—'}</td>}
                     </tr>
                   ))}
@@ -151,10 +165,10 @@ export function GrowthScreen() {
 
           {withCurves && (
           <div style={{ marginTop: 24 }}>
-            <GuideBlock title="Cómo leer las curvas" footer={<GuideSource sources={[{ title: source.title, url: source.url }]} reviewedAt={source.retrievedAt} />}>
-              <p style={{ margin: 0 }}>
-                El percentil dice qué parte de los bebés sanos de su edad y sexo queda por debajo. No es una nota: importa su curva, que interpreta vuestro pediatra.
-              </p>
+            <GuideBlock title="Cómo leer las curvas" footer={<GuideSource sources={[{ title: source.title, url: source.url }, ...OTHER_CURVES.sources]} reviewedAt={[source.retrievedAt, OTHER_CURVES.reviewedAt].sort()[0]} />}>
+              <p className="guide__p">{PERCENTILE_TEXT}</p>
+              <p className="guide__subtitle">{OTHER_CURVES.title}</p>
+              <p className="guide__p">{OTHER_CURVES.text}</p>
             </GuideBlock>
           </div>
           )}

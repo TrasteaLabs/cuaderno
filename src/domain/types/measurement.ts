@@ -28,13 +28,14 @@ export function sanityMeasurement(m: Pick<MeasurementData, 'weightKg' | 'lengthC
 export const measurementSpec: TypeSpec<'measurement'> = {
   type: 'measurement',
   label: 'Medida',
+  feminine: true,
   category: 'growth',
   summarize: (e) => ({ title: measurementSummary(e.data) || 'Medida', subtitle: e.data.note }),
   inTimeline: true,
   capture: [{ kind: 'measurement', group: 'salud' }],
   validate(d) {
     const m = measurementFromStrings(d.measurement!)
-    if (!hasMeasure(m)) return 'Escribe al menos una medida'
+    if (!hasMeasure(m)) return 'Apuntad al menos una medida'
     return sanityMeasurement(m)
   },
   prepare(d, { child }) {

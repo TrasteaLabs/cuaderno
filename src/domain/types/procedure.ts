@@ -1,4 +1,4 @@
-import { PROCEDURE_STATUS_LABEL } from '../labels'
+import { statusLabel } from '../procedures'
 import type { ProcedureData } from '../types'
 import type { TypeSpec } from './registry'
 
@@ -6,10 +6,10 @@ export const procedureSpec: TypeSpec<'procedure'> = {
   type: 'procedure',
   label: 'Trámite',
   category: 'papers',
-  summarize: (e) => ({ title: e.data.title, subtitle: PROCEDURE_STATUS_LABEL[e.data.status] }),
+  summarize: (e) => ({ title: e.data.title, subtitle: statusLabel(e.data, e.data.status) }),
   inTimeline: true,
   capture: [{ kind: 'procedure', group: 'recuerdos' }],
-  validate: (d) => (String(d.data.title ?? '').trim() ? null : 'Ponle un nombre'),
+  validate: (d) => (String(d.data.title ?? '').trim() ? null : 'Falta el nombre'),
   // Cada cambio de estado queda en su historial, con cuándo.
   prepare(d, { existing }) {
     const p: ProcedureData = d.data

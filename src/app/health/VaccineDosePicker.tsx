@@ -1,7 +1,7 @@
 import { Icon } from '../../ui/icons/Icon'
 import { useChild } from '../child'
 import { useLive } from '../services'
-import { candidateDoses, doseOrdinal, doseStates, planForChild, type DoseState } from '../../domain/vaccines'
+import { candidateDoses, doseCovers, doseOrdinal, doseStates, planForChild, type DoseState } from '../../domain/vaccines'
 import { TextField } from '../../ui/fields'
 import type { VaccinePlan } from '../../content/vaccines'
 
@@ -77,7 +77,7 @@ export function VaccineChecklist({ at, value, onChange }: { at: string; value: V
                 <input type="checkbox" checked={inValue.has(s.dose.id)} onChange={() => toggle(s)} />
                 <span>
                   <span className="row__title">{doseLabel(plan, s)}</span>
-                  <span className="row__sub">{s.dose.covers}</span>
+                  {doseCovers(s.dose) && <span className="row__sub">{s.dose.covers}</span>}
                 </span>
               </label>
             </li>

@@ -18,6 +18,8 @@ export interface BubbleFacts {
   entriesToday: number
   /** Hay una foto suya de hoy hace un mes (o un año). */
   photoAnniversary: 'month' | 'year' | null
+  /** Con `'year'`, hace cuántos años (1 si no se dice). */
+  photoYearsAgo?: number
   /** Hay alguna medida apuntada. */
   hasMeasurements: boolean
   /** Su nombre, para la frase por defecto de Hoy (decidido por la coordinación: no estaba en el contrato). */
@@ -36,6 +38,8 @@ const JUST_WOKE_MIN = 30
 /** Desde cuántos apuntes del día ofrece el resumen. */
 const ENTRIES_FOR_SUMMARY = 3
 
+const yearsText = (n = 1) => (n === 1 ? 'un año' : `${n} años`)
+
 type Rule = (f: BubbleFacts) => BubbleLine | null
 
 const plural = (n: number, unit: 'mes' | 'semana') => `${n} ${n === 1 ? unit : unit === 'mes' ? 'meses' : 'semanas'}`
@@ -50,7 +54,7 @@ const RULES: Partial<Record<TurtleScreen, Rule[]>> = {
     (f) => (f.upcomingToday ? { id: 'hoy-proximo', text: '¿Os cuento lo que tenéis hoy?', question: '¿Qué tenemos hoy?' } : null),
     (f) =>
       f.monthsBirthdayToday
-        ? { id: 'hoy-cumple', text: `Hoy cumple ${plural(f.monthsBirthdayToday.n, f.monthsBirthdayToday.unit)}. ¿Repasamos su mes?`, question: '¿Qué hemos apuntado este mes?' }
+        ? { id: 'hoy-cumple', text: `Hoy cumple ${plural(f.monthsBirthdayToday.n, f.monthsBirthdayToday.unit)}. ¿Repasamos su ${f.monthsBirthdayToday.unit}?`, question: f.monthsBirthdayToday.unit === 'mes' ? '¿Qué hemos apuntado este mes?' : '¿Qué hemos apuntado esta semana?' }
         : null,
     (f) => ({ id: 'hoy', text: `¿Qué queréis saber de ${f.name}?`, question: '' }),
   ],
@@ -66,7 +70,7 @@ const RULES: Partial<Record<TurtleScreen, Rule[]>> = {
       f.photoAnniversary
         ? f.photoAnniversary === 'month'
           ? { id: 'recuerdos-foto', text: 'Hoy hace un mes de una foto suya. ¿La veis?', question: 'Enséñame la foto de hace un mes' }
-          : { id: 'recuerdos-foto', text: 'Hoy hace un año de una foto suya. ¿La veis?', question: 'Enséñame la foto de hace un año' }
+          : { id: 'recuerdos-foto', text: `Hoy hace ${yearsText(f.photoYearsAgo)} de una foto suya. ¿La veis?`, question: `Enséñame la foto de hace ${yearsText(f.photoYearsAgo)}` }
         : null,
     () => ({ id: 'recuerdos', text: '¿Busco alguna foto suya?', question: '' }),
   ],

@@ -2,7 +2,7 @@ import { Capacitor } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import type { Store } from '../../store/records'
 import type { Entry } from '../../domain/types'
-import { toIsoTime } from '../../domain/dates'
+import { toIsoTime, theHour } from '../../domain/dates'
 import { FORGOTTEN_NAP_HOURS, FORGOTTEN_NIGHT_HOURS } from '../../domain/sleepCheck'
 import { canNotify, NOTICE_COLOR, NOTICE_ICON } from '../reminders/notify'
 import { readChildMeta, writeChildMeta } from '../childMeta'
@@ -76,7 +76,7 @@ export async function syncSleepReminders(store: Store, child: Entry<'child'>): P
     if (running) {
       const start = new Date(running.data.start).getTime()
       // La hora exacta en que empezó, no «hace un rato» (H10); «ayer» si el aviso cae al día siguiente.
-      const sinceAt = (at: number) => `desde ${new Date(at).toDateString() === new Date(start).toDateString() ? '' : 'ayer '}las ${toIsoTime(new Date(start))}`
+      const sinceAt = (at: number) => `desde ${new Date(at).toDateString() === new Date(start).toDateString() ? '' : 'ayer a '}${theHour(toIsoTime(new Date(start)))}`
       if (prefs.forgotten) {
         const h = running.data.kind === 'noche' ? FORGOTTEN_NIGHT_HOURS : FORGOTTEN_NAP_HOURS
         const at = start + h * 3600_000
@@ -87,7 +87,7 @@ export async function syncSleepReminders(store: Store, child: Entry<'child'>): P
         plan.push({ id: ID_LONG, title: `${child.data.name} lleva ${prefs.longSleepHours} h durmiendo`, body: `Duerme ${sinceAt(at)}. Es el aviso que pusisteis en Ajustes.`, at })
       }
     } else if (prefs.noLogHours && lastEnd) {
-      plan.push({ id: ID_NOLOG, title: 'Sin sueño apuntado', body: `No hay ningún sueño apuntado desde las ${toIsoTime(new Date(lastEnd))}. ¿Se os pasó apuntarlo?`, at: lastEnd + prefs.noLogHours * 3600_000 })
+      plan.push({ id: ID_NOLOG, title: 'Sin sueño apuntado', body: `No hay ningún sueño apuntado desde ${theHour(toIsoTime(new Date(lastEnd)))}. ¿Se os pasó apuntarlo?`, at: lastEnd + prefs.noLogHours * 3600_000 })
     }
     const future = plan.filter((p) => p.at > now + 30_000)
     if (!future.length) return

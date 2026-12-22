@@ -78,7 +78,7 @@ describe('Avisos programados: icono y color (H10)', () => {
   it('una noche que avisa al día siguiente dice «desde ayer»', async () => {
     vi.setSystemTime(new Date('2026-11-08T23:00'))
     await syncSleepReminders(store({}, [sleep('2026-11-08T22:00', 'noche')]), child)
-    expect(String(all()[0].body)).toContain('desde ayer las 22:00')
+    expect(String(all()[0].body)).toContain('desde ayer a las 22:00')
   })
 
   it('«sin sueño apuntado» dice desde qué hora', async () => {

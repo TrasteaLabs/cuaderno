@@ -52,7 +52,7 @@ export function HomeField({
         <Field label="Territorio histórico" hint="Para las deducciones forales." htmlFor={`${id}-t`}>
           <div className="select">
             <select id={`${id}-t`} className="input" data-empty={territory === '' || undefined} value={territory} onChange={(e) => onTerritory(e.target.value as Territory | '')}>
-              <option value="">Sin decir</option>
+              <option value="">Sin indicar</option>
               {TERRITORIES.map((t) => (
                 <option key={t} value={t}>
                   {TERRITORY_NAMES[t]}

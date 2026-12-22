@@ -36,6 +36,8 @@ import { wordSpec } from './word'
 export interface TypeSpec<K extends RecordType = RecordType> {
   type: K
   label: string
+  /** Su nombre es femenino: «Vacuna eliminada». */
+  feminine?: boolean
   category: Category
   /** Título y subtítulo para listas y el Diario. */
   summarize(e: Entry<K>): { title: string; subtitle?: string }

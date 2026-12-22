@@ -1,5 +1,5 @@
 import { Icon } from './icons/Icon'
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useCover } from './motion/cover'
 import { VIDEO_MAX_SECONDS, type Clip } from '../store/media'
@@ -126,13 +126,17 @@ export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar' }:
     const d = drag.current
     const box = strip.current?.getBoundingClientRect()
     if (!d || !box || !duration) return
-    const dt = ((e.clientX - d.x) / box.width) * duration
-    let { start, end } = d.start
-    if (d.edge === 'move') {
+    shift(d.edge, d.start, ((e.clientX - d.x) / box.width) * duration)
+  }
+
+  function shift(edge: 'start' | 'end' | 'move', from: Clip, dt: number) {
+    if (!duration) return
+    let { start, end } = from
+    if (edge === 'move') {
       const len = end - start
       start = Math.min(Math.max(0, start + dt), duration - len)
       end = start + len
-    } else if (d.edge === 'start') {
+    } else if (edge === 'start') {
       start = Math.min(Math.max(0, start + dt), end - MIN_SECONDS)
       // Si pasa de 60 s, el otro extremo le sigue.
       if (end - start > VIDEO_MAX_SECONDS) end = start + VIDEO_MAX_SECONDS
@@ -141,7 +145,17 @@ export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar' }:
       if (end - start > VIDEO_MAX_SECONDS) start = end - VIDEO_MAX_SECONDS
     }
     setRange({ start, end })
-    if (video.current) video.current.currentTime = d.edge === 'end' ? end : start
+    if (video.current) video.current.currentTime = edge === 'end' ? end : start
+  }
+
+  /** Con las flechas, un segundo cada vez. */
+  function key(e: ReactKeyboardEvent, edge: 'start' | 'end') {
+    const dt = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : 0
+    if (!dt) return
+    e.preventDefault()
+    video.current?.pause()
+    setPlaying(false)
+    shift(edge, range, dt)
   }
 
   const whole = !!duration && range.start < 0.05 && range.end > duration - 0.05
@@ -180,8 +194,8 @@ export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar' }:
             <div className="trim__shade" style={{ left: 0, width: pct(range.start) }} />
             <div className="trim__shade" style={{ left: pct(range.end), right: 0 }} />
             <div className="trim__window" style={{ left: pct(range.start), width: pct(length) }} onPointerDown={down('move')}>
-              <span className="trim__grip is-start" onPointerDown={down('start')} role="slider" aria-label="Principio" aria-valuemin={0} aria-valuemax={Math.round(duration)} aria-valuenow={Math.round(range.start)} />
-              <span className="trim__grip is-end" onPointerDown={down('end')} role="slider" aria-label="Final" aria-valuemin={0} aria-valuemax={Math.round(duration)} aria-valuenow={Math.round(range.end)} />
+              <span className="trim__grip is-start" onPointerDown={down('start')} onKeyDown={(e) => key(e, 'start')} tabIndex={0} aria-valuetext={formatClock(range.start)} role="slider" aria-label="Principio" aria-valuemin={0} aria-valuemax={Math.round(duration)} aria-valuenow={Math.round(range.start)} />
+              <span className="trim__grip is-end" onPointerDown={down('end')} onKeyDown={(e) => key(e, 'end')} tabIndex={0} aria-valuetext={formatClock(range.end)} role="slider" aria-label="Final" aria-valuemin={0} aria-valuemax={Math.round(duration)} aria-valuenow={Math.round(range.end)} />
             </div>
             {playing && <span className="trim__head" style={{ left: pct(pos) }} aria-hidden />}
           </div>

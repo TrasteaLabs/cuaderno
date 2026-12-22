@@ -184,7 +184,7 @@ export function TextSheet({ page, onClose, onSave }: { page: AlbumPage; onClose:
     >
       {e.title && <TextField label={page.key === 'cover' ? 'Título del álbum' : 'Título'} value={title} onChange={setTitle} maxLength={40} />}
       {e.text && <TextArea label="Frase" value={text} onChange={setText} rows={3} maxLength={160} hint={page.suggested.text && text !== page.suggested.text ? `Sugerencia: «${page.suggested.text}»` : undefined} />}
-      {e.sub && <TextField label="Debajo" value={sub} onChange={setSub} maxLength={80} />}
+      {e.sub && <TextField label="Subtítulo" value={sub} onChange={setSub} maxLength={80} />}
       <button
         type="button"
         className="link-btn"

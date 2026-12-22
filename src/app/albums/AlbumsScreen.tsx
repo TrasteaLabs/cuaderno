@@ -10,6 +10,7 @@ import { useFeedback } from '../../ui/feedback'
 import { useAlbumWorld } from './data'
 import { PhotoPicker } from './PhotoPicker'
 import { to } from '../../domain/paths'
+import { plural } from '../../domain/plural'
 
 /** Álbumes (D34): los recomendados por su edad y temporada, los vuestros y «Nuevo álbum». */
 export function AlbumsScreen() {
@@ -73,7 +74,7 @@ export function AlbumsScreen() {
           </h2>
           <ul className="group">
             {own.map((a) => (
-              <ThumbRow key={a.id} file={thumb(a.data.coverFileId ?? a.data.selection?.[0])} icon={<Icon name="photo_album" size="lg" />} title={a.data.title} sub={`${a.data.selection?.length ?? 0} fotos · editado el ${formatShortDate(a.updatedAt.slice(0, 10))}`} onClick={() => nav.push(to.album(a.id))} />
+              <ThumbRow key={a.id} file={thumb(a.data.coverFileId ?? a.data.selection?.[0])} icon={<Icon name="photo_album" size="lg" />} title={a.data.title} sub={`${plural(a.data.selection?.length ?? 0, 'foto', 'fotos')} · editado el ${formatShortDate(a.updatedAt.slice(0, 10))}`} onClick={() => nav.push(to.album(a.id))} />
             ))}
           </ul>
         </section>

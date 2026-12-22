@@ -8,6 +8,7 @@ import { useFeedback } from '../../ui/feedback'
 import { META_PASSPHRASE } from '../settings/SettingsScreen'
 import { archiveAvailable, buildArchive, saveArchive } from './archive'
 import { to } from '../../domain/paths'
+import { joinAnd, plural } from '../../domain/plural'
 
 const gb = (bytes: number) => (bytes >= 1e9 ? `${(bytes / 1e9).toLocaleString('es-ES', { maximumFractionDigits: 1 })} GB` : `${Math.max(1, Math.round(bytes / 1e6))} MB`)
 
@@ -71,7 +72,7 @@ export function ArchiveScreen() {
               <Icon name="archive" size="lg" />
             </span>
             <span className="grow__main">
-              <span className="grow__title">{k ? `${k.photos} ${k.photos === 1 ? 'foto' : 'fotos'}, ${k.videos} ${k.videos === 1 ? 'vídeo' : 'vídeos'} y ${k.audio} ${k.audio === 1 ? 'grabación' : 'grabaciones'}` : ' '}</span>
+              <span className="grow__title">{k ? joinAnd([plural(k.photos, 'foto', 'fotos'), k.videos > 0 && plural(k.videos, 'vídeo', 'vídeos'), k.audio > 0 && plural(k.audio, 'grabación', 'grabaciones')].filter((x) => x !== false)) : ' '}</span>
               <span className="grow__sub">Por años{data ? ` · ${gb(data.built.bytes)}` : ''}</span>
             </span>
           </li>
@@ -109,11 +110,11 @@ export function ArchiveScreen() {
             </span>
           </li>
         </ul>
-        <p className="quiet-note">Sin lo «Solo para nosotros» ni cartas cerradas.</p>
+        <p className="quiet-note">No incluye lo de «Solo para nosotros» ni las cartas cerradas.</p>
       </section>
 
       {!archiveAvailable() ? (
-        <p className="quiet-note">Su archivo se crea en el móvil.</p>
+        <p className="quiet-note">Su archivo solo se crea en Android.</p>
       ) : !data?.pass && services.notebook === 'prueba' ? (
         <p className="quiet-note">El cuaderno de prueba no tiene frase de paso.</p>
       ) : !data?.pass ? (

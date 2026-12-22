@@ -8,5 +8,5 @@ export const milestoneSpec: TypeSpec<'milestone'> = {
   summarize: (e) => ({ title: e.data.title, subtitle: firstLine(e.data.text) }),
   inTimeline: true,
   capture: [{ kind: 'milestone', group: 'recuerdos' }],
-  validate: (d) => (String(d.data.title ?? '').trim() ? null : 'Ponle un título al hito'),
+  validate: (d) => (String(d.data.title ?? '').trim() ? null : 'Falta el título del hito'),
 }

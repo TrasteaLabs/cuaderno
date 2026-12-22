@@ -49,7 +49,7 @@ Lo que es solo de la casa de quien la mantiene (quién la usa, en qué móviles,
 - `Input.synthesizeScrollGesture` no termina nunca en el WebView de Android: para desplazar, `adb shell input swipe`.
 - La APK `perf` no expone `window.__services` ni tiene recarga en vivo: si hace falta escribir en el cuaderno de prueba desde CDP, `VITE_DEBUG_SERVICES=1 npm run build:perf`; para depurar con Vite, la receta de `pruebas-en-movil`.
 - El código de `src/`, `scripts/` y `.claude/hooks/` va en LF (`.gitattributes`) y Python en Windows escribe CRLF (`open(..., 'w')` sin `newline=''`): lo para `npm run check:eol` y nombra el fichero. Desde Windows, `gradlew` y los `.sh` entran sin permiso de ejecución: `git update-index --chmod=+x`.
-- Un fallo que solo se da en el móvil de pruebas no se arregla a ciegas: se mide allí antes de la revisión, no después de entregar. Para generar imágenes en el móvil, `toDataURL` o `convertToBlob` en un worker, no `toBlob` en el hilo principal (`src/store/media.ts` e `imageEncode.ts`). «Empezar de cero › Con datos» tarda unos 25–32 s; la consola de «Cuaderno dev» enseña el avance.
+- Un fallo que solo se da en el móvil de pruebas no se arregla a ciegas: se mide allí antes de la revisión, no después de entregar. Para generar imágenes en el móvil, `toDataURL` o `convertToBlob` en un worker, no `toBlob` en el hilo principal (`src/store/media.ts` e `imageEncode.ts`). «Empezar de cero › Rehacer con datos» tarda unos 25–32 s; la consola de «Cuaderno dev» enseña el avance.
 - Al quitar una pieza de la interfaz, busca también los textos que mandan a ella, por cómo la llama la familia. Y un criterio de «el `grep` no devuelve nada» deja fuera los tests.
 - En comandos de borrado, rutas escritas tal cual, sin variables ni `$(…)`.
 

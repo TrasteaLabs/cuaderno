@@ -28,10 +28,10 @@
   },
   "health 2026-11-08 10:15": {
    "title": "Revisión de los 15 meses",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2026-11-08 10:15": {
-   "title": "9,6 kg · 77,5 cm · PC 45,9 cm"
+   "title": "9,60 kg · 77,5 cm · PC 45,9 cm"
   },
   "vaccine 2026-11-08 10:15": {
    "title": "Meningococo B"
@@ -846,10 +846,10 @@
   },
   "health 2026-08-11 10:15": {
    "title": "Revisión de los 12 meses",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2026-08-11 10:15": {
-   "title": "8,9 kg · 74 cm · PC 45,1 cm"
+   "title": "8,90 kg · 74,0 cm · PC 45,1 cm"
   },
   "vaccine 2026-08-11 10:15": {
    "title": "Triple vírica"
@@ -929,8 +929,8 @@
    "subtitle": "Un año contigo. Todo ha cambiado y todo es mejor."
   },
   "interview 2026-08-07 -": {
-   "title": "Su entrevista de los 1 años",
-   "subtitle": "1 respuestas"
+   "title": "Su entrevista del primer año",
+   "subtitle": "1 respuesta"
   },
   "album 2026-08-07 -": {
    "title": "Su primer año"
@@ -1192,10 +1192,10 @@
   },
   "health 2026-07-10 10:15": {
    "title": "Revisión de los 11 meses",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2026-07-10 10:15": {
-   "title": "8,7 kg · 72,8 cm · PC 44,8 cm"
+   "title": "8,70 kg · 72,8 cm · PC 44,8 cm"
   },
   "vaccine 2026-07-10 10:15": {
    "title": "Hexavalente"
@@ -1421,10 +1421,10 @@
   },
   "health 2026-05-10 10:15": {
    "title": "Revisión de los 9 meses",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2026-05-10 10:15": {
-   "title": "8,2 kg · 70,2 cm · PC 44 cm"
+   "title": "8,20 kg · 70,2 cm · PC 44,0 cm"
   },
   "sleep 2026-05-07 20:43": {
    "title": "Noche · 10 h 8 min",
@@ -1715,10 +1715,10 @@
   },
   "health 2026-02-08 10:15": {
    "title": "Revisión de los 6 meses",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2026-02-08 10:15": {
-   "title": "7,3 kg · 66 cm · PC 42,5 cm"
+   "title": "7,30 kg · 66,0 cm · PC 42,5 cm"
   },
   "vaccine 2026-02-08 10:15": {
    "title": "Neumococo (VNC20)"
@@ -1814,7 +1814,7 @@
   },
   "health_fact 2026-01-04 -": {
    "title": "Lactosa",
-   "subtitle": "Intolerancia · resuelta"
+   "subtitle": "Intolerancia · ya no la tiene"
   },
   "sleep 2025-12-29 20:31": {
    "title": "Noche · 9 h 56 min",
@@ -1881,10 +1881,10 @@
   },
   "health 2025-12-09 10:15": {
    "title": "Revisión de los 4 meses",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2025-12-09 10:15": {
-   "title": "6,3 kg · 62,5 cm · PC 40,8 cm"
+   "title": "6,30 kg · 62,5 cm · PC 40,8 cm"
   },
   "vaccine 2025-12-09 10:15": {
    "title": "Hexavalente"
@@ -2160,10 +2160,10 @@
   },
   "health 2025-10-09 10:15": {
    "title": "Revisión de los 2 meses",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2025-10-09 10:15": {
-   "title": "5,2 kg · 57,5 cm · PC 38,6 cm"
+   "title": "5,20 kg · 57,5 cm · PC 38,6 cm"
   },
   "vaccine 2025-10-09 10:15": {
    "title": "Hexavalente"
@@ -2449,10 +2449,10 @@
   },
   "health 2025-09-08 10:15": {
    "title": "Revisión del mes",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2025-09-08 10:15": {
-   "title": "4,2 kg · 54 cm · PC 37 cm"
+   "title": "4,20 kg · 54,0 cm · PC 37,0 cm"
   },
   "sleep 2025-09-08 08:47": {
    "title": "Siesta · 1 h 42 min"
@@ -2808,10 +2808,10 @@
   },
   "health 2025-08-22 10:15": {
    "title": "Revisión de los 15 días",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2025-08-22 10:15": {
-   "title": "3,6 kg · 52 cm · PC 35,5 cm"
+   "title": "3,60 kg · 52,0 cm · PC 35,5 cm"
   },
   "sleep 2025-08-22 09:15": {
    "title": "Siesta · 1 h 57 min"
@@ -3010,10 +3010,10 @@
   },
   "health 2025-08-11 10:15": {
    "title": "Revisión de los 3-5 días",
-   "subtitle": "Revisión"
+   "subtitle": ""
   },
   "measurement 2025-08-11 10:15": {
-   "title": "3,12 kg · 50 cm · PC 34,4 cm"
+   "title": "3,12 kg · 50,0 cm · PC 34,4 cm"
   },
   "sleep 2025-08-11 07:24": {
    "title": "Siesta · 2 h 20 min"
@@ -3113,7 +3113,7 @@
    "title": "Lucía"
   },
   "measurement 2025-08-07 09:15": {
-   "title": "3,25 kg · 49,5 cm · PC 34 cm",
+   "title": "3,25 kg · 49,5 cm · PC 34,0 cm",
    "subtitle": "Al nacer"
   },
   "procedure 2025-08-07 -": {
@@ -3142,15 +3142,15 @@
   },
   "procedure 2025-08-07 - #7": {
    "title": "Prestación por nacimiento de la madre",
-   "subtitle": "Hecho"
+   "subtitle": "Concedida"
   },
   "procedure 2025-08-07 - #8": {
    "title": "Deducción por maternidad",
-   "subtitle": "En curso"
+   "subtitle": "Pedida"
   },
   "procedure 2025-08-07 - #9": {
    "title": "Escuela infantil (0 a 3 años)",
-   "subtitle": "Pendiente"
+   "subtitle": "Por pedir"
   },
   "contact - -": {
    "title": "Laura Méndez",
@@ -3180,13 +3180,13 @@
    "family_fact": "Lo que sabe de vosotros",
    "food": "Alimento",
    "food_try": "Alimento",
-   "health": "Salud",
+   "health": "Visita al médico",
    "health_fact": "Alergia o condición",
    "interview": "Entrevista de cumpleaños",
    "measurement": "Medida",
    "medication": "Medicación",
    "milestone": "Hito",
-   "monthly": "Mes a mes",
+   "monthly": "Foto del mes",
    "note": "Momento",
    "procedure": "Trámite",
    "question": "Duda",
@@ -3289,27 +3289,27 @@
   "captureRows": {
    "-2 meses sin nacer · photo,milestone,sleep": [
     "Salud y crecimiento: appointment, visit, medication, measurement, vaccine, fact",
-    "Recuerdos y papeles: monthly, letter, document, procedure"
+    "Recuerdos y papeles: letter, document, procedure"
    ],
    "-2 meses sin nacer · photo,food,visit": [
     "Salud y crecimiento: appointment, medication, measurement, vaccine, fact",
-    "Recuerdos y papeles: milestone, monthly, letter, document, procedure"
+    "Recuerdos y papeles: milestone, letter, document, procedure"
    ],
    "-2 meses sin nacer · photo,milestone,letter": [
     "Salud y crecimiento: appointment, visit, medication, measurement, vaccine, fact",
-    "Recuerdos y papeles: monthly, document, procedure"
+    "Recuerdos y papeles: document, procedure"
    ],
    "0 meses sin nacer · photo,milestone,sleep": [
     "Salud y crecimiento: appointment, visit, medication, measurement, vaccine, fact",
-    "Recuerdos y papeles: monthly, letter, document, procedure"
+    "Recuerdos y papeles: letter, document, procedure"
    ],
    "0 meses sin nacer · photo,food,visit": [
     "Salud y crecimiento: appointment, medication, measurement, vaccine, fact",
-    "Recuerdos y papeles: milestone, monthly, letter, document, procedure"
+    "Recuerdos y papeles: milestone, letter, document, procedure"
    ],
    "0 meses sin nacer · photo,milestone,letter": [
     "Salud y crecimiento: appointment, visit, medication, measurement, vaccine, fact",
-    "Recuerdos y papeles: monthly, document, procedure"
+    "Recuerdos y papeles: document, procedure"
    ],
    "0 meses nacida · photo,milestone,sleep": [
     "Salud y crecimiento: appointment, visit, medication, measurement, vaccine, fact",

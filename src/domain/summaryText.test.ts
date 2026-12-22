@@ -46,7 +46,7 @@ describe('summaryText (H20)', () => {
         'Medidas',
         '- Peso: 8,14 kg (11 nov · percentil 38); +0,62 kg desde el 4 sep (7,52 kg)',
         '- Longitud: 70,5 cm (11 nov · percentil 52); +3,5 cm desde el 4 sep (67,0 cm)',
-        '- Perímetro de la cabeza: 44,0 cm (11 nov · percentil 47); +1,2 cm desde el 4 sep (42,8 cm)',
+        '- Perímetro craneal: 44,0 cm (11 nov · percentil 47); +1,2 cm desde el 4 sep (42,8 cm)',
         '  Percentiles de la OMS.',
         '',
         'Vacunas',

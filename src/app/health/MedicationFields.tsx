@@ -49,7 +49,7 @@ export function MedicationFields({ line, onChange }: { line: MedLine; onChange: 
       )}
       <ChoiceChips
         label="Durante"
-        options={[...DAYS_OPTIONS.map((n) => ({ value: n as Span, label: `${n} días` })), { value: 'until' as Span, label: 'Hasta un día' }, { value: 'none' as Span, label: 'Sin fecha de fin' }]}
+        options={[...DAYS_OPTIONS.map((n) => ({ value: n as Span, label: `${n} días` })), { value: 'until' as Span, label: 'Hasta una fecha' }, { value: 'none' as Span, label: 'Sin fecha de fin' }]}
         value={DAYS_OPTIONS.includes(span as never) || typeof span !== 'number' ? span : 'until'}
         onChange={(v) => {
           if (v == null) return

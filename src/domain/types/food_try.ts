@@ -16,5 +16,5 @@ export const foodTrySpec: TypeSpec<'food_try'> = {
   summarize: (e) => ({ title: e.data.foodName, subtitle: e.data.reaction ? REACTION_LABEL[e.data.reaction] : 'Pendiente de ver cómo le sienta' }),
   inTimeline: true,
   capture: [{ kind: 'food', group: 'dia', bornOnly: true, fromMonths: FOOD_FROM_MONTHS }],
-  validate: (d) => (String(d.data.foodName ?? '').trim() ? null : 'Elige el alimento'),
+  validate: (d) => (String(d.data.foodName ?? '').trim() ? null : 'Falta el alimento'),
 }

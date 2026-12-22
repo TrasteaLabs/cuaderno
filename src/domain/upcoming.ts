@@ -1,9 +1,10 @@
 import { ageAt, monthBirthday } from './age'
-import { addDays, diffDays, today } from './dates'
+import { addDays, diffDays, today, theHour } from './dates'
 import type { ChildData, Entry, IsoDate } from './types'
 import { to, type Path } from './paths'
 import { effectiveDue, isRetired } from './procedures'
-import { birthdayLetterDue, interviewDue } from './memories'
+import { birthdayLetterDue, interviewDue, ofAge } from './memories'
+import { plural } from './plural'
 
 /** Cosas próximas o pendientes que se muestran en «Hoy» y generan avisos. */
 export interface Upcoming {
@@ -29,8 +30,8 @@ export function nextMonthly(birth: IsoDate, at: IsoDate, monthlies: Entry<'month
     return {
       id: `monthly-${age.months}`,
       kind: 'monthly',
-      title: age.daysIntoMonth === 0 ? `¡Hoy cumple ${age.months} ${age.months === 1 ? 'mes' : 'meses'}!` : `Foto de los ${age.months} ${age.months === 1 ? 'mes' : 'meses'}`,
-      detail: 'Haz la foto del mes',
+      title: age.daysIntoMonth === 0 ? `Hoy cumple ${plural(age.months, 'mes', 'meses')}` : age.months === 1 ? 'Foto de su primer mes' : `Foto de sus ${age.months} meses`,
+      detail: 'Haced la foto del mes',
       date: monthBirthday(birth, age.months),
       path: to.photoChoice({ mes: age.months }),
       priority: 1,
@@ -80,7 +81,7 @@ export function foodItems(tries: Entry<'food_try'>[], at: IsoDate): Upcoming[] {
       id: t.id,
       kind: 'food' as const,
       title: `${t.data.foodName}: ¿qué tal le sentó?`,
-      detail: 'Anotad en su registro cómo fue',
+      detail: 'Apuntad en su registro cómo fue',
       date: t.date,
       path: to.entry(t.id),
       priority: 3,
@@ -123,7 +124,7 @@ export function appointmentItems(visits: Entry<'health'>[], at: IsoDate, placeOf
         id: v.id,
         kind: 'appointment' as const,
         title: v.data.title || 'Cita',
-        detail: [v.time ? `${when}, a las ${v.time}` : when, placeOf(v)].filter(Boolean).join(' · '),
+        detail: [v.time ? `${when}, a ${theHour(v.time)}` : when, placeOf(v)].filter(Boolean).join(' · '),
         date: v.date!,
         path: to.entry(v.id),
         priority: days <= 1 ? 1 : 3,
@@ -165,7 +166,7 @@ export function birthdayItems(birth: IsoDate, at: IsoDate, letters: Entry<'note'
     out.push({
       id: `letter-${letter.age}`,
       kind: 'memory',
-      title: `La carta de sus ${letter.age} ${letter.age === 1 ? 'año' : 'años'}`,
+      title: `La carta ${ofAge(letter.age, 'de sus')}`,
       detail: 'Una carta por cumpleaños, para que la lea de mayor',
       date: letter.date,
       path: to.create('note', { letter: true, birthday: letter.age }),
@@ -177,7 +178,7 @@ export function birthdayItems(birth: IsoDate, at: IsoDate, letters: Entry<'note'
     out.push({
       id: `interview-${interview.age}`,
       kind: 'memory',
-      title: `Su entrevista de los ${interview.age} años`,
+      title: `Su entrevista ${ofAge(interview.age, 'de los')}`,
       detail: 'Las mismas preguntas de cada cumpleaños',
       date: interview.date,
       path: to.create('interview', { age: interview.age }),

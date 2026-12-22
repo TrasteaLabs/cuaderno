@@ -15,7 +15,7 @@ export const foodTryView: TypeView<'food_try'> = {
       <>
         <Facts
           items={[
-            ['Cómo le sentó', e.data.reaction ? REACTION_LABEL[e.data.reaction] : 'Sin anotar todavía'],
+            ['Qué tal le sentó', e.data.reaction ? REACTION_LABEL[e.data.reaction] : 'Sin apuntar todavía'],
             ['¿Le gustó?', e.data.liked == null ? null : e.data.liked === 1 ? 'Sí' : e.data.liked === 0 ? 'Indiferente' : 'No'],
             ['Cómo lo tomó', e.data.form],
           ]}

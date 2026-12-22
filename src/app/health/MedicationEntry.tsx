@@ -4,7 +4,8 @@ import { useLive, useServices } from '../services'
 import { useFeedback } from '../../ui/feedback'
 import { givenDoses, isActive, lastDay, medEnd, scheduleText } from '../../domain/medication'
 import { formatCompactDate, formatLongDate, toIsoDate, toIsoTime, weekday } from '../../domain/dates'
-import { visitKindLabel } from '../../domain/kinds'
+import { visitKindLabel, visitKindNote } from '../../domain/kinds'
+import { plural } from '../../domain/plural'
 import type { AnyEntry, Entry } from '../../domain/types'
 import { MedicationRows } from './MedicationNow'
 import { to } from '../../domain/paths'
@@ -27,7 +28,7 @@ export function MedicationEntry({ e, children }: { e: Entry<'medication'>; child
   const end = lastDay(e)
 
   async function stop() {
-    const ok = await confirm({ title: `¿Dejar de darle ${d.name}?`, text: 'Se acaban los avisos. Lo apuntado se queda.', confirm: 'Dejar de darla', cancel: 'Seguir' })
+    const ok = await confirm({ title: `¿Dejar de darle ${d.name}?`, text: 'No habrá más avisos. Las tomas apuntadas se quedan.', confirm: 'Dejar de darla', cancel: 'Seguir' })
     if (!ok) return
     await store.update(e.id, { data: { ...d, stoppedAt: new Date().toISOString() } })
     toast('Medicina terminada', { label: 'Deshacer', run: () => void store.update(e.id, { data: { ...d, stoppedAt: null } }) })
@@ -96,20 +97,20 @@ export function MedicationEntry({ e, children }: { e: Entry<'medication'>; child
                   </li>
                 )
               })}
-            {doses.length > MAX_SHOWN && <li className="row quiet-note">Y {doses.length - MAX_SHOWN} anteriores.</li>}
+            {doses.length > MAX_SHOWN && <li className="row quiet-note">Y {plural(doses.length - MAX_SHOWN, 'anterior', 'anteriores')}.</li>}
           </ul>
         )}
       </section>
 
       {visit && !visit.deletedAt && (
         <section className="entry__block">
-          <h2 className="entry__label">La mandaron en</h2>
+          <h2 className="entry__label">Recetada en</h2>
           <ul className="list">
             <li>
               <button className="row" onClick={() => nav.push(to.entry(visit.id))}>
                 <span className="row__main">
                   <span className="row__title">{visit.data.title || visitKindLabel(visit)}</span>
-                  <span className="row__sub">{[visit.data.title ? visitKindLabel(visit) : null, formatCompactDate(visit.date!), visit.data.diagnosis].filter(Boolean).join(' · ')}</span>
+                  <span className="row__sub">{[visitKindNote(visit), formatCompactDate(visit.date!), visit.data.diagnosis].filter(Boolean).join(' · ')}</span>
                 </span>
                 <Icon name="chevron_right" size="md" className="faint" />
               </button>

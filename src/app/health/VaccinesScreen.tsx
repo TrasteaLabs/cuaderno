@@ -5,7 +5,7 @@ import { useNav } from '../router'
 import { Screen, Section } from '../../ui/Screen'
 import { Fold, Folds } from '../../ui/fields'
 import { GuideBlock, GuideSource } from '../guides/Guide'
-import { doseOrdinal, doseStates, groupByAge, outsidePlan, planForChild, type DoseState } from '../../domain/vaccines'
+import { doseCovers, doseOrdinal, doseStates, groupByAge, outsidePlan, planForChild, type DoseState } from '../../domain/vaccines'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useFresh } from '../../ui/fresh'
 import { diffDays, formatLongDate, formatShortDate, today } from '../../domain/dates'
@@ -39,7 +39,11 @@ export function VaccinesScreen() {
     if (now.some((m) => !kept.has(m))) setKept(new Set([...kept, ...now]))
     // eslint-disable-next-line react-hooks/exhaustive-deps -- solo cuando hay dosis recién apuntadas; groups y kept se leen tal como están
   }, [fresh])
-  const done = groups.filter((g) => isDone(g) && !kept.has(gkey(g)))
+  const folded = groups.filter((g) => isDone(g) && !kept.has(gkey(g)))
+  // Sin nada puesto no se pliega nada: «Al nacer» (todo opcional) no queda bajo «Ya puestas · 0 dosis».
+  const nonePut = folded.every((g) => g.doses.every((d) => d.status !== 'puesta'))
+  const done = nonePut ? [] : folded
+  const unfolded = nonePut ? folded : []
   const justDone = groups.filter((g) => isDone(g) && kept.has(gkey(g)))
   const [next, ...later] = groups.filter((g) => !isDone(g))
   const given = done.reduce((n, g) => n + g.doses.filter((d) => d.status === 'puesta').length, 0)
@@ -61,7 +65,7 @@ export function VaccinesScreen() {
     <Screen
       title="Vacunas"
       actions={
-        <button className="icon-btn" aria-label="Registrar vacuna" onClick={() => nav.push(to.create('vaccine'))}>
+        <button className="icon-btn" aria-label="Apuntar vacuna" onClick={() => nav.push(to.create('vaccine'))}>
           <Icon name="add" size="lg" />
         </button>
       }
@@ -93,9 +97,10 @@ export function VaccinesScreen() {
         </div>
       )}
 
-      {(next || justDone.length > 0) && (
+      {(next || justDone.length > 0 || unfolded.length > 0) && (
         <Section kicker="Lo siguiente">
           <div className="vax">
+            {unfolded.map(renderGroup)}
             {justDone.map(renderGroup)}
             {next && renderGroup(next)}
           </div>
@@ -106,7 +111,7 @@ export function VaccinesScreen() {
 
       {done.length > 0 && (
         <Folds>
-          <Fold title="Lo puesto" summary={`${given} dosis`}>
+          <Fold title="Ya puestas" summary={`${given} dosis`}>
             <div className="vax vax--folded">{done.map(renderGroup)}</div>
           </Fold>
         </Folds>
@@ -153,8 +158,8 @@ function DoseRow({ plan, s, fresh, onClick }: { plan: VaccinePlan; s: DoseState;
     : s.dose.seasonal || s.dose.optional
       ? s.dose.note
       : s.status === 'pendiente'
-        ? 'Sin registrar'
-        : s.dose.covers
+        ? 'Sin apuntar'
+        : doseCovers(s.dose)
   const ordinal = doseOrdinal(plan, s.dose)
   const sub = [ordinal, what].filter(Boolean).join(' · ')
   return (

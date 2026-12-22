@@ -67,3 +67,14 @@ describe('Vacunas por comunidad (018)', { timeout: 20_000 }, () => {
     expect(screen.getByText('Meningococo ACWY · 1.ª dosis')).toBeInTheDocument()
   })
 })
+
+describe('Recién nacido sin nada apuntado', { timeout: 20_000 }, () => {
+  it('«Al nacer» no queda plegado bajo «Ya puestas · 0 dosis»', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-11-30T10:00:00'))
+    const ctx = await testServices({ ageDays: 3 })
+    renderScreen(<VaccinesScreen />, ctx)
+    expect(await screen.findByRole('heading', { name: 'Al nacer' }, WAIT)).toBeInTheDocument()
+    expect(screen.queryByText('Ya puestas')).toBeNull()
+  })
+})

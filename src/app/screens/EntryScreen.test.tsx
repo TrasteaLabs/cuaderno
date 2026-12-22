@@ -51,10 +51,10 @@ describe('Mientras se lee (014)', () => {
     const ctx = await testServices({ ageDays: 120 })
     const note = await ctx.services.store.create({ type: 'note', childId: ctx.child.id, date: addDays(today(), -2), time: null, data: { title: 'En el parque', text: 'Con los patos', files: [] } })
     renderScreen(<EntryScreen />, ctx, { params: { id: note.id } })
-    expect(screen.getByLabelText('Llegando')).toHaveAttribute('aria-busy', 'true')
+    expect(screen.getByLabelText('Abriendo')).toHaveAttribute('aria-busy', 'true')
     expect(screen.queryByText('Este registro ya no existe')).toBeNull()
     expect(await screen.findByText('Con los patos')).toBeInTheDocument()
-    expect(screen.queryByLabelText('Llegando')).toBeNull()
+    expect(screen.queryByLabelText('Abriendo')).toBeNull()
   })
 })
 
@@ -102,11 +102,11 @@ describe('Un registro borrado (una lápida, quizá llegada del otro móvil)', ()
 })
 
 describe('Una visita y «Para el pediatra» (006 P6, H16)', () => {
-  it('en una visita futura, «Preparar lo del pediatra» lleva al resumen con la cita', async () => {
+  it('en una visita futura, «Preparar la consulta» lleva al resumen con la cita', async () => {
     const ctx = await testServices({ ageDays: 250 })
     const v = await ctx.services.store.create({ type: 'health', childId: ctx.child.id, date: addDays(today(), 20), time: '10:30', data: { kind: 'revision', title: 'Revisión de los 9 meses', files: [] } })
     const r = renderScreen(<EntryScreen />, ctx, { params: { id: v.id } })
-    const btn = await screen.findByRole('button', { name: 'Preparar lo del pediatra' })
+    const btn = await screen.findByRole('button', { name: 'Preparar la consulta' })
     fireEvent.click(btn)
     expect(r.nav()).toBe(`#/pediatra?cita=${v.id}`)
   })
@@ -117,6 +117,6 @@ describe('Una visita y «Para el pediatra» (006 P6, H16)', () => {
     renderScreen(<EntryScreen />, ctx, { params: { id: v.id } })
     expect(await screen.findByText('Revisión de los 6 meses')).toBeInTheDocument()
     await idle()
-    expect(screen.queryByRole('button', { name: 'Preparar lo del pediatra' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Preparar la consulta' })).toBeNull()
   })
 })

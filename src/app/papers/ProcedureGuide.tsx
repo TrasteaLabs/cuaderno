@@ -2,8 +2,7 @@ import { Icon } from '../../ui/icons/Icon'
 import { useChild } from '../child'
 import { useServices } from '../services'
 import { GuideBlock, GuideSource } from '../guides/Guide'
-import { PROCEDURE_STATUS_LABEL } from '../../domain/kinds'
-import { effectiveDue, procedureReviewedAt, templateFor } from '../../domain/procedures'
+import { effectiveDue, procedureReviewedAt, statusLabel, templateFor } from '../../domain/procedures'
 import { homeOf } from '../../domain/region'
 import { formatLongDate } from '../../domain/dates'
 import type { Entry, ProcedureStatus } from '../../domain/types'
@@ -37,7 +36,7 @@ function TemplateGuide({ p }: { p: Entry<'procedure'> }) {
       <div className="chips" role="radiogroup" aria-label="Estado" style={{ marginTop: 20 }}>
         {STATUSES.map((s) => (
           <button key={s} className="chip" role="radio" aria-checked={p.data.status === s} onClick={() => void setStatus(s)}>
-            {PROCEDURE_STATUS_LABEL[s]}
+            {statusLabel(p.data, s)}
           </button>
         ))}
       </div>

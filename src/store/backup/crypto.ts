@@ -39,7 +39,7 @@ export function encodeHeader(h: Header): Uint8Array {
 export function decodeHeader(bytes: Uint8Array): Header {
   if (bytes.length < HEADER_LEN || !MAGIC.every((b, i) => bytes[i] === b)) throw new BackupError('formato', 'No es una copia del Cuaderno')
   const version = bytes[8]
-  if (version > FORMAT_VERSION) throw new BackupError('version', 'La copia es de una versión más nueva de la app: actualízala primero')
+  if (version > FORMAT_VERSION) throw new BackupError('version', 'La copia es de una versión más nueva de la app: actualizad Cuaderno en este móvil')
   return {
     version,
     iterations: new DataView(bytes.buffer, bytes.byteOffset).getUint32(9),

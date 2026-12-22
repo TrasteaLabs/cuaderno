@@ -95,7 +95,7 @@ export async function syncFoodReminders(store: Store, child: Entry<'child'>): Pr
       open.slice(0, MAX_FOLLOW).forEach((t, i) => {
         const at = new Date(`${addDays(t.date!, 1)}T00:00:00`)
         at.setHours(prefs.followUpHour, 0, 0, 0)
-        plan.push({ id: ID_FOLLOW_BASE + i, title: `${t.data.foodName}: ¿qué tal le sentó?`, body: 'Anotadlo en su registro para tenerlo completo.', at })
+        plan.push({ id: ID_FOLLOW_BASE + i, title: `${t.data.foodName}: ¿qué tal le sentó?`, body: 'Apuntadlo en su registro para tenerlo completo.', at })
       })
     }
 
@@ -103,7 +103,7 @@ export async function syncFoodReminders(store: Store, child: Entry<'child'>): Pr
       const at = nextWeekly(now, prefs.weekday, prefs.weeklyHour)
       const day = toIsoDate(at)
       const idea = ideaFor({ months: ageAt(child.data.birthDate, day).months, day, tries, dismissed: await readDismissed(store, child.id) })
-      if (idea) plan.push({ id: ID_WEEKLY, title: 'Una idea para probar', body: `Si os apetece: ${idea.food.name.toLowerCase()}. En su ficha, cómo ofrecérselo.`, at })
+      if (idea) plan.push({ id: ID_WEEKLY, title: 'Una idea para probar', body: `Podéis probar con ${idea.food.name.toLowerCase()}. En su ficha está cómo ofrecerlo.`, at })
     }
 
     const future = plan.filter((p) => p.at.getTime() > now.getTime() + 30_000)

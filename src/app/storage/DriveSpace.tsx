@@ -96,7 +96,9 @@ export function DriveSpace({ files }: { files: FileMeta[] }) {
   const hint = months
     ? freeing > 0
       ? `Al sincronizar se liberarán unos ${formatBytes(freeing)}.`
-      : 'Lo anterior está solo en Drive; se trae al abrirlo.'
+      : onlyDrive > 0
+        ? 'Lo anterior está solo en Drive; se trae al abrirlo.'
+        : ''
     : wouldFree('3') > 0
       ? `Con los últimos 3 meses, se liberarían unos ${formatBytes(wouldFree('3'))}.`
       : ''

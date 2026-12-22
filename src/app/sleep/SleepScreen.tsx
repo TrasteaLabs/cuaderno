@@ -1,7 +1,7 @@
 import { Icon } from '../../ui/icons/Icon'
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { useChild } from '../child'
-import { useLive } from '../services'
+import { useLive, useLiveOrFail } from '../services'
 import { useNav } from '../router'
 import { PageHead, Screen, Section, EmptyState } from '../../ui/Screen'
 import { GuideBlock, GuideRow, GuideSource } from '../guides/Guide'
@@ -49,9 +49,11 @@ export function SleepScreen() {
 
   // Las últimas 9 semanas como mínimo (su total habitual, en la Guía) y lo que haga falta para el periodo que se ve.
   const from = [addDays(day, -63), addDays(firstShown, -8)].sort()[0]
-  const { data } = useLive(({ store }) => store.list<'sleep'>({ types: ['sleep'], childId: child.id, from }), [child.id, from], ['sleep'])
+  const { data } = useLiveOrFail(({ store }) => store.list<'sleep'>({ types: ['sleep'], childId: child.id, from }), [child.id, from], ['sleep'])
   const sessions = data ?? []
   const empty = data != null && sessions.length === 0
+  // Vacío solo en estas semanas: puede haber sueños más antiguos.
+  const { data: ever } = useLive(({ store }) => store.count({ types: ['sleep'], childId: child.id }), [child.id], ['sleep'])
 
   const rhythm = born ? sleepRhythm(sessions, day, ageDays) : null
   const herTotal = rhythm?.ok ? rhythm.rhythm.total : null
@@ -121,12 +123,12 @@ export function SleepScreen() {
 
       {/* La tortuga (005) se apoya en la primera tarjeta de la pestaña, por debajo del periodo y los chips (o en el
           vacío, o en la primera sección de la guía). Fuera de la clave de la pestaña: al cambiar, se queda sin animarse. */}
-      {tab !== 'guia' && empty && (
+      {tab !== 'guia' && empty && ever != null && (
         <TurtlePerch screen="sueno">
           <EmptyState
             icon={<Icon name="bed" size="xl" />}
-            title="Aún no hay sueños registrados"
-            text="Tocad «Se ha dormido» en Hoy para empezar a contar."
+            title={ever ? 'Sin sueños apuntados en las últimas 9 semanas' : 'Aún no hay sueños apuntados'}
+            text={ever ? undefined : 'Tocad «Se ha dormido» en Hoy para empezar a contar.'}
           />
         </TurtlePerch>
       )}
@@ -169,7 +171,7 @@ const TRENDS: [Tab, string][] = [
   ['tomas', 'Tomas'],
 ]
 const OTHER: [Tab, string][] = [['guia', 'Guía']]
-const MONTHS = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.']
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 const shortDate = (date: string) => {
   const d = parseDate(date)
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`

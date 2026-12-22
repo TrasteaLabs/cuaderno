@@ -11,7 +11,7 @@ import { TYPE_CATEGORY } from '../../domain/kinds'
 import type { Committed, EntryCard } from './useConversation'
 
 /** Lo que dice el aviso de cada tipo apuntado («3 apuntes en el cuaderno: sueño, alimento, medida»). */
-const NOUN: Record<ProposalType, string> = { sleep: 'sueño', food_try: 'alimento', measurement: 'medida', word: 'palabra', milestone: 'hito', note: 'nota' }
+const NOUN: Record<ProposalType, string> = { sleep: 'sueño', food_try: 'alimento', measurement: 'medida', word: 'palabra', milestone: 'hito', note: 'momento' }
 
 /** El aviso de la casa tras «Apuntar». */
 export function committedText(types: ProposalType[]): string {
@@ -21,7 +21,7 @@ export function committedText(types: ProposalType[]): string {
 }
 
 /** El aviso tras «Deshacer». */
-export const undoneText = (n: number) => (n === 1 ? 'Quitado del cuaderno: el de esta tarjeta' : `Quitados del cuaderno: los ${n} de esta tarjeta`)
+export const undoneText = (n: number) => (n === 1 ? 'Quitado del cuaderno lo apuntado con esta tarjeta' : `Quitados del cuaderno: los ${n} de esta tarjeta`)
 
 /** El aviso si «Deshacer» ya no encuentra la tarjeta (la conversación se vació): lo apuntado sigue. */
 const NOTHING_UNDONE = 'No se ha quitado nada: lo apuntado sigue en el cuaderno, en el Diario.'
@@ -31,8 +31,8 @@ const GO: Record<RedirectKind, { icon: IconName; go: string }> = {
   vaccine: { icon: 'syringe', go: 'Ir a Vacunas' },
   visit: { icon: 'stethoscope', go: 'Apuntar la visita' },
   appointment: { icon: 'stethoscope', go: 'Apuntar la cita' },
-  medication: { icon: 'medication', go: 'Ir a Medicinas' },
-  dose: { icon: 'medication', go: 'Ir a Medicinas' },
+  medication: { icon: 'medication', go: 'Ir a Medicación' },
+  dose: { icon: 'medication', go: 'Ir a Medicación' },
   allergy: { icon: 'badge', go: 'Ir a la Ficha' },
   paper: { icon: 'folder', go: 'Ir a Papeles' },
   procedure: { icon: 'folder', go: 'Ir a Papeles' },

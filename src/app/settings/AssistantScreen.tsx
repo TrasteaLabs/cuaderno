@@ -24,6 +24,7 @@ import { DEV_TOOLS, useLive, useServices } from '../services'
 import { PROVIDER_INFO, providerInSentence, providerSub } from './AssistantNoticeScreen'
 import './settings.css'
 import '../doubts/doubts.css'
+import { READ_FAILED } from '../../ui/text'
 
 /**
  * Ajustes › Asistente (005 P7; diseno.md › «Ajustes › Asistente»). Apagado, la tortuga como dibujo (`Turtle` disponible,
@@ -65,12 +66,12 @@ export function AssistantScreen() {
       {failed ? (
         <div className="assistant-error glass" role="alert">
           <Icon name="error" size="lg" />
-          <p>No se han podido leer los ajustes del asistente. Vuestros datos no se han tocado: cerrad la app y volved a abrirla.</p>
+          <p>No se han podido leer los ajustes del asistente. {READ_FAILED}</p>
         </div>
       ) : !settings ? null : !settings.enabled || !settings.provider ? (
         <div className="assistant-off">
           <Turtle state="idle" />
-          <p className="muted">Está apagado. Envía vuestra pregunta a una empresa de IA, con una cuenta vuestra.</p>
+          <p className="muted">Está apagado. Al activarlo, cada pregunta se envía a una empresa de inteligencia artificial, con una cuenta vuestra.</p>
           <button type="button" className="btn btn--primary" onClick={() => nav.push(to.assistantNotice(settings.provider ?? 'anthropic'))}>
             Ver qué sale y activar
           </button>
@@ -329,7 +330,7 @@ function KeyBlock({ provider, tail, onChanged }: { provider: ProviderId; tail: s
         </button>
         {editing && (
           <button type="button" className="btn btn--ghost" onClick={() => setEditing(false)}>
-            Dejar la que estaba
+            Conservar la actual
           </button>
         )}
       </div>
@@ -448,7 +449,7 @@ function FactSheet({ open, onClose }: { open: FactOpen | null; onClose: () => vo
         </>
       }
     >
-      <TextArea label="Un hecho, en una frase" rows={3} value={form.text} onChange={(text) => setForm((f) => ({ ...f, text }))} hint={tooLong ? `Como mucho ${FACT_MAX_CHARS} letras: quitad ${clean.length - FACT_MAX_CHARS}.` : 'Por ejemplo: «La cuida su abuela por las mañanas».'} />
+      <TextArea label="Un hecho, en una frase" rows={3} value={form.text} onChange={(text) => setForm((f) => ({ ...f, text }))} hint={tooLong ? `Máximo ${FACT_MAX_CHARS} caracteres, sobran ${clean.length - FACT_MAX_CHARS}.` : 'Por ejemplo: «La cuida su abuela por las mañanas».'} />
     </Sheet>
   )
 }

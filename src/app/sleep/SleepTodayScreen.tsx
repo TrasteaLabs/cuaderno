@@ -1,7 +1,7 @@
 import { Icon } from '../../ui/icons/Icon'
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react'
 import { useChild } from '../child'
-import { useLive } from '../services'
+import { useLiveOrFail } from '../services'
 import { useNav, useParams } from '../router'
 import { handleBack } from '../../ui/back'
 import { addDays, diffDays, formatDuration, parseDate, today } from '../../domain/dates'
@@ -15,7 +15,8 @@ import sleepContent from '../../content/sleep.json'
 import { SleepArc } from './SleepArc'
 import { arcClock, arcStatus, type ArcStatus } from './arcStatus'
 import { sleepActions, useSleepSheet } from './SleepSheet'
-import { guideForAge } from './ageGuide'
+import { guideForAge, shortOrg } from './ageGuide'
+import { plural } from '../../domain/plural'
 import { to } from '../../domain/paths'
 import { countSleepSwipe, sleepHintPending } from './hint'
 
@@ -77,7 +78,7 @@ export function SleepTodayScreen() {
   const [view, setView] = useState<View>(asked ? 'arco' : 'ahora')
   const [picked, setDate] = useState<string | null>(asked && asked <= day ? asked : null)
   const from = addDays(picked && picked < day ? picked : day, -22)
-  const { data } = useLive(({ store }) => store.list<'sleep'>({ types: ['sleep'], childId: child.id, from }), [child.id, from], ['sleep'])
+  const { data } = useLiveOrFail(({ store }) => store.list<'sleep'>({ types: ['sleep'], childId: child.id, from }), [child.id, from], ['sleep'])
   const sessions = data ?? []
   const running = sleepToday(sessions, day, now).running
   // El día de ahora: con la noche en marcha, el día en que la acostaron (D52).
@@ -306,7 +307,7 @@ function ArcPanel({ sessions, date, isToday, ageDays, now, running }: { sessions
   const editable = isToday && running && (mode === 'dia' || arc.night?.id === running.id)
   return (
     <div className="sleep-day-view__arc">
-      <SleepArc arc={arc} now={now} label={`${mode === 'dia' ? 'El día' : 'La noche'}. ${status.label} ${status.big ?? ''}. Desliza a los lados para cambiar de día.`} onItem={(id) => sheet.open({ step: 'detail', id })}>
+      <SleepArc arc={arc} now={now} label={`${mode === 'dia' ? 'El día' : 'La noche'}. ${status.label} ${status.big ?? ''}. Deslizad a los lados para cambiar de día.`} onItem={(id) => sheet.open({ step: 'detail', id })}>
         <ArcCenter status={status} onEdit={editable ? () => sheet.open({ step: 'detail', id: running!.id }) : undefined} />
         <div className="arc__switch" role="group" aria-label="Ver el día o la noche">
           <button aria-pressed={mode === 'noche'} aria-label="Noche" onClick={() => setMode('noche')}>
@@ -343,7 +344,7 @@ function Row({ r, now, open }: { r: DayRow; now: Date; open: (id: string) => voi
   if (r.type === 'awake')
     return (
       <p className="sleep-list__awake">
-        <Icon name="wb_twilight" size="sm" /> {r.open ? `Desvelo desde hace ${span(r.from, r.to)}` : `Desvelo ${span(r.from, r.to)}`}
+        <Icon name="wb_twilight" size="sm" /> {r.open ? `Sin dormir desde hace ${span(r.from, r.to)}` : `Sin dormir ${span(r.from, r.to)}`}
       </p>
     )
   if (r.type === 'woke')
@@ -360,7 +361,7 @@ function Row({ r, now, open }: { r: DayRow; now: Date; open: (id: string) => voi
   const name = r.type === 'night' ? 'Noche' : napName(r.ordinal)
   const wakes = r.entry.data.wakes ?? []
   // Lo raro de lo apuntado (D100): habla del registro, no de ella.
-  const review = r.issue ? (r.issue.kind === 'overlap' ? 'se pisa con otro' : `${Math.round(r.issue.hours)} h apuntadas`) : null
+  const review = r.issue ? (r.issue.kind === 'overlap' ? 'se solapa con otro' : `${Math.round(r.issue.hours)} h apuntadas`) : null
   const extra = r.type === 'night' ? [r.wakes ? `${r.wakes} ${r.wakes === 1 ? 'despertar' : 'despertares'}` : null, r.feeds ? `${r.feeds} ${r.feeds === 1 ? 'toma' : 'tomas'}` : null].filter(Boolean).join(' · ') : wakes.length ? `${wakes.length} ${wakes.length === 1 ? 'despertar' : 'despertares'}` : ''
   return (
     <button className={`sleep-list__card is-${r.type}`} onClick={() => open(r.entry.id)} aria-label={`${name}, de ${arcClock(r.from)} a ${r.to ? arcClock(r.to) : 'ahora'}, ${span(r.from, to)}${extra ? `, ${extra}` : ''}${review ? `. Revisad este sueño: ${review}` : ''}. Ver y cambiar`}>
@@ -394,11 +395,6 @@ function Row({ r, now, open }: { r: DayRow; now: Date; open: (id: string) => voi
 }
 
 const sourceMap = new Map(sleepContent.sources.map((s) => [s.id, s]))
-/** «OMS / WHO» → «OMS»; «National Sleep Foundation (EE. UU.)» → «NSF». */
-const shortOrg = (org: string) => {
-  const first = org.split(' / ')[0].replace(/\s*\(.*\)$/, '')
-  return first.length <= 12 ? first : first.split(/\s+/).filter((w) => /^[A-ZÁÉÍÓÚ]/.test(w)).map((w) => w[0]).join('')
-}
 const listY = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`)
 /** «3:05», «12:45»: cabe en el anillo. */
 const hhmm = (minutes: number) => `${Math.floor(minutes / 60)}:${String(Math.round(minutes % 60)).padStart(2, '0')}`
@@ -422,12 +418,23 @@ function SummaryPanel({ detail, sessions, date, dayAge, isToday, now }: { detail
     ['Siestas', String(t.napCount)],
     ['Sin dormir en total', t.awakeMinutes != null ? formatDuration(t.awakeMinutes) : dash],
   ]
+  const head = (
+    <div className="sleep-sum__head">
+      <h2 className="sleep-sum__title">Su día</h2>
+      <p className="sleep-sum__sub">Del despertar al siguiente{isToday ? ', hasta ahora' : ''}</p>
+    </div>
+  )
+  // Un día pasado sin nada: se dice, en vez de una ficha llena de ceros.
+  if (!isToday && !detail.rows.length)
+    return (
+      <div className="sleep-sum">
+        {head}
+        <p className="sleep-list__none">Nada apuntado</p>
+      </div>
+    )
   return (
     <div className="sleep-sum">
-      <div className="sleep-sum__head">
-        <h2 className="sleep-sum__title">Su día</h2>
-        <p className="sleep-sum__sub">Del despertar al siguiente{isToday ? ', hasta ahora' : ''}</p>
-      </div>
+      {head}
       <div className="sleep-sum__card">
         <div className="sleep-sum__ring-row">
           <Ring kind="total" value={t.sleepMinutes} band={ref ? [ref.min * 60, ref.max * 60] : null} label={hhmm(t.sleepMinutes)} />
@@ -435,7 +442,7 @@ function SummaryPanel({ detail, sessions, date, dayAge, isToday, now }: { detail
             <p className="sleep-sum__name">
               Todo el sueño
               {/* Un día de D52 que no dura 24 h lo dice junto a la cifra (D100). */}
-              {t.dayMinutes != null && Math.abs(t.dayMinutes - 1440) >= 30 && ` · en ${Math.round(t.dayMinutes / 60)} h`}
+              {t.dayMinutes != null && Math.abs(t.dayMinutes - 1440) >= 30 && ` · en un día de ${Math.round(t.dayMinutes / 60)} h`}
             </p>
             <p className="sleep-sum__text">{ref ? `Guía general: ${ref.min}–${ref.max} h al día (${orgs}).` : 'Siestas y noche de ese día.'}</p>
           </div>
@@ -447,7 +454,7 @@ function SummaryPanel({ detail, sessions, date, dayAge, isToday, now }: { detail
               {t.napCount === 1 ? '1 siesta' : `${t.napCount} siestas`}
               {t.napCount > 0 && ` · ${formatDuration(t.napMinutes)}`}
             </p>
-            <p className="sleep-sum__text">{usual ? `Sus días anteriores: ${usual.lo === usual.hi ? usual.lo : `${usual.lo}–${usual.hi}`} siestas.` : 'Cada trozo, una siesta.'}</p>
+            <p className="sleep-sum__text">{usual ? `En los días anteriores, ${usual.lo === usual.hi ? plural(usual.lo, 'siesta', 'siestas') : `${usual.lo}–${usual.hi} siestas`}.` : 'Cada tramo es una siesta.'}</p>
           </div>
         </div>
         <dl className="sleep-sum__grid">

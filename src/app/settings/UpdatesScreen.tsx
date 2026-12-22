@@ -89,11 +89,11 @@ export function UpdatesScreen() {
                 checked={v.auto}
                 onChange={(on) => u.setAuto(on)}
                 label="Buscar versiones nuevas"
-                detail="Una vez al día, a GitHub; no sale nada del cuaderno."
+                detail="Una vez al día, sin enviar nada del cuaderno"
               />
             </li>
             <li>
-              <Switch checked={v.beta} onChange={(on) => u.setBeta(on)} label="Recibir versiones beta" detail="Antes que nadie; pueden traer fallos." />
+              <Switch checked={v.beta} onChange={(on) => u.setBeta(on)} label="Recibir versiones beta" detail="Versiones de prueba, que pueden tener fallos." />
             </li>
           </ul>
         </Section>
@@ -130,12 +130,12 @@ export function updateCard(v: UpdateView, now = new Date()): Card {
     return { icon: 'system_update', title: 'Falta el permiso de Android', text: 'Activad «Permitir de esta fuente», volved y tocad «Instalar».', alert: true, action: 'install' }
   if (p.kind === 'installing') return { icon: 'system_update', title: 'Confirmadlo en la ventana de Android', action: 'install' }
   if (p.kind === 'failed') {
-    if (p.problem === 'download') return { icon: 'cloud_off', title: 'No se ha podido bajar entera', text: 'Comprobad la conexión.', alert: true, action: 'retry' }
+    if (p.problem === 'download') return { icon: 'cloud_off', title: 'La descarga no se ha completado', text: 'Comprobad la conexión.', alert: true, action: 'retry' }
     if (p.problem === 'install') return { icon: 'error', title: 'Android no ha podido instalarla', alert: true, action: 'retry' }
     if (p.problem === 'no-digest')
-      return { icon: 'error', title: 'GitHub no da cómo comprobarla', text: 'No se instala.', alert: true, action: 'back' }
+      return { icon: 'error', title: 'No se puede verificar la descarga', text: 'No se instala.', alert: true, action: 'back' }
     if (p.problem === 'version') return { icon: 'error', title: 'No era la versión anunciada', text: 'Borrada, sin instalar.', alert: true, action: 'back' }
-    return { icon: 'error', title: 'El fichero no era el bueno', text: 'Borrado, sin instalar.', alert: true, action: 'back' }
+    return { icon: 'error', title: 'El archivo descargado no es correcto', text: 'Borrado, sin instalar.', alert: true, action: 'back' }
   }
   if (v.checking) return { icon: 'system_update', title: 'Buscando…', action: 'check' }
   if (found) return { icon: 'system_update', title: found.prerelease ? `Hay una beta nueva: ${name}` : `Hay una versión nueva: ${name}`, action: 'download' }

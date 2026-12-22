@@ -33,5 +33,8 @@ export function aidsFor(home: Home): FamilyAids {
 export function amountFor(aid: AidGuide, child: Pick<ChildData, 'birthDate'>): string {
   const b = child.birthDate
   const hit = aid.byBirth?.find((x) => (!x.from || b >= x.from) && (!x.to || b <= x.to))
-  return hit?.amount ?? aid.amount
+  return keepMoney(hit?.amount ?? aid.amount)
 }
+
+/** Que un importe no se parta de línea entre la cifra y el euro («1.700 €»). */
+export const keepMoney = (s: string) => s.replace(/(\d) €/g, '$1\u00a0€')

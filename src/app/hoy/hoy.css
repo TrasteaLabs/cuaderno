@@ -504,7 +504,6 @@ button.hoy-sync::after {
   margin: 2px 0 var(--s-3);
   font-size: var(--fs-body-s);
   color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
 }
 
 .sleep-day__forgot-actions {

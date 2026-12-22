@@ -11,7 +11,7 @@ import { isColdStart, useBootCount } from '../../ui/motion/boot'
 import { reducedMotion } from '../../ui/presence'
 import { tokenMs } from '../../ui/motion'
 import { useNow } from '../../ui/clock'
-import { keep } from '../../ui/text'
+import { keep, READ_FAILED } from '../../ui/text'
 import { useChild } from '../child'
 import { ProfilePhoto } from '../ProfilePhoto'
 import { syncFoodReminders } from '../food/foodReminders'
@@ -151,7 +151,7 @@ export function HoyScreen() {
         {result === 'error' ? (
           <div className="hoy__error glass" role="alert">
             <Icon name="error" size="lg" />
-            <p>No se ha podido leer lo de hoy. Vuestros datos no se han tocado: reabrid la app.</p>
+            <p>No se ha podido leer lo de hoy. {READ_FAILED}</p>
           </div>
         ) : !ready ? (
           <HoySkeletons />

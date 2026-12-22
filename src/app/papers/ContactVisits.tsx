@@ -5,7 +5,7 @@ import { useNav } from '../router'
 import { AgendaList } from '../agenda'
 import { appointmentItems } from '../../domain/upcoming'
 import { isAppointment } from '../../domain/calendar'
-import { visitKindLabel } from '../../domain/kinds'
+import { visitKindLabel, visitKindNote } from '../../domain/kinds'
 import { centerOf, contactKind, contactLabel } from '../../domain/contacts'
 import { addDays, formatCompactDate, today } from '../../domain/dates'
 import type { Entry } from '../../domain/types'
@@ -49,7 +49,7 @@ export function ContactVisits({ contact }: { contact: Entry<'contact'> }) {
                 <button className="row" onClick={() => nav.push(to.entry(v.id))}>
                   <span className="row__main">
                     <span className="row__title">{v.data.title || visitKindLabel(v)}</span>
-                    <span className="row__sub">{[v.data.title ? visitKindLabel(v) : null, formatCompactDate(v.date!), v.data.diagnosis].filter(Boolean).join(' · ')}</span>
+                    <span className="row__sub">{[visitKindNote(v), formatCompactDate(v.date!), v.data.diagnosis].filter(Boolean).join(' · ')}</span>
                   </span>
                   <Icon name="chevron_right" size="md" className="faint" />
                 </button>

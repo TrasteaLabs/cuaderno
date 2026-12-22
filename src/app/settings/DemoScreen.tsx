@@ -27,20 +27,20 @@ export function DemoScreen() {
         {demo ? (
           <>
             <p className="muted" style={{ marginTop: 0 }}>
-              Probad lo que queráis: el real no se toca.
+              Todo es inventado. Vuestro cuaderno no cambia.
             </p>
             <button className="btn btn--primary btn--block" onClick={() => switchTo('real')}>
               Volver al cuaderno real
             </button>
-            <div className="field-row" style={{ marginTop: 16 }}>
-              <button className="btn btn--secondary" onClick={() => void askReset('nacida')}>
-                <Icon name="undo" size="md" /> Con datos
+            <div className="btn-row btn-row--stack">
+              <button className="btn btn--secondary btn--block" onClick={() => void askReset('nacida')}>
+                <Icon name="undo" size="md" /> Rehacer con datos
               </button>
-              <button className="btn btn--secondary" onClick={() => void askReset('sin-nacer')}>
-                <Icon name="undo" size="md" /> Antes de nacer
+              <button className="btn btn--secondary btn--block" onClick={() => void askReset('sin-nacer')}>
+                <Icon name="undo" size="md" /> Rehacer antes de nacer
               </button>
             </div>
-            <p className="field__hint">«Antes de nacer» sirve para probar «Ha nacido».</p>
+            <p className="field__hint">«Rehacer antes de nacer» sirve para probar «Ha nacido».</p>
           </>
         ) : (
           <>

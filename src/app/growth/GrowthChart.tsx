@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CURVE_PERCENTILES, curve, INDICATORS, formatPercentile, type Indicator, type Sex } from '../../domain/growth'
 import { formatShortDate } from '../../domain/dates'
+import { formatMeasure } from '../../domain/kinds'
+import { plural } from '../../domain/plural'
 import { useFresh } from '../../ui/fresh'
+import { textZoom } from '../../ui/svgScale'
 
 export interface GrowthPoint {
   id: string
@@ -11,15 +14,18 @@ export interface GrowthPoint {
   percentile: number | null
 }
 
-const H = 300
-const PAD = { top: 14, right: 40, bottom: 34, left: 40 }
+/**
+ * El alto y los márgenes, que crecen con la letra del sistema (`k`, de 1 a 2): los ejes son letra y necesitan su sitio (028).
+ * Arriba, el hueco de la unidad, que va sobre las cifras del eje y no encima de la primera.
+ */
+const layout = (k: number) => ({ H: 230 + 70 * k, PAD: { top: 14 + 16 * k, right: 8 + 28 * k, bottom: 8 + 28 * k, left: 8 + 24 * k } })
 const X_RANGES = [3, 6, 12, 24, 36, 60]
 
+/** El paso redondo (1, 2, 2,5 o 5) más pequeño con el que el eje no pasa de cinco tramos. */
 function niceStep(span: number, target = 5): number {
   const raw = span / target
   const mag = 10 ** Math.floor(Math.log10(raw))
-  const n = raw / mag
-  return (n >= 5 ? 5 : n >= 2 ? 2 : 1) * mag
+  return ([1, 2, 2.5, 5].find((n) => n * mag >= raw - 1e-9) ?? 10) * mag
 }
 
 /**
@@ -39,6 +45,8 @@ export function GrowthChart({ indicator, sex, points, onSelect }: { indicator: I
     return () => ro.disconnect()
   }, [])
 
+  const k = textZoom()
+  const { H, PAD } = layout(k)
   const maxAge = Math.max(0, ...points.map((p) => p.months))
   const xMax = X_RANGES.find((r) => r >= maxAge + 0.5) ?? 60
 
@@ -47,9 +55,12 @@ export function GrowthChart({ indicator, sex, points, onSelect }: { indicator: I
 
   const allValues = [...curves.flatMap((c) => c.pts.map((p) => p.value)), ...points.map((p) => p.value)]
   // Con una sola medida y sin curvas no hay rango: se le da uno alrededor de ella.
-  const yStep = niceStep(Math.max(...allValues) - Math.min(...allValues) || Math.max(...allValues) * 0.2 || 1)
-  const yMin = Math.floor(Math.min(...allValues) / yStep) * yStep
-  const yMax = Math.ceil(Math.max(...allValues) / yStep) * yStep
+  // Dos decimales bastan: con dos pesos casi iguales, un paso más fino repetiría cifras.
+  const yStep = Math.max(0.05, niceStep(Math.max(...allValues) - Math.min(...allValues) || Math.max(...allValues) * 0.2 || 1))
+  const lo = Math.floor(Math.min(...allValues) / yStep) * yStep
+  const hi = Math.ceil(Math.max(...allValues) / yStep) * yStep
+  // Una sola medida que cae justo en una marca: una marca por arriba y otra por abajo, para que se vea.
+  const [yMin, yMax] = hi > lo ? [lo, hi] : [lo - yStep, hi + yStep]
 
   const iw = width - PAD.left - PAD.right
   const ih = H - PAD.top - PAD.bottom
@@ -59,13 +70,14 @@ export function GrowthChart({ indicator, sex, points, onSelect }: { indicator: I
   const band = (lo: { months: number; value: number }[], hi: { months: number; value: number }[]) => `${path(hi)}L${[...lo].reverse().map((p) => `${x(p.months).toFixed(1)},${y(p.value).toFixed(1)}`).join('L')}Z`
 
   const xStep = xMax <= 3 ? 1 : xMax <= 12 ? 2 : xMax <= 24 ? 3 : xMax <= 36 ? 6 : 12
-  const xTicks = Array.from({ length: Math.floor(xMax / xStep) + 1 }, (_, i) => i * xStep)
+  const xEvery = k <= 1.5 || xMax <= 3 ? xStep : xMax === 6 ? 3 : xStep * 2
+  const xTicks = Array.from({ length: Math.floor(xMax / xEvery) + 1 }, (_, i) => i * xEvery)
   const yTicks: number[] = []
   for (let v = yMin; v <= yMax + 1e-9; v += yStep) yTicks.push(Number(v.toFixed(6)))
 
-  // Etiquetas de percentil al final (datos: a 12, Cristal 1.4 §4; 011), separadas al menos 13 px.
+  // Etiquetas de percentil al final (datos: a 12, Cristal 1.4 §4; 011), separadas al menos lo que ocupa su letra.
   const ends = !withCurves ? [] : curves.map((c) => ({ label: `P${c.p}`, y: y(c.pts[c.pts.length - 1].value) }))
-  for (let i = ends.length - 2; i >= 0; i--) if (ends[i].y - ends[i + 1].y < 13) ends[i].y = ends[i + 1].y + 13
+  for (let i = ends.length - 2; i >= 0; i--) if (ends[i].y - ends[i + 1].y < 13 * k) ends[i].y = ends[i + 1].y + 13 * k
 
   const sorted = [...points].sort((a, b) => a.months - b.months)
   // La medida recién apuntada (D64): su línea se alarga desde la anterior y el punto aparece al llegar.
@@ -74,7 +86,8 @@ export function GrowthChart({ indicator, sex, points, onSelect }: { indicator: I
   const grow = sorted.length > 1 && fresh.has(keyOf(sorted[sorted.length - 1]))
   const sel = active != null ? sorted[active] : null
   const unit = INDICATORS[indicator].unit
-  const fmt = (v: number) => v.toLocaleString('es-ES', { maximumFractionDigits: INDICATORS[indicator].decimals })
+  const label = INDICATORS[indicator].label
+  const count = plural(points.length, 'medida', 'medidas')
 
   function nearest(clientX: number) {
     const rect = wrap.current?.getBoundingClientRect()
@@ -91,27 +104,27 @@ export function GrowthChart({ indicator, sex, points, onSelect }: { indicator: I
         width={width}
         height={H}
         role="img"
-        aria-label={withCurves ? `${INDICATORS[indicator].label}: ${points.length} medidas sobre las curvas de la OMS` : `${INDICATORS[indicator].label}: ${points.length} medidas`}
+        aria-label={withCurves ? `${label}: ${count} sobre las curvas de la OMS` : `${label}: ${count}`}
         onPointerDown={(e) => setActive(nearest(e.clientX))}
         onPointerMove={(e) => e.buttons && setActive(nearest(e.clientX))}
       >
         {yTicks.map((v) => (
           <g key={v}>
             <line x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} className="gc-grid" />
-            <text x={PAD.left - 6} y={y(v) + 4} className="gc-tick" textAnchor="end">
-              {fmt(v)}
+            <text x={PAD.left - 6} y={y(v) + 4 * k} className="gc-tick" textAnchor="end">
+              {v.toLocaleString('es-ES', { maximumFractionDigits: 2 })}
             </text>
           </g>
         ))}
         {xTicks.map((m) => (
-          <text key={m} x={x(m)} y={H - PAD.bottom + 16} className="gc-tick" textAnchor="middle">
+          <text key={m} x={x(m)} y={H - PAD.bottom + 16 * k} className="gc-tick" textAnchor="middle">
             {m}
           </text>
         ))}
         <text x={PAD.left + iw / 2} y={H - 4} className="gc-axis" textAnchor="middle">
           edad en meses
         </text>
-        <text x={8} y={PAD.top - 2} className="gc-axis">
+        <text x={0} y={11 * k} className="gc-axis">
           {unit}
         </text>
 
@@ -123,7 +136,7 @@ export function GrowthChart({ indicator, sex, points, onSelect }: { indicator: I
           </>
         )}
         {ends.map((e) => (
-          <text key={e.label} x={width - PAD.right + 5} y={e.y + 4} className="gc-tick gc-tick--data">
+          <text key={e.label} x={width - PAD.right + 5} y={e.y + 4 * k} className="gc-tick gc-tick--data">
             {e.label}
           </text>
         ))}
@@ -138,7 +151,7 @@ export function GrowthChart({ indicator, sex, points, onSelect }: { indicator: I
       {sel && (
         <button className="gc-tip" onClick={() => onSelect?.(sel.id)} style={{ left: Math.min(Math.max(x(sel.months) - 80, 4), width - 164) }}>
           <strong>
-            {fmt(sel.value)} {unit}
+            {formatMeasure(indicator, sel.value)} {unit}
           </strong>
           <span>
             {formatShortDate(sel.date)}

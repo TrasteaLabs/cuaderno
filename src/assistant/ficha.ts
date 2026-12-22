@@ -72,7 +72,7 @@ export function fichaCards(child: Entry<'child'> | null, fields: FichaField[]): 
   if (fields.includes('insurance')) {
     const ins = child.data.insurance
     if (ins?.policy?.trim()) out.push({ label: 'Póliza', value: ins.policy, field: 'insurance' })
-    if (ins?.memberNumber?.trim()) out.push({ label: 'Número de asegurada', value: ins.memberNumber, field: 'insurance' })
+    if (ins?.memberNumber?.trim()) out.push({ label: 'Número de afiliación', value: ins.memberNumber, field: 'insurance' })
   }
   return out
 }

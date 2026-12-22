@@ -9,8 +9,8 @@ describe('Dónde vive la familia (018)', () => {
   it('lo que se enseña', () => {
     expect(homeLabel(c())).toBe('Andalucía')
     expect(homeLabel(c('pais-vasco'))).toBe('País Vasco')
-    expect(homeLabel(c('comun'))).toBe('Sin decir')
-    expect(homeLabel(c('territorio-de-una-version-nueva'))).toBe('Sin decir')
+    expect(homeLabel(c('comun'))).toBe('Sin indicar')
+    expect(homeLabel(c('territorio-de-una-version-nueva'))).toBe('Sin indicar')
   })
 
   it('lo que hereda un hijo nuevo: el del primero; sin valor, Andalucía explícito', () => {

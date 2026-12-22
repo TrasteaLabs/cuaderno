@@ -1,0 +1,84 @@
+package com.trastealabs.cuaderno;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+
+import java.util.Calendar;
+
+import org.junit.Test;
+
+/** El widget del sueño: textos y la foto de un día anterior. */
+public class SleepWidgetTest {
+    private static long at(int day, int hour, int minute) {
+        Calendar c = Calendar.getInstance();
+        c.clear();
+        c.set(2027, Calendar.MARCH, day, hour, minute);
+        return c.getTimeInMillis();
+    }
+
+    @Test
+    public void minutosConDosCifras() {
+        assertEquals("4 h 05", SleepWidget.duration(245));
+        assertEquals("45 min", SleepWidget.duration(45));
+        assertEquals("2 h", SleepWidget.duration(120));
+    }
+
+    @Test
+    public void haciaLaUnaEnSingular() {
+        assertEquals("hacia la", SleepWidget.toward(at(20, 1, 10)));
+        assertEquals("hacia las", SleepWidget.toward(at(20, 15, 10)));
+    }
+
+    @Test
+    public void desdeLaUnaEnSingular() {
+        assertEquals("desde la 01:10", SleepWidget.since(at(20, 1, 10)));
+        assertEquals("desde las 20:40", SleepWidget.since(at(20, 20, 40)));
+    }
+
+    @Test
+    public void conFotoDeOtroDiaNoHayDatosDeAyer() {
+        SleepWidget.State s = new SleepWidget.State();
+        s.mode = SleepWidget.Mode.AWAKE;
+        s.since = at(19, 17, 0);
+        s.hasDay = true;
+        s.dayNaps = 3;
+        s.lastNightMinutes = 600;
+        s.nextKind = "siesta";
+        String before = s.signature();
+        SleepWidget.forget(s, at(20, 9, 0));
+        // El aviso quitado ayer no vuelve al cambiar de día.
+        assertEquals(before, s.signature());
+        assertFalse(s.hasDay);
+        assertEquals(-1, s.lastNightMinutes);
+        assertEquals(0, s.since);
+        assertNull(s.nextKind);
+        assertEquals("Abrid Cuaderno", SleepWidget.sinceText(s));
+        assertEquals("Abrid Cuaderno", SleepWidget.panel(s)[0]);
+        assertEquals("", SleepWidget.panel(s)[1]);
+    }
+
+    @Test
+    public void pasadaLaMedianocheElRatoDespiertoSigue() {
+        SleepWidget.State s = new SleepWidget.State();
+        s.mode = SleepWidget.Mode.AWAKE;
+        s.since = at(19, 23, 40);
+        s.hasDay = true;
+        s.nextKind = "noche";
+        SleepWidget.forget(s, at(20, 0, 10));
+        assertEquals(at(19, 23, 40), s.since);
+        assertEquals("noche", s.nextKind);
+        assertEquals("desde las 23:40", SleepWidget.sinceText(s));
+        assertFalse(s.hasDay);
+    }
+
+    @Test
+    public void conSuenoEnMarchaSeConserva() {
+        SleepWidget.State s = new SleepWidget.State();
+        s.mode = SleepWidget.Mode.ASLEEP;
+        s.since = at(19, 21, 0);
+        SleepWidget.forget(s, at(20, 3, 0));
+        assertEquals(at(19, 21, 0), s.since);
+        assertFalse(SleepWidget.otherDay(at(20, 0, 1), at(20, 23, 59)));
+    }
+}

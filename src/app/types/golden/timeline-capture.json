@@ -24,9 +24,9 @@
   "health 2026-11-08 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión de los 15 mesesRevisión9,6 kg · 77,5 cm · PC 45,9 cm · 2 vacunas10:15",
+   "texto": "Revisión de los 15 meses9,60 kg · 77,5 cm · PC 45,9 cm · 2 vacunas10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "sueño 2026-11-08": {
    "clase": "tl-item tl-item--quiet cat-sleep",
@@ -738,9 +738,9 @@
   "health 2026-08-11 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión de los 12 mesesRevisión8,9 kg · 74 cm · PC 45,1 cm · 2 vacunas10:15",
+   "texto": "Revisión de los 12 meses8,90 kg · 74,0 cm · PC 45,1 cm · 2 vacunas10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "sueño 2026-08-11": {
    "clase": "tl-item tl-item--quiet cat-sleep",
@@ -822,7 +822,7 @@
   "interview 2026-08-07 -": {
    "clase": "tl-item cat-memory ",
    "etiqueta": null,
-   "texto": "Su entrevista de los 1 años1 respuestas",
+   "texto": "Su entrevista del primer año1 respuesta",
    "icono": "mic",
    "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
   },
@@ -1046,9 +1046,9 @@
   "health 2026-07-10 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión de los 11 mesesRevisión8,7 kg · 72,8 cm · PC 44,8 cm · 2 vacunas10:15",
+   "texto": "Revisión de los 11 meses8,70 kg · 72,8 cm · PC 44,8 cm · 2 vacunas10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "food_try 2026-07-08 13:30": {
    "clase": "tl-item cat-food ",
@@ -1284,9 +1284,9 @@
   "health 2026-05-10 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión de los 9 mesesRevisión8,2 kg · 70,2 cm · PC 44 cm10:15",
+   "texto": "Revisión de los 9 meses8,20 kg · 70,2 cm · PC 44,0 cm10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "sueño 2026-05-07": {
    "clase": "tl-item tl-item--quiet cat-sleep",
@@ -1627,9 +1627,9 @@
   "health 2026-02-08 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión de los 6 mesesRevisión7,3 kg · 66 cm · PC 42,5 cm · 1 vacuna10:15",
+   "texto": "Revisión de los 6 meses7,30 kg · 66,0 cm · PC 42,5 cm · 1 vacuna10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "milestone 2026-02-05 18:00": {
    "clase": "tl-item cat-memory tl-item--special",
@@ -1704,7 +1704,7 @@
   "health_fact 2026-01-04 -": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "LactosaIntolerancia · resuelta",
+   "texto": "LactosaIntolerancia · ya no la tiene",
    "icono": "warning",
    "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
   },
@@ -1781,9 +1781,9 @@
   "health 2025-12-09 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión de los 4 mesesRevisión6,3 kg · 62,5 cm · PC 40,8 cm · 5 vacunas10:15",
+   "texto": "Revisión de los 4 meses6,30 kg · 62,5 cm · PC 40,8 cm · 5 vacunas10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "health 2025-12-05 -": {
    "clase": "tl-item cat-health ",
@@ -1970,9 +1970,9 @@
   "health 2025-10-09 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión de los 2 mesesRevisión5,2 kg · 57,5 cm · PC 38,6 cm · 4 vacunas10:15",
+   "texto": "Revisión de los 2 meses5,20 kg · 57,5 cm · PC 38,6 cm · 4 vacunas10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "sueño 2025-10-08": {
    "clase": "tl-item tl-item--quiet cat-sleep",
@@ -2110,9 +2110,9 @@
   "health 2025-09-08 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión del mesRevisión4,2 kg · 54 cm · PC 37 cm10:15",
+   "texto": "Revisión del mes4,20 kg · 54,0 cm · PC 37,0 cm10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "sueño 2025-09-08": {
    "clase": "tl-item tl-item--quiet cat-sleep",
@@ -2264,9 +2264,9 @@
   "health 2025-08-22 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión de los 15 díasRevisión3,6 kg · 52 cm · PC 35,5 cm10:15",
+   "texto": "Revisión de los 15 días3,60 kg · 52,0 cm · PC 35,5 cm10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "sueño 2025-08-22": {
    "clase": "tl-item tl-item--quiet cat-sleep",
@@ -2369,9 +2369,9 @@
   "health 2025-08-11 10:15": {
    "clase": "tl-item cat-health ",
    "etiqueta": null,
-   "texto": "Revisión de los 3-5 díasRevisión3,12 kg · 50 cm · PC 34,4 cm10:15",
+   "texto": "Revisión de los 3-5 días3,12 kg · 50,0 cm · PC 34,4 cm10:15",
    "icono": "medical_services",
-   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__sub tl-item__time"
+   "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
   "daily 2025-08-11 -": {
    "clase": "tl-item cat-memory ",
@@ -2439,7 +2439,7 @@
   "nacimiento": {
    "clase": "tl-item tl-item--special cat-memory",
    "etiqueta": null,
-   "texto": "Nace Lucía3,25 kg · 49,5 cm · PC 34 cm · Hospital Materno Infantil09:15",
+   "texto": "Nace Lucía3,25 kg · 49,5 cm · PC 34,0 cm · Hospital Materno Infantil09:15",
    "icono": "child_care",
    "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub tl-item__time"
   },
@@ -2488,21 +2488,21 @@
   "procedure 2025-08-07 - #7": {
    "clase": "tl-item cat-papers ",
    "etiqueta": null,
-   "texto": "Prestación por nacimiento de la madreHecho",
+   "texto": "Prestación por nacimiento de la madreConcedida",
    "icono": "folder",
    "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
   },
   "procedure 2025-08-07 - #8": {
    "clase": "tl-item cat-papers ",
    "etiqueta": null,
-   "texto": "Deducción por maternidadEn curso",
+   "texto": "Deducción por maternidadPedida",
    "icono": "folder",
    "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
   },
   "procedure 2025-08-07 - #9": {
    "clase": "tl-item cat-papers ",
    "etiqueta": null,
-   "texto": "Escuela infantil (0 a 3 años)Pendiente",
+   "texto": "Escuela infantil (0 a 3 años)Por pedir",
    "icono": "folder",
    "partes": "tl-item__icon icon icon--md tl-item__main tl-item__title tl-item__sub"
   },

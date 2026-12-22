@@ -51,7 +51,7 @@ function GeoSwitch() {
           checked={!!on}
           onChange={() => void toggle()}
           label="Guardar dónde se hacen los recuerdos"
-          detail="Para el mapa de recuerdos. No sale del móvil."
+          detail="Para el mapa de recuerdos. Se sincroniza cifrada."
         />
       </li>
     </ul>

@@ -15,5 +15,5 @@ export const noteSpec: TypeSpec<'note'> = {
     { kind: 'letter', group: 'recuerdos' },
     { kind: 'voice', group: 'recuerdos', bornOnly: true },
   ],
-  validate: (d) => (String(d.data.text ?? '').trim() || d.data.files.length || String(d.data.title ?? '').trim() ? null : 'Escribe algo o añade una foto'),
+  validate: (d) => (String(d.data.text ?? '').trim() || d.data.files.length || String(d.data.title ?? '').trim() ? null : 'Escribid algo o añadid una foto'),
 }

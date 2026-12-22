@@ -59,7 +59,7 @@ describe('Ajustes › Asistente', () => {
     expect(art).toHaveAttribute('data-state', 'idle')
     expect(container.querySelector('.assistant-off .perch')).toBeNull()
     expect(container.querySelector('.assistant-off [style*="--turtle-perch"]')).toBeNull()
-    expect(screen.getByText(/Envía vuestra pregunta a una empresa de IA, con una cuenta vuestra/)).toBeInTheDocument()
+    expect(screen.getByText(/cada pregunta se envía a una empresa de inteligencia artificial, con una cuenta vuestra/)).toBeInTheDocument()
     expect(screen.queryByRole('switch', { name: 'Activado en este móvil' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Ver qué sale y activar' }))
     expect(nav()).toBe('#/ajustes/asistente/aviso/anthropic')

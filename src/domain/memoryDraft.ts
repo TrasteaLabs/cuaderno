@@ -4,6 +4,7 @@ import { isLetter, isSealed, memoryFields, monthLabel, monthRange } from './memo
 import { buildSummary, DECIMALS, fixed, MEASURE_NAME, percentileText, summaryDays, UNIT, type PediatricianSummary, type SummaryGrowthRow } from './pediatrician'
 import type { AnyEntry, Entry, IsoDate, MemoryFields } from './types'
 import { distinctWords, wordShown } from './words'
+import { plural } from './plural'
 
 /**
  * «Proponer un pie» (007 P1): lo que sale hacia el modelo para el pie de una foto de una nota o un hito. La app
@@ -182,8 +183,6 @@ export function monthText(f: MonthFacts, child: Entry<'child'>): string {
   }
   return lines.join('\n')
 }
-
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 /** Los chips de «qué entra»: solo los que no son cero, en este orden: hitos, palabras, alimentos, medidas, vacunas, recuerdos. */
 export function monthChips(f: MonthFacts): string[] {

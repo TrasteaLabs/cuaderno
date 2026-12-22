@@ -94,9 +94,9 @@ describe('Dudas (H23)', { timeout: 20_000 }, () => {
 
   it('con el filtro «Para el pediatra», arriba una fila que lleva al resumen (006 P6, H16)', async () => {
     const { nav } = await mount({ doubts: [DOUBTS[0], [DOUBTS[1][0], DOUBTS[1][1], DOUBTS[1][2], true]] })
-    expect(screen.queryByRole('button', { name: /Preparar lo del pediatra/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Preparar la consulta/ })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Para el pediatra · 2' }))
-    const row = screen.getByRole('button', { name: /Preparar lo del pediatra/ })
+    const row = screen.getByRole('button', { name: /Preparar la consulta/ })
     expect(row).toHaveTextContent('Estas 2 dudas, con sus medidas, vacunas, sueño y alimentos')
     // Va encima de la lista.
     expect(row.compareDocumentPosition(document.querySelector('.doubts__list')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -107,7 +107,7 @@ describe('Dudas (H23)', { timeout: 20_000 }, () => {
   it('con el filtro y sin ninguna marcada, la fila también está (el resumen no depende de las dudas)', async () => {
     const { nav } = await mount({ doubts: [DOUBTS[1]] })
     fireEvent.click(screen.getByRole('button', { name: 'Para el pediatra · 0' }))
-    const row = screen.getByRole('button', { name: /Preparar lo del pediatra/ })
+    const row = screen.getByRole('button', { name: /Preparar la consulta/ })
     expect(row).toHaveTextContent('Sus medidas, vacunas, sueño y alimentos')
     fireEvent.click(row)
     expect(nav()).toBe('#/pediatra')
@@ -161,7 +161,7 @@ describe('Dudas (H23)', { timeout: 20_000 }, () => {
 
     it('vacío: lo dice, por qué se guardan solas y «Hacer una pregunta» si está activado', async () => {
       const { nav } = await mount({ enabled: true, doubts: [] })
-      expect(screen.getByText('Aún no hay dudas guardadas.')).toBeInTheDocument()
+      expect(screen.getByText('Aún no hay dudas guardadas')).toBeInTheDocument()
       expect(screen.queryByText(/se guarda aquí solo/)).toBeNull()
       fireEvent.click(screen.getByRole('button', { name: 'Hacer una pregunta' }))
       expect(nav()).toBe('#/asistente')

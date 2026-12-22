@@ -199,7 +199,7 @@ async function openFolder(remote: Remote, passphrase: string, device: string, it
   if (!file && !create) throw new RemoteError('otro', 'No está la carpeta del cuaderno en Drive')
   if (file) {
     const info = JSON.parse(new TextDecoder().decode(await remote.get('raiz', file))) as FolderInfo
-    if (info.format > FOLDER_FORMAT) throw new SyncError('version', 'La carpeta de Drive es de una versión más nueva de la app: actualízala primero')
+    if (info.format > FOLDER_FORMAT) throw new SyncError('version', 'La carpeta de Drive es de una versión más nueva de la app: actualizad Cuaderno en este móvil')
     try {
       const plain = await decryptBytes(base64ToBytes(info.check), passphrase)
       if (new TextDecoder().decode(plain) !== CHECK_TEXT) throw new Error()
@@ -348,7 +348,7 @@ async function round(o: SyncOptions): Promise<SyncResult> {
     let manifest = loaded.get(name)
     if (!manifest) {
       manifest = await decodePackage(await decryptBytes(await remote.get('cambios', snaps[name].file), passphrase))
-      if (manifest.schema > SCHEMA_VERSION) throw new SyncError('version', 'El otro móvil tiene una versión más nueva de la app: actualiza esta')
+      if (manifest.schema > SCHEMA_VERSION) throw new SyncError('version', 'El otro móvil tiene una versión más nueva de la app: actualizad Cuaderno en este móvil')
       loaded.set(name, manifest)
       snaps[name].vector = manifest.vector ?? {}
     }
@@ -822,7 +822,7 @@ async function fetchPackages(remote: Remote, passphrase: string, incoming: Incom
   incoming.forEach((pkg, i) => {
     if (blocked.has(pkg.device)) return
     const r = fetched[i]
-    const err = 'error' in r ? r.error : r.value.schema > SCHEMA_VERSION ? new SyncError('version', 'El otro móvil tiene una versión más nueva de la app: actualiza esta') : null
+    const err = 'error' in r ? r.error : r.value.schema > SCHEMA_VERSION ? new SyncError('version', 'El otro móvil tiene una versión más nueva de la app: actualizad Cuaderno en este móvil') : null
     if (err) {
       failure ??= err
       blocked.add(pkg.device)

@@ -28,7 +28,7 @@ function NoteForm({ draft, setData, setDraft, child }: FormProps<'note'>) {
   return (
     <>
       <TextField label="Título" className="input input--title" value={draft.data.title ?? ''} onChange={(title) => setData({ title })} placeholder="Su primer baño en la bañera grande…" />
-      <TextArea label="¿Qué ha pasado?" value={draft.data.text ?? ''} onChange={(text) => setData({ text })} placeholder="Cuéntalo con tus palabras" rows={4} />
+      <TextArea label="¿Qué ha pasado?" value={draft.data.text ?? ''} onChange={(text) => setData({ text })} placeholder="Contadlo con vuestras palabras" rows={4} />
       <AttachmentsEditor label="Fotos, vídeo y sonido" media autoRecord={params.audio === '1'} value={draft.data.files} onChange={(files) => setData({ files })} onFilesAdded={onFilesAdded} />
       {banner}
       <WhenRow draft={draft} setDraft={setDraft as never} />
@@ -89,7 +89,7 @@ export const noteModule: TypeModule<'note'> = {
         text: '',
         files: [],
         letter: params.letter === '1',
-        title: params.birthday ? `Para tus ${params.birthday} ${params.birthday === '1' ? 'año' : 'años'}` : params.audio === '1' ? 'Su voz' : (params.title ?? ''),
+        title: params.birthday ? params.birthday === '1' ? 'Para tu primer año' : `Para tus ${params.birthday} años` : params.audio === '1' ? 'Su voz' : (params.title ?? ''),
       },
     }),
     draftFromEntry: entryDraft,

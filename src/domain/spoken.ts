@@ -1,5 +1,5 @@
 import { normalizeText } from '../store/text'
-import { formatDuration, toIsoDate, toIsoTime } from './dates'
+import { formatDuration, toIsoDate, toIsoTime, theHour } from './dates'
 import { decimalText, type Draft } from './draft'
 import { type CatalogFood, searchFoods } from './food'
 import { to } from './paths'
@@ -217,8 +217,8 @@ const REDIRECT: Record<Exclude<RedirectKind, 'sleep_start' | 'sleep_end'>, { tex
   vaccine: { text: 'La vacuna no se apunta hablando: va en su formulario, en Vacunas.', path: to.vaccines },
   visit: { text: 'La visita no se apunta hablando: va en su formulario.', path: to.create('health') },
   appointment: { text: 'La cita no se apunta hablando: va en su formulario.', path: to.create('health') },
-  medication: { text: 'La medicina no se apunta hablando: va en Medicinas.', path: to.medications },
-  dose: { text: 'La toma no se apunta hablando: se marca en Medicinas.', path: to.medications },
+  medication: { text: 'La medicina no se apunta hablando: va en Medicación.', path: to.medications },
+  dose: { text: 'La toma no se apunta hablando: se marca en Medicación.', path: to.medications },
   allergy: { text: 'La alergia no se apunta hablando: va en su Ficha.', path: to.ficha },
   paper: { text: 'El papel no se apunta hablando: va en Papeles.', path: to.papers },
   procedure: { text: 'El trámite no se apunta hablando: va en Papeles.', path: to.papers },
@@ -232,7 +232,7 @@ function sleepRedirect(what: 'sleep_start' | 'sleep_end', ctx: ProposalContext):
   const running = ctx.runningSleep ? ctx.sleeps.find((s) => !s.deletedAt && !s.data.end) : undefined
   const name = ctx.child.data.name
   if (ctx.runningSleep) {
-    const since = running ? ` desde las ${hm(new Date(running.data.start))}` : ''
+    const since = running ? ` desde ${theHour(hm(new Date(running.data.start)))}` : ''
     return { what, text: `${name} duerme${since}. Lo que está en curso no se cambia hablando: se para en Hoy.`, path: TODAY_PATH }
   }
   return what === 'sleep_start'
@@ -451,7 +451,7 @@ function check(row: Built, ctx: ProposalContext): ProposalRow['problem'] | undef
   if (toIsoDate(first) < ctx.child.data.birthDate) return { code: 'before_birth', text: `Es de antes de que naciera ${ctx.child.data.name}: revisad el día.` }
   if (sleep) {
     const clash = sleepConflict(sleep, ctx.sleeps.filter((s) => !s.deletedAt), null, ctx.now)
-    if (clash) return { code: 'overlap', text: clash.replace(/: revisa las horas$/, ', ya apuntada.') }
+    if (clash) return { code: 'overlap', text: clash.replace(/: revisad las horas$/, ', ya apuntada.') }
   }
   return undefined
 }

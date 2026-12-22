@@ -141,7 +141,7 @@ export function CameraScreen() {
   const { toast } = useFeedback()
   const n = Number(params.mes ?? 0)
   const dia = params.dia != null ? Number(params.dia) : null
-  const what = photoTitle(n, dia, child.data.sex)
+  const what = photoTitle(n, dia)
   const video = useRef<HTMLVideoElement>(null)
   const stream = useRef<MediaStream | null>(null)
   const [facing, setFacing] = useState<'environment' | 'user'>('environment')
@@ -185,9 +185,9 @@ export function CameraScreen() {
     void services.store.list<'monthly'>({ types: ['monthly'], childId: child.id }).then((all) => {
       setExisting(all.find((m) => m.data.month === n) ?? null)
       const before = all.filter((m) => m.data.month < n && m.data.files.length).sort((a, b) => b.data.month - a.data.month)[0]
-      if (before) setPrev({ fileId: before.data.coverFileId && before.data.files.includes(before.data.coverFileId) ? before.data.coverFileId : before.data.files[0], label: photoTitle(before.data.month, null, child.data.sex) })
+      if (before) setPrev({ fileId: before.data.coverFileId && before.data.files.includes(before.data.coverFileId) ? before.data.coverFileId : before.data.files[0], label: photoTitle(before.data.month, null) })
     })
-  }, [services.store, child.id, child.data.sex, n, dia])
+  }, [services.store, child.id, n, dia])
   const { data: prevMeta } = useFiles(prev ? [prev.fileId] : [])
   const prevUrl = useFileUrl(prevMeta?.[0], true)
 
@@ -195,7 +195,7 @@ export function CameraScreen() {
     if (!active) return
     let cancelled = false
     setError(null)
-    const fail = () => setError('No se puede abrir la cámara. Revisad el permiso de cámara de Cuaderno en los ajustes de Android.')
+    const fail = () => setError('No se puede abrir la cámara. Revisad su permiso en los ajustes del móvil.')
     // Cortada por Android (la app al fondo, otra app con la cámara): se pide otra vez, hasta tres veces seguidas. Una
     // cámara que ha dado imagen unos segundos cuenta como arrancada: el siguiente corte empieza de cero.
     let shownAt = 0

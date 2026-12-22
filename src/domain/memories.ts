@@ -65,8 +65,8 @@ export function chapterLabel(year: number): string {
 /** Etiqueta corta para el selector de capítulos. */
 export function chapterShort(year: number): string {
   if (year < 0) return 'Antes'
-  if (year === 0) return 'Primer año'
-  return year === 1 ? '1 año' : `${year} años`
+  if (year < ORDINAL.length) return `${ORDINAL[year][0].toUpperCase()}${ORDINAL[year].slice(1)} año`
+  return `${year}–${year + 1} años`
 }
 
 /** Meses de un capítulo que ya han empezado (el primer año incluye «Recién nacida»). */
@@ -166,6 +166,9 @@ export function highlightOf(birth: IsoDate, today: IsoDate, entries: AnyEntry[])
 export const yearsAgoLabel = (n: number) => `Hace ${n} ${n === 1 ? 'año' : 'años'}`
 
 // ── Cumpleaños: carta y entrevista ────────────────────────────────────────
+
+/** «del primer año», «de los 3 años»: el cumpleaños dicho de forma que no salga «de los 1 años». */
+export const ofAge = (years: number, of: 'de los' | 'de sus') => (years === 1 ? 'del primer año' : `${of} ${years} años`)
 
 /** Desde qué edad se propone la entrevista de cumpleaños. */
 export const INTERVIEW_FROM_AGE = 3

@@ -126,7 +126,7 @@ export function EditorScreen() {
       setError(
         e instanceof GoneError
           ? 'Se ha borrado en el otro móvil mientras lo editabais, así que no se ha guardado encima. Lo escrito sigue aquí: copiad lo que queráis conservar y apuntadlo de nuevo.'
-          : 'No se ha podido guardar. Inténtalo de nuevo.',
+          : 'No se ha podido guardar. Probad otra vez.',
       )
       setSaving(false)
     }
@@ -179,7 +179,7 @@ function provisionalTitle(params: Record<string, string>, child: Entry<'child'>)
 function editorSkeleton(title: string) {
   return (
     <Screen title={title}>
-      <div className="editor editor--skeleton" role="status" aria-busy="true" aria-label="Llegando">
+      <div className="editor editor--skeleton" role="status" aria-busy="true" aria-label="Abriendo">
         {[0, 1, 2].map((i) => (
           <div key={i} className="field" aria-hidden="true">
             <span className="skeleton editor__skel-label" />

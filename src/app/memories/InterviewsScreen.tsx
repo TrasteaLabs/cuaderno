@@ -9,6 +9,7 @@ import { addMonths, formatLongDate, formatShortDate, today } from '../../domain/
 import { INTERVIEW_FROM_AGE } from '../../domain/memories'
 import { INTERVIEW_QUESTIONS } from '../../content/memoryPrompts'
 import type { Entry } from '../../domain/types'
+import { plural } from '../../domain/plural'
 import { useFileMap, useMemories } from './parts'
 import { ThumbRow } from '../../ui/rows'
 import { to } from '../../domain/paths'
@@ -32,11 +33,11 @@ export function InterviewsScreen() {
 
       {canStart && (
         <button className="btn btn--primary btn--block" onClick={() => nav.push(to.create('interview', { age: years }))}>
-          <Icon name="mic" size="md" /> Hacer la de sus {years} años
+          <Icon name="mic" size="md" /> Hacer la de sus {plural(years, 'año', 'años')}
         </button>
       )}
       {years < INTERVIEW_FROM_AGE && interviews.length === 0 && (
-        <EmptyState icon={<Icon name="mic" size="xl" />} title={`La primera entrevista, el ${formatLongDate(addMonths(birth, INTERVIEW_FROM_AGE * 12))}.`} />
+        <EmptyState icon={<Icon name="mic" size="xl" />} title={`La primera, a los ${INTERVIEW_FROM_AGE} años`} text={`El ${formatLongDate(addMonths(birth, INTERVIEW_FROM_AGE * 12))}`} />
       )}
 
       {interviews.length > 0 && (
@@ -45,8 +46,8 @@ export function InterviewsScreen() {
             <ThumbRow
               key={i.id}
               icon={<Icon name="mic" size="lg" />}
-              title={`Sus ${i.data.age} años`}
-              sub={`${i.date ? formatShortDate(i.date) : ''} · ${i.data.answers.filter((a) => a.text || a.audioFileId).length} respuestas`}
+              title={i.data.age === 1 ? 'Su primer año' : `Sus ${i.data.age} años`}
+              sub={`${i.date ? formatShortDate(i.date) : ''} · ${plural(i.data.answers.filter((a) => a.text || a.audioFileId).length, 'respuesta', 'respuestas')}`}
               onClick={() => nav.push(to.entry(i.id))}
             />
           ))}
@@ -72,10 +73,10 @@ export function InterviewsScreen() {
               const audio = a?.audioFileId ? files.get(a.audioFileId) : null
               return (
                 <li key={i.id} className="answer-row">
-                  <span className="answer-row__age">{i.data.age} años</span>
+                  <span className="answer-row__age">{plural(i.data.age, 'año', 'años')}</span>
                   <span className="answer-row__main">
                     <span className="answer-row__text">{a?.text || (audio ? '' : 'Sin responder')}</span>
-                    {audio && <AudioPlayer file={audio} label={`su respuesta a los ${i.data.age} años`} />}
+                    {audio && <AudioPlayer file={audio} label={`su respuesta ${i.data.age === 1 ? 'al primer año' : `a los ${i.data.age} años`}`} />}
                   </span>
                 </li>
               )

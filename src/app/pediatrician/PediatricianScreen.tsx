@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { fichaValues, redactFicha } from '../../assistant/ficha'
 import { formatAge } from '../../domain/age'
-import { addDays, diffDays, formatCompactDate, formatDuration, formatShortDate, today as todayOf, weekday } from '../../domain/dates'
+import { addDays, formatCompactDate, formatDuration, formatShortDate, today as todayOf, weekday } from '../../domain/dates'
 import { formatPercentile, INDICATORS, whoSource } from '../../domain/growth'
+import { formatMeasure, visitKindLabel } from '../../domain/kinds'
 import { to } from '../../domain/paths'
 import { buildSummary, clampPeriodStart, defaultPeriodStart, MIN_SLEEP_DAYS, summaryText, type PediatricianSummary, type SummaryGrowthRow } from '../../domain/pediatrician'
 import type { IsoDate } from '../../domain/types'
@@ -20,6 +21,7 @@ import { ShareButton } from './ShareDialog'
 import { ShowCover } from './ShowCover'
 import { SummaryList, SummaryRow, SummarySection } from './SummarySection'
 import './pediatrician.css'
+import { READ_FAILED } from '../../ui/text'
 
 /**
  * «Para el pediatra» (`/pediatra`, 006 P6, H16–H18, H21; diseno.md › A · Cuadro): una pantalla de consulta con el
@@ -32,7 +34,7 @@ import './pediatrician.css'
  * números de la Ficha por si una duda lleva uno escrito). El párrafo de la IA vive aquí, en memoria: no se guarda.
  */
 
-const MEASURE_LABEL: Record<SummaryGrowthRow['indicator'], string> = { weight: 'Peso', length: 'Longitud', head: 'Perímetro de la cabeza' }
+const MEASURE_LABEL: Record<SummaryGrowthRow['indicator'], string> = { weight: 'Peso', length: 'Longitud', head: 'Perímetro craneal' }
 
 const num = (v: number, decimals: number) => v.toLocaleString('es-ES', { maximumFractionDigits: decimals })
 /** «jue 3 dic»: el día de la semana corto y la fecha, sin año si es el de hoy. */
@@ -82,7 +84,7 @@ export function PediatricianScreen() {
   const failed = (!!visits.error && !visits.data) || (!!data.error && !data.data)
   const summary = data.data ?? null
   const visit = visitId ? (visits.data?.find((v) => v.id === visitId && v.date) ?? null) : null
-  const sub = visit ? `${visit.data.title} · ${dayLabel(visit.date!, now)}${visit.time ? `, ${visit.time}` : ''}` : born ? formatAge(birth, today) : null
+  const sub = visit ? `${visit.data.title || visitKindLabel(visit)} · ${dayLabel(visit.date!, now)}${visit.time ? `, ${visit.time}` : ''}` : born ? formatAge(birth, today) : null
 
   const ficha = fichaValues(child)
   const visitTitle = visit?.data.title
@@ -95,7 +97,7 @@ export function PediatricianScreen() {
     if (draft !== null) setDraft(null)
   }
 
-  const periodText = !from ? null : chosen === 'visit' && def?.visit ? `Desde el ${date(from)} · ${def.visit.data.title}` : chosen === 'birth' ? `Desde que nació, el ${date(from)}` : `Desde el ${date(from)} · una fecha elegida`
+  const periodText = !from ? null : chosen === 'visit' && def?.visit ? `Desde el ${date(from)} · ${def.visit.data.title || visitKindLabel(def.visit)}` : chosen === 'birth' ? `Desde que nació, el ${date(from)}` : `Desde el ${date(from)} · una fecha elegida`
 
   return (
     <Screen title="Para el pediatra">
@@ -107,7 +109,7 @@ export function PediatricianScreen() {
           <Icon name="error" size="lg" />
           <p>
             <strong>No se ha podido leer el cuaderno</strong>
-            <span className="muted">Vuestros datos no se han tocado: cerrad la app y volved a abrirla.</span>
+            <span className="muted">{READ_FAILED}</span>
           </p>
         </div>
       ) : !born ? (
@@ -122,7 +124,7 @@ export function PediatricianScreen() {
                 <Icon name="expand_more" size="sm" />
               </button>
               <p className="ped-line muted">
-                Lo calcula la app con lo apuntado hasta hoy, {dayLabel(today, now)} ({summary?.days ?? diffDays(from, today)} días). No valora nada.
+                Cifras de lo apuntado hasta hoy, sin valoraciones.
               </p>
             </>
           )}
@@ -176,7 +178,7 @@ const withStop = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`)
 /** Mientras se lee: el periodo llega primero; el bloque de redactar y los apartados, en esqueletos de su tamaño. */
 function Skeleton({ draft }: { draft: boolean }) {
   return (
-    <div className="ped-skeleton" role="status" aria-busy="true" aria-label="El resumen, llegando">
+    <div className="ped-skeleton" role="status" aria-busy="true" aria-label="Preparando el resumen">
       {/* Con el asistente activado, también el bloque de redactar, de su tamaño (diseño › «Estados»). */}
       {draft && <span className="skeleton ped-skeleton__draft" aria-hidden="true" />}
       {[0, 1, 2, 3].map((i) => (
@@ -197,10 +199,10 @@ function Sections({ s, from, date, onOpen }: { s: PediatricianSummary; from: Iso
     <SummarySection title="Medidas" empty={s.growth.length ? null : `No hay medidas apuntadas ${since}.`} source={sex ? `Percentiles: ${whoSource(sex).title} (consultado el ${formatShortDate(whoSource(sex).retrievedAt as IsoDate)}). Las mismas cifras que en Crecimiento.` : 'Sin percentiles: en su Ficha no pone si es niña o niño.'}>
       <SummaryList label="Medidas">
         {s.growth.map((g) => {
-          const { unit, decimals } = INDICATORS[g.indicator]
+          const { unit } = INDICATORS[g.indicator]
           const lines = [[date(g.date), g.percentile != null ? formatPercentile(g.percentile) : null].filter(Boolean).join(' · ')]
-          if (g.diff != null && g.diffFrom) lines.push(`${g.diff >= 0 ? '+' : '−'}${num(Math.abs(g.diff), decimals)} ${unit} desde el ${date(g.diffFrom)}`)
-          return <SummaryRow key={g.indicator} cat="growth" icon={<Icon name="straighten" size="lg" />} title={`${MEASURE_LABEL[g.indicator]} · ${num(g.value, decimals)} ${unit}`} lines={lines} onClick={() => onOpen(to.growth)} />
+          if (g.diff != null && g.diffFrom) lines.push(`${g.diff >= 0 ? '+' : '−'}${formatMeasure(g.indicator, Math.abs(g.diff))} ${unit} desde el ${date(g.diffFrom)}`)
+          return <SummaryRow key={g.indicator} cat="growth" icon={<Icon name="straighten" size="lg" />} title={`${MEASURE_LABEL[g.indicator]} · ${formatMeasure(g.indicator, g.value)} ${unit}`} lines={lines} onClick={() => onOpen(to.growth)} />
         })}
       </SummaryList>
     </SummarySection>
@@ -213,7 +215,7 @@ function Sections({ s, from, date, onOpen }: { s: PediatricianSummary; from: Iso
       <SummarySection title="Vacunas" empty={s.vaccines.given.length ? null : `Ninguna puesta ${since}.`}>
         <SummaryList label="Vacunas puestas">
           {s.vaccines.given.map((v) => (
-            <SummaryRow key={v.date} cat="health" icon={<Icon name="syringe" size="lg" />} title={v.names.join(', ')} lines={[`Puesta el ${date(v.date)}`]} onClick={() => onOpen(to.vaccines)} />
+            <SummaryRow key={v.date} cat="health" icon={<Icon name="syringe" size="lg" />} title={v.names.join(', ')} lines={[`${v.names.length > 1 ? 'Puestas' : 'Puesta'} el ${date(v.date)}`]} onClick={() => onOpen(to.vaccines)} />
           ))}
         </SummaryList>
       </SummarySection>
@@ -227,7 +229,7 @@ function Sections({ s, from, date, onOpen }: { s: PediatricianSummary; from: Iso
                 cat="health"
                 icon={<Icon name="syringe" size="lg" />}
                 title={v.names.join(', ')}
-                lines={[v.date <= s.to ? `Sin registrar · desde el ${date(v.date)}` : `A partir del ${date(v.date)}`]}
+                lines={[v.date <= s.to ? `Sin apuntar · desde el ${date(v.date)}` : `A partir del ${date(v.date)}`]}
                 onClick={() => onOpen(to.vaccines)}
               />
             ))}
@@ -254,10 +256,10 @@ function Sections({ s, from, date, onOpen }: { s: PediatricianSummary; from: Iso
               <Stat value={formatDuration(sleep.hoursPerDay * 60)} label="de sueño al día" />
             </li>
             <li>
-              <Stat value={num(sleep.napsPerDay, 1)} label="siestas al día" />
+              <Stat value={num(sleep.napsPerDay, 1)} label={num(sleep.napsPerDay, 1) === '1' ? 'siesta al día' : 'siestas al día'} />
             </li>
             <li>
-              <Stat value={num(sleep.wakesPerNight, 1)} label="despertares por noche" />
+              <Stat value={num(sleep.wakesPerNight, 1)} label={num(sleep.wakesPerNight, 1) === '1' ? 'despertar por noche' : 'despertares por noche'} />
             </li>
           </ul>
         )}

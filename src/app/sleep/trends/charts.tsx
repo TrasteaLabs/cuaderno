@@ -1,5 +1,5 @@
 import { useId, useRef, type ReactNode } from 'react'
-import { useSvgTextScale } from '../../../ui/svgScale'
+import { textZoom, useSvgTextScale } from '../../../ui/svgScale'
 
 /**
  * Gráficas de Tendencias (D54), al estilo de Napper y con la estética de noche (D52): líneas
@@ -12,8 +12,26 @@ import { useSvgTextScale } from '../../../ui/svgScale'
  */
 
 const W = 320
-const H = 176
-const PAD = { l: 44, r: 8, t: 10, b: 34 }
+
+/** Lo que ocupa la letra de los ejes, que crece con la del sistema (028): con `k` 1, 176 de alto; con 2, la letra doble cabe. */
+function geometry(k = textZoom()) {
+  const PAD = { l: 6 + 38 * k, r: 8, t: 4 + 6 * k, b: 8 + 26 * k }
+  /** Los puntos, metidos hacia dentro: la fecha de abajo, centrada en ellos, no pisa el eje ni se sale. */
+  const inset = 16 * k
+  return {
+    k,
+    PAD,
+    H: PAD.t + PAD.b + 132 + 24 * (k - 1),
+    /** Con la letra grande no caben todas las fechas: se escribe una de cada tantas. */
+    every: (gap: number) => Math.max(1, Math.ceil((30 * k) / gap - 0.01)),
+    /** Lo que se aparta la gráfica a la derecha para los nombres de sus líneas. */
+    namesR: 10 + 24 * k,
+    /** Lo que se separan, como poco, dos nombres al final de sus líneas. */
+    nameGap: 14 * k,
+    xAt: (i: number, n: number, right = PAD.r) => PAD.l + (n === 1 ? (W - PAD.l - right) / 2 : inset + (i * (W - PAD.l - right - 2 * inset)) / (n - 1)),
+  }
+}
+type Geometry = ReturnType<typeof geometry>
 
 export type Tone = 'night' | 'nap' | 'nap2' | 'nap3' | 'nap4'
 /** El tono de cada siesta (o rato despierta) por orden: primera, segunda, tercera, cuarta… Del mismo color. */
@@ -79,7 +97,7 @@ function smooth(pts: ([number, number] | null)[]) {
  * La media del periodo como línea de referencia, con su nombre encima a la derecha. En las líneas, la raya va debajo
  * de los datos (`only="line"`) y el nombre encima, con halo (`only="name"`), para que ningún dato lo tape.
  */
-function AvgLine({ at, right = PAD.r, only }: { at: number; right?: number; only?: 'line' | 'name' }) {
+function AvgLine({ g: { PAD }, at, right = PAD.r, only }: { g: Geometry; at: number; right?: number; only?: 'line' | 'name' }) {
   return (
     <g className="tchart__avg">
       {only !== 'name' && <line x1={PAD.l} x2={W - right} y1={at} y2={at} />}
@@ -92,9 +110,10 @@ function AvgLine({ at, right = PAD.r, only }: { at: number; right?: number; only
   )
 }
 
-function Frame({ axis, ticks, y, fmt, children, label, right = PAD.r }: { axis: Axis; ticks: number[]; y: (v: number) => number; fmt: (v: number) => string; children: ReactNode; label: string; right?: number }) {
+function Frame({ g: { H, PAD, k, xAt, every }, axis, ticks, y, fmt, children, label, right = PAD.r }: { g: Geometry; axis: Axis; ticks: number[]; y: (v: number) => number; fmt: (v: number) => string; children: ReactNode; label: string; right?: number }) {
   const n = axis.labels.length
-  const x = (i: number) => PAD.l + (n === 1 ? (W - PAD.l - right) / 2 : (i * (W - PAD.l - right)) / (n - 1))
+  const x = (i: number) => xAt(i, n, right)
+  const step = n > 1 ? every(x(1) - x(0)) : 1
   const svg = useRef<SVGSVGElement>(null)
   useSvgTextScale(svg)
   return (
@@ -107,10 +126,10 @@ function Frame({ axis, ticks, y, fmt, children, label, right = PAD.r }: { axis: 
           </text>
         </g>
       ))}
-      {axis.labels.map(([a, b], i) => (
-        <text key={i} x={x(i)} y={H - PAD.b + 14} className="tchart__x">
+      {axis.labels.map(([a, b], i) => i % step === 0 && (
+        <text key={i} x={x(i)} y={H - PAD.b + 2 + 12 * k} className="tchart__x">
           <tspan x={x(i)}>{a}</tspan>
-          <tspan x={x(i)} dy="12">
+          <tspan x={x(i)} dy={12 * k}>
             {b}
           </tspan>
         </text>
@@ -119,12 +138,6 @@ function Frame({ axis, ticks, y, fmt, children, label, right = PAD.r }: { axis: 
     </svg>
   )
 }
-
-const xAt = (i: number, n: number, right = PAD.r) => PAD.l + (n === 1 ? (W - PAD.l - right) / 2 : (i * (W - PAD.l - right)) / (n - 1))
-/** Lo que se aparta la gráfica a la derecha para los nombres de sus líneas. */
-const NAMES_R = 34
-/** Lo que se separan, como poco, dos nombres al final de sus líneas. */
-const NAME_GAP = 14
 
 /**
  * Una o varias líneas por día (o semana), suaves y con brillo. `avg`, la media del periodo, va como línea de
@@ -135,10 +148,12 @@ export function LineChart({ axis, series, unit = 'min', fmt, label, zero = false
   const all = series.flatMap((s) => s.values.filter((v): v is number => v != null))
   if (!all.length) return <Empty />
   const { lo, hi, ticks } = scale(avg != null ? [...all, avg] : all, unit, zero)
+  const g = geometry()
+  const { H, PAD, xAt } = g
   const y = (v: number) => PAD.t + (1 - (v - lo) / (hi - lo)) * (H - PAD.t - PAD.b)
   const n = axis.labels.length
   const named = series.some((s) => s.name)
-  const right = named ? NAMES_R : PAD.r
+  const right = named ? g.namesR : PAD.r
   // El nombre de cada línea, a la altura de su último punto; si dos se pisan, se separan hacia abajo.
   const names = series
     .map((s) => {
@@ -147,11 +162,11 @@ export function LineChart({ axis, series, unit = 'min', fmt, label, zero = false
     })
     .filter((v): v is { name: string; tone: Tone; y: number } => !!v)
     .sort((a, b) => a.y - b.y)
-  for (let i = 1; i < names.length; i++) if (names[i].y - names[i - 1].y < NAME_GAP) names[i].y = names[i - 1].y + NAME_GAP
+  for (let i = 1; i < names.length; i++) if (names[i].y - names[i - 1].y < g.nameGap) names[i].y = names[i - 1].y + g.nameGap
   // Si al separarlos el último se sale por debajo del dibujo, se suben todos desde abajo.
-  for (let i = names.length - 1, max = H - PAD.b; i >= 0; i--, max -= NAME_GAP) names[i].y = Math.min(names[i].y, max)
+  for (let i = names.length - 1, max = H - PAD.b; i >= 0; i--, max -= g.nameGap) names[i].y = Math.min(names[i].y, max)
   return (
-    <Frame axis={axis} ticks={ticks} y={y} fmt={fmt} label={label} right={right}>
+    <Frame g={g} axis={axis} ticks={ticks} y={y} fmt={fmt} label={label} right={right}>
       <defs>
         {series.map((s) => (
           <linearGradient key={s.tone} id={`${gid}-${s.tone}`} x1="0" x2="0" y1="0" y2="1">
@@ -161,7 +176,7 @@ export function LineChart({ axis, series, unit = 'min', fmt, label, zero = false
         ))}
       </defs>
       {/* Debajo de las líneas, y solo con dos puntos o más: con uno, la media es el propio punto y lo taparía. */}
-      {avg != null && all.length > 1 && <AvgLine at={y(avg)} right={right} only="line" />}
+      {avg != null && all.length > 1 && <AvgLine g={g} at={y(avg)} right={right} only="line" />}
       {series.map((s) => {
         const pts = s.values.map((v, i) => (v == null ? null : ([xAt(i, n, right), y(v)] as [number, number])))
         const runs = smooth(pts)
@@ -179,7 +194,7 @@ export function LineChart({ axis, series, unit = 'min', fmt, label, zero = false
           {l.name}
         </text>
       ))}
-      {avg != null && all.length > 1 && <AvgLine at={y(avg)} right={right} only="name" />}
+      {avg != null && all.length > 1 && <AvgLine g={g} at={y(avg)} right={right} only="name" />}
     </Frame>
   )
 }
@@ -189,16 +204,18 @@ export function BarChart({ axis, values, tone = 'night', fmt, label, unit = 'n',
   const all = values.filter((v): v is number => v != null)
   if (!all.length) return <Empty />
   const { lo, hi, ticks } = scale(avg != null ? [...all, avg] : all, unit, true)
+  const g = geometry()
+  const { H, PAD, xAt } = g
   const y = (v: number) => PAD.t + (1 - (v - lo) / (hi - lo)) * (H - PAD.t - PAD.b)
   const n = axis.labels.length
   const bw = Math.min(22, ((W - PAD.l - PAD.r) / n) * 0.55)
   return (
-    <Frame axis={axis} ticks={ticks} y={y} fmt={fmt} label={label}>
+    <Frame g={g} axis={axis} ticks={ticks} y={y} fmt={fmt} label={label}>
       {values.map((v, i) =>
         v == null ? null : <rect key={i} x={xAt(i, n) - bw / 2} y={y(v)} width={bw} height={Math.max(0, y(lo) - y(v))} rx={Math.min(6, bw / 2)} className={`tchart__bar is-${tone}`} />,
       )}
       {/* Por encima de las barras, para leerla; con una sola, la media es la propia barra. */}
-      {avg != null && all.length > 1 && <AvgLine at={y(avg)} />}
+      {avg != null && all.length > 1 && <AvgLine g={g} at={y(avg)} />}
     </Frame>
   )
 }
@@ -210,8 +227,10 @@ export function StackedBars({ groups, fmt, label }: { groups: { label: [string, 
   if (!groups.length) return <Empty />
   const totals = groups.map((g) => g.parts.reduce((a, b) => a + b, 0))
   const { lo, hi, ticks } = scale(totals, 'min', true)
+  const { H, PAD, k: zoom, every } = geometry()
   const y = (v: number) => PAD.t + (1 - (v - lo) / (hi - lo)) * (H - PAD.t - PAD.b)
   const n = groups.length
+  const step = every((W - PAD.l - PAD.r) / n)
   const gx = (i: number) => PAD.l + ((i + 0.5) * (W - PAD.l - PAD.r)) / n
   return (
     <svg ref={svg} className="tchart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
@@ -233,12 +252,14 @@ export function StackedBars({ groups, fmt, label }: { groups: { label: [string, 
               acc += p
               return r
             })}
-            <text x={gx(i)} y={H - PAD.b + 14} className="tchart__x">
-              <tspan x={gx(i)}>{g.label[0]}</tspan>
-              <tspan x={gx(i)} dy="12">
-                {g.label[1]}
-              </tspan>
-            </text>
+            {i % step === 0 && (
+              <text x={gx(i)} y={H - PAD.b + 2 + 12 * zoom} className="tchart__x">
+                <tspan x={gx(i)}>{g.label[0]}</tspan>
+                <tspan x={gx(i)} dy={12 * zoom}>
+                  {g.label[1]}
+                </tspan>
+              </text>
+            )}
           </g>
         )
       })}
@@ -253,6 +274,7 @@ export function Donut({ parts, center, sub, label }: { parts: { tone: Tone; valu
   const total = parts.reduce((a, b) => a + b.value, 0)
   if (!total) return <Empty />
   const R = 62
+  const zoom = textZoom()
   const C = 2 * Math.PI * R
   // Cada parte empieza donde acaba la anterior.
   const arcs: { tone: Tone; len: number; off: number }[] = []
@@ -268,10 +290,10 @@ export function Donut({ parts, center, sub, label }: { parts: { tone: Tone; valu
       {arcs.map((a) => (
         <circle key={a.tone} cx="80" cy="80" r={R} className={`tdonut__part is-${a.tone}`} strokeDasharray={`${Math.max(0, a.len - 6)} ${C}`} strokeDashoffset={-a.off} transform="rotate(-90 80 80)" />
       ))}
-      <text x="80" y="76" className="tdonut__big">
+      <text x="80" y={88 - 12 * zoom} className="tdonut__big">
         {center}
       </text>
-      <text x="80" y="98" className="tdonut__sub">
+      <text x="80" y={88 + 10 * zoom} className="tdonut__sub">
         {sub}
       </text>
     </svg>
@@ -286,23 +308,28 @@ export function DayRows({ rows, from, to, ticks, tickFmt, label }: { rows: { lab
   const svg = useRef<SVGSVGElement>(null)
   useSvgTextScale(svg)
   if (!rows.length) return <Empty />
-  const L = 48
+  const zoom = textZoom()
+  const L = 8 + 40 * zoom
   const RW = W - L - 8
-  const rowH = 18
-  const h = 22 + rows.length * rowH + 4
+  const rowH = 4 + 14 * zoom
+  const top = 8 + 14 * zoom
+  const h = top + rows.length * rowH + 4
   const x = (v: number) => L + ((Math.min(Math.max(v, from), to) - from) / (to - from)) * RW
+  const step = ticks.length > 1 ? geometry(zoom).every(x(ticks[1]) - x(ticks[0])) : 1
   return (
     <svg ref={svg} className="tchart" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={label}>
-      {ticks.map((t) => (
+      {ticks.map((t, i) => (
         <g key={t}>
-          <text x={x(t)} y={10} className="tchart__x">
-            {tickFmt(t)}
-          </text>
-          <line x1={x(t)} x2={x(t)} y1={18} y2={h - 4} className="tchart__grid" />
+          {i % step === 0 && (
+            <text x={x(t)} y={10 * zoom} className="tchart__x">
+              {tickFmt(t)}
+            </text>
+          )}
+          <line x1={x(t)} x2={x(t)} y1={top - 4} y2={h - 4} className="tchart__grid" />
         </g>
       ))}
       {rows.map((r, i) => {
-        const cy = 22 + i * rowH + rowH / 2
+        const cy = top + i * rowH + rowH / 2
         return (
           <g key={r.label}>
             <text x={L - 8} y={cy} className="tchart__y">
@@ -334,5 +361,5 @@ export function Legend({ items }: { items: { tone: Tone; text: string }[] }) {
 }
 
 function Empty() {
-  return <p className="tchart__empty">Sin días enteros apuntados.</p>
+  return <p className="tchart__empty">Aún no hay ningún día completo.</p>
 }

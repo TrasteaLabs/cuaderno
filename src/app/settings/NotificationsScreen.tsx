@@ -32,10 +32,10 @@ export function activeReminders(sleep: SleepReminderPrefs, food: FoodReminderPre
     cal.vaccines && 'vacunas',
     cal.procedures && 'plazos',
     cal.photos && 'fotos del mes',
-    sleep.forgotten && 'cronómetro olvidado',
-    sleep.noLogHours && `sin sueño en ${sleep.noLogHours} h`,
-    sleep.longSleepHours && `duerme más de ${sleep.longSleepHours} h`,
-    food.followUp && '¿qué tal le sentó?',
+    sleep.forgotten && 'sueño sin cerrar',
+    sleep.noLogHours && 'sin apuntar sueño',
+    sleep.longSleepHours && 'sueño largo',
+    food.followUp && 'reacción a alimentos',
     food.weekly && 'idea semanal',
   ].filter(Boolean) as string[]
 }
@@ -113,6 +113,24 @@ export function NotificationsScreen() {
     void syncCalendarReminders(store, child)
   }
 
+  // También avisa en Hoy: es el único que hace algo en la web.
+  const forgottenSwitch = (
+    <Switch label="Sueño sin cerrar" detail={`Siesta de más de ${FORGOTTEN_NAP_HOURS} h o noche de más de ${FORGOTTEN_NIGHT_HOURS} h`} checked={sleep.forgotten} onChange={(on) => void setSleep({ forgotten: on })} />
+  )
+  if (!Capacitor.isNativePlatform()) {
+    return (
+      <Screen title="">
+        <h1 className="page-title">Notificaciones</h1>
+        <p className="page-subtitle">Solo llegan en Android.</p>
+        <Section kicker="Aviso en Hoy">
+          <ul className="group">
+            <li>{forgottenSwitch}</li>
+          </ul>
+        </Section>
+      </Screen>
+    )
+  }
+
   const widgetOn = widget !== 'never'
   const sheets: Record<Exclude<Editing, null>, { title: string; on: boolean; set: (on: boolean) => void; note?: string; body: ReactNode }> = {
     citas: {
@@ -136,7 +154,7 @@ export function NotificationsScreen() {
       body: <ChoiceChips label="Después de" options={[3, 4, 6].map((h) => ({ value: h, label: `${h} h` }))} value={sleep.noLogHours ?? NO_LOG_DEFAULT} onChange={(v) => v && void setSleep({ noLogHours: Number(v) })} />,
     },
     duerme: {
-      title: 'Si duerme más de…',
+      title: 'Sueño muy largo',
       on: !!sleep.longSleepHours,
       set: (on) => void setSleep({ longSleepHours: on ? LONG_SLEEP_DEFAULT : null }),
       // El descargo médico va en la fila, a la vista antes de encenderlo (014); aquí no se repite.
@@ -192,7 +210,7 @@ export function NotificationsScreen() {
         <ul className="group">
           {sleepWidgetAvailable() && row('vista', widget === 'asleep' ? 'Mientras duerme' : 'Siempre')}
           <li>
-            <Switch label="Cronómetro olvidado" detail={`Siesta de más de ${FORGOTTEN_NAP_HOURS} h o noche de más de ${FORGOTTEN_NIGHT_HOURS} h`} checked={sleep.forgotten} onChange={(on) => void setSleep({ forgotten: on })} />
+            {forgottenSwitch}
           </li>
           {row('apuntar', `Después de ${sleep.noLogHours ?? NO_LOG_DEFAULT} h sin apuntar`)}
           {row('duerme', `${sleep.longSleepHours ?? LONG_SLEEP_DEFAULT} h · solo si os lo ha indicado vuestro pediatra`)}

@@ -1,6 +1,7 @@
 import { PROCEDURE_TEMPLATES, PROCEDURES_REVIEWED_AT, RETIRED_TEMPLATE_IDS, templateById, type ProcedureTemplate } from '../content/procedures'
 import { AID_TERRITORIES, aidById } from '../content/aids'
-import { homeOf, type Home } from './region'
+import { AID_STATUS_LABEL, PROCEDURE_STATUS_LABEL } from './labels'
+import { homeOf, type Home, type Region } from './region'
 import { monthBirthday } from './age'
 import { addDays } from './dates'
 import type { ChildData, Entry, IsoDate, ProcedureData, ProcedureStatus } from './types'
@@ -53,6 +54,9 @@ export function bornInWindow(aidId: string, child: ChildData): boolean | null {
 /** Un trámite que sigue una ayuda (D48): sale en Papeles → Ayudas, no en Trámites. */
 export const isAidProcedure = (p: Entry<'procedure'>) => !!aidById(p.data.templateId)
 
+/** Cómo se llama su estado: el de una ayuda si sigue una, o el de cualquier trámite. */
+export const statusLabel = (p: Pick<ProcedureData, 'templateId'>, status: ProcedureStatus) => (aidById(p.templateId) ? AID_STATUS_LABEL : PROCEDURE_STATUS_LABEL)[status]
+
 /** Trámites de plantillas retiradas (el VRS): se conservan, pero no se muestran ni avisan. */
 export const isRetired = (p: Entry<'procedure'>) => !!p.data.templateId && RETIRED_TEMPLATE_IDS.includes(p.data.templateId)
 
@@ -89,9 +93,13 @@ export function blockedBy(p: Entry<'procedure'>, all: Entry<'procedure'>[]): Ent
 }
 
 /** Números de la Ficha (D57): cómo se llaman, y de qué trámite sale cada uno cuando se apunta su resultado. */
-export const ID_LABELS = ['NUHSA (tarjeta sanitaria)', 'NUSS (Seguridad Social)', 'DNI', 'Pasaporte', 'Nº de inscripción del Registro Civil'] as const
-const ID_FROM_TEMPLATE: Record<string, (typeof ID_LABELS)[number]> = {
-  'tarjeta-sanitaria-pediatra': 'NUHSA (tarjeta sanitaria)',
+/** El número de la tarjeta sanitaria: NUHSA solo en Andalucía; fuera, el CIP; sin decir dónde viven, sin siglas. */
+const healthCardLabel = (region: Region | null) => (region === 'andalucia' ? 'NUHSA (tarjeta sanitaria)' : region ? 'Tarjeta sanitaria (CIP)' : 'Tarjeta sanitaria')
+/** La europea es otra tarjeta, con otro número. */
+export const isHealthCard = (label: string) => /^(nuhsa|tarjeta sanitaria(?! europea))/i.test(label.trim())
+export const idLabels = (region: Region | null): string[] => [healthCardLabel(region), 'NUSS (Seguridad Social)', 'DNI', 'Pasaporte', 'Nº de inscripción del Registro Civil']
+const ID_FROM_TEMPLATE: Record<string, string> = {
+  'tarjeta-sanitaria-pediatra': 'tarjeta',
   'alta-beneficiaria-ss': 'NUSS (Seguridad Social)',
   dni: 'DNI',
   pasaporte: 'Pasaporte',
@@ -115,10 +123,11 @@ export function fichaIds(child: ChildData, procedures: Entry<'procedure'>[]): Fi
   const norm = (s: string) => s.trim().toLowerCase()
   const fromProcs: FichaId[] = []
   for (const p of procedures) {
-    const label = p.data.templateId ? ID_FROM_TEMPLATE[p.data.templateId] : undefined
+    const from = p.data.templateId ? ID_FROM_TEMPLATE[p.data.templateId] : undefined
+    const label = from === 'tarjeta' ? healthCardLabel(homeOf({ data: child }).region) : from
     const value = p.data.result?.trim()
     if (!label || !value || p.data.status === 'no_aplica') continue
-    if (own.some((i) => norm(i.label) === norm(label) || norm(i.value) === norm(value))) continue
+    if (own.some((i) => norm(i.label) === norm(label) || (isHealthCard(label) && isHealthCard(i.label)) || norm(i.value) === norm(value))) continue
     if (fromProcs.some((i) => i.label === label)) continue
     fromProcs.push({ label, value, procedureId: p.id })
   }

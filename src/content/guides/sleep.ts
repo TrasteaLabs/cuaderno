@@ -60,7 +60,7 @@ export const DORMIR_SEGURO: Article = {
               text: { text: 'No, si se da cualquiera de estas situaciones:', from: 'No hacer colecho si' },
               list: [
                 'Tiene menos de 3 meses.',
-                'Fue prematura o nació con bajo peso.',
+                'Nacimiento prematuro o bajo peso.',
                 'Algún adulto fuma o ha tomado alcohol, drogas o sedantes.',
                 'Estáis muy cansados.',
                 'La superficie es blanda.',
@@ -122,7 +122,7 @@ export const DORMIR_SEGURO: Article = {
       id: 'en-cuenta',
       title: 'Para tener en cuenta',
       blocks: [
-        { type: 'p', parts: [{ lead: 'Si fue prematura', text: ', estas pautas valen hasta un año después de la fecha prevista de parto.', from: 'Prematuros: seguir estas pautas' }] },
+        { type: 'p', parts: [{ lead: 'Si nació antes de tiempo', text: ', estas pautas valen hasta un año después de la fecha prevista de parto.', from: 'Prematuros: seguir estas pautas' }] },
         { type: 'p', parts: [{ lead: 'Que las conozca todo el que cuide al bebé.', text: ' Compartidlas con todas las personas que se queden con el bebé.', from: 'Compartir estas pautas' }] },
       ],
     },
@@ -154,7 +154,7 @@ const SUENO_0_3: Article = {
   summary: 'Qué es normal de 0 a 3 meses',
   months: [0, 4],
   sections: [
-    { id: 'cuanto', title: 'Cuánto duerme', blocks: [{ type: 'hours', band: '0-3 meses' }] },
+    { id: 'cuanto', title: 'Cuánto duerme', blocks: [{ type: 'hours', band: '0–3 meses' }] },
     {
       id: 'horario',
       title: 'Sin horario todavía',

@@ -1,5 +1,6 @@
 import { addMonths, diffDays, fullMonths } from './dates'
 import type { IsoDate } from './types'
+import { plural } from './plural'
 
 export interface Age {
   days: number
@@ -21,8 +22,6 @@ export function ageAt(birth: IsoDate, at: IsoDate): Age {
     daysIntoMonth: days < 0 ? 0 : diffDays(addMonths(birth, months), at),
   }
 }
-
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
 
 /**
  * Edad como la diríais en voz alta:
@@ -49,10 +48,11 @@ export function formatAge(birth: IsoDate, at: IsoDate): string {
   return restMonths ? `${plural(a.years, 'año', 'años')} y ${plural(restMonths, 'mes', 'meses')}` : plural(a.years, 'año', 'años')
 }
 
-/** Edad corta para etiquetas: «3 sem», «5 m», «2 a 3 m». */
+/** Edad corta para etiquetas: «Al nacer», «3 sem», «5 m», «2 a 3 m». */
 export function formatAgeShort(birth: IsoDate, at: IsoDate): string {
   const a = ageAt(birth, at)
   if (a.days < 0) return '—'
+  if (a.days === 0) return 'Al nacer'
   if (a.days < 14) return `${a.days} d`
   if (a.months < 2 && a.days < 56) return `${a.weeks} sem`
   if (a.months < 24) return `${a.months} m`

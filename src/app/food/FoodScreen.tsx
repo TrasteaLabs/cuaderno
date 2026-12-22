@@ -1,7 +1,7 @@
 import { Icon } from '../../ui/icons/Icon'
 import { useMemo, useState } from 'react'
 import { useChild } from '../child'
-import { useLive } from '../services'
+import { useLiveOrFail } from '../services'
 import { useNav, useParams } from '../router'
 import { Screen, Section, EmptyState } from '../../ui/Screen'
 import { FoodPicto } from '../../ui/FoodPicto'
@@ -63,7 +63,7 @@ export function FoodScreen() {
   const realMonths = child.data.born === false ? -1 : ageAt(child.data.birthDate, today()).months
   // Siempre con su edad real (D26): ya no hay etapas en el listado.
   const months = realMonths
-  const { data } = useLive(({ store }) => store.list<'food_try'>({ types: ['food_try'], childId: child.id }), [child.id], ['food_try'])
+  const { data } = useLiveOrFail(({ store }) => store.list<'food_try'>({ types: ['food_try'], childId: child.id }), [child.id], ['food_try'])
   const history = useMemo(() => (food ? foodHistories((data ?? []).filter((t) => t.data.foodId === food.id)).get(food.id) : undefined), [data, food])
   const guide = useMemo(() => (food ? foodGuide(food) : null), [food])
   const lastForm = history ? [...history.tries].reverse().find((t) => t.data.form)?.data.form : undefined
@@ -189,7 +189,7 @@ export function FoodScreen() {
               </div>
             </div>
           ) : (
-            <p className="muted offer__none">Mirad lo de abajo.</p>
+            guide.prepare.length > 0 && <p className="muted offer__none">Abajo está cómo prepararlo.</p>
           )}
           {guide.safety.map((l) => (
             <p key={l.text} className="offer__safety">
@@ -239,7 +239,7 @@ export function FoodScreen() {
                   <button className="row" onClick={() => nav.push(to.entry(t.id))}>
                     <span className="row__main">
                       <span className="row__title">{formatShortDate(t.date!)}</span>
-                      <span className="row__sub">{[t.data.reaction ? REACTION_LABEL[t.data.reaction] : 'Falta anotar cómo fue', t.data.form].filter(Boolean).join(' · ')}</span>
+                      <span className="row__sub">{[t.data.reaction ? REACTION_LABEL[t.data.reaction] : 'Falta apuntar cómo fue', t.data.form].filter(Boolean).join(' · ')}</span>
                     </span>
                   </button>
                 </li>
@@ -247,7 +247,7 @@ export function FoodScreen() {
             </ul>
           </>
         ) : (
-          <p className="muted">Aquí irá cada vez.</p>
+          <p className="muted">Aquí quedará cada vez que lo pruebe.</p>
         )}
         <button className={`btn ${av.status === 'todavia' ? 'btn--secondary' : 'btn--primary'} btn--block`} style={{ marginTop: 16 }} onClick={apuntar}>
           <Icon name="add" size="md" /> Apuntar que lo ha probado

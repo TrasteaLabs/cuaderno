@@ -11,6 +11,7 @@ import { Sheet } from '../../ui/Sheet'
 import { layoutAlbum, mergeSelection, newAlbum, poolFor, recommendations, replaceInSelection, sectionsOf, YEAR_CAP, kindOf, type AlbumPage, type PoolPhoto } from '../../domain/album'
 import { yearRange, chapterLabel } from '../../domain/memories'
 import { today } from '../../domain/dates'
+import { plural } from '../../domain/plural'
 import type { AlbumData, Entry } from '../../domain/types'
 import { useAlbumWorld } from './data'
 import { AlbumPageView } from './AlbumPageView'
@@ -101,7 +102,7 @@ export function AlbumScreen() {
   if (!ready || !album || !layout)
     return (
       <Screen title="">
-        <div className="album-skel" role="status" aria-busy="true" aria-label="Llegando">
+        <div className="album-skel" role="status" aria-busy="true" aria-label="Abriendo">
           <span className="skeleton album-skel__title" />
           <span className="skeleton album-skel__sub" />
           <span className="skeleton album-skel__page" />
@@ -139,7 +140,7 @@ export function AlbumScreen() {
     setPrintKey((k) => k + 1)
   }
 
-  const subtitle = `${layout.pages.length} páginas · ${layout.photoCount} fotos · 21 × 21 cm`
+  const subtitle = `${layout.pages.length} páginas · ${plural(layout.photoCount, 'foto', 'fotos')} · 21 × 21 cm`
   return (
     <Screen
       title=""
@@ -220,12 +221,12 @@ export function AlbumScreen() {
           title="El PDF está listo"
           footer={
             <button className="btn btn--primary btn--block" onClick={() => void sharePdf(pdf.uri, album.title)}>
-              Guardar o mandar
+              Compartir
             </button>
           }
         >
           <p className="muted" style={{ marginTop: 0 }}>
-            {layout.pages.length} páginas · {(pdf.size / 1048576).toFixed(1).replace('.', ',')} MB. Al guardarlo o mandarlo, sale del móvil.
+            {layout.pages.length} páginas · {(pdf.size / 1048576).toFixed(1).replace('.', ',')} MB. Al compartirlo, sale del móvil.
           </p>
           <button className="btn btn--secondary btn--block" onClick={() => void openPdf(pdf.uri)}>
             Abrirlo
@@ -287,7 +288,7 @@ export function AlbumScreen() {
           onClose={() => setSettings(false)}
           onChange={(p) => update(p)}
           onReset={async () => {
-            const ok = await confirm({ title: '¿Volver a la selección de la app?', text: 'Se pierden los cambios y las páginas quitadas. Vuestros textos se conservan.', confirm: 'Volver a empezar' })
+            const ok = await confirm({ title: '¿Volver a las fotos que eligió Cuaderno?', text: 'Se pierden los cambios y las páginas quitadas. Vuestros textos se conservan.', confirm: 'Volver a empezar' })
             if (!ok) return
             const fresh = newAlbum(pool, { key: album.recommended ?? 'custom', kind, title: album.title, from: album.from, to: album.to, grouping }, birth)
             update({ selection: kind === 'custom' ? selection : fresh.selection, variants: {}, hidden: [] })
@@ -316,7 +317,7 @@ export function AlbumScreen() {
             const changed = sectionsChanged(selection, next)
             update({ selection: next })
             setPicking(false)
-            if (changed) toast(changed === 1 ? 'Rehecho 1 apartado' : `Rehechos ${changed} apartados`)
+            if (changed) toast(plural(changed, 'apartado recompuesto', 'apartados recompuestos'))
           }}
         />
       )}
@@ -380,10 +381,10 @@ function AlbumPrint({ pages, files, prefs, onReady }: { pages: AlbumPage[]; file
   )
 }
 
-/** «Guardar o mandar»: el menú de Android (Drive, WhatsApp, Archivos…). */
+/** «Compartir»: el menú de Android (Drive, WhatsApp, Archivos…). */
 async function sharePdf(uri: string, title: string) {
   const { Share } = await import('@capacitor/share')
-  await Share.share({ title, files: [uri], dialogTitle: 'Guardar o mandar el álbum' }).catch(() => undefined)
+  await Share.share({ title, files: [uri], dialogTitle: 'Compartir el álbum' }).catch(() => undefined)
 }
 
 /** Abrir el PDF con el visor del móvil (desde ahí también se puede imprimir). */

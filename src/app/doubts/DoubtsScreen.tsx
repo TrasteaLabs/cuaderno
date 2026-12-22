@@ -14,6 +14,7 @@ import { useChild } from '../child'
 import { useNav } from '../router'
 import { useLive } from '../services'
 import './doubts.css'
+import { READ_FAILED } from '../../ui/text'
 
 /**
  * Dudas (`/dudas`, 005 P7, H23; diseno.md › «Dudas»): las preguntas de crianza que el asistente guardó solas, de la más
@@ -50,12 +51,12 @@ export function DoubtsScreen() {
       {failed ? (
         <div className="doubts__error glass" role="alert">
           <Icon name="error" size="lg" />
-          <p>No se han podido leer las dudas. Vuestros datos no se han tocado: cerrad la app y volved a abrirla.</p>
+          <p>No se han podido leer las dudas. {READ_FAILED}</p>
         </div>
       ) : all && all.length === 0 ? (
         <EmptyState
           icon={<Icon name="help" size="xl" />}
-          title="Aún no hay dudas guardadas."
+          title="Aún no hay dudas guardadas"
           text={askButton ? undefined : 'El asistente está apagado en este móvil.'}
           action={
             askButton || (
@@ -123,7 +124,7 @@ function PediatricianRow({ marked, since, onOpen }: { marked: number; since: str
   const what = marked > 0 ? `${marked === 1 ? 'Esta duda' : `Estas ${marked} dudas`}, con sus medidas, vacunas, sueño y alimentos` : 'Sus medidas, vacunas, sueño y alimentos'
   return (
     <ul className="list group doubts__pediatrician">
-      <Row cat="health" icon={<Icon name="stethoscope" size="lg" />} title="Preparar lo del pediatra" sub={since ? `${what} desde el ${formatCompactDate(since)}` : what} onClick={onOpen} />
+      <Row cat="health" icon={<Icon name="stethoscope" size="lg" />} title="Preparar la consulta" sub={since ? `${what} desde el ${formatCompactDate(since)}` : what} onClick={onOpen} />
     </ul>
   )
 }

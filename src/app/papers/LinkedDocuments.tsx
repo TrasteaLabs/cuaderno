@@ -5,7 +5,7 @@ import { useLive, useServices } from '../services'
 import { useNav } from '../router'
 import { OptionSheet, PickerAction } from '../../ui/picker'
 import { formatCompactDate } from '../../domain/dates'
-import { visitKindLabel } from '../../domain/kinds'
+import { visitKindLabel, visitKindNote } from '../../domain/kinds'
 import type { Entry } from '../../domain/types'
 import { to } from '../../domain/paths'
 
@@ -55,7 +55,7 @@ export function LinkedDocuments({ entry }: { entry: Entry<'procedure'> | Entry<'
           ))}
         </ul>
       ) : (
-        <p className="quiet-note">{entry.type === 'procedure' ? 'Los que pedían o los que salieron de este trámite.' : 'El informe, la receta o lo que os dieron.'}</p>
+        <p className="quiet-note">{entry.type === 'procedure' ? 'Los que os pidieron o los que obtuvisteis con este trámite.' : 'El informe, la receta o lo que os dieron.'}</p>
       )}
       <OptionSheet
         open={open}
@@ -94,7 +94,7 @@ export function DocumentUses({ doc }: { doc: Entry<'document'> }) {
             <button className="row" onClick={() => nav.push(to.entry(e.id))}>
               <span className="row__main">
                 <span className="row__title">{e.type === 'procedure' ? e.data.title : e.data.title || visitKindLabel(e)}</span>
-                <span className="row__sub">{e.type === 'procedure' ? 'Trámite' : [visitKindLabel(e), e.date && formatCompactDate(e.date)].filter(Boolean).join(' · ')}</span>
+                <span className="row__sub">{e.type === 'procedure' ? 'Trámite' : [visitKindNote(e), e.date && formatCompactDate(e.date)].filter(Boolean).join(' · ')}</span>
               </span>
               <Icon name="chevron_right" size="md" className="faint" />
             </button>

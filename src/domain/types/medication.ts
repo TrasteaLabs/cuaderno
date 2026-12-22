@@ -13,6 +13,7 @@ export function medicationError(m: MedicationData, date: string, time: string): 
 export const medicationSpec: TypeSpec<'medication'> = {
   type: 'medication',
   label: 'Medicación',
+  feminine: true,
   category: 'health',
   summarize: (e) => ({ title: e.data.name, subtitle: scheduleText(e) }),
   childTypes: ['dose'],

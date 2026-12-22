@@ -95,7 +95,7 @@ export function foodHistories(tries: Entry<'food_try'>[]): Map<string, FoodHisto
 
 export const FOOD_STATUS_LABEL: Record<FoodStatus, string> = {
   sin_probar: 'Sin probar',
-  en_observacion: 'Falta anotar cómo fue',
+  en_observacion: 'Falta apuntar cómo fue',
   tolerado: 'Sin reacción',
   reaccion: 'Notasteis algo',
   diagnosticada: 'Diagnosticada',
@@ -110,7 +110,7 @@ export function historyLine(h: FoodHistory, fmt: (d: IsoDate) => string): string
   const veces = (k: number) => `${k} ${k === 1 ? 'vez' : 'veces'}`
   if (h.status === 'diagnosticada') {
     const d = h.tries.find((t) => t.data.reaction === 'diagnosticada')!
-    return `Alergia o intolerancia diagnosticada · anotado el ${fmt(d.date!)}`
+    return `Alergia o intolerancia diagnosticada · apuntado el ${fmt(d.date!)}`
   }
   if (h.status === 'reaccion') {
     const idx = h.tries.map((t) => isNoticed(t.data.reaction)).lastIndexOf(true)
@@ -118,8 +118,9 @@ export function historyLine(h: FoodHistory, fmt: (d: IsoDate) => string): string
     return `El ${fmt(h.tries[idx].date!)} notasteis algo${after ? ` · después, ${veces(after)} sin reacción` : ''}`
   }
   const quiet = h.tries.filter((t) => t.data.reaction === 'ninguna').length
-  if (h.status === 'tolerado') return n === 1 ? `Sin reacción · el ${fmt(h.first!)}` : `${veces(quiet)} sin reacción · la última, el ${fmt(h.last!)}`
-  return n === 1 ? `Probado el ${fmt(h.first!)} · falta anotar cómo fue` : `${veces(n)} · la última, el ${fmt(h.last!)} · falta anotar cómo fue`
+  const lastQuiet = h.tries.findLast((t) => t.data.reaction === 'ninguna')
+  if (h.status === 'tolerado') return n === 1 ? `Sin reacción · el ${fmt(h.first!)}` : `${veces(quiet)} sin reacción · la última, el ${fmt(lastQuiet!.date!)}`
+  return n === 1 ? `Probado el ${fmt(h.first!)} · falta apuntar cómo fue` : `${veces(n)} · la última, el ${fmt(h.last!)} · falta apuntar cómo fue`
 }
 
 /** «Le gustó 2 veces · indiferente 1 vez», solo con lo anotado; null si no se anotó nunca. */

@@ -5,11 +5,11 @@
    "Volver",
    "Eliminar",
    "Editar",
-   "Preparar lo del pediatra",
+   "Preparar la consulta",
    "Enlazar uno",
    "Anterior"
   ],
-  "texto": "Cita · SaludRevisión de los 15 mesesviernes, 20 de noviembre de 2026 · 10:15 · 15 meses y 13 días Preparar lo del pediatraDóndeCentro de saludDocumentosEnlazar unoEl informe, la receta o lo que os dieron.Anterior"
+  "texto": "Cita · SaludRevisión de los 15 mesesviernes, 20 de noviembre de 2026 · 10:15 · 15 meses y 13 días Preparar la consultaDóndeCentro de saludDocumentosEnlazar unoEl informe, la receta o lo que os dieron.Anterior"
  },
  "health 2026-11-16 10:15": {
   "clase": "entry cat-health",
@@ -17,12 +17,12 @@
    "Volver",
    "Eliminar",
    "Editar",
-   "Preparar lo del pediatra",
+   "Preparar la consulta",
    "Enlazar uno",
    "Anterior",
    "Siguiente"
   ],
-  "texto": "Cita · SaludRevisión de los dienteslunes, 16 de noviembre de 2026 · 10:15 · 15 meses y 9 días Preparar lo del pediatraDóndeLaura Méndez · Centro de salud de ejemploDocumentosEnlazar unoEl informe, la receta o lo que os dieron.AnteriorSiguiente"
+  "texto": "Cita · SaludRevisión de los dienteslunes, 16 de noviembre de 2026 · 10:15 · 15 meses y 9 días Preparar la consultaDóndeLaura Méndez · Centro de salud de ejemploDocumentosEnlazar unoEl informe, la receta o lo que os dieron.AnteriorSiguiente"
  },
  "cita pasada": {
   "clase": "entry cat-health",
@@ -45,7 +45,7 @@
    "Editar",
    "Anterior"
   ],
-  "texto": "Sueño · SueñoNoche · 10 h 30 minlunes, 9 de noviembre de 2026 · 21:00 · 15 meses y 2 díasSe durmió9 nov 2026, 20:00Se despertó10 nov 2026, 6:30Duración10 h 30 minDespertares2Cómo se durmióen brazosQué talRegular00:00 · sin dormir 20 minha tomadoLe salen los dientesAnterior"
+  "texto": "Sueño · SueñoNoche · 10 h 30 minlunes, 9 de noviembre de 2026 · 21:00 · 15 meses y 2 díasSe durmió9 nov 2026, 20:00Se despertó10 nov 2026, 06:30Duración10 h 30 minDespertares2Cómo se durmióen brazosQué talRegular00:00 · sin dormir 20 minha tomadoLe salen los dientesAnterior"
  },
  "sleep 2026-11-09 20:36": {
   "clase": "entry cat-sleep",
@@ -56,7 +56,7 @@
    "Anterior",
    "Siguiente"
   ],
-  "texto": "Sueño · SueñoNoche · 11 h 10 minlunes, 9 de noviembre de 2026 · 20:36 · 15 meses y 2 díasSe durmió9 nov 2026, 20:36Se despertó10 nov 2026, 7:46Duración11 h 10 minDespertares223:41 · sin dormir 15 mintoma03:35 · sin dormir 18 minAnteriorSiguiente"
+  "texto": "Sueño · SueñoNoche · 11 h 10 minlunes, 9 de noviembre de 2026 · 20:36 · 15 meses y 2 díasSe durmió9 nov 2026, 20:36Se despertó10 nov 2026, 07:46Duración11 h 10 minDespertares223:41 · sin dormir 15 minha tomado03:35 · sin dormir 18 minAnteriorSiguiente"
  },
  "sleep 2026-11-09 12:18": {
   "clase": "entry cat-sleep",
@@ -83,7 +83,7 @@
    "Eliminar",
    "Editar"
   ],
-  "texto": "Medida · Crecimiento3,25 kg · 49,5 cm · PC 34 cmjueves, 7 de agosto de 2025 · 09:15 · primeros díasPesop52Longitud / tallap58Perímetro cranealp54IMCp48Referencia de población (OMS), no una valoración: la interpreta vuestro pediatra.Al nacer"
+  "texto": "Medida · Crecimiento3,25 kg · 49,5 cm · PC 34,0 cmjueves, 7 de agosto de 2025 · 09:15 · primeros díasPesoP52LongitudP58Perímetro cranealP54IMCP48Según las curvas de la OMS. No es una valoración, la interpreta vuestro pediatra.Al nacer"
  },
  "measurement 2026-11-08 10:15": {
   "clase": "entry cat-growth",
@@ -92,7 +92,7 @@
    "Eliminar",
    "Editar"
   ],
-  "texto": "Medida · Crecimiento9,6 kg · 77,5 cm · PC 45,9 cmdomingo, 8 de noviembre de 2026 · 10:15 · 15 meses y 1 díaPesop50Longitud / tallap49Perímetro cranealp57IMCp50Referencia de población (OMS), no una valoración: la interpreta vuestro pediatra."
+  "texto": "Medida · Crecimiento9,60 kg · 77,5 cm · PC 45,9 cmdomingo, 8 de noviembre de 2026 · 10:15 · 15 meses y 1 díaPesoP50LongitudP49Perímetro cranealP57IMCP50Según las curvas de la OMS. No es una valoración, la interpreta vuestro pediatra."
  },
  "measurement 2026-08-11 10:15": {
   "clase": "entry cat-growth",
@@ -101,7 +101,7 @@
    "Eliminar",
    "Editar"
   ],
-  "texto": "Medida · Crecimiento8,9 kg · 74 cm · PC 45,1 cmmartes, 11 de agosto de 2026 · 10:15 · 12 meses y 4 díasPesop47Longitud / tallap47Perímetro cranealp55IMCp48Referencia de población (OMS), no una valoración: la interpreta vuestro pediatra."
+  "texto": "Medida · Crecimiento8,90 kg · 74,0 cm · PC 45,1 cmmartes, 11 de agosto de 2026 · 10:15 · 12 meses y 4 díasPesoP47LongitudP47Perímetro cranealP55IMCP48Según las curvas de la OMS. No es una valoración, la interpreta vuestro pediatra."
  },
  "vaccine 2025-08-08 12:00": {
   "clase": "entry cat-health",
@@ -261,7 +261,7 @@
    "Quitar esta toma",
    "OtitisEnfermedad · 21 oct · Otitis media"
   ],
-  "texto": "Medicación · SaludIbuprofenomiércoles, 21 de octubre de 2026 · 20:00 · 14 meses y 14 díasCuánto2 mlPautacada 8 h · hasta el 25 octPrimera toma21 de octubre de 2026 · 20:00Último día25 de octubre de 2026Tomas apuntadas (1)miércoles 21 oct · 21:10fuera de pautaLa mandaron enOtitisEnfermedad · 21 oct · Otitis media"
+  "texto": "Medicación · SaludIbuprofenomiércoles, 21 de octubre de 2026 · 20:00 · 14 meses y 14 díasCuánto2 mlPautacada 8 h · hasta el 25 octPrimera toma21 de octubre de 2026 · 20:00Último día25 de octubre de 2026Tomas apuntadas (1)miércoles 21 oct · 21:10fuera de pautaRecetada enOtitisEnfermedad · 21 oct · Otitis media"
  },
  "milestone 2026-09-26 18:00": {
   "clase": "memory memory--milestone",
@@ -347,7 +347,7 @@
    "Anterior",
    "Siguiente"
   ],
-  "texto": "Entrevista de cumpleaños · viernes, 7 de agosto de 2026Su entrevista de los 1 años¿Qué es lo que más te gusta hacer?El aguaEdad12 mesesLo apuntóPapáVer todo lo de sus 12 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»AnteriorSiguiente"
+  "texto": "Entrevista de cumpleaños · viernes, 7 de agosto de 2026Su entrevista del primer año¿Qué es lo que más te gusta hacer?El aguaEdad12 mesesLo apuntóPapáVer todo lo de sus 12 mesesMostrar en «Tal día como hoy»Solo para nosotrosNo sale en su archivo, el libro ni «Mirar juntos»AnteriorSiguiente"
  },
  "album 2026-08-07 -": {
   "clase": "entry cat-memory",
@@ -367,7 +367,7 @@
    "Cómo ofrecérselo y prepararlo, en su ficha",
    "Anterior"
   ],
-  "texto": "Alimento · AlimentaciónHuevo de gallinamiércoles, 8 de julio de 2026 · 13:30 · 11 meses y 1 díaCómo le sentóSin reacción¿Le gustó?SíCómo lo tomóTrocitosCómo ofrecérselo y prepararlo, en su fichaAnterior"
+  "texto": "Alimento · AlimentaciónHuevo de gallinamiércoles, 8 de julio de 2026 · 13:30 · 11 meses y 1 díaQué tal le sentóSin reacción¿Le gustó?SíCómo lo tomóTrocitosCómo ofrecérselo y prepararlo, en su fichaAnterior"
  },
  "food_try 2026-06-22 13:30": {
   "clase": "entry cat-food",
@@ -379,7 +379,7 @@
    "Anterior",
    "Siguiente"
   ],
-  "texto": "Alimento · AlimentaciónHuevo de gallinalunes, 22 de junio de 2026 · 13:30 · 10 meses y 15 díasCómo le sentóSin reacción¿Le gustó?SíCómo lo tomóTrocitosCómo ofrecérselo y prepararlo, en su fichaAnteriorSiguiente"
+  "texto": "Alimento · AlimentaciónHuevo de gallinalunes, 22 de junio de 2026 · 13:30 · 10 meses y 15 díasQué tal le sentóSin reacción¿Le gustó?SíCómo lo tomóTrocitosCómo ofrecérselo y prepararlo, en su fichaAnteriorSiguiente"
  },
  "food_try 2026-06-18 13:00": {
   "clase": "entry cat-food",
@@ -391,7 +391,7 @@
    "Anterior",
    "Siguiente"
   ],
-  "texto": "Alimento · AlimentaciónPerajueves, 18 de junio de 2026 · 13:00 · 10 meses y 11 díasCómo le sentóSin reacción¿Le gustó?SíCómo lo tomóTrocitosEsta vez sin manchitas.Cómo ofrecérselo y prepararlo, en su fichaAnteriorSiguiente"
+  "texto": "Alimento · AlimentaciónPerajueves, 18 de junio de 2026 · 13:00 · 10 meses y 11 díasQué tal le sentóSin reacción¿Le gustó?SíCómo lo tomóTrocitosEsta vez sin manchitas.Cómo ofrecérselo y prepararlo, en su fichaAnteriorSiguiente"
  },
  "food 2026-03-05 -": {
   "clase": "entry cat-food",
@@ -418,7 +418,7 @@
    "Eliminar",
    "Editar"
   ],
-  "texto": "Alergia o condición · SaludLactosadomingo, 4 de enero de 2026 · 4 meses y 28 díasEstadoYa no (desde 3 de junio de 2026)"
+  "texto": "Alergia o condición · SaludLactosadomingo, 4 de enero de 2026 · 4 meses y 28 díasEstadoYa no la tiene (desde 3 de junio de 2026)"
  },
  "monthly 2025-11-07 -": {
   "clase": "memory memory--monthly",
@@ -453,18 +453,18 @@
    "Centro de salud de ejemplo",
    "Apuntar una cita",
    "16nov16 de noviembre,Revisión de los dientesEn 6 días, a las 10:15",
-   "Revisión de los 15 mesesRevisión · 8 nov",
-   "Revisión de los 12 mesesRevisión · 11 ago",
-   "Revisión de los 11 mesesRevisión · 10 jul",
-   "Revisión de los 9 mesesRevisión · 10 may",
-   "Revisión de los 6 mesesRevisión · 8 feb",
-   "Revisión de los 4 mesesRevisión · 9 dic 2025",
-   "Revisión de los 2 mesesRevisión · 9 oct 2025",
-   "Revisión del mesRevisión · 8 sep 2025",
-   "Revisión de los 15 díasRevisión · 22 ago 2025",
-   "Revisión de los 3-5 díasRevisión · 11 ago 2025"
+   "Revisión de los 15 meses8 nov",
+   "Revisión de los 12 meses11 ago",
+   "Revisión de los 11 meses10 jul",
+   "Revisión de los 9 meses10 may",
+   "Revisión de los 6 meses8 feb",
+   "Revisión de los 4 meses9 dic 2025",
+   "Revisión de los 2 meses9 oct 2025",
+   "Revisión del mes8 sep 2025",
+   "Revisión de los 15 días22 ago 2025",
+   "Revisión de los 3-5 días11 ago 2025"
   ],
-  "texto": "Médico o centro · PapelesLaura MéndezQué esPediatra · Sanidad públicaDónde atiendeCentro de salud de ejemploTeléfono999 000 001CitasApuntar una cita16nov16 de noviembre,Revisión de los dientesEn 6 días, a las 10:15Consultas (10)Revisión de los 15 mesesRevisión · 8 novRevisión de los 12 mesesRevisión · 11 agoRevisión de los 11 mesesRevisión · 10 julRevisión de los 9 mesesRevisión · 10 mayRevisión de los 6 mesesRevisión · 8 febRevisión de los 4 mesesRevisión · 9 dic 2025Revisión de los 2 mesesRevisión · 9 oct 2025Revisión del mesRevisión · 8 sep 2025Revisión de los 15 díasRevisión · 22 ago 2025Revisión de los 3-5 díasRevisión · 11 ago 2025"
+  "texto": "Médico o centro · PapelesLaura MéndezQué esPediatra · Sanidad públicaDónde atiendeCentro de salud de ejemploTeléfono999 000 001CitasApuntar una cita16nov16 de noviembre,Revisión de los dientesEn 6 días, a las 10:15Consultas (10)Revisión de los 15 meses8 novRevisión de los 12 meses11 agoRevisión de los 11 meses10 julRevisión de los 9 meses10 mayRevisión de los 6 meses8 febRevisión de los 4 meses9 dic 2025Revisión de los 2 meses9 oct 2025Revisión del mes8 sep 2025Revisión de los 15 días22 ago 2025Revisión de los 3-5 días11 ago 2025"
  },
  "contact - - #2": {
   "clase": "entry cat-papers",
@@ -517,7 +517,7 @@
    "No aplica",
    "Fuentes · revisado el 30 nov 2026"
   ],
-  "texto": "Trámite · PapelesInscripción en el Registro CivilAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que pedían o los que salieron de este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoNormalmente la hace el hospital y la envía en las 72 h siguientes al nacimiento. Si no, los progenitores tienen 10 días para declararlo en la oficina del Registro Civil.DóndeEn el propio hospital (envío telemático) o en la Oficina del Registro Civil.Qué llevarParte acreditativo del nacimiento que da el hospitalFormulario de declaración firmado (nombre y orden de los apellidos)Acreditación del matrimonio, si procedeDNI/NIE de los progenitores (solo si os oponéis a la consulta de oficio)Conviene saberEs el primer trámite: casi todos los demás dependen de él. Desde 2021 ya no se expide libro de familia: el padrón y la Seguridad Social admiten en su lugar el certificado de nacimiento.Web oficial Fuentes · revisado el 30 nov 2026"
+  "texto": "Trámite · PapelesInscripción en el Registro CivilAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que obtuvisteis con este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoNormalmente la hace el hospital y la envía en las 72 h siguientes al nacimiento. Si no, los progenitores tienen 10 días para declararlo en la oficina del Registro Civil.DóndeEn el propio hospital (envío telemático) o en la Oficina del Registro Civil.Qué llevarParte acreditativo del nacimiento que da el hospitalFormulario de declaración firmado (nombre y orden de los apellidos)Acreditación del matrimonio, si procedeDNI/NIE de los progenitores (solo si os oponéis a la consulta de oficio)Conviene saberEs el primer trámite: casi todos los demás dependen de él. Desde 2021 ya no se expide libro de familia: el padrón y la Seguridad Social admiten en su lugar el certificado de nacimiento.Web oficial Fuentes · revisado el 30 nov 2026"
  },
  "procedure 2025-08-07 - #2": {
   "clase": "entry cat-papers",
@@ -532,7 +532,7 @@
    "No aplica",
    "Fuentes · revisado el 30 nov 2026"
   ],
-  "texto": "Trámite · PapelesPrueba del talón y cribado auditivoAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que pedían o los que salieron de este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoLa prueba del talón, entre las 36 y las 48 horas de vida, en el hospital; si no ha dado tiempo, en el centro de salud (días laborables) o en urgencias (festivos), sin cita, y aunque sea tarde. Se repite solo si la muestra no vale o el resultado es dudoso, y a los 15 días en prematuros, bebés de menos de 2.500 g y gemelos. La de audición, antes del alta.DóndeEn la maternidad; si no da tiempo, en vuestro centro de salud o en urgencias.Qué llevarInforme de alta del bebéConviene saberGuardad el resguardo. Si todo es normal, el resultado llega por carta a los 30 días; si no llega, Salud Responde, 955 54 50 60.Web oficial Fuentes · revisado el 30 nov 2026"
+  "texto": "Trámite · PapelesPrueba del talón y cribado auditivoAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que obtuvisteis con este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoLa prueba del talón, entre las 36 y las 48 horas de vida, en el hospital; si no ha dado tiempo, en el centro de salud (días laborables) o en urgencias (festivos), sin cita, y aunque sea tarde. Se repite solo si la muestra no vale o el resultado es dudoso, y a los 15 días en prematuros, bebés de menos de 2.500 g y gemelos. La de audición, antes del alta.DóndeEn la maternidad; si no da tiempo, en vuestro centro de salud o en urgencias.Qué llevarInforme de alta del bebéConviene saberGuardad el resguardo. Si todo es normal, el resultado llega por carta a los 30 días; si no llega, Salud Responde, 955 54 50 60.Web oficial Fuentes · revisado el 30 nov 2026"
  },
  "procedure 2025-08-07 - #3": {
   "clase": "entry cat-papers",
@@ -547,7 +547,7 @@
    "No aplica",
    "Fuentes · revisado el 30 nov 2026"
   ],
-  "texto": "Trámite · PapelesVisita puerperal (madre y bebé)Añadido el 7 de agosto de 2025DocumentosEnlazar unoLos que pedían o los que salieron de este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoEn los primeros días: el proceso asistencial andaluz da dos fechas, el 3.º o 4.º día de vida y entre los 7 y los 10 días. La cita la gestiona el hospital al dar el alta: comprobad que os la han dado y, si no, pedidla al centro de salud.DóndeCentro de salud (matrona o enfermera).Qué llevarInformes de alta de la madre y del bebéConviene saberHay otra visita puerperal a las 6 semanas. La primera revisión con pediatra es entre los 15 y los 30 días.Web oficial Fuentes · revisado el 30 nov 2026"
+  "texto": "Trámite · PapelesVisita puerperal (madre y bebé)Añadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que obtuvisteis con este trámite.PendienteEn cursoHechoNo aplica Guía generalCuándoEn los primeros días: el proceso asistencial andaluz da dos fechas, el 3.º o 4.º día de vida y entre los 7 y los 10 días. La cita la gestiona el hospital al dar el alta: comprobad que os la han dado y, si no, pedidla al centro de salud.DóndeCentro de salud (matrona o enfermera).Qué llevarInformes de alta de la madre y del bebéConviene saberHay otra visita puerperal a las 6 semanas. La primera revisión con pediatra es entre los 15 y los 30 días.Web oficial Fuentes · revisado el 30 nov 2026"
  },
  "note 2026-08-07 -": {
   "clase": "memory memory--note memory--letter",
@@ -570,7 +570,7 @@
    "Anterior",
    "Siguiente"
   ],
-  "texto": "Revisión · SaludRevisión de los 15 mesesdomingo, 8 de noviembre de 2026 · 10:15 · 15 meses y 1 díaDóndeLaura Méndez · Centro de salud de ejemploDocumentosEnlazar unoEl informe, la receta o lo que os dieron.Medidas9,6 kg · 77,5 cm · PC 45,9 cmPesop50Longitud / tallap49Perímetro cranealp57IMCp50Referencia de población (OMS), no una valoración: la interpreta vuestro pediatra.Vacunas puestasMeningococo BVaricelaAnteriorSiguiente"
+  "texto": "Revisión · SaludRevisión de los 15 mesesdomingo, 8 de noviembre de 2026 · 10:15 · 15 meses y 1 díaDóndeLaura Méndez · Centro de salud de ejemploDocumentosEnlazar unoEl informe, la receta o lo que os dieron.Medidas9,60 kg · 77,5 cm · PC 45,9 cmPesoP50LongitudP49Perímetro cranealP57IMCP50Según las curvas de la OMS. No es una valoración, la interpreta vuestro pediatra.Vacunas puestasMeningococo BVaricelaAnteriorSiguiente"
  },
  "health 2026-10-21 17:30": {
   "clase": "entry cat-health",
@@ -606,12 +606,12 @@
    "Enlazar uno",
    "Por pedir",
    "Pedida",
-   "Ya está",
-   "No nos toca",
+   "Concedida",
+   "No nos corresponde",
    "Ver la guía completa",
    "Fuentes · revisado el 30 nov 2026"
   ],
-  "texto": "Ayuda · PapelesPrestación por nacimiento de la madreAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que pedían o los que salieron de este trámite.Por pedirPedidaYa estáNo nos toca Guía generalSu sueldo, 19 semanasDesde el día siguiente al nacimiento. Hay 5 años para pedirla, pero solo se pagan 3 meses hacia atrás desde la solicitud.Ir a la sede de la Seguridad Social Ver la guía completa Fuentes · revisado el 30 nov 2026"
+  "texto": "Ayuda · PapelesPrestación por nacimiento de la madreAñadido el 7 de agosto de 2025DocumentosEnlazar unoLos que os pidieron o los que obtuvisteis con este trámite.Por pedirPedidaConcedidaNo nos corresponde Guía generalSu sueldo, 19 semanasDesde el día siguiente al nacimiento. Hay 5 años para pedirla, pero solo se pagan 3 meses hacia atrás desde la solicitud.Ir a la sede de la Seguridad Social Ver la guía completa Fuentes · revisado el 30 nov 2026"
  },
  "food_try 2026-02-13 -": {
   "clase": "entry cat-food",
@@ -623,6 +623,6 @@
    "Anterior",
    "Siguiente"
   ],
-  "texto": "Alimento · AlimentaciónHuevoviernes, 13 de febrero de 2026 · 6 meses y 6 díasCómo le sentóReacción leve¿Le gustó?SíCómo lo tomóTortillaCómo ofrecérselo y prepararlo, en su fichaAnteriorSiguiente"
+  "texto": "Alimento · AlimentaciónHuevoviernes, 13 de febrero de 2026 · 6 meses y 6 díasQué tal le sentóReacción leve¿Le gustó?SíCómo lo tomóTortillaCómo ofrecérselo y prepararlo, en su fichaAnteriorSiguiente"
  }
 }

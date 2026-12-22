@@ -22,6 +22,7 @@ import {
   monthLabel,
   monthOfEntry,
   monthRange,
+  ofAge,
   onThisDay,
   yearsAgoLabel,
   type Highlight,
@@ -32,6 +33,8 @@ import { firstVisual, memoryTitle, useFileMap, useMemories } from '../memories/p
 import { ThumbRow } from '../../ui/rows'
 import { useToday } from '../../ui/clock'
 import { to } from '../../domain/paths'
+import { plural } from '../../domain/plural'
+import { photoTitle } from '../memories/photoTitle'
 import { TurtlePerch } from '../assistant/TurtlePerch'
 
 /**
@@ -96,7 +99,7 @@ export function RecuerdosScreen() {
               <ThumbRow
                 file={dailyCoverMeta?.[0] ?? null}
                 icon={<Icon name="grid_view" size="lg" />}
-                title="Su primer mes"
+                title="Su primer mes, día a día"
                 sub={`${firstMonth.size} de ${DAILY_DAYS} días`}
                 onClick={() => nav.push(to.firstMonth)}
               />
@@ -137,7 +140,7 @@ export function RecuerdosScreen() {
               onClick={() => nav.push(to.voice)}
             />
             {(age.years >= INTERVIEW_FROM_AGE - 1 || interviews.length > 0) && born && (
-              <ThumbRow icon={<Icon name="mic" size="lg" />} title="Entrevistas de cumpleaños" sub={interviews.length ? `${interviews.length} · la de los ${lastOf(interviews).data.age} años` : undefined} onClick={() => nav.push(to.interviews)} />
+              <ThumbRow icon={<Icon name="mic" size="lg" />} title="Entrevistas de cumpleaños" sub={interviews.length ? `${interviews.length} · la ${ofAge(lastOf(interviews).data.age, 'de los')}` : undefined} onClick={() => nav.push(to.interviews)} />
             )}
           </ul>
         </section>
@@ -171,7 +174,7 @@ function ExpectingBlock() {
           Escribirle una carta
         </button>
         <button className="btn btn--secondary" onClick={() => nav.push(to.create('note'))}>
-          Un momento
+          Nuevo momento
         </button>
       </div>
     </section>
@@ -191,7 +194,7 @@ function HighlightBlock({ h, files }: { h: Highlight | null; files: Map<string, 
         <p className="rec-hl__kicker">Su libro</p>
         <p className="rec-hl__title">Empieza con una foto</p>
         <button className="btn btn--primary" onClick={() => nav.push(to.create('note'))}>
-          <Icon name="add" size="md" /> Un momento
+          <Icon name="add" size="md" /> Nuevo momento
         </button>
       </section>
     )
@@ -201,9 +204,9 @@ function HighlightBlock({ h, files }: { h: Highlight | null; files: Map<string, 
     const isToday = h.date === today()
     return (
       <section className="rec-hl rec-hl--monthly" aria-labelledby="rec-hl-t">
-        <p className="rec-hl__kicker">{isToday ? 'Hoy cumple meses' : `Cumplió ${monthLabel(h.month)} el ${formatShortDate(h.date).replace(/ \d{4}$/, '')}`}</p>
+        <p className="rec-hl__kicker">{isToday ? `Hoy cumple ${plural(h.month, 'mes', 'meses')}` : `Cumplió ${monthLabel(h.month)} el ${formatShortDate(h.date).replace(/ \d{4}$/, '')}`}</p>
         <p id="rec-hl-t" className="rec-hl__title">
-          La foto de sus {monthLabel(h.month)}
+          {photoTitle(h.month, null)}
         </p>
         <div className="btn-row">
           <button className="btn btn--primary" onClick={() => nav.push(to.camera({ mes: h.month }))}>

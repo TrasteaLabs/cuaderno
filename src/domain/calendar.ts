@@ -59,7 +59,7 @@ export function plannedItems(child: ChildData, from: IsoDate, until: IsoDate, at
         date,
         category: 'health',
         title: `Vacunas de ${doseWhenAfterDe(first)}`,
-        detail: `${doses.map((d) => d.dose.name).join(', ')}${date < at ? ' · sin registrar' : ''}`,
+        detail: `${doses.map((d) => d.dose.name).join(', ')}${date < at ? ' · sin apuntar' : ''}`,
         path: to.vaccines,
       })
     }

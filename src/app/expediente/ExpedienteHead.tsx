@@ -2,7 +2,7 @@ import { Icon } from '../../ui/icons/Icon'
 import { formatAgeOrExpected, monthProgress } from '../../domain/age'
 import { diffDays, formatLongDate } from '../../domain/dates'
 import { to } from '../../domain/paths'
-import { fichaIds, type FichaId } from '../../domain/procedures'
+import { fichaIds, isHealthCard, type FichaId } from '../../domain/procedures'
 import type { Entry, IsoDate } from '../../domain/types'
 import { copyText } from '../../ui/clipboard'
 import { keep } from '../../ui/text'
@@ -72,14 +72,14 @@ export function ExpedienteHead({ child, day }: { child: Entry<'child'>; day: Iso
 const shortLabel = (label: string) => label.replace(/\s*\(.*\)$/, '')
 
 /**
- * Lo que se pregunta en un mostrador, en una sola tarjeta: su número (el NUHSA o el primero que haya), que abre la
+ * Lo que se pregunta en un mostrador, en una sola tarjeta: su número (el de la tarjeta sanitaria o el primero que haya), que abre la
  * Ficha, con «Copiar» al lado (dos botones hermanos, nunca uno dentro de otro) y, debajo, sus alergias en rojo. Sin
  * números, un solo botón a la Ficha.
  */
 export function IdsCard({ ids, allergies }: { ids: FichaId[]; allergies: Entry<'health_fact'>[] }) {
   const nav = useNav()
   const { toast } = useFeedback()
-  const id = ids.find((i) => /^nuhsa/i.test(i.label)) ?? ids[0]
+  const id = ids.find((i) => isHealthCard(i.label)) ?? ids[0]
   const label = id && shortLabel(id.label)
   const copy = async (value: string) => toast((await copyText(value)) ? 'Copiado' : 'No se ha podido copiar')
   return (
@@ -101,7 +101,7 @@ export function IdsCard({ ids, allergies }: { ids: FichaId[]; allergies: Entry<'
             <Icon name="chevron_right" size="md" className="row__chevron" />
           </button>
           {id && (
-            <button className="expediente__copy" aria-label={`Copiar el ${label}`} onClick={() => void copy(id.value)}>
+            <button className="expediente__copy" aria-label={`Copiar ${/^tarjeta/i.test(label) ? 'la' : 'el'} ${label}`} onClick={() => void copy(id.value)}>
               <Icon name="content_copy" size="md" />
               Copiar
             </button>

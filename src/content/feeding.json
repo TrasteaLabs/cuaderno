@@ -1804,7 +1804,7 @@
   },
   {
    "id": "gamba",
-   "name": "Gamba / langostino",
+   "name": "Gamba",
    "group": "pescado",
    "allergens": [
     "crustaceos"
@@ -1841,7 +1841,7 @@
   },
   {
    "id": "calamar",
-   "name": "Calamar / sepia / pulpo",
+   "name": "Calamar",
    "group": "pescado",
    "allergens": [
     "moluscos"

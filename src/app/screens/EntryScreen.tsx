@@ -7,12 +7,12 @@ import { moduleOf, type ViewProps } from '../types/registry'
 import { Block } from '../types/view'
 import { Screen, EmptyState } from '../../ui/Screen'
 import { UNDO_MS, useFeedback } from '../../ui/feedback'
-import { purgeUnusedIn } from '../storage/storage'
+import { formatBytes, purgeUnusedIn } from '../storage/storage'
 import { openFile, openFileError, Photo, prefetchPhotos, useFiles } from '../../ui/photos'
 import { PhotoViewer } from '../../ui/PhotoViewer'
 import { formatAge } from '../../domain/age'
 import { formatLongDate, today, weekday } from '../../domain/dates'
-import { CATEGORY_LABEL, filesOf, summarize, TYPE_CATEGORY, TYPE_LABEL } from '../../domain/kinds'
+import { CATEGORY_LABEL, filesOf, removedMessage, summarize, TYPE_CATEGORY, TYPE_LABEL } from '../../domain/kinds'
 import type { AnyEntry, Entry, FileMeta, RecordType } from '../../domain/types'
 import { iconFor } from '../../ui/icons'
 import { entryNeighbors, swipeTypes } from '../../domain/neighbors'
@@ -88,7 +88,7 @@ export function EntryScreen() {
     setRemoving(true)
     await store.remove(e.id)
     nav.back()
-    toast(view.removedText?.(e, children) ?? `${TYPE_LABEL[e.type]} eliminado`, { label: 'Deshacer', run: () => void store.restore(e.id) })
+    toast(view.removedText?.(e, children) ?? removedMessage(e.type), { label: 'Deshacer', run: () => void store.restore(e.id) })
     // Pasado el «Deshacer», sus fotos y documentos se borran si no los usa nada más (D36). Si se
     // deshizo, el registro vuelve a usarlos y no se tocan.
     setTimeout(() => {
@@ -197,7 +197,7 @@ function useNeighbors(e: AnyEntry | null) {
 /** La forma de un registro mientras se lee: su tipo, el título y la fecha. */
 function EntrySkeleton() {
   return (
-    <div className="entry entry--skeleton" role="status" aria-busy="true" aria-label="Llegando">
+    <div className="entry entry--skeleton" role="status" aria-busy="true" aria-label="Abriendo">
       <span className="skeleton entry__skel-kicker" />
       <span className="skeleton entry__skel-title" />
       <span className="skeleton entry__skel-when" />
@@ -242,7 +242,7 @@ function EntryDocs({ ids }: { ids: string[] }) {
               <span className="row__icon">{f.mime === 'application/pdf' ? <Icon name="picture_as_pdf" size="lg" /> : <Icon name="draft" size="lg" />}</span>
               <span className="row__main">
                 <span className="row__title">{f.name}</span>
-                <span className="row__sub">{(f.size / 1024 / 1024).toLocaleString('es-ES', { maximumFractionDigits: 1 })} MB</span>
+                <span className="row__sub">{formatBytes(f.size)}</span>
               </span>
             </button>
           </li>

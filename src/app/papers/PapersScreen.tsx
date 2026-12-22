@@ -12,13 +12,13 @@ import { openFile, openFileError, Photo, useFiles } from '../../ui/photos'
 import { GuideBlock, GuideSource } from '../guides/Guide'
 import { Fold } from '../memories/memoryFields'
 import { PAPERS_NOTES, PHASE_LABEL, PROCEDURE_TEMPLATES, PROCEDURES_REVIEWED_AT, templateById, type ProcedureTemplate } from '../../content/procedures'
-import { blockedBy, effectiveDue, isAidProcedure, isRetired, missingStarterTemplates, procedureFromTemplate, templateFor } from '../../domain/procedures'
+import { blockedBy, effectiveDue, isAidProcedure, isRetired, missingStarterTemplates, procedureFromTemplate, statusLabel, templateFor } from '../../domain/procedures'
 import { homeOf } from '../../domain/region'
 import { AidsTab } from './Aids'
-import { PROCEDURE_STATUS_LABEL } from '../../domain/kinds'
 import { diffDays, formatShortDate, today } from '../../domain/dates'
 import type { DocumentCategory, Entry } from '../../domain/types'
 import { to } from '../../domain/paths'
+import { plural } from '../../domain/plural'
 
 const DOC_LABEL: Record<DocumentCategory, string> = { identidad: 'Identidad', salud: 'Salud', familia: 'Familia', prestaciones: 'Ayudas', otros: 'Otros' }
 
@@ -188,7 +188,10 @@ function Procedures({ procs }: { procs: Entry<'procedure'>[] }) {
               <li key={t.id}>
                 <button className="row" onClick={() => void addTemplate(t)}>
                   <span className="row__main">
-                    <span className="row__title">{t.title}</span>
+                    <span className="row__title">
+                      <span className="visually-hidden">Añadir </span>
+                      {t.title}
+                    </span>
                     <span className="row__sub">{firstSentence(t.when)}</span>
                   </span>
                   <Icon name="add" size="md" className="faint" />
@@ -224,7 +227,7 @@ export function firstSentence(when: string): string {
 function dueText(due: string | null | undefined, day: string): string {
   if (!due) return ''
   const d = diffDays(day, due)
-  return d < 0 ? `Plazo vencido el ${formatShortDate(due)}` : d === 0 ? 'El plazo acaba hoy' : d === 1 ? 'El plazo acaba mañana' : `Plazo: en ${d} días`
+  return d < 0 ? `Plazo vencido el ${formatShortDate(due)}` : d === 0 ? 'El plazo acaba hoy' : d === 1 ? 'El plazo acaba mañana' : `El plazo acaba en ${d} días`
 }
 
 /** Un trámite abierto, con su plazo en el margen (como la agenda de Hoy). */
@@ -232,7 +235,7 @@ function OpenRow({ p, all, due, day }: { p: Entry<'procedure'>; all: Entry<'proc
   const nav = useNav()
   const child = useChild()
   const blocked = blockedBy(p, all)
-  let sub = [PROCEDURE_STATUS_LABEL[p.data.status], dueText(due, day), p.data.nextStep].filter(Boolean).join(' · ')
+  let sub = [statusLabel(p.data, p.data.status), dueText(due, day), p.data.nextStep].filter(Boolean).join(' · ')
   if (blocked.length) sub = `Después de ${blocked.map((b) => templateById(b.data.templateId)?.short ?? b.data.title).join(' y ')}`
   else if (!due && child.data.born === false && p.data.templateId) {
     const t = templateFor(p.data.templateId, homeOf(child))
@@ -283,7 +286,7 @@ function StarterSheet({ open, onClose, templates }: { open: boolean; onClose: ()
       for (const t of chosen) await store.create({ type: 'procedure', childId: child.id, date: today(), data: procedureFromTemplate(t.id, 'pendiente', homeOf(child)) }, tx)
     }, ['procedure'])
     onClose()
-    toast(`${chosen.length} trámites añadidos`)
+    toast(plural(chosen.length, 'trámite añadido', 'trámites añadidos'))
   }
 
   const phases = [...new Set(templates.map((t) => t.phase))]
@@ -295,7 +298,7 @@ function StarterSheet({ open, onClose, templates }: { open: boolean; onClose: ()
       full
       footer={
         <button className="btn btn--primary btn--block" disabled={picked.size === 0} onClick={() => void add()}>
-          Añadir {picked.size} trámites
+          Añadir {plural(picked.size, 'trámite', 'trámites')}
         </button>
       }
     >

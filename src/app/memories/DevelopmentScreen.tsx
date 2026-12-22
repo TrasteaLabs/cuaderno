@@ -14,6 +14,7 @@ import { formatShortDate, today } from '../../domain/dates'
 import { AREA_LABEL, AREAS, CHECKPOINTS, checkpointLabel, DEVELOPMENT_DISCLAIMER, DEVELOPMENT_MEANING, DEVELOPMENT_REVIEWED_AT, DEVELOPMENT_SOURCES, doneMap, gendered, isDevelopmentIdea, nextCheckpoint, WHEN_TO_CONSULT } from '../../domain/development'
 import type { Entry } from '../../domain/types'
 import { ageShort, firstVisual, META_AUTHOR, useFileMap, useMemories } from './parts'
+import { useChosenInView } from '../../ui/chipsInView'
 import { Row, ThumbRow } from '../../ui/rows'
 import { to } from '../../domain/paths'
 import { WORD_FROM_MONTHS } from '../../domain/types/word'
@@ -37,6 +38,7 @@ export function DevelopmentScreen() {
   const ageMonths = child.data.born === false ? 0 : ageAt(birth, today()).months
   const [months, setMonths] = useState(() => nextCheckpoint(ageMonths).months)
   const checkpoint = CHECKPOINTS.find((c) => c.months === months) ?? nextCheckpoint(ageMonths)
+  const ages = useChosenInView<HTMLDivElement>(checkpoint.months)
   const recent = [...milestones].reverse()
   // Los apuntados como hito antes de D56 que no son del desarrollo (el primer baño, los abuelos…).
   const others = milestones.filter((m) => !isDevelopmentIdea(m.data.suggestionId))
@@ -69,7 +71,7 @@ export function DevelopmentScreen() {
       )}
 
       <Section kicker={`Al llegar a los ${checkpointLabel(checkpoint.months)}`}>
-        <div className="chips chips--scroll dev-ages" role="radiogroup" aria-label="Edad">
+        <div ref={ages} className="chips chips--scroll dev-ages" role="radiogroup" aria-label="Edad">
           {CHECKPOINTS.map((c) => (
             <button key={c.months} type="button" className="chip" role="radio" aria-checked={c.months === checkpoint.months} onClick={() => setMonths(c.months)}>
               {checkpointLabel(c.months)}

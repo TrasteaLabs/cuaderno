@@ -10,6 +10,7 @@ export const RETIRED_AIDS: AidGuide[] = [
     title: 'Cheque Bebé de Córdoba',
     group: 'nacer',
     level: 'andalucia',
+    authority: 'Ayuntamiento de Córdoba',
     retired: 'Es del Ayuntamiento de Córdoba (la app no tiene ayudas municipales) y su convocatoria de 2026 está cerrada.',
     who: 'familia',
     amount: '500 € una vez',

@@ -199,10 +199,10 @@ describe('MemoryDraft · pensando y propuesta (H8, H9)', () => {
 })
 
 describe('MemoryDraft · fallos (H10, H11): en todos, el campo como estaba', () => {
-  it('cifra de más: «No os lo enseño…» con la cifra, «Otra vez» y «Descartar»', async () => {
+  it('cifra de más: «No se muestra…» con la cifra, «Otra vez» y «Descartar»', async () => {
     await mount(CAPTION_SCRIPTS.cifra, { initial: 'Mi pie' })
     ask()
-    await waitFor(() => expect(document.querySelector('.draft-warn')).toHaveTextContent('No os lo enseño: el borrador traía una cifra que no está en lo apuntado (9,2 kg). Lo que ya escribisteis sigue igual.'), WAIT)
+    await waitFor(() => expect(document.querySelector('.draft-warn')).toHaveTextContent('No se muestra: el borrador traía una cifra que no está en lo apuntado (9,2 kg). Lo que ya escribisteis sigue igual.'), WAIT)
     expect(screen.getByRole('button', { name: 'Otra vez' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Descartar' })).toBeInTheDocument()
     expect(field().value).toBe('Mi pie')
@@ -211,7 +211,7 @@ describe('MemoryDraft · fallos (H10, H11): en todos, el campo como estaba', () 
   it('el razonamiento del modelo en el texto (H12, desliz 1): su propio aviso, sin cifra, «Otra vez», y el campo como estaba', async () => {
     await mount(CAPTION_SCRIPTS.razona, { initial: 'Mi pie' })
     ask()
-    await waitFor(() => expect(document.querySelector('.draft-warn')).toHaveTextContent('La propuesta salió revuelta y no os la enseño; pedid otra. Lo que ya escribisteis sigue igual.'), WAIT)
+    await waitFor(() => expect(document.querySelector('.draft-warn')).toHaveTextContent('La propuesta no ha salido bien y no se muestra; pedid otra. Lo que ya escribisteis sigue igual.'), WAIT)
     expect(document.querySelector('.draft-warn')).not.toHaveTextContent(/cifra/)
     expect(screen.queryByText(/Hmm|Wait|Let me/)).toBeNull()
     expect(screen.getByRole('button', { name: 'Otra vez' })).toBeInTheDocument()
@@ -297,7 +297,7 @@ describe('MemoryDraft del mes (007 P2: H5, H7, H10)', () => {
   })
 
   for (const [name, script, text] of [
-    ['cifra de más', MONTH_SCRIPTS.cifra, /No os lo enseño[^]*9,2 kg/],
+    ['cifra de más', MONTH_SCRIPTS.cifra, /No se muestra[^]*9,2 kg/],
     ['cortado', MONTH_SCRIPTS.cortado, /Se ha cortado/],
     ['sin conexión', MONTH_SCRIPTS.sinConexion, /conexión/i],
   ] as const) {

@@ -1,6 +1,6 @@
 # Privacidad de Cuaderno
 
-Última actualización: 30 de noviembre de 2026.
+Última actualización: 22 de diciembre de 2026.
 
 Cuaderno es una app para guardar el día a día, la salud y los recuerdos de vuestro bebé. La hace Trastea Labs, sin anuncios ni nada que pagar.
 
@@ -35,7 +35,7 @@ Fuera de lo anterior, la app no se conecta a nada.
 - **Internet:** la sincronización con Drive, el asistente si lo activáis y la búsqueda de versiones nuevas.
 - **Cámara:** la foto del mes y las fotos de los recuerdos.
 - **Micrófono:** grabar su voz en los recuerdos y dictar al asistente.
-- **Ubicación aproximada y precisa:** guardar dónde se hizo un recuerdo, solo si encendéis «Guardar dónde» en Ajustes. Se pide la primera vez que se usa.
+- **Ubicación aproximada y precisa:** guardar dónde se hizo un recuerdo. «Guardar dónde se hacen los recuerdos» viene encendido y se apaga en Ajustes › Este móvil. Con él, un recuerdo se guarda con la ubicación de sus fotos o, si es de hoy o de ayer, con la del móvil. El botón «Usar dónde estoy ahora» la toma aunque esté apagado. Android pide el permiso la primera vez. En la copia y en la sincronización va siempre cifrada. Para ponerle nombre al lugar se usa el servicio de direcciones de Android, como se cuenta arriba.
 - **Alarmas exactas (`USE_EXACT_ALARM`):** que el aviso de cada toma de una medicina llegue a su hora.
 - **Recibir el aviso de arranque del móvil:** volver a dibujar el widget y la notificación del sueño tras reiniciar.
 - **Vibración:** un toque corto al apuntar desde el widget o la notificación.
@@ -43,8 +43,8 @@ Fuera de lo anterior, la app no se conecta a nada.
 
 ## Cómo borrarlo
 
-Ajustes de Android › Apps › Cuaderno › Almacenamiento › Borrar datos, o desinstalar la app. En la versión web, borrar los datos de esa dirección en el navegador. Si habéis conectado Drive, borrad también la carpeta «Cuaderno» de vuestro Google Drive y quitad el acceso en myaccount.google.com/permissions. De lo que hayáis mandado a un proveedor de inteligencia artificial, solo puede borrar ese proveedor.
+Ajustes de Android › Aplicaciones › Cuaderno › Almacenamiento › Borrar datos, o desinstalar la app. En la versión web, borrar los datos de esa dirección en el navegador. Si habéis conectado Drive, borrad también la carpeta «Cuaderno» de vuestro Google Drive y quitad el acceso en myaccount.google.com/permissions. De lo que hayáis mandado a un proveedor de inteligencia artificial, solo puede borrar ese proveedor.
 
 ## Contacto
 
-Preguntas o dudas sobre privacidad: abrid un issue en https://github.com/TrasteaLabs/cuaderno/issues o escribid a hola@trastealabs.com. Para un fallo de seguridad, mirad [SECURITY.md](https://github.com/TrasteaLabs/cuaderno/blob/main/SECURITY.md).
+Preguntas o dudas sobre privacidad: escribid a [hola@trastealabs.com](mailto:hola@trastealabs.com) o contadlo [en GitHub](https://github.com/TrasteaLabs/cuaderno/issues). Para un fallo de seguridad, mirad [SECURITY.md](https://github.com/TrasteaLabs/cuaderno/blob/main/SECURITY.md).

@@ -13,9 +13,9 @@ function MeasurementForm({ draft, setDraft, setData }: FormProps<'measurement'>)
   return (
     <>
       <div className="field-row field-row--3">
-        <NumberField label="Peso" unit="kg" value={m.weight} onChange={(weight) => setDraft({ measurement: { ...m, weight } })} placeholder="5,2" />
-        <NumberField label="Longitud" unit="cm" value={m.length} onChange={(length) => setDraft({ measurement: { ...m, length } })} placeholder="58" />
-        <NumberField label="P. craneal" unit="cm" value={m.head} onChange={(head) => setDraft({ measurement: { ...m, head } })} placeholder="39" />
+        <NumberField label="Peso" unit="kg" value={m.weight} onChange={(weight) => setDraft({ measurement: { ...m, weight } })} />
+        <NumberField label="Longitud" unit="cm" value={m.length} onChange={(length) => setDraft({ measurement: { ...m, length } })} />
+        <NumberField label="P. craneal" unit="cm" value={m.head} onChange={(head) => setDraft({ measurement: { ...m, head } })} />
       </div>
       <p className="field__hint" style={{ marginTop: -8, marginBottom: 16 }}>
         Rellenad lo que tengáis.

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { addDays, toIsoDate } from '../../domain/dates'
+import { addDays, formatCompactDate, toIsoDate } from '../../domain/dates'
 import { floorMinute } from '../../domain/sleepEdit'
 import { haptic } from '../../native/haptics'
 import { Icon } from '../../ui/icons/Icon'
@@ -42,7 +42,7 @@ export function TimeNudge({ label, value, onChange, min, max }: { label?: string
   const ref = max ?? new Date()
   const day = toIsoDate(value)
   const refDay = toIsoDate(ref)
-  const dayText = day === refDay ? null : day === addDays(refDay, -1) ? 'ayer' : day === addDays(refDay, 1) ? 'mañana' : day
+  const dayText = day === refDay ? null : day === addDays(refDay, -1) ? 'ayer' : day === addDays(refDay, 1) ? 'mañana' : formatCompactDate(day, ref)
 
   return (
     <div className="nudge">
@@ -109,7 +109,7 @@ export function TimeNudge({ label, value, onChange, min, max }: { label?: string
           onPointerCancel={() => (drag.current = null)}
         >
           <span className="nudge__clock">{arcClock(value)}</span>
-          <span className="nudge__day">{dayText ?? 'desliza para cambiar'}</span>
+          <span className="nudge__day">{dayText ?? 'deslizad para cambiar'}</span>
         </div>
         <button type="button" className="nudge__step" onClick={() => step(1)} aria-label="Un minuto después" disabled={!canForward}>
           <Icon name="add" size="lg" />

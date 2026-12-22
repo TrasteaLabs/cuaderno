@@ -1,7 +1,7 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core'
 import { formatAge } from '../../domain/age'
 import { formatLongDate, today } from '../../domain/dates'
-import { chapterLabel, isLetter, isMemory, isSealed, memoryFields, memoryFiles, monthLabel, monthOf, type MemoryEntry } from '../../domain/memories'
+import { chapterLabel, isLetter, isMemory, isSealed, memoryFields, memoryFiles, monthLabel, monthOf, ofAge, type MemoryEntry } from '../../domain/memories'
 import { INTERVIEW_QUESTIONS } from '../../content/memoryPrompts'
 import { dailyDays } from '../../domain/daily'
 import type { AnyEntry, Entry, FileMeta } from '../../domain/types'
@@ -51,7 +51,7 @@ function archiveRecords(records: AnyEntry[], day = today()): AnyEntry[] {
 function titleOf(e: MemoryEntry): string {
   if (e.type === 'monthly') return 'foto del mes'
   if (e.type === 'milestone') return e.data.title
-  if (e.type === 'interview') return `entrevista de los ${e.data.age} años`
+  if (e.type === 'interview') return `entrevista ${ofAge(e.data.age, 'de los')}`
   return e.data.title || (e.data.text ?? '').split('\n')[0] || (e.data.letter ? 'carta' : 'momento')
 }
 

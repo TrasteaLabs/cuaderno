@@ -14,10 +14,10 @@ describe('Ficha', () => {
     await ctx.services.store.create({ type: 'health_fact', ...fact, data: { kind: 'intolerancia', title: 'Lactosa', status: 'resuelta', files: [] } })
     await ctx.services.store.create({ type: 'health_fact', ...fact, data: { kind: 'intolerancia', title: 'Fructosa', status: 'activa', files: [] } })
     const r = renderScreen(<FichaScreen />, ctx)
-    expect(await screen.findByRole('button', { name: /Lactosa.*Intolerancia · ya no/ })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: /Lactosa.*Intolerancia · ya no la tiene/ })).toBeInTheDocument()
     // Primero las alergias, luego las intolerancias y las condiciones; las que ya no, al final.
-    const facts = screen.getAllByRole('button', { name: /(Alergia|Intolerancia|Condición)( · ya no)?$/ }).map((b) => b.textContent)
-    expect(facts).toEqual(['Proteína de leche de vacaAlergia', 'FructosaIntolerancia', 'LactosaIntolerancia · ya no'])
+    const facts = screen.getAllByRole('button', { name: /(Alergia|Intolerancia|Condición)( · ya no la tiene)?$/ }).map((b) => b.textContent)
+    expect(facts).toEqual(['Proteína de leche de vacaAlergia', 'FructosaIntolerancia', 'LactosaIntolerancia · ya no la tiene'])
     fireEvent.click(screen.getByRole('button', { name: /Proteína de leche de vaca/ }))
     expect(r.nav()).toBe(`#/registro/${id}`)
   })
@@ -73,5 +73,14 @@ describe('Ficha', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Guardar' }))
     await waitFor(async () => expect((await ctx.services.store.get<'child'>(ctx.child.id))!.data.sex).toBe('m'), { timeout: 5000 })
     expect((await ctx.services.store.get<'child'>(ctx.child.id))!.data.vaccinePlan).toBeUndefined()
+  })
+})
+
+describe('Ficha: el seguro', () => {
+  it('con solo el teléfono, se ve', async () => {
+    const ctx = await testServices({ ageDays: 69 })
+    const child = await ctx.services.store.update<'child'>(ctx.child.id, { data: { ...ctx.child.data, insurance: { phone: '900 000 000' } } })
+    renderScreen(<FichaScreen />, { services: ctx.services, child })
+    expect(await screen.findByRole('link', { name: 'Llamar al 900 000 000' })).toBeInTheDocument()
   })
 })

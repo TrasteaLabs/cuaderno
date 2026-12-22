@@ -3,11 +3,11 @@ import { useState } from 'react'
 import { useChild } from '../child'
 import { useNav } from '../router'
 import { useLive } from '../services'
-import { AddCard, EmptyState, PageHead, Screen } from '../../ui/Screen'
+import { EmptyState, PageHead, Screen } from '../../ui/Screen'
 import { AudioPlayer } from '../../ui/photos'
 import { formatShortDate, today } from '../../domain/dates'
 import { firstLine } from '../../domain/kinds'
-import { birthdayLetterDue, isLetter, isMoment, isSealed, memoryFields, monthLabel, monthOf, monthRange, type MemoryEntry } from '../../domain/memories'
+import { birthdayLetterDue, isLetter, isMoment, isSealed, memoryFields, monthLabel, monthOf, monthRange, ofAge, type MemoryEntry } from '../../domain/memories'
 import { ageAt } from '../../domain/age'
 import { WORD_FROM_MONTHS } from '../../domain/types/word'
 import { wordsLine } from '../../domain/words'
@@ -97,7 +97,7 @@ export function LettersScreen() {
             <span>{formatShortDate(due.date).split(' ')[1]}</span>
           </span>
           <span className="birthday-letter__main">
-            <span className="birthday-letter__title">La carta de sus {due.age} {due.age === 1 ? 'año' : 'años'}</span>
+            <span className="birthday-letter__title">La carta {ofAge(due.age, 'de sus')}</span>
             <span className="birthday-letter__sub">Una carta por cumpleaños</span>
           </span>
           <span className="birthday-letter__go">Escribir</span>
@@ -176,7 +176,15 @@ export function VoiceScreen() {
         </ul>
       )}
       {loaded && items.length === 0 ? (
-        <AddCard icon="mic" title="Sus ruidos, su risa, su primera palabra." text="Se graban desde aquí." onClick={() => nav.push(to.create('note', { audio: true }))} />
+        <EmptyState
+          icon={<Icon name="mic" size="xl" />}
+          title="Sus ruidos, su risa, su primera palabra"
+          action={
+            <button className="btn btn--primary" onClick={() => nav.push(to.create('note', { audio: true }))}>
+              Grabar su voz
+            </button>
+          }
+        />
       ) : (
         <ul className="group voice-list">
           {items.map(({ entry, file }) => (

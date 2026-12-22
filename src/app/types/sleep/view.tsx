@@ -1,15 +1,19 @@
 import type { TypeView } from '../registry'
 import { Facts, Text } from '../view'
-import { formatDuration } from '../../../domain/dates'
+import { formatDuration, formatShortDate, toIsoDate, toIsoTime } from '../../../domain/dates'
+import { FED } from '../../../domain/sleepEdit'
 import { sleepMinutes, wakeCount } from '../../../domain/sleep'
+
+/** «22 dic 2026, 08:41». */
+const when = (iso: string) => `${formatShortDate(toIsoDate(new Date(iso)))}, ${toIsoTime(new Date(iso))}`
 
 export const sleepView: TypeView<'sleep'> = {
   Body: ({ entry: e }) => (
     <>
       <Facts
         items={[
-          ['Se durmió', new Date(e.data.start).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' })],
-          ['Se despertó', e.data.end ? new Date(e.data.end).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }) : 'Sigue durmiendo'],
+          ['Se durmió', when(e.data.start)],
+          ['Se despertó', e.data.end ? when(e.data.end) : 'Sigue durmiendo'],
           ['Duración', formatDuration(sleepMinutes(e.data))],
           ['Despertares', wakeCount(e.data)],
           ['Cómo se durmió', e.data.fellAsleep ?? null],
@@ -23,7 +27,7 @@ export const sleepView: TypeView<'sleep'> = {
               <span>
                 {new Date(w.start).toTimeString().slice(0, 5)} · {w.end ? `sin dormir ${formatDuration((new Date(w.end).getTime() - new Date(w.start).getTime()) / 60000)}` : 'sin dormir'}
               </span>
-              <span className="muted">{(w.what ?? []).join(' · ')}</span>
+              <span className="muted">{(w.what ?? []).map((x) => (x === FED ? 'ha tomado' : x)).join(' · ')}</span>
             </li>
           ))}
         </ul>

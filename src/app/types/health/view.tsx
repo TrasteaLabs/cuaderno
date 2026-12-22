@@ -29,13 +29,13 @@ function isFuture(e: Entry<'health'>, now: Date): boolean {
   return e.date > day || (e.date === day && (!e.time || e.time >= toIsoTime(now)))
 }
 
-/** En una visita futura (006 P6, H16): «Preparar lo del pediatra» abre el resumen con esta cita. */
+/** En una visita futura (006 P6, H16): «Preparar la consulta» abre el resumen con esta cita. */
 function PreparePediatrician({ entry: e }: ViewProps<'health'>) {
   const nav = useNav()
   if (!isFuture(e, new Date())) return null
   return (
     <button type="button" className="btn btn--secondary btn--block entry__followup" onClick={() => nav.push(to.pediatrician(e.id))}>
-      <Icon name="stethoscope" size="md" /> Preparar lo del pediatra
+      <Icon name="stethoscope" size="md" /> Preparar la consulta
     </button>
   )
 }

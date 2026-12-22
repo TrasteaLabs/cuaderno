@@ -94,7 +94,7 @@ export function ThumbRow({
  */
 export function RowsSkeleton({ groups = [3] }: { groups?: number[] }) {
   return (
-    <div className="rows-skeleton" role="status" aria-busy="true" aria-label="Llegando">
+    <div className="rows-skeleton" role="status" aria-busy="true" aria-label="Abriendo">
       {groups.map((n, g) => (
         <div key={g} className="rows-skeleton__group" aria-hidden="true">
           <span className="skeleton rows-skeleton__kicker" />

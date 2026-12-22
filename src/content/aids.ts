@@ -61,6 +61,7 @@ export function aidById(id: string | null | undefined): AidGuide | undefined {
 
 /** Quién la da, para la etiqueta de la fila: «Estado», «Junta de Andalucía», «Diputación Foral de Bizkaia»… */
 export function aidAuthority(aid: AidGuide): string {
+  if (aid.authority) return aid.authority
   if (aid.level === 'espana') return ESTADO.authority
   const t = AID_TERRITORIES[aid.level]
   return (aid.territory && t?.territoryAuthority?.[aid.territory]) || t?.authority || ''

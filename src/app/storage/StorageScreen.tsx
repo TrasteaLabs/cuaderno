@@ -89,7 +89,7 @@ export function StorageScreen() {
   async function shrinkAll() {
     const ok = await confirm({
       title: `¿Aligerar ${heavy.length} ${heavy.length === 1 ? 'vídeo' : 'vídeos'}?`,
-      text: 'Se pasan a 1080p. La pesada se borra de la app, no de la galería.',
+      text: 'Se pasan a 1080p. El original se borra de la app, no de la galería.',
       confirm: 'Aligerar',
     })
     if (!ok) return
@@ -100,7 +100,7 @@ export function StorageScreen() {
         done++
       } catch (e) {
         console.error(e)
-        toast(`No se pudo aligerar «${f.name}»`)
+        toast(`No se ha podido aligerar «${f.name}»`)
       }
     }
     if (done) toast(`${done} ${done === 1 ? 'vídeo aligerado' : 'vídeos aligerados'}`)
@@ -109,7 +109,7 @@ export function StorageScreen() {
   async function dropUnused() {
     const ok = await confirm({
       title: `¿Quitar ${unused.length} ${unused.length === 1 ? 'archivo' : 'archivos'} sin usar?`,
-      text: 'Vienen de formularios que no se guardaron.',
+      text: 'Se añadieron a algo que no se llegó a guardar.',
       confirm: 'Quitar',
     })
     if (!ok) return
@@ -141,7 +141,7 @@ export function StorageScreen() {
                   </span>
                   <span className="grow__main">
                     <span className="grow__title">
-                      {heavy.length} {heavy.length === 1 ? 'vídeo pesa' : 'vídeos pesan'} más de la cuenta
+                      {heavy.length} {heavy.length === 1 ? 'vídeo se puede aligerar' : 'vídeos se pueden aligerar'}
                     </span>
                     <span className="grow__sub">{`En 1080p ahorraríais unos ${formatBytes(saving)}`}</span>
                     {native && (
@@ -248,7 +248,7 @@ export function StorageScreen() {
               toast('Vídeo aligerado')
             } catch (e) {
               console.error(e)
-              toast('No se pudo aligerar el vídeo')
+              toast('No se ha podido aligerar el vídeo')
             }
           }}
           onDrop={async () => {
@@ -282,7 +282,7 @@ export function StorageScreen() {
               toast(clip ? 'Vídeo recortado' : 'Vídeo aligerado')
             } catch (e) {
               console.error(e)
-              toast('No se pudo preparar el vídeo')
+              toast('No se ha podido preparar el vídeo')
             }
           }}
         />
@@ -412,7 +412,7 @@ function FileSheet({
             </span>
             <span className="row__main">
               <span className="row__title">Quitar del cuaderno</span>
-              <span className="row__sub">Se borra de la app y de las copias</span>
+              <span className="row__sub">Se borra de la app y no irá en las próximas copias.</span>
             </span>
           </button>
         </li>

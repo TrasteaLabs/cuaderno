@@ -44,7 +44,7 @@ export function stageSuggestions(o: {
   if (o.months >= 4 && o.months < COMPLEMENTARY_START) {
     const start = parseDate(addMonths(o.birthDate, COMPLEMENTARY_START))
     const when = `${start.getDate()} de ${MONTHS[start.getMonth()]}`
-    out.push({ id: 'comer-a-los-6', kind: 'food', title: `El ${when}, a los ${COMPLEMENTARY_START} meses, empezará a comer`, detail: 'En la guía: las señales de que ya puede y desde cuándo', path: to.guide('comer-0-6') })
+    out.push({ id: 'comer-a-los-6', kind: 'food', title: `El ${when}, a los ${COMPLEMENTARY_START} meses, podrá empezar a comer`, detail: 'En la guía: las señales de que ya puede y desde cuándo', path: to.guide('comer-0-6') })
   }
 
   // Los hitos ya no van aquí: en Hoy los propone «Su desarrollo», con una idea de su edad (developmentIdea).

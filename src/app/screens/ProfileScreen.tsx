@@ -7,6 +7,7 @@ import { DateField, NumberField, TextField, TimeField, formatDecimal, parseDecim
 import { AttachmentsEditor } from '../../ui/photos'
 import { useFeedback } from '../../ui/feedback'
 import type { ChildData } from '../../domain/types'
+import { today } from '../../domain/dates'
 import { isBirthMeasurement } from '../timeline/buildTimeline'
 import { birthPhotoOf } from './birth'
 
@@ -32,6 +33,7 @@ export function ProfileScreen() {
 
   async function save() {
     if (!form.name.trim() || !form.birthDate) return toast('Faltan el nombre o la fecha')
+    if (d.born !== false && form.birthDate > today()) return toast('Esa fecha aún no ha llegado')
     const kg = parseDecimal(form.weight)
     const data: ChildData = {
       ...d,
@@ -50,7 +52,7 @@ export function ProfileScreen() {
       await saveProfile(data)
     } catch (e) {
       console.error(e)
-      toast('No se ha podido guardar el perfil. Inténtalo de nuevo.')
+      toast('No se ha podido guardar el perfil. Probad otra vez.')
       return
     }
     nav.back()
@@ -75,12 +77,12 @@ export function ProfileScreen() {
   }
 
   return (
-    <Screen title="Perfil" actions={<button className="btn btn--primary topbar__save" onClick={() => void save()}>Guardar</button>}>
+    <Screen title={`Perfil de ${d.name}`} actions={<button className="btn btn--primary topbar__save" onClick={() => void save()}>Guardar</button>}>
       <div className="editor">
         <AttachmentsEditor label="Foto de perfil" value={form.photo} onChange={(ids) => set({ photo: ids.slice(-1) })} />
         <TextField label="Nombre" value={form.name} onChange={(name) => set({ name })} />
         <div className="field-row">
-          <DateField label="Fecha de nacimiento" value={form.birthDate} onChange={(birthDate) => set({ birthDate })} />
+          <DateField label="Fecha de nacimiento" value={form.birthDate} onChange={(birthDate) => set({ birthDate })} max={d.born !== false ? today() : undefined} />
           <TimeField label="Hora" value={form.birthTime} onChange={(birthTime) => set({ birthTime })} />
         </div>
         <TextField label="Lugar de nacimiento" value={form.birthPlace} onChange={(birthPlace) => set({ birthPlace })} />

@@ -30,7 +30,7 @@ function SleepForm({ draft, setData }: FormProps<'sleep'>) {
       </div>
       <label className="check-row">
         <input type="checkbox" checked={!end} onChange={(e) => setData({ end: e.target.checked ? null : new Date().toISOString(), ...(e.target.checked ? { wakings: null } : {}) })} />
-        <span>Sigue durmiendo: el cronómetro cuenta desde esa hora</span>
+        <span>Sigue durmiendo</span>
       </label>
       {end && (
         <div className="field-row">
@@ -76,7 +76,7 @@ function NightWakes({ s, setData }: { s: SleepData; setData: (patch: Partial<Sle
     const b = placeClock(to, end)
     const wake = withFed({ start: a.toISOString(), end: b.toISOString() }, fed)
     problem = wakesProblem({ ...s, wakes: [...timed, wake] })
-    if (!problem && a < start) problem = 'Ese despertar es de antes de dormirse: revisa la hora.'
+    if (!problem && a < start) problem = 'Ese despertar es de antes de dormirse: revisad la hora.'
     if (!problem) candidate = wake
   }
 

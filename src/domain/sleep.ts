@@ -1,4 +1,4 @@
-import { toIsoDate, toIsoTime } from './dates'
+import { toIsoDate, toIsoTime, theHour } from './dates'
 import type { Entry, IsoDate, SleepData } from './types'
 import type { Store } from '../store/records'
 import { readSleeps } from './sleepKinds'
@@ -245,18 +245,18 @@ export function sleepConflict(s: Pick<SleepData, 'start' | 'end'>, others: Entry
   const start = new Date(s.start).getTime()
   const end = s.end ? new Date(s.end).getTime() : null
   const nowMs = now.getTime() + 60_000
-  if (start > nowMs) return `Todavía no son las ${hm(start)}: revisa a qué hora se durmió`
-  if (end != null && end > nowMs) return `Todavía no son las ${hm(end)}: revisa a qué hora se despertó`
+  if (start > nowMs) return `Todavía no son las ${hm(start)}: revisad a qué hora se durmió`
+  if (end != null && end > nowMs) return `Todavía no son las ${hm(end)}: revisad a qué hora se despertó`
   const rest = others.filter((o) => o.id !== selfId)
   const running = rest.find((o) => !o.data.end)
-  if (end == null && running) return `Ya hay un sueño en marcha desde las ${hm(new Date(running.data.start).getTime())}: termínalo o cambia su hora`
+  if (end == null && running) return `Ya hay un sueño en marcha desde ${theHour(hm(new Date(running.data.start).getTime()))}: terminadlo o cambiad su hora`
   const to = end ?? now.getTime()
   for (const o of rest) {
     const a = new Date(o.data.start).getTime()
     const b = o.data.end ? new Date(o.data.end).getTime() : now.getTime()
     if (start < b - 60_000 && to > a + 60_000) {
       const what = o.data.kind === 'noche' ? 'la noche' : 'la siesta'
-      return `Se solapa con ${what} de ${hm(a)} a ${o.data.end ? hm(b) : 'ahora'}: revisa las horas`
+      return `Se solapa con ${what} de ${hm(a)} a ${o.data.end ? hm(b) : 'ahora'}: revisad las horas`
     }
   }
   return null

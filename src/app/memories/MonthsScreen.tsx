@@ -5,9 +5,10 @@ import { Screen } from '../../ui/Screen'
 import { Photo } from '../../ui/photos'
 import { ageAt } from '../../domain/age'
 import { formatShortDate, today } from '../../domain/dates'
-import { altText, chapterLabel, chapterMonths, chaptersOf, chapterShort, monthCover, monthLabel, monthOfEntry, monthRange } from '../../domain/memories'
+import { altText, chapterMonths, chaptersOf, chapterShort, monthCover, monthLabel, monthOfEntry, monthRange } from '../../domain/memories'
 import { Mosaic, useFileMap, useMemories } from './parts'
 import { to } from '../../domain/paths'
+import { plural } from '../../domain/plural'
 
 /** Mes a mes: un capítulo por año, con sus meses en una cuadrícula de tres columnas (D32). */
 export function MonthsScreen() {
@@ -37,7 +38,7 @@ export function MonthsScreen() {
 
   return (
     <Screen title="Mes a mes">
-      <h1 className="page-title">{chapterLabel(chapter)}</h1>
+      <h1 className="page-title">Mes a mes</h1>
       {chapter >= 0 && <p className="page-subtitle">{withPhoto} de {months.length} {months.length === 1 ? 'mes' : 'meses'} con su foto</p>}
 
       {chapters.length > 1 && (
@@ -74,7 +75,7 @@ function MonthCell({ n, entries, files, birth, wide = false }: { n: number; entr
   const range = monthRange(birth, n)
   const count = entries.length
   const label = monthLabel(n)
-  const aria = cover?.isMonthly ? `${label}, foto del mes del ${formatShortDate(range.from)}. ${count} recuerdos. Abrir su página` : `${label}, sin foto del mes, ${count} ${count === 1 ? 'recuerdo' : 'recuerdos'}. Abrir su página`
+  const aria = cover?.isMonthly ? `${label}, foto del mes del ${formatShortDate(range.from)}. ${plural(count, 'recuerdo', 'recuerdos')}. Abrir su página` : `${label}, sin foto del mes, ${count} ${count === 1 ? 'recuerdo' : 'recuerdos'}. Abrir su página`
   return (
     <button className={wide ? 'month-cell month-cell--wide' : 'month-cell'} onClick={() => nav.push(to.month(n))} aria-label={aria}>
       {file ? (

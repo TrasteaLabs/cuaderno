@@ -210,7 +210,7 @@
     {
       "fromMonths": 0,
       "toMonths": 3,
-      "label": "0-3 meses",
+      "label": "0–3 meses",
       "totalHours": {
         "min": 14,
         "max": 17,

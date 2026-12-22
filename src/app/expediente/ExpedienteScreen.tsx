@@ -10,6 +10,7 @@ import { ExpedienteHead, IdsCard, useHeadData } from './ExpedienteHead'
 import { HealthSection, useHealthData } from './HealthSection'
 import { NowSection, useNowData } from './NowSection'
 import './expediente.css'
+import { READ_FAILED } from '../../ui/text'
 
 const loaded = <T,>(x: T | 'error' | null): T | null => (x && x !== 'error' ? x : null)
 
@@ -43,7 +44,7 @@ export function ExpedienteScreen() {
       <div className="screen__body expediente__body" aria-busy={(!ready && !failed) || undefined}>
         {failed ? (
           <p className="muted expediente__error" role="alert">
-            No se ha podido leer su expediente. Vuestros datos no se han tocado: reabrid la app.
+            No se ha podido leer su expediente. {READ_FAILED}
           </p>
         ) : (
           h &&
