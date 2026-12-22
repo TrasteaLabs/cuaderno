@@ -59,6 +59,7 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
 - **Revisada el 16/10/2026 (U3-04)**, tras el uso real: la familia quiere la **ubicación precisa** en **cualquier recuerdo** (momentos, hitos, cartas, la foto del mes), con fotos o sin ellas, pensando en un mapa de recuerdos. Se pide `ACCESS_FINE_LOCATION` (si solo se concede la aproximada, vale esa), con el GPS y una posición de hace 2 minutos como mucho, redondeada a 5 decimales. Se mantiene que solo se toma la del móvil en recuerdos de hoy o de ayer: uno antiguo apuntado desde casa se quedaría con la de casa.
 
 ---
+- **Confirmado el 22/12/2026**: en un móvil nuevo viene encendida, y se apaga en Ajustes.
 
 ## D37. Su primer mes, día a día · Tomada (16/10/2026)
 

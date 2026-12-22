@@ -110,5 +110,5 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
 - **Decisión**:
   - la app calcula con las **tablas diarias** de la OMS, las de su programa oficial, a menos de 0,05 puntos de percentil cualquier día;
   - sigue usando **solo las de la OMS**, y lo dice: Crecimiento explica por qué el percentil puede no ser el de la consulta y qué preguntar;
-  - las curvas de Orbegozo no entran: sus autores no permiten reproducirlas sin permiso. Pedirlo, o apuntar a mano el percentil que da el pediatra, lo decide quien mantiene la app.
+  - las curvas de Orbegozo no entran: sus autores no permiten reproducirlas sin permiso. Quien mantiene la app decidió el 22/12/2026 seguir solo con la OMS, sin pedir el permiso ni apuntar a mano el percentil del pediatra.
 - **Cómo está hecho**: `scripts/who/build_daily.py` escribe `who-girls.json` y `who-boys.json` con filas `[día, L, M, S]`; `lmsAt` (`src/domain/growth.ts`) interpola entre ellas. El salto de la longitud tumbada a la talla de pie son dos filas seguidas (días 730 y 731).

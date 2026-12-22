@@ -23,9 +23,7 @@ Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-no
 - Diseño: Cristal 1.6 (D99), con los criterios de Android (D84).
 
 ## Del usuario
-- [fuera] Pregunta al pediatra qué curvas usa, las de la OMS o las de Orbegozo · 028 · 2026-12-22
-- [sofá] Si usa otras curvas, ¿qué hacemos con Crecimiento? · Seguir solo con la OMS / Apuntar también el percentil que os dé / Pedir permiso a la Fundación Orbegozo · recomiendo Apuntar también el percentil que os dé · 028 · 2026-12-22
-- [sofá] «Guardar dónde se hacen los recuerdos» viene encendido en un móvil nuevo. ¿Lo dejamos así? · Dejarlo encendido / Que venga apagado · recomiendo Que venga apagado · 028 · 2026-12-22
+Nada pendiente.
 
 ## Pendiente
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
