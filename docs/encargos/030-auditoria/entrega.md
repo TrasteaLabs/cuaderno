@@ -1,6 +1,6 @@
 # 030 · Entrega
 
-22/12/2026 · en `main` · vuelta atrás: etiqueta `antes-030` · beta: 2.23.2
+22/12/2026 · en `main` · vuelta atrás: etiqueta `antes-030` · estable: 2.23.2
 
 ## Qué hace ahora
 No hay nada nuevo que aprender: es la misma app con unos 60 fallos menos. Cada uno se reprodujo con el código de verdad antes de tocarlo. Los que más pesan:
@@ -55,7 +55,7 @@ En el uso normal. Lo único nuevo a la vista es la pantalla «Abierto en otra pe
 - En el emulador de Android: el aviso de una medicina a su hora y su «Dada», el atrás del sistema con un formulario a medias, un vídeo de 75 s, el aviso de Hoy con la letra al 200 % y el vaciado del cuaderno de prueba.
 
 ## Pendiente
-- Del usuario: publicar la estable (`ESTADO.md`).
+- Nada.
 
 ## Decisiones tomadas por el camino
 - Lo que no se pudo reproducir se descartó, sin tocar nada.

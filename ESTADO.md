@@ -1,19 +1,19 @@
 # Estado del proyecto
 
-Actualizado: 22/12/2026 (028, 029 y 030 entregados, en la beta de la **2.23.2**; la estable publicada es la **2.21.0**)
+Actualizado: 22/12/2026 (la estable publicada es la **2.23.2**, con el 028, el 029 y el 030)
 
 Cuaderno se lleva con **Becario** (D80): cada encargo, en `docs/encargos/<NNN-nombre>/` (`plan.md` y `entrega.md`).
 
 ## Encargo en curso
 030-auditoria · fase: entregado
 
-**030 · Auditoría de fallos**, entregado (`docs/encargos/030-auditoria/entrega.md`), en la beta de la 2.23.2. Unos 60 fallos reproducidos y arreglados con su prueba, en las medicinas y sus avisos, la sincronización, los recuerdos, el asistente, el widget y la navegación.
+**030 · Auditoría de fallos**, entregado (`docs/encargos/030-auditoria/entrega.md`), en la estable 2.23.2. Unos 60 fallos reproducidos y arreglados con su prueba, en las medicinas y sus avisos, la sincronización, los recuerdos, el asistente, el widget y la navegación.
 
 ## Qué hay hecho
-- **2.23.2** (030, solo en beta): los fallos menores que quedaban anotados (la copia dice lo que le falta, una sola foto por mes y por día, el vídeo largo que no se deja abrir, la web en dos pestañas).
-- **2.23.1** (030, solo en beta): la auditoría de fallos.
-- **2.23.0** (029, solo en beta): una sola pantalla de Sueño con Día, Semana y Evolución, la misma cifra en toda la app y en el widget, y la propuesta de la siguiente siesta rehecha (D115).
-- **2.22.0** (028, solo en beta): percentiles con las tablas de la OMS por día (D114), un solo vocabulario y un solo formato en los textos, gráficas y tablas que aguantan la letra al 200 %, y si algo no se puede leer, la pantalla lo dice.
+- **2.23.2** (030, estable del 22/12/2026, con todo lo de las 2.22.0 a 2.23.1): los fallos menores que quedaban anotados (la copia dice lo que le falta, una sola foto por mes y por día, el vídeo largo que no se deja abrir, la web en dos pestañas).
+- **2.23.1** (030): la auditoría de fallos.
+- **2.23.0** (029): una sola pantalla de Sueño con Día, Semana y Evolución, la misma cifra en toda la app y en el widget, y la propuesta de la siguiente siesta rehecha (D115).
+- **2.22.0** (028): percentiles con las tablas de la OMS por día (D114), un solo vocabulario y un solo formato en los textos, gráficas y tablas que aguantan la letra al 200 %, y si algo no se puede leer, la pantalla lo dice.
 - **2.21.0** (024 a 027, estable del 12/12/2026): el widget del sueño al día con el otro móvil aunque la app esté cerrada (D110); lo que propone el sueño, coherente en toda la app (D111); la sincronización, con reintentos y un icono discreto en Hoy (D112), y la carpeta de Drive que se compacta sola (D113). Los vídeos grandes se eligen sin copiarlos antes.
 - **2.19.0** (022 y 023, publicada): traer una copia desde el alta (la mudanza, D108); la web pública en Cloudflare (`cuaderno.trastealabs.com`), que sale con cada estable (D109); licencias cerradas (`PERMISO-ADICIONAL.md`) y privacidad igual en el repo y la web; el código aligerado y `check:sobras` en el `check` (023).
 - **2.18.0** (021): identificador `com.trastealabs.cuaderno`; Ajustes › Actualizaciones, que se pone al día desde las releases de GitHub con betas opcionales (D107); publicación como Tiempo (`.github/workflows/`, `tools/publicar.sh`, `firma.sha256`); repo abierto (GPL-3.0, README, PRIVACY, SECURITY, CONTRIBUTING, TERCEROS) y nada de casa en el árbol (`src/casaFuera.test.ts`).

@@ -1,6 +1,6 @@
 # 029 · Entrega
 
-22/12/2026 · en `main` · vuelta atrás: etiqueta `antes-029` · beta: 2.23.0
+22/12/2026 · en `main` · vuelta atrás: etiqueta `antes-029` · estable: 2.23.2
 
 ## Qué hace ahora
 **Una sola pantalla de Sueño** en vez de unas diez vistas. Tiene tres pestañas y en las tres se cambia de fechas igual, con las flechas o deslizando a los lados.
@@ -37,7 +37,7 @@ La guía del sueño por edades está aparte, como la de alimentación.
 - Revisión: `becario:revisor`, `revisor-de-datos` y `revisor-de-diseno`. Arreglado todo lo que encontraron, salvo el límite de abajo.
 
 ## Pendiente
-- Del usuario: publicar la estable (`ESTADO.md`).
+- Nada del usuario.
 - Límite conocido: con dos móviles, si uno apunta un sueño nuevo sin haber recibido que el otro ya había cerrado el anterior, gana el último cambio. Se corrige tocando el sueño en el Día.
 - La hora propuesta se ha medido con bebés inventados. Falta verla con lo apuntado de verdad unos días.
 

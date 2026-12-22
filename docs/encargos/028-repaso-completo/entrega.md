@@ -1,6 +1,6 @@
 # 028 · Entrega
 
-22/12/2026 · en `main` · vuelta atrás: etiqueta `antes-028` · beta: 2.22.0
+22/12/2026 · en `main` · vuelta atrás: etiqueta `antes-028` · estable: 2.23.2
 
 ## Qué hace ahora
 **Crecimiento.** Los percentiles salen de las tablas de la OMS por día, no por mes. Había dos desajustes propios: el peso en los días 1 a 6 (hasta 4,5 puntos) y la longitud y el IMC entre los 23 y los 24 meses (hasta 8,5 puntos). Ahora la mayor diferencia con la OMS es de 0,05 puntos (D114). Fuera de esos días las cifras ya eran las de la OMS, así que lo que no cuadra con el pediatra viene casi seguro de que mira otras curvas (en Andalucía, las de la OMS o las de Orbegozo). Con 12 meses, 8,95 kg es el percentil 50 de la OMS y cerca del 27 de Orbegozo. La pantalla lo explica, con su fuente.
@@ -30,7 +30,7 @@
 - Revisión: `becario:revisor` (dos vueltas), `revisor-de-datos` y `revisor-de-diseno`. Arreglado todo lo que encontraron, incluidos dos bloqueantes que habían entrado con este repaso (la frase de paso no se podía ver con la sincronización conectada y el botón de las ayudas).
 
 ## Pendiente
-- Del usuario: lo del «Del usuario» de `ESTADO.md` (publicar la estable, las curvas y la ubicación).
+- Del usuario: lo del «Del usuario» de `ESTADO.md` (las curvas y la ubicación).
 - Sin comprobar: el widget puesto en la pantalla de inicio (solo sus tests).
 - El pago único vasco por parto múltiple: la web del Gobierno Vasco no dice si se admite pasados los tres meses. Al pasar el plazo el botón se quita; hay que preguntarlo en Zuzenean (012).
 
