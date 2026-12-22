@@ -23,7 +23,7 @@ Cuaderno se publica en las releases de GitHub (`TrasteaLabs/cuaderno`, D107) y l
 
 1. `git pull` en `main` y mirar en GitHub (pestaña Actions) que la última `beta` terminó en verde.
 2. `sh tools/publicar.sh estable`. Se niega, y dice por qué, si la versión ya tiene estable, si no hay beta de esa versión o si en `main` hay cambios de la app que aún no han salido como beta (hay que esperarla).
-3. Comprobar que `estable` terminó en verde y que la release `vX.Y.Z` lleva el APK con el mismo SHA-256 que su beta (lo dice el registro del flujo).
+3. Comprobar que `estable` terminó en verde y que la release `vX.Y.Z` lleva el APK con el mismo SHA-256 que su beta (lo dice el registro del flujo). Lleva además el mismo fichero como `cuaderno.apk`, el nombre fijo que baja «Descargar» en trastealabs.com. Si falta, lo pone solo `.github/workflows/descarga.yml` al acabar `estable` (o a mano, `gh workflow run descarga.yml`).
 4. **Documentar**: en `ESTADO.md`, la versión publicada y lo que queda por probar; en la `entrega.md` del encargo, la versión con que salió; `docs/DECISIONES.md`, si hubo decisiones. Commit en español (`<versión>: estable publicada`) y push.
 5. **Contar a la familia** qué hay nuevo y qué probar.
 
