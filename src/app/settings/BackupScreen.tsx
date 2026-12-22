@@ -14,7 +14,7 @@ import { backupFileName, createBackupTarget } from '../../native/backupIo'
 import { formatLongDate, formatShortDate, toIsoDate } from '../../domain/dates'
 import { plural } from '../../domain/plural'
 import { META_LAST_BACKUP, META_PASSPHRASE } from './SettingsScreen'
-import { META_SYNC_PUSHED } from '../../sync/engine'
+import { restartCursor } from '../../sync/engine'
 import { backupSource } from '../../sync/service'
 import { sinceText, useSyncStatus } from './SyncScreen'
 import { to } from '../../domain/paths'
@@ -50,7 +50,7 @@ export function BackupScreen() {
       const name = backupFileName(child.data.name)
       const target = await createBackupTarget(name)
       // Con la sincronización, lo que solo está en Drive se trae para que la copia vaya completa (D40).
-      const source = services.sync?.getStatus().backend ? await backupSource(files, services.sync) : files
+      const source = services.sync?.getStatus().backend ? backupSource(files, services.sync) : files
       const res = await createBackup(store, source, meta.pass, target.sink, { app: __APP_VERSION__, onProgress: (p) => setBusy({ label: 'Cifrando fotos y documentos…', p }) })
       setBusy(null)
       // Primero se entrega: si se cancela «Compartir», no hay copia que apuntar.
@@ -61,7 +61,8 @@ export function BackupScreen() {
     } catch (e) {
       console.error(e)
       setBusy(null)
-      if (!String(e).toLowerCase().includes('cancel')) toast('No se ha podido hacer la copia')
+      if ((e as { code?: string })?.code === 'red') toast('Hay fotos que solo están en Drive. Probad otra vez con conexión.')
+      else if (!String(e).toLowerCase().includes('cancel')) toast('No se ha podido hacer la copia')
     }
   }
 
@@ -211,7 +212,7 @@ export function restoreMessage(date: string, records: number, files: number): st
 
 /** «Traer datos de una copia»: en Ajustes › Copia de seguridad y, sin cuaderno aún, en el alta (la mudanza, 022). */
 export function RestoreSheet({ file, defaultPass, onClose, onDone }: { file: File; defaultPass: string; onClose: () => void; onDone: (msg: string) => void }) {
-  const { store, files } = useServices()
+  const { store, files, sync } = useServices()
   const [pass, setPass] = useState(defaultPass)
   const [error, setError] = useState<string | null>(null)
   const [progress, setProgress] = useState<Progress | null>(null)
@@ -221,11 +222,16 @@ export function RestoreSheet({ file, defaultPass, onClose, onDone }: { file: Fil
     setRunning(true)
     setError(null)
     try {
-      const r = await restoreBackup(store, files, blobSource(file), pass, { onProgress: setProgress })
+      // Lo que trae la copia puede ser anterior a lo ya enviado a Drive: se envía todo (D39), también las fotos que falten.
+      // Se pide antes de fusionar, porque si la app se cierra a mitad, al repetirlo ya no hay nada nuevo que lo diga; y
+      // otra vez después, por si entretanto ha pasado una sincronización.
+      const resend = () => restartCursor(store, true)
+      const r = await restoreBackup(store, files, blobSource(file), pass, { onProgress: setProgress, beforeMerge: resend })
+      const changed = !!(r.applied || r.files || r.filesWritten)
+      if (changed) await resend()
       // Lo que ya se había quitado no vuelve con una copia antigua (D36).
       await tidyFiles(store, files)
-      // Lo que trae la copia puede ser anterior a lo ya enviado a Drive: la próxima vez se envía todo (D39).
-      if (r.applied || r.files) await store.setMeta(META_SYNC_PUSHED, null)
+      if (changed) void sync?.sync()
       const date = formatLongDate(toIsoDate(new Date(r.createdAt)))
       onDone(restoreMessage(date, r.applied, r.filesWritten))
     } catch (e) {

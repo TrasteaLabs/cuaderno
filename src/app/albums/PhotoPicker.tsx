@@ -31,7 +31,8 @@ export function PhotoPicker({
   onClose: () => void
   onDone: (ids: string[]) => void
 }) {
-  const [on, setOn] = useState(() => new Set(selected))
+  // Sin las que ya no están: no se pueden desmarcar y descuadrarían la cuenta.
+  const [on, setOn] = useState(() => new Set(pool.map((p) => p.fileId).filter((id) => selected.includes(id))))
   const sections = useMemo(() => sectionsOf(birth, pool, grouping), [birth, pool, grouping])
   const toggle = (id: string) =>
     setOn((s) => {

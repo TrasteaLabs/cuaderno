@@ -383,6 +383,14 @@ export class Store {
     this.emit(['file'])
   }
 
+  /** Deshace el borrado de un archivo que un registro vivo usa: marca nueva, para que también vuelva en el otro móvil. */
+  async reviveFile(id: string): Promise<void> {
+    const f = await this.getFile(id)
+    if (!f?.deletedAt) return
+    await this.writeFile({ ...f, deletedAt: null, hlc: this.clock.tick(), device: this.device })
+    this.emit(['file'])
+  }
+
   async writeFile(f: FileMeta, db: Db = this.db): Promise<void> {
     await db.run(
       `INSERT OR REPLACE INTO files (id, mime, name, ext, size, width, height, has_thumb, taken_at, created_at, deleted_at, hlc, device)

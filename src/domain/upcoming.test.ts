@@ -63,6 +63,15 @@ describe('Aviso de copia con la sincronización (P-06)', () => {
   })
 })
 
+describe('La foto de los 36 meses, la última', () => {
+  it('se pide el día que cumple 3 años y los tres siguientes; después, ninguna más', () => {
+    expect(nextMonthly('2026-10-12', '2029-10-12', [])).toMatchObject({ id: 'monthly-36', title: 'Hoy cumple 36 meses' })
+    expect(nextMonthly('2026-10-12', '2029-10-15', [])?.title).toBe('Foto de sus 36 meses')
+    for (const day of ['2029-10-16', '2029-11-10']) expect(nextMonthly('2026-10-12', day, [])).toBeNull()
+    expect(nextMonthly('2026-10-12', '2029-10-13', [{ data: { month: 36, files: ['f'] } } as never])).toBeNull()
+  })
+})
+
 describe('edades de un mes y de un año, en singular', () => {
   it('la foto del primer mes, pasado el día', () => {
     expect(nextMonthly('2026-01-10', '2026-02-11', [])?.title).toBe('Foto de su primer mes')

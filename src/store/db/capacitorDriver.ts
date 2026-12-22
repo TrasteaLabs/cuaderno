@@ -10,7 +10,9 @@ const shared = new Map<string, Promise<Driver>>()
  * recarga, la conexión nativa sigue abierta y se reutiliza (o se reabre si quedó en mal estado).
  * `name` separa bases de datos: el cuaderno real es `cuaderno`; el de prueba, `cuaderno-prueba`.
  */
-export function capacitorDriver(name = 'cuaderno'): Promise<Driver> {
+export async function capacitorDriver(name = 'cuaderno'): Promise<Driver> {
+  // En la web no se comparte: cada apertura lee lo guardado y reserva el cuaderno para su pestaña.
+  if (!Capacitor.isNativePlatform()) return (await import('./webDriver')).webDriver(name)
   let p = shared.get(name)
   if (!p) {
     p = open(name).catch((e) => {
@@ -64,10 +66,6 @@ async function create(sqlite: SQLiteConnection, name: string): Promise<SQLiteDBC
 const lostConnection = (e: unknown) => /no available connection|not opened|database not open/i.test(String((e as Error)?.message ?? e))
 
 async function open(name: string): Promise<Driver> {
-  if (!Capacitor.isNativePlatform()) {
-    const { webDriver } = await import('./webDriver')
-    return webDriver(name)
-  }
   let conn = await connect(name)
   let inTransaction = false
 

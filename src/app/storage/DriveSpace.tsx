@@ -5,6 +5,7 @@ import { useNav } from '../router'
 import { ChoiceChips } from '../../ui/fields'
 import { useFeedback } from '../../ui/feedback'
 import { mediaPath } from '../../store/files'
+import { restartCursor } from '../../sync/engine'
 import { fileDate, keepCutoff, META_KEEP_MONTHS } from '../../sync/service'
 import { useSyncStatus } from '../settings/SyncScreen'
 import type { FileMeta } from '../../domain/types'
@@ -87,6 +88,8 @@ export function DriveSpace({ files }: { files: FileMeta[] }) {
       if (!ok) return
     }
     await store.setMeta(META_KEEP_MONTHS, value || null)
+    // Ningún archivo ha cambiado: sin esto, la vuelta no los repasaría.
+    await restartCursor(store)
     store.emit(['file'])
     toast(value ? 'Se liberará al sincronizar' : 'Los originales vuelven al móvil al sincronizar')
     void sync?.sync()

@@ -31,9 +31,9 @@ interface ArchivePlugin {
 
 const Archive = registerPlugin<ArchivePlugin>('Archive')
 
-/** Texto apto para un nombre de archivo, cortado en una palabra entera. */
+/** Texto apto para un nombre de archivo y para enlazarlo desde la página («#» cortaría la dirección), cortado en una palabra entera. */
 const clean = (s: string, max = 70) => {
-  const t = s.replace(/[\\/:*?"<>|\n\r\t]+/g, ' ').replace(/\s+/g, ' ').trim()
+  const t = s.replace(/[\\/:*?"<>|#\n\r\t]+/g, ' ').replace(/\s+/g, ' ').trim()
   if (t.length <= max) return t
   const cut = t.slice(0, max)
   const space = cut.lastIndexOf(' ')

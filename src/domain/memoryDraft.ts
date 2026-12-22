@@ -125,9 +125,9 @@ export function monthFacts(input: MonthInput): MonthFacts {
     const data = e.data as { title?: string; text?: string }
     const title = e.type === 'note' ? clean(data.title) : null
     const text = clean(data.text)
-    const captions = Object.values(memoryFields(e).captions ?? {})
-      .map((c) => c.trim())
-      .filter(Boolean)
+    // Solo los de las fotos que siguen: el pie de una quitada puede haberse quedado guardado.
+    const own = memoryFields(e).captions ?? {}
+    const captions = (e.data as { files?: string[] }).files?.flatMap((id) => clean(own[id]) ?? []) ?? []
     return title || text || captions.length ? [{ date: e.date!, title, text, captions }] : []
   })
   const words = distinctWords(input.words)

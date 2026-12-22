@@ -1,5 +1,5 @@
 import { Icon } from '../../../ui/icons/Icon'
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { type FormProps, WhenRow } from '../../editor/forms'
 import { memoryView } from '../memoryView'
 import type { TypeModule } from '../registry'
@@ -16,9 +16,14 @@ function InterviewForm({ draft, setData, setDraft, child }: FormProps<'interview
   const age = draft.data.age
   const [recordingFor, setRecordingFor] = useState<string | null>(null)
   const answerOf = (id: string) => draft.data.answers.find((a) => a.questionId === id)
+  // Las de ahora: una grabación acaba cuando ya se ha seguido escribiendo en otras.
+  const answers = useRef(draft.data.answers)
+  useLayoutEffect(() => {
+    answers.current = draft.data.answers
+  })
   const setAnswer = (id: string, patch: { text?: string; audioFileId?: string | null }) => {
-    const rest = draft.data.answers.filter((a) => a.questionId !== id)
-    const next = { questionId: id, ...answerOf(id), ...patch }
+    const rest = answers.current.filter((a) => a.questionId !== id)
+    const next = { questionId: id, ...answers.current.find((a) => a.questionId === id), ...patch }
     setData({ answers: [...rest, next] })
   }
   const audioIds = draft.data.answers.map((a) => a.audioFileId).filter((x): x is string => !!x)
@@ -55,7 +60,7 @@ function InterviewForm({ draft, setData, setDraft, child }: FormProps<'interview
               <Recorder
                 onCancel={() => setRecordingFor(null)}
                 onRecorded={(f) => {
-                  setRecordingFor(null)
+                  setRecordingFor((now) => (now === q.id ? null : now))
                   setAnswer(q.id, { audioFileId: f.id })
                 }}
               />

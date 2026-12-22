@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { type FormProps, WhenRow } from '../../editor/forms'
+import { fitToDoses } from '../../health/fitToDoses'
 import { MedicationList, medsSummary } from '../../health/MedicationFields'
 import { VaccineChecklist } from '../../health/VaccineDosePicker'
 import { ContactPicker, lastVisitContact } from '../../papers/ContactPicker'
@@ -175,7 +176,9 @@ async function saveVisitChildren({ store, tx, child, saved: visit, draft, existi
     const fields = { childId: child.id, parentId: visit.id, date: line.date, time: line.data.everyHours ? line.time || null : null, data }
     if (line.id) {
       keep.add(line.id)
-      await store.update(line.id, fields, tx)
+      const prev = existingChildren.find((c) => c.id === line.id) as Entry<'medication'> | undefined
+      const saved = await store.update<'medication'>(line.id, fields, tx)
+      if (prev) await fitToDoses(store, tx, prev, saved)
     } else {
       await store.create({ type: 'medication', ...fields }, tx)
     }

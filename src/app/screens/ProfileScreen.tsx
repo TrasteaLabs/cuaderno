@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { useChild } from '../child'
-import { useNav } from '../router'
+import { useAskBeforeLeaving } from '../leaving'
+import { useNav, useScreenActive } from '../router'
 import { useServices } from '../services'
 import { Screen } from '../../ui/Screen'
 import { DateField, NumberField, TextField, TimeField, formatDecimal, parseDecimal } from '../../ui/fields'
-import { AttachmentsEditor } from '../../ui/photos'
+import { AttachmentsEditor, IMPORTING_TEXT, isImporting } from '../../ui/photos'
 import { useFeedback } from '../../ui/feedback'
 import type { ChildData } from '../../domain/types'
 import { today } from '../../domain/dates'
 import { isBirthMeasurement } from '../timeline/buildTimeline'
-import { birthPhotoOf } from './birth'
+import { birthMeasureError, birthPhotoOf } from './birth'
 
 /** Datos básicos del perfil y del nacimiento. */
 export function ProfileScreen() {
@@ -30,10 +31,15 @@ export function ProfileScreen() {
     birthPhoto: birthPhotoOf(d) ? [birthPhotoOf(d)!] : [],
   })
   const set = (p: Partial<typeof form>) => setForm((f) => ({ ...f, ...p }))
+  const [initial] = useState(form)
+  useAskBeforeLeaving(JSON.stringify(form) !== JSON.stringify(initial), useScreenActive())
 
   async function save() {
     if (!form.name.trim() || !form.birthDate) return toast('Faltan el nombre o la fecha')
     if (d.born !== false && form.birthDate > today()) return toast('Esa fecha aún no ha llegado')
+    if (isImporting()) return toast(IMPORTING_TEXT)
+    const wrong = birthMeasureError(form)
+    if (wrong) return toast(wrong)
     const kg = parseDecimal(form.weight)
     const data: ChildData = {
       ...d,

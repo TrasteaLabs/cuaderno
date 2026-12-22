@@ -88,7 +88,7 @@ async function sync(store: Store, ctx: { child: Entry<'child'>; toast: ReturnTyp
   else await SleepWidget.update({ snapshot })
 
   for (const c of changed) void syncSleepReminders(store, c)
-  const ver = { label: 'Ver', run: () => nav.push(to.sleep()) }
+  const ver = { label: 'Ver', opens: true as const, run: () => nav.push(to.sleep()) }
   if (skipped.length) toast(`Del widget, algo no encajaba con lo apuntado: ${skipped[0]}`, ver)
   else if (applied.length === 1) toast(`Desde el widget: ${describeTap(applied[0])}`, ver)
   else if (applied.length > 1) toast(`Desde el widget: ${applied.length} cambios del sueño, el último ${describeTap(applied[applied.length - 1])}`, ver)

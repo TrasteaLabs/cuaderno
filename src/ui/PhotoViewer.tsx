@@ -171,7 +171,7 @@ export function PhotoViewer({
     if (!anims[1]) return onClose()
     motion.current = animateSpring({ from: 0, to: SCRUB, spring: tokenSpring('--spring-fast'), onUpdate: (p) => scrub(anims, p), onDone: onClose })
   }
-  useBackHandler(true, close)
+  useBackHandler(true, close, {})
   // Una capa (011, `layers.ts`): el foco entra en el visor al abrirlo, lo de detrás queda inert, Escape lo cierra si
   // es la de arriba y el foco vuelve a donde estaba.
   useLayer(true, [root], close, () => root.current)

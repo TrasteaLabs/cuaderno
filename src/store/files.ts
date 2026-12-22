@@ -1,5 +1,8 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { Directory, Filesystem } from '@capacitor/filesystem'
+import { fileRefsIn } from '../domain/fileRefs'
+import type { FileMeta } from '../domain/types'
+import type { Store } from './records'
 
 /** Lo que el plugin `AppFiles` ofrece para escribir un archivo grande en bytes. */
 export interface ByteWriter {
@@ -72,7 +75,7 @@ export interface FileStore {
   /** URL para `<img src>`. */
   url(path: string, mime: string): Promise<string>
   exists(path: string): Promise<boolean>
-  /** Bytes del archivo en este móvil, o null si no está (sin leerlo entero). Fiable en Android; en el navegador puede dar el tamaño en base64. */
+  /** Bytes del archivo en este móvil, o null si no está. En Android, sin leerlo entero. */
   size(path: string): Promise<number | null>
   remove(path: string): Promise<void>
   /** URI nativa (file://) para compartir o abrir con otra app. */
@@ -91,6 +94,30 @@ export interface FileStore {
 
 export const mediaPath = (id: string, ext: string) => `media/${id}.${ext}`
 export const thumbPath = (id: string) => `thumbs/${id}.jpg`
+
+/**
+ * Los bytes de los archivos ya borrados se quitan también de aquí (D36), salvo los que usa un registro vivo: pasa al
+ * editarlo en un móvil sin conexión mientras en el otro se cambia o se quita ese archivo, y gana la edición. Entonces el
+ * archivo vuelve, si está aquí o en la carpeta (`inFolder`). Devuelve cuántos ha quitado.
+ */
+export async function settleDeletedFiles(store: Store, files: FileStore, deleted: FileMeta[], inFolder: (f: FileMeta) => Promise<boolean> = async () => false): Promise<number> {
+  if (!deleted.length) return 0
+  const used = fileRefsIn((await store.list()).map((r) => r.data), new Set(deleted.map((f) => f.id)))
+  let removed = 0
+  for (const f of deleted) {
+    const media = mediaPath(f.id, f.ext)
+    const thumb = thumbPath(f.id)
+    const here = (await files.exists(media)) || (await files.exists(thumb))
+    if (used.has(f.id)) {
+      if (here || (await inFolder(f))) await store.reviveFile(f.id)
+    } else if (here) {
+      await files.remove(media)
+      await files.remove(thumb)
+      removed++
+    }
+  }
+  return removed
+}
 
 /** 3 MiB: múltiplo de 3, así cada trozo se codifica en base64 sin relleno intermedio. */
 const CHUNK = 3 * 1024 * 1024
@@ -183,7 +210,9 @@ export function capacitorFileStore(root = ''): FileStore & { clearAll(): Promise
     },
     async size(path) {
       try {
-        return (await Filesystem.stat({ path: at(path), directory })).size
+        const { size } = await Filesystem.stat({ path: at(path), directory })
+        // En el navegador, el plugin da el tamaño del base64 que guarda.
+        return native ? size : (await this.readBytes(path)).length
       } catch {
         return null
       }

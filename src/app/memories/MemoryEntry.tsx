@@ -234,11 +234,11 @@ export function MemoryEntryView({ e }: { e: MemoryEntry }) {
             <dd>{f.author}</dd>
           </div>
         )}
-        {isLetter(e) && e.data.openedEarly && (
+        {isLetter(e) && e.data.openedEarly && e.data.openOn && (
           <div className="facts__row">
             <dt>Cerrada hasta</dt>
             <dd>
-              {formatLongDate(e.data.openOn!)} (abierta antes){' '}
+              {formatLongDate(e.data.openOn)} (abierta antes){' '}
               <button className="link-btn" onClick={() => void update({ openedEarly: null })}>
                 Volver a cerrarla
               </button>

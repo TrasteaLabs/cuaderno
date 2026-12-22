@@ -1,7 +1,7 @@
 import { fileRefsIn, replaceFileRef } from '../../domain/fileRefs'
 import type { AnyEntry, FileMeta, RecordType } from '../../domain/types'
 import type { Store } from '../../store/records'
-import { mediaPath, thumbPath, type FileStore } from '../../store/files'
+import { mediaPath, settleDeletedFiles, thumbPath, type FileStore } from '../../store/files'
 import { isAudio, isImage, isVideo } from '../../store/media'
 
 /** Almacenamiento (U2-04): qué guarda la app, dónde se usa y cómo aligerarlo. */
@@ -16,6 +16,8 @@ export interface Usage {
   uses: Map<string, AnyEntry[]>
   /** Archivos de registros borrados hace menos de un día: no se tocan, por si se deshace el borrado. */
   held?: Set<string>
+  /** Este móvil: lo suyo sin usar se limpia antes que lo del otro. */
+  device: string
 }
 
 const DAY = 86_400_000
@@ -37,7 +39,7 @@ export async function loadUsage(store: Store, release: Set<string> = new Set(), 
       uses.set(id, list)
     }
   }
-  return { files, uses, held }
+  return { files, uses, held, device: store.device }
 }
 
 /**
@@ -66,8 +68,9 @@ export async function dropFile(store: Store, files: FileStore, file: FileMeta): 
 /**
  * Orden de archivos (al abrir la app y tras cargar una copia):
  * - vacía `tmp/`, lo que quedó a medias al preparar un vídeo;
- * - borra lo que nadie usa desde hace más de un día (formularios que no se guardaron);
- * - borra los bytes de lo que ya está borrado (lo quitado en el otro móvil, o lo que trae una copia antigua).
+ * - borra lo que nadie usa desde hace más de un día (formularios que no se guardaron), o 30 si es de otro móvil;
+ * - borra los bytes de lo que ya está borrado (lo quitado en el otro móvil, o lo que trae una copia antigua), o lo
+ *   recupera si un registro aún lo usa.
  */
 export async function tidyFiles(store: Store, files: FileStore): Promise<number> {
   await files.clearTmp()
@@ -77,14 +80,7 @@ export async function tidyFiles(store: Store, files: FileStore): Promise<number>
     await purgeFile(store, files, f)
     n++
   }
-  for (const f of (await store.listFiles(true)).filter((x) => x.deletedAt)) {
-    if (await files.exists(mediaPath(f.id, f.ext))) {
-      await files.remove(mediaPath(f.id, f.ext))
-      await files.remove(thumbPath(f.id))
-      n++
-    }
-  }
-  return n
+  return n + (await settleDeletedFiles(store, files, (await store.listFiles(true)).filter((x) => x.deletedAt)))
 }
 
 /**
@@ -115,10 +111,11 @@ async function rewrite(store: Store, from: string, to: string | null) {
 
 /**
  * Archivos que nadie usa: se guardaron al elegirlos en un formulario que luego se canceló. Solo los
- * de hace más de un día, por si hay un formulario a medias.
+ * de hace más de un día, por si hay un formulario a medias. Los de otro móvil, tras 30: aquí parece que nadie los usa
+ * mientras no llegue su registro.
  */
 export function unusedFiles(u: Usage, now = Date.now()): FileMeta[] {
-  return u.files.filter((f) => !u.uses.has(f.id) && !u.held?.has(f.id) && now - new Date(f.createdAt).getTime() > DAY)
+  return u.files.filter((f) => !u.uses.has(f.id) && !u.held?.has(f.id) && now - new Date(f.createdAt).getTime() > (f.device === u.device ? DAY : 30 * DAY))
 }
 
 /** Peso aproximado de un vídeo en 1080p: unos 8 Mb/s de imagen más el sonido. */

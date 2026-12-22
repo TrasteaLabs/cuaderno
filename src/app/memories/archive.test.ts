@@ -22,6 +22,13 @@ describe('Su archivo', () => {
     expect(names).toEqual(['Año 01 · su primer año/2027-02-04 · 3 meses y 9 días · Primera carcajada.jpg', 'Año 01 · su primer año/2027-02-13 · 3 meses y 18 días · En casa de la abuela.jpg', 'Año 01 · su primer año/2027-02-13 · 3 meses y 18 días · En casa de la abuela.mp4'])
   })
 
+  it('una almohadilla en el título no corta la dirección de la foto en la página', () => {
+    const res = buildArchive(child, [rec('n2', 'note', '2027-02-13', { title: 'Vacuna #2, sin llorar', files: ['b'] })], files, '0.12.0', '2027-12-01')
+    const media = res.entries.find((e) => e.src)!.name
+    expect(media).toContain('Vacuna 2, sin llorar.jpg')
+    expect(res.entries.find((e) => e.name === 'index.html')!.text!).toContain(encodeURI(media))
+  })
+
   it('no lleva lo privado ni las cartas cerradas, ni en la página ni en los datos', () => {
     const index = out.entries.find((e) => e.name === 'index.html')!.text!
     const data = out.entries.find((e) => e.name === 'datos.json')!.text!

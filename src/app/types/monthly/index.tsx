@@ -1,9 +1,11 @@
 import { Icon } from '../../../ui/icons/Icon'
 import { useMemo, useRef, useState } from 'react'
-import { fichaValues, redactFicha } from '../../../assistant/ficha'
+import { redactFicha } from '../../../assistant/ficha'
+import { useSecretValues } from '../../assistant/useSecretValues'
 import { useAssistant } from '../../assistant/AssistantContext'
 import { AiMark } from '../../assistant/AiMark'
 import type { FormProps } from '../../editor/forms'
+import { awaitPhoto } from '../../memories/cameraReturn'
 import { CoverPicker } from '../../memories/CoverPicker'
 import { MemoryDraft } from '../../memories/MemoryDraft'
 import { useNav, useParams } from '../../router'
@@ -54,11 +56,12 @@ function MonthDraftBody({ child, month, text, setText }: { child: Entry<'child'>
     [child.id],
     ['measurement', 'vaccine', 'food_try', 'word', 'note', 'milestone', 'daily'],
   )
+  const secret = useSecretValues()
   const draft = useMemo(() => {
-    if (!lists) return null
+    if (!lists || !secret) return null
     const facts = monthFacts({ child, month, selfId: params.id ?? null, ...lists, now: new Date() })
-    return { text: facts.empty ? null : redactFicha(monthText(facts, child), fichaValues(child)), chips: monthChips(facts) }
-  }, [lists, child, month, params.id])
+    return { text: facts.empty ? null : redactFicha(monthText(facts, child), secret), chips: monthChips(facts) }
+  }, [lists, secret, child, month, params.id])
   // Hasta saber qué hay apuntado no se enseña nada: un «este mes aún no tiene nada» de mentira parpadearía.
   if (!draft) return null
   return (
@@ -93,6 +96,13 @@ function MonthlyForm({ draft, setData, setDraft, child }: FormProps<'monthly'>) 
   const visuals = (metas ?? []).filter(isVisual)
   const cover = draft.data.coverFileId && draft.data.files.includes(draft.data.coverFileId) ? draft.data.coverFileId : draft.data.files[0]
   const [jump, setJump] = useState(false)
+  const [openedOn] = useState(draft.date)
+  // Con algo escrito, el formulario se queda debajo y recibe la foto; si no, la cámara la guarda ella.
+  const openCamera = () => {
+    if (!draft.data.text?.trim() && draft.date === openedOn) return nav.replace(to.camera({ mes: m }))
+    awaitPhoto((id) => setData({ files: [id] }))
+    nav.push(to.camera({ mes: m, formulario: true }))
+  }
   const { data: taken } = useLive(async ({ store }) => new Set((await store.list<'monthly'>({ types: ['monthly'], childId: child.id })).filter((e) => e.id !== params.id).map((e) => e.data.month)), [child.id, params.id], ['monthly'])
   return (
     <>
@@ -122,7 +132,7 @@ function MonthlyForm({ draft, setData, setDraft, child }: FormProps<'monthly'>) 
         legend="Con punto, los meses que ya tienen su foto."
       />
       {!params.id && m > 0 && draft.data.files.length === 0 && (
-        <button type="button" className="btn btn--secondary btn--block monthly-camera" onClick={() => nav.replace(to.camera({ mes: m }))}>
+        <button type="button" className="btn btn--secondary btn--block monthly-camera" onClick={openCamera}>
           <Icon name="photo_camera" size="md" /> Hacerla con el encuadre del mes anterior
         </button>
       )}

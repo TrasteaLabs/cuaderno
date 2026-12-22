@@ -124,6 +124,8 @@ export interface SaveCtx<K extends RecordType = RecordType> {
   child: Entry<'child'>
   /** El registro ya guardado. */
   saved: Entry<K>
+  /** Como estaba al abrir el formulario; `null` si es nuevo. */
+  existing: Entry<K> | null
   draft: Draft<K>
   existingChildren: Entry[]
 }

@@ -16,6 +16,9 @@ type Measured = Exclude<Indicator, 'bmi'>
 const FIELD: Record<Measured, 'weightKg' | 'lengthCm' | 'headCm'> = { weight: 'weightKg', length: 'lengthCm', head: 'headCm' }
 const NOTEBOOK = { kind: 'notebook' } as const
 const STATUS = 'Mirando sus medidas'
+/** Con los gramos que se apuntaron: «7,485 kg», no «7,49». */
+const number = (ind: Indicator, v: number) => formatNumber(v, ind === 'weight' ? 3 : INDICATORS[ind].decimals)
+
 /** Sin día ni edad, las últimas: con los años no cabrían en el tope de un resultado (y lo reciente es lo que importa). */
 export const LAST_MEASUREMENTS = 8
 
@@ -62,14 +65,14 @@ export const growthTool: Tool = {
       for (const ind of indicators) {
         const v = valueOf(m, ind)
         if (v == null) continue
-        const { unit, decimals } = INDICATORS[ind]
+        const { unit } = INDICATORS[ind]
         const a = assess(ind, birth, m.date!, v, sex)
         const prev = [...all].reverse().find((p) => p.date! < m.date! && valueOf(p, ind) != null)
-        const item: Record<string, unknown> = { value: `${formatNumber(v, decimals)} ${unit}` }
+        const item: Record<string, unknown> = { value: `${number(ind, v)} ${unit}` }
         if (a) Object.assign(item, { percentile: round1(a.percentile), percentileLabel: formatPercentile(a.percentile) })
         if (prev) {
           const d = v - valueOf(prev, ind)!
-          item.change = `${d >= 0 ? '+' : '−'}${formatNumber(Math.abs(d), decimals)} ${unit} desde el ${formatCompactDate(prev.date!, new Date(`${m.date}T12:00:00`))}`
+          item.change = `${d >= 0 ? '+' : '−'}${number(ind, Math.abs(d))} ${unit} desde el ${formatCompactDate(prev.date!, new Date(`${m.date}T12:00:00`))}`
         }
         out[ind] = item
       }
@@ -85,8 +88,8 @@ export const growthTool: Tool = {
       })
       const span = growthSpan(ind, birth, points, sex)
       if (!span) continue
-      const { unit, decimals } = INDICATORS[ind]
-      const value = (v: number) => `${formatNumber(v, decimals)} ${unit}`
+      const { unit } = INDICATORS[ind]
+      const value = (v: number) => `${number(ind, v)} ${unit}`
       sinceFirst[ind] = {
         from: { date: span.first.date, dateLabel: formatLongDate(span.first.date), value: value(span.first.value) },
         to: { date: span.last.date, dateLabel: formatLongDate(span.last.date), value: value(span.last.value) },

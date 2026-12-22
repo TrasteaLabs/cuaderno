@@ -102,3 +102,13 @@ export function isAppointment(date: IsoDate, time: string | null | undefined, no
   if (date !== day) return date > day
   return !!time && time > toIsoTime(now)
 }
+
+/**
+ * Lo mismo con una ya apuntada: la de hoy sin hora sigue siendo una cita todo el día si se apuntó antes de hoy. Si es de
+ * hoy mismo, es la consulta de la que acabáis de volver.
+ */
+export function isComing(v: { date: IsoDate | null; time: string | null; createdAt?: string }, now: Date = new Date()): boolean {
+  if (!v.date) return false
+  const day = today(now)
+  return isAppointment(v.date, v.time, now) || (v.date === day && !v.time && !!v.createdAt && today(new Date(v.createdAt)) < day)
+}

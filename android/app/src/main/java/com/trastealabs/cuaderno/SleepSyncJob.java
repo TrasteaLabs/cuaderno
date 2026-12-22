@@ -51,7 +51,11 @@ public class SleepSyncJob extends JobService {
     private WebView web;
     private HeadlessBridge bridge;
     private JobParameters params;
-    private final Runnable timeout = () -> finish("{\"state\":\"retry\",\"error\":\"Tiempo agotado\"}");
+    private final Runnable timeout = () -> {
+        // Cortada a medias, puede haber escrito ya en el cuaderno.
+        SleepWidget.markBackground(this);
+        finish("{\"state\":\"retry\",\"error\":\"Tiempo agotado\"}");
+    };
     /** Un toque mientras se está subiendo otro: va en otra vuelta al terminar (no se corta la que está en marcha). */
     private static volatile boolean again;
 
@@ -167,6 +171,7 @@ public class SleepSyncJob extends JobService {
         main.removeCallbacks(timeout);
         params = null;
         cleanup();
+        SleepWidget.markBackground(this);
         SleepWidget.setBackgroundBusy(false);
         if (again) {
             again = false;

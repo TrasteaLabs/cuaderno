@@ -16,6 +16,7 @@ import { blockedBy, effectiveDue, isAidProcedure, isRetired, missingStarterTempl
 import { homeOf } from '../../domain/region'
 import { AidsTab } from './Aids'
 import { diffDays, formatShortDate, today } from '../../domain/dates'
+import { useToday } from '../../ui/clock'
 import type { DocumentCategory, Entry } from '../../domain/types'
 import { to } from '../../domain/paths'
 import { plural } from '../../domain/plural'
@@ -94,11 +95,11 @@ function Procedures({ procs }: { procs: Entry<'procedure'>[] }) {
   const missing = missingStarterTemplates(procs).map(local)
   const have = new Set(procs.map((p) => p.data.templateId))
   const later = PROCEDURE_TEMPLATES.filter((t) => (t.phase === 'cuando-haga-falta' || t.optional) && !have.has(t.id)).map(local)
-  const day = today()
+  const day = useToday()
 
   async function addTemplate(t: ProcedureTemplate) {
     const e = await store.create({ type: 'procedure', childId: child.id, date: day, data: procedureFromTemplate(t.id, 'pendiente', homeOf(child)) })
-    toast(`Añadido: ${t.title}`, { label: 'Ver', run: () => nav.push(to.entry(e.id)) })
+    toast(`Añadido: ${t.title}`, { label: 'Ver', opens: true, run: () => nav.push(to.entry(e.id)) })
   }
 
   const isOpen = (p: Entry<'procedure'>) => p.data.status === 'pendiente' || p.data.status === 'en_curso'
@@ -391,8 +392,9 @@ function DocRow({ d }: { d: Entry<'document'> }) {
   const nav = useNav()
   const { data: metas } = useFiles(d.data.files.slice(0, 1))
   const expires = d.data.expiresOn
-  const soon = expires && diffDays(today(), expires) <= 60
-  const sub = [d.data.number, expires ? `${diffDays(today(), expires) < 0 ? 'Caducó' : 'Caduca'} el ${formatShortDate(expires)}` : null].filter(Boolean).join(' · ') || `${d.data.files.length} ${d.data.files.length === 1 ? 'archivo' : 'archivos'}`
+  const day = useToday()
+  const soon = expires && diffDays(day, expires) <= 60
+  const sub = [d.data.number, expires ? `${diffDays(day, expires) < 0 ? 'Caducó' : 'Caduca'} el ${formatShortDate(expires)}` : null].filter(Boolean).join(' · ') || `${d.data.files.length} ${d.data.files.length === 1 ? 'archivo' : 'archivos'}`
   return (
     <li>
       <button className="grow" onClick={() => nav.push(to.entry(d.id))}>

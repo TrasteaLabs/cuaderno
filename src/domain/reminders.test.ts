@@ -36,6 +36,11 @@ describe('Avisos (D45)', () => {
     ])
   })
 
+  it('sin hora, el aviso de las 9 sigue aunque se recalcule ese mismo día', () => {
+    const v = { ...visit('v1', '2026-10-25', null), createdAt: new Date('2026-10-20T10:00').toISOString() }
+    expect(plan({ visits: [v], now: new Date('2026-10-25T04:10') }).map((x) => [x.title, x.at.getHours()])).toEqual([['Hoy tenéis cita', 9]])
+  })
+
   it('no repite lo que ya pasó', () => {
     expect(plan({ visits: [visit('v1', '2026-10-18', '10:00')] }).map((x) => x.title)).toEqual(['Hoy tenéis cita'])
   })

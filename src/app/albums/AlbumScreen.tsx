@@ -29,7 +29,7 @@ export function AlbumScreen() {
   const { store } = useServices()
   const { toast, confirm } = useFeedback()
   const world = useAlbumWorld()
-  const { child, pool, files, entries, measures, albums, dailies, ready } = world
+  const { child, pool, files, entries, measures, albums, dailies, letterPhotos, ready } = world
   const birth = child.data.birthDate
   const [album, setAlbum] = useState<AlbumData | null>(null)
   // Ni guardado ni recomendado (borrado en el otro móvil, o una recomendación que ya no sale): se dice, no se queda
@@ -69,7 +69,7 @@ export function AlbumScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- solo cuando los datos están listos: después, el álbum es lo que se edita y no se vuelve a montar
   }, [ready])
 
-  const layout = useMemo(() => (album ? layoutAlbum({ name: child.data.name, birth, birthTime: child.data.birthTime, sex: child.data.sex, today: today(), album, pool, entries, measures, dailies }) : null), [album, child.data.name, birth, child.data.birthTime, child.data.sex, pool, entries, measures, dailies])
+  const layout = useMemo(() => (album ? layoutAlbum({ name: child.data.name, birth, birthTime: child.data.birthTime, sex: child.data.sex, today: today(), album, pool, entries, measures, dailies, letterPhotos }) : null), [album, child.data.name, birth, child.data.birthTime, child.data.sex, pool, entries, measures, dailies, letterPhotos])
   const albumPool = useMemo(() => (album ? poolFor(pool, album) : []), [pool, album])
   const prefs = album?.photo ?? {}
 

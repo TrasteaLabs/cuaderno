@@ -2,7 +2,7 @@ import type { IconName } from '../../ui/icons/names'
 import { Icon } from '../../ui/icons/Icon'
 import { Capacitor } from '@capacitor/core'
 import { useEffect, useState } from 'react'
-import { useServices } from '../services'
+import { useLive, useServices } from '../services'
 import { useNav } from '../router'
 import { Screen, Section } from '../../ui/Screen'
 import { Fold, Folds, TextField } from '../../ui/fields'
@@ -12,7 +12,7 @@ import { useAuthor } from '../memories/parts'
 import { META_PASSPHRASE } from '../../store/backup/backup'
 import { formatShortDate, toIsoDate, toIsoTime } from '../../domain/dates'
 import { googleAvailable, NOT_CONFIGURED, syncBackend } from '../../sync/auth'
-import type { SyncService, SyncStatus } from '../../sync/service'
+import { META_KEEP_MONTHS, type SyncService, type SyncStatus } from '../../sync/service'
 import { to } from '../../domain/paths'
 import './settings.css'
 
@@ -177,6 +177,8 @@ function Connected({ sync, status }: { sync: SyncService; status: SyncStatus }) 
   const nav = useNav()
   const { confirm, toast } = useFeedback()
   const native = Capacitor.isNativePlatform()
+  // Con «Qué se guarda en el móvil» en algo que no es «Todo» (D40), lo antiguo está solo en Drive.
+  const { data: months } = useLive(({ store }) => store.getMeta(META_KEEP_MONTHS), [], ['child', 'file'])
   const err = status.error
   const problem = err && err.code !== 'red' ? syncProblem(err) : null
 
@@ -253,11 +255,11 @@ function Connected({ sync, status }: { sync: SyncService; status: SyncStatus }) 
       <Folds>
         <Fold title="Cómo funciona" summary="3 pasos">
           <ol className="sync-facts">
-            <li>Cada móvil envía y recibe con la app abierta.</li>
+            <li>Se sincroniza con la app abierta.</li>
             <li>
-              Va cifrado a la carpeta «Cuaderno» de {status.account ? <strong>{status.account}</strong> : 'vuestro Google Drive'}: Google no puede leer su contenido.
+              Va cifrado a la carpeta «Cuaderno» de {status.account ? <strong>{status.account}</strong> : 'vuestro Google Drive'}: Google no puede leerlo.
             </li>
-            <li>{native ? 'Este móvil guarda todas las fotos.' : 'Aquí, miniaturas: cada foto llega al abrirla.'}</li>
+            <li>{native ? (months ? 'Aquí, lo reciente; lo demás, en miniatura.' : 'Aquí, todas las fotos.') : 'Aquí, miniaturas: cada foto llega al abrirla.'}</li>
           </ol>
         </Fold>
         <Fold title="Añadir el otro móvil" summary="3 pasos">

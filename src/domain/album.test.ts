@@ -54,6 +54,26 @@ describe('Las fotos del álbum', () => {
     expect(sectionsOf(BIRTH, pool, 'week').map((s) => s.title)).toEqual(['Su primera semana', 'Su segunda semana', 'Su sexta semana'])
     expect(sectionsOf(BIRTH, pool, 'day')).toHaveLength(3)
   })
+
+  it('una foto de antes de nacer va aparte y la primera, por meses y por semanas', () => {
+    const files: FileMeta[] = []
+    const pool = world([moment(40, 1, {}, files), moment(2, 1, {}, files), moment(-20, 1, {}, files), moment(-120, 1, {}, files)], files)
+    expect(sectionsOf(BIRTH, pool, 'month').map((s) => [s.title, s.photos.length])).toEqual([['Antes de nacer', 2], ['Primeros días', 1], ['1 mes', 1]])
+    expect(sectionsOf(BIRTH, pool, 'week').map((s) => [s.title, s.photos.length])).toEqual([['Antes de nacer', 2], ['Su primera semana', 1], ['Su sexta semana', 1]])
+  })
+
+  it('una foto que está en un momento y es la del mes cuenta una vez, como la del mes y con lo del momento', () => {
+    const files = [file('a'), file('b')]
+    const entries: AnyEntry[] = [
+      e('note', addDays(BIRTH, 50), { title: 'En la playa', files: ['a', 'b'], captions: { a: 'La orilla' }, people: ['Tía Marta'] }),
+      e('monthly', addDays(BIRTH, 45), { month: 1, files: ['a'] }),
+    ]
+    for (const list of [entries, [...entries].reverse()]) {
+      const pool = world(list, files)
+      expect(pool.map((p) => p.fileId)).toEqual(['a', 'b'])
+      expect(pool[0]).toMatchObject({ kind: 'monthly', month: 1, cover: true, caption: 'La orilla', people: ['Tía Marta'], date: addDays(BIRTH, 50) })
+    }
+  })
 })
 
 describe('Recomendados', () => {
@@ -178,6 +198,27 @@ describe('Maquetar', () => {
     expect(layout.pages.some((p) => p.key === 'm2')).toBe(false)
     expect(layout.hidden.map((p) => p.key)).toEqual(['m2'])
     expect(layout.pages.length % 2).toBe(0)
+  })
+
+  it('un álbum guardado con una foto repetida la enseña y la cuenta una vez', () => {
+    const files: FileMeta[] = []
+    const entries = [moment(35, 2, {}, files)]
+    const [a, b] = files.map((f) => f.id)
+    const { layout } = yearAlbum(entries, files, { selection: [a, a, b] })
+    expect(layout.photoCount).toBe(2)
+    expect(layout.pages.find((p) => p.key === 'm1')?.photos.map((p) => p.fileId)).toEqual([a, b])
+  })
+
+  it('la página de una carta lleva su foto, que no entra en las demás', () => {
+    const files = [file('x'), file('c')]
+    const entries: AnyEntry[] = [e('note', addDays(BIRTH, 35), { files: ['x'] }), e('note', addDays(BIRTH, 36), { title: 'Para ti', text: 'Hola', letter: true, files: ['c'] })]
+    const metas = new Map(files.map((f) => [f.id, f]))
+    const pool = world(entries, files)
+    const album: AlbumData = { ...newAlbum(pool, recommendations(BIRTH, '2027-03-01', pool)[0], BIRTH), letters: true }
+    const layout = layoutAlbum({ name: 'Lucía', birth: BIRTH, today: '2027-03-01', album, pool, entries, measures: [], letterPhotos: photoPool(BIRTH, entries, metas, true) })
+    expect(layout.pages.find((p) => p.template === 'letter')?.photos.map((p) => p.fileId)).toEqual(['c'])
+    expect(layout.pages.filter((p) => p.template !== 'letter').flatMap((p) => p.photos.map((x) => x.fileId))).not.toContain('c')
+    expect(layout.photoCount).toBe(1)
   })
 
   it('una composición que ya no vale para el nuevo número de fotos se ignora', () => {

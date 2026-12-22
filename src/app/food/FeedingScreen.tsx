@@ -82,7 +82,7 @@ export function FeedingScreen() {
           la lista (los de la pestaña o los resultados de la búsqueda). */}
       {searching ? (
         <TurtlePerch screen="alimentacion">
-          <FoodSearchResults q={q} months={months} histories={histories} onOpen={openFood} />
+          <FoodSearchResults q={q} months={months} histories={histories} onOpen={openFood} onOpenHistory={openHistory} />
         </TurtlePerch>
       ) : (
         <>
@@ -206,8 +206,10 @@ function UntriedList({ foods, months, onOpen }: { foods: CatalogFood[]; months: 
  * Resultados de la búsqueda en una sola lista, de más a menos parecido («pan» antes que «panga»), con
  * lo que ha probado o, si no, lo que importa de ese alimento a su edad.
  */
-function FoodSearchResults({ q, months, histories, onOpen }: { q: string; months: number; histories: Map<string, FoodHistory>; onOpen: (f: CatalogFood) => void }) {
-  const foods = searchFoods(CATALOG, q)
+function FoodSearchResults({ q, months, histories, onOpen, onOpenHistory }: { q: string; months: number; histories: Map<string, FoodHistory>; onOpen: (f: CatalogFood) => void; onOpenHistory: (h: FoodHistory) => void }) {
+  // Y los propios que ya ha probado, como en «Probados»: no están en el catálogo.
+  const own = [...histories.values()].filter((h) => !CATALOG.some((f) => f.id === h.foodId)).map((h): CatalogFood => ({ id: h.foodId, name: h.foodName, group: 'otros', allergens: [], custom: true }))
+  const foods = searchFoods([...CATALOG, ...own], q)
   if (!foods.length) return <p className="muted food-search__empty">Ningún alimento con «{q.trim()}».</p>
   return (
     <ul className="list group food-search__list">
@@ -216,7 +218,7 @@ function FoodSearchResults({ q, months, histories, onOpen }: { q: string; months
         const note = h ? historyLine(h, fmtDay) : untriedNote(f, months) || 'Sin probar'
         return (
           <li key={f.id}>
-            <button className="row" onClick={() => onOpen(f)}>
+            <button className="row" onClick={() => (h ? onOpenHistory(h) : onOpen(f))}>
               {h ? <span className={`food-dot is-${h.status}`} aria-hidden /> : <span className={`food-map__badge is-${foodAvailability(f, Math.max(months, 0)).status}`} aria-hidden />}
               <span className="row__main">
                 <span className="row__title">{f.name}</span>

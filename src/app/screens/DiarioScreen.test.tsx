@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, within } from '@testing-library/react'
+import { act, fireEvent, screen, within } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
@@ -199,6 +199,58 @@ describe('El Diario es el pasado', { timeout: 30_000 }, () => {
     } finally {
       vi.unstubAllGlobals()
       delete (Element.prototype as Partial<Element>).scrollIntoView
+    }
+  })
+
+  it('con un filtro, sigue leyendo hacia atrás hasta encontrar; sin filtro, solo la primera página', async () => {
+    vi.setSystemTime(new Date('2028-01-20T10:00:00'))
+    // Como el de verdad: avisa al empezar a mirar y después solo cuando cambia. A la vista, si hay pocas filas encima.
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        last: boolean | null = null
+        watch: MutationObserver
+        constructor(cb: (es: { isIntersecting: boolean }[]) => void) {
+          const check = () => {
+            const isIntersecting = document.querySelectorAll('.tl-item').length < 20
+            if (isIntersecting === this.last) return
+            this.last = isIntersecting
+            cb([{ isIntersecting }])
+          }
+          this.watch = new MutationObserver(check)
+        }
+        observe() {
+          this.watch.observe(document.body, { childList: true, subtree: true })
+          queueMicrotask(() => document.body.append(document.createElement('i')))
+        }
+        disconnect() {
+          this.watch.disconnect()
+        }
+      },
+    )
+    try {
+      const ctx = await testServices({ ageDays: 460 })
+      const { store } = ctx.services
+      // Tres páginas y media de momentos, y los papeles, antes que todos ellos.
+      for (let i = 1; i <= 520; i++) await store.create({ type: 'note', childId: ctx.child.id, date: addDays(today(), -Math.ceil(i / 2)), time: null, data: { title: `Momento ${i}`, text: '', files: [] } })
+      await store.create({ type: 'document', childId: ctx.child.id, date: addDays(today(), -400), time: null, data: { title: 'Libro de familia', category: 'identidad', files: [] } } as never)
+      const list = vi.spyOn(store, 'list')
+      const limits = () => list.mock.calls.flatMap(([q]) => q?.limit ?? [])
+      renderScreen(<DiarioScreen />, ctx)
+      await screen.findByText('Momento 1')
+      await act(() => new Promise<void>((r) => setTimeout(r, 200)))
+      expect(limits()).toEqual([151])
+
+      fireEvent.click(chip('Papeles'))
+      // Mientras busca, no dice que no hay nada.
+      expect(screen.queryByText(/Nada en papeles todavía/)).toBeNull()
+      expect(await screen.findByText('Libro de familia', {}, { timeout: 8000 })).toBeInTheDocument()
+
+      // Con todo leído y sin nada de ese tipo, lo dice.
+      fireEvent.click(chip('Crecimiento'))
+      expect(await screen.findByText(/Nada en crecimiento todavía/)).toBeInTheDocument()
+    } finally {
+      vi.unstubAllGlobals()
     }
   })
 

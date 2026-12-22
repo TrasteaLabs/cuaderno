@@ -4,8 +4,8 @@ import { useServices } from '../services'
 import { ConnectForm, EXIT_LABEL, syncProblem, useSyncStatus } from '../settings/SyncScreen'
 import { META_PASSPHRASE } from '../../store/backup/backup'
 import { ChoiceChips, DateField, NumberField, TextField, TimeField } from '../../ui/fields'
-import { AttachmentsEditor } from '../../ui/photos'
-import { saveBirth, type BirthForm } from './birth'
+import { AttachmentsEditor, IMPORTING_TEXT, isImporting } from '../../ui/photos'
+import { birthMeasureError, saveBirth, type BirthForm } from './birth'
 import { fromSexChoice, SexChips, type SexChoice } from '../SexChips'
 import { listChildren, META_ACTIVE_CHILD } from '../child'
 import { HomeField } from '../HomeField'
@@ -188,7 +188,7 @@ export function ChildForm({ submit, onCreated, room = Infinity }: { submit: stri
   const [home, setHome] = useState<PlanId | ''>('')
   const [terr, setTerr] = useState<Territory | ''>('')
   const [saving, setSaving] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const set = (p: Partial<typeof birth>) => setBirth((b) => ({ ...b, ...p }))
   // Lo ya escrito si algo falla a medias: al reintentar no se crean otra vez los niños (ni su parto dos veces).
   const written = useRef<{ ids: string[]; births: Set<string> } | null>(null)
@@ -199,8 +199,10 @@ export function ChildForm({ submit, onCreated, room = Infinity }: { submit: stri
 
   async function create() {
     if (!valid || saving || full || !sex) return
+    const wrong = born !== 'si' || twins ? null : isImporting() ? IMPORTING_TEXT : birthMeasureError(birth)
+    setError(wrong)
+    if (wrong) return
     setSaving(true)
-    setFailed(false)
     try {
       const kids = [{ id: crypto.randomUUID(), name, sex }, ...(twins && sex2 ? [{ id: crypto.randomUUID(), name: name2, sex: sex2 }] : [])]
       if (!written.current) {
@@ -240,7 +242,7 @@ export function ChildForm({ submit, onCreated, room = Infinity }: { submit: stri
       onCreated?.(ids)
     } catch (e) {
       console.error(e)
-      setFailed(true)
+      setError('No se ha guardado.')
       setSaving(false)
     }
   }
@@ -319,9 +321,9 @@ export function ChildForm({ submit, onCreated, room = Infinity }: { submit: stri
           Solo se puede añadir uno más.
         </p>
       )}
-      {failed && (
+      {error && (
         <p className="onboarding__error" role="alert">
-          No se ha guardado.
+          {error}
         </p>
       )}
       <button className="btn btn--primary btn--block" disabled={!valid || saving || full} onClick={() => void create()}>

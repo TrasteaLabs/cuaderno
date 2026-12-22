@@ -42,7 +42,8 @@ interface RecordRow {
 
 const row = (e: AnyEntry): RecordRow => {
   const { title, subtitle } = summarize(e)
-  return { id: e.id, type: e.type, typeLabel: TYPE_LABEL[e.type], date: e.date, title, ...(subtitle ? { subtitle } : {}) }
+  // El subtítulo de un documento es su número (un DNI, un pasaporte): no sale (H28).
+  return { id: e.id, type: e.type, typeLabel: TYPE_LABEL[e.type], date: e.date, title, ...(subtitle && e.type !== 'document' ? { subtitle } : {}) }
 }
 
 /** Lo que no sale hacia el modelo aunque esté apuntado: lo privado y las cartas cerradas. */

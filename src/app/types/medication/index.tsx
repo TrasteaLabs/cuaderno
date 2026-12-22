@@ -1,4 +1,5 @@
 import type { FormProps } from '../../editor/forms'
+import { fitToDoses } from '../../health/fitToDoses'
 import { MedicationFields } from '../../health/MedicationFields'
 import type { TypeModule } from '../registry'
 import { icon } from '../shared'
@@ -45,5 +46,8 @@ export const medicationModule: TypeModule<'medication'> = {
       return { ...draftBase('medication', params, now), date: params.date ?? today(next), time: params.date ? '' : toIsoTime(next), autoTime: false, data: { ...emptyMedication(), name: params.name ?? '' } }
     },
     draftFromEntry: entryDraft,
+    async saveChildren({ store, tx, existing, saved }) {
+      if (existing) await fitToDoses(store, tx, existing, saved)
+    },
   },
 }

@@ -92,7 +92,8 @@ export function DiarioScreen() {
 
   const months = data ? buildTimeline(data.entries, data.sleep, data.more ? null : child, filter) : []
 
-  // Carga más al acercarse al final.
+  // Carga más al acercarse al final. Con cada página se vuelve a mirar: si con el filtro no trae nada, el final sigue a la
+  // vista y no avisaría otra vez.
   const sentinel = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = sentinel.current
@@ -100,7 +101,7 @@ export function DiarioScreen() {
     const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setLimit((l) => l + PAGE), { rootMargin: '600px' })
     io.observe(el)
     return () => io.disconnect()
-  }, [data?.more])
+  }, [data?.more, data?.limit])
 
   // Al volver con un filtro recordado, su chip a la vista (sin animación): la barra se desplaza en horizontal.
   const bar = useRef<HTMLDivElement>(null)
@@ -147,7 +148,7 @@ export function DiarioScreen() {
   }
 
   const future = data && (filter === null || filter === 'health') ? data.future : []
-  const empty = data && months.length === 0
+  const empty = data && months.length === 0 && !data.more
   // Con el filtro «Sueño» y sin el sueño, lo explica el vacío; si no, una línea arriba (el chip puede quedar fuera de la vista).
   const sleepExplained = empty && hideSleep && filter === 'sleep'
 
@@ -216,7 +217,7 @@ export function DiarioScreen() {
             <p>No se ha podido leer el diario. {READ_FAILED}</p>
           </div>
         )}
-        {!error && !data && <DiarioSkeletons />}
+        {!error && (!data || (data.more && months.length === 0)) && <DiarioSkeletons />}
 
         {sleepExplained ? (
           <EmptyState

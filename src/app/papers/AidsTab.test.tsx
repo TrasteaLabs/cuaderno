@@ -4,6 +4,7 @@
  * lo apuntado que ya no se propone aquí (el Cheque Bebé retirado, una ayuda de otra comunidad tras mudarse).
  */
 import { act, cleanup, screen } from '@testing-library/react'
+import type { ReactNode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AidScreen, AidsTab } from './Aids'
 import { PapersScreen, firstSentence } from './PapersScreen'
@@ -119,5 +120,30 @@ describe('La guía de una ayuda que ya no se puede pedir', { timeout: 20_000 }, 
   it('con el plazo extraordinario abierto, se sigue pudiendo pedir', async () => {
     await guide('comunitat-valenciana-bono-infantil')
     expect(screen.getByRole('button', { name: 'La vamos a pedir' })).toBeInTheDocument()
+  })
+})
+
+describe('Papeles abiertos de un día para otro', { timeout: 20_000 }, () => {
+  async function open(ui: (procs: Entry<'procedure'>[]) => ReactNode, template: string, params?: Record<string, string>) {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-11-30T22:00:00'))
+    const ctx = await testServices({ ageDays: 60 })
+    const proc = await ctx.services.store.create({ type: 'procedure', childId: ctx.child.id, date: '2026-10-01', data: { ...procedureFromTemplate(template), dueDate: '2026-12-03' } })
+    renderScreen(ui([proc]), ctx, { params })
+  }
+  const nextMorning = () => {
+    vi.setSystemTime(new Date('2026-12-01T08:00:00'))
+    act(() => void document.dispatchEvent(new Event('visibilitychange')))
+  }
+
+  it.each([
+    ['los trámites', () => <PapersScreen />, 'registro-civil', undefined],
+    ['las ayudas', (procs: Entry<'procedure'>[]) => <AidsTab procs={procs} />, 'escuela-infantil', undefined],
+    ['la guía de una ayuda', () => <AidScreen />, 'escuela-infantil', { id: 'escuela-infantil' }],
+  ] as const)('en %s, los días de plazo se cuentan desde el día nuevo', async (_, ui, template, params) => {
+    await open(ui, template, params)
+    expect(await screen.findByText(/(en|quedan) 3 días/, undefined, WAIT)).toBeInTheDocument()
+    nextMorning()
+    expect(await screen.findByText(/(en|quedan) 2 días/, undefined, WAIT)).toBeInTheDocument()
   })
 })

@@ -99,3 +99,19 @@ describe('VideoTrimSheet · con teclado', () => {
     expect(end).toHaveAttribute('aria-valuetext', '0:09')
   })
 })
+
+describe('VideoTrimSheet · lo que se ve al elegir el final', () => {
+  it('al mover el final se queda en él; al llegar reproduciendo, vuelve al principio', () => {
+    const { video, time } = open(10)
+    video.play = vi.fn(async () => undefined)
+    video.pause = vi.fn()
+    fireEvent.keyDown(document.querySelector('.trim__grip.is-end') as HTMLElement, { key: 'ArrowLeft' })
+    fireEvent.timeUpdate(video)
+    expect(time()).toBe(9)
+    fireEvent.click(document.querySelector('.trim__play') as HTMLElement)
+    video.currentTime = 9.1
+    fireEvent.timeUpdate(video)
+    expect(time()).toBe(0)
+    expect(video.pause).toHaveBeenCalled()
+  })
+})

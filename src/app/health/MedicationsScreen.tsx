@@ -3,7 +3,7 @@ import { useChild } from '../child'
 import { useLiveOrFail } from '../services'
 import { useNav } from '../router'
 import { Screen, Section, EmptyState } from '../../ui/Screen'
-import { doseText, isActive, lastDay } from '../../domain/medication'
+import { doseText, lastDay } from '../../domain/medication'
 import { formatCompactDate } from '../../domain/dates'
 import { MedicationRows, useActiveMeds } from './MedicationNow'
 import { to } from '../../domain/paths'
@@ -14,8 +14,7 @@ export function MedicationsScreen() {
   const nav = useNav()
   const active = useActiveMeds(child.id)
   const { data: all } = useLiveOrFail(({ store }) => store.list<'medication'>({ types: ['medication'], childId: child.id }), [child.id], ['medication'])
-  const now = new Date()
-  const past = (all ?? []).filter((m) => !isActive(m, now))
+  const past = active ? (all ?? []).filter((m) => !active.some((a) => a.med.id === m.id)) : []
   const add = () => nav.push(to.create('medication'))
 
   return (

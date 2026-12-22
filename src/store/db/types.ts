@@ -12,6 +12,8 @@ export interface Db {
   transaction<T>(fn: (tx: Db) => Promise<T>): Promise<T>
   /** Deja guardado en disco todo lo escrito (en web, antes de ir a Google y volver). */
   flush?(): Promise<void>
+  /** Guarda lo pendiente y suelta el cuaderno para otras pestañas. Solo en la web; después ya no se puede usar. */
+  close?(): Promise<void>
 }
 
 /** Lo mínimo que tiene que ofrecer cada motor (plugin nativo, sql.js en tests). */
@@ -26,4 +28,5 @@ export interface Driver {
   afterWrite?(): void
   /** Guarda ya lo pendiente de `afterWrite` (en web, antes de salir de la página para ir a Google). */
   flush?(): Promise<void>
+  close?(): Promise<void>
 }

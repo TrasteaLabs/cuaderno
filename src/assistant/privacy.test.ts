@@ -66,6 +66,19 @@ describe('Lo que sale del móvil', () => {
     expect(sent).not.toMatch(/an\s*0123\s*4567\s*89/)
   })
 
+  it('el número de un documento de Papeles no sale, ni al listarlo ni en un texto que lo lleve', async () => {
+    const nb = await testNotebook(await memoryStore())
+    await activate(nb.store, 'fake')
+    await nb.store.create({ type: 'document', childId: nb.child.id, date: '2026-05-01', data: { title: 'DNI de mamá', kind: 'dni', number: '87654321X', files: [] } } as never)
+    await nb.store.create({ type: 'note', childId: nb.child.id, date: '2026-05-02', data: { title: 'Renovar el 87654321X', files: [] } } as never)
+    const provider = fakeProvider([[{ tool: 'list_records', args: { types: ['document', 'note'], from: '2026-05-01', to: '2026-05-02' } }], [{ text: 'Está.' }]])
+    for await (const e of ask({ question: '¿Qué papeles tenemos?', history: [], tier: 'fast', signal: new AbortController().signal }, { store: nb.store, provider, now: TEST_NOW })) void e
+    const sent = JSON.stringify(provider.requests)
+    expect(sent).toContain('DNI de mamá')
+    expect(sent).toContain('Renovar el')
+    expect(sent).not.toContain('87654321')
+  })
+
   it('de las fotos solo sale la fecha: ni ids de fichero ni nombres (H15, H27)', async () => {
     const { requests } = await runBattery()
     const sent = JSON.stringify(requests)

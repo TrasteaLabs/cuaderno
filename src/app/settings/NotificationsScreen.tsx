@@ -292,12 +292,19 @@ function useNotificationPermission(): 'granted' | 'denied' | 'prompt' | null {
   const [state, setState] = useState<'granted' | 'denied' | 'prompt' | null>(null)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return
-    void import('@capacitor/local-notifications').then(({ LocalNotifications }) =>
-      LocalNotifications.checkPermissions().then(
-        (p) => setState(p.display === 'granted' ? 'granted' : p.display === 'denied' ? 'denied' : 'prompt'),
-        () => undefined,
-      ),
-    )
+    // También al volver a la app: el permiso se da en los ajustes de Android.
+    const check = () => {
+      if (document.visibilityState !== 'visible') return
+      void import('@capacitor/local-notifications').then(({ LocalNotifications }) =>
+        LocalNotifications.checkPermissions().then(
+          (p) => setState(p.display === 'granted' ? 'granted' : p.display === 'denied' ? 'denied' : 'prompt'),
+          () => undefined,
+        ),
+      )
+    }
+    check()
+    document.addEventListener('visibilitychange', check)
+    return () => document.removeEventListener('visibilitychange', check)
   }, [])
   return state
 }

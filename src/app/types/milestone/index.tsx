@@ -1,8 +1,8 @@
 import { Icon } from '../../../ui/icons/Icon'
 import { useState } from 'react'
 import { type FormProps, usePhotoDateSuggestion, WhenRow } from '../../editor/forms'
-import { MemoryExtras } from '../../memories/memoryFields'
-import { useNav, useParams } from '../../router'
+import { captionsAfter, MemoryExtras } from '../../memories/memoryFields'
+import { useParams } from '../../router'
 import { useLive } from '../../services'
 import { memoryView } from '../memoryView'
 import type { TypeModule } from '../registry'
@@ -10,7 +10,7 @@ import { icon, withAuthor } from '../shared'
 import { ageAt } from '../../../domain/age'
 import { today } from '../../../domain/dates'
 import { coveredIds, ideaTitle, milestoneIdeas } from '../../../domain/development'
-import { draftBase, entryDraft } from '../../../domain/draft'
+import { draftBase, entryDraft, type Draft } from '../../../domain/draft'
 import { to } from '../../../domain/paths'
 import type { MemoryFields } from '../../../domain/types'
 import { milestoneSpec } from '../../../domain/types/milestone'
@@ -24,7 +24,6 @@ import { OptionSheet, type PickOption } from '../../../ui/picker'
  * (su primer baño, conocer a los abuelos) van como momento. Sin favoritos ni «Otros detalles» (D44).
  */
 function MilestoneForm({ draft, setData, setDraft, child }: FormProps<'milestone'>) {
-  const nav = useNav()
   const editingId = useParams().id
   const { onFilesAdded, banner } = usePhotoDateSuggestion(draft, setDraft as never)
   const [ideasOpen, setIdeasOpen] = useState(false)
@@ -33,7 +32,11 @@ function MilestoneForm({ draft, setData, setDraft, child }: FormProps<'milestone
   const ageMonths = child.data.born === false ? 0 : ageAt(child.data.birthDate, draft.date ?? today()).months
   const groups = milestoneIdeas(ageMonths, child.data.sex, done ?? new Set())
   const ideas: PickOption[] = groups.flatMap((g) => g.ideas.map((i) => ({ value: i.id, label: i.title, group: g.label })))
-  const asMoment = () => nav.replace(to.create('note', { title: draft.data.title }))
+  // El mismo borrador, con el formulario del momento: ni se pierde lo escrito ni se borran las fotos ya elegidas.
+  const asMoment = () => {
+    const { suggestionId: _s, ...data } = draft.data
+    ;(setDraft as (p: Partial<Draft>) => void)({ type: 'note', data })
+  }
   return (
     <>
       <TextField label="Qué ha aprendido" className="input input--title" value={draft.data.title} onChange={(title) => setData({ title, suggestionId: null })} placeholder="Sostiene la cabeza, gatea…" />
@@ -50,7 +53,7 @@ function MilestoneForm({ draft, setData, setDraft, child }: FormProps<'milestone
         value={draft.data.suggestionId ?? null}
         onChange={(id) => setData({ title: ideaTitle(id, child.data.sex) ?? draft.data.title, suggestionId: id })}
       />
-      <AttachmentsEditor label="Fotos, vídeo y sonido" media value={draft.data.files} onChange={(files) => setData({ files })} onFilesAdded={onFilesAdded} />
+      <AttachmentsEditor label="Fotos, vídeo y sonido" media value={draft.data.files} onChange={(files, r) => setData({ files, ...captionsAfter(draft.data, files, r) })} onFilesAdded={onFilesAdded} />
       {banner}
       <WhenRow draft={draft} setDraft={setDraft as never} />
       <TextArea label="Cómo fue" value={draft.data.text ?? ''} onChange={(text) => setData({ text })} placeholder="Dónde estabais, quién lo vio, qué hizo después…" />

@@ -1,6 +1,6 @@
-import { isAppointment } from './calendar'
+import { isComing } from './calendar'
 import { addDays, combine, diffDays, formatCompactDate, toIsoDate, toIsoTime, weekday } from './dates'
-import { givenDoses, isActive, slotsBetween } from './medication'
+import { doseFor, givenDoses, isActive, slotsBetween } from './medication'
 import { effectiveDue, isRetired } from './procedures'
 import { doseStates, planOf } from './vaccines'
 import { monthBirthday } from './age'
@@ -34,10 +34,10 @@ export function planDoseReminders(meds: Entry<'medication'>[], doses: Entry<'dos
   const until = new Date(now.getTime() + horizonDays * 24 * 3600_000)
   for (const m of meds) {
     if (!m.data.everyHours || !isActive(m, now)) continue
-    const given = new Set(givenDoses(doses.filter((d) => d.parentId === m.id)).map((d) => d.slot))
+    const given = givenDoses(doses.filter((d) => d.parentId === m.id))
     for (const s of slotsBetween(m, now, until)) {
       const slot = s.toISOString()
-      if (given.has(slot)) continue
+      if (doseFor(m, s, given)) continue
       out.push({
         key: `${m.id}|${slot}`,
         medId: m.id,
@@ -92,7 +92,7 @@ export function planCalendarReminders(input: CalendarInput): ReminderPlan[] {
   const day = toIsoDate(now)
   const until = addDays(day, input.horizonDays ?? 60)
   const out: ReminderPlan[] = []
-  const coming = input.visits.filter((v) => v.date && !v.parentId && isAppointment(v.date, v.time, now) && v.date <= until)
+  const coming = input.visits.filter((v) => v.date && !v.parentId && isComing(v, now) && v.date <= until)
 
   if (prefs.appointments) {
     for (const v of coming) {

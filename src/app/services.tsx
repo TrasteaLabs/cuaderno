@@ -1,11 +1,13 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { capacitorDriver } from '../store/db/capacitorDriver'
 import { createDb } from '../store/db/createDb'
+import type { Db } from '../store/db/types'
 import { capacitorFileStore, type FileStore } from '../store/files'
 import { migrate } from '../store/migrate'
 import { Store } from '../store/records'
 import type { RecordType } from '../domain/types'
 import { SyncService, withRemoteFiles, type SyncStatus } from '../sync/service'
+import { markDemoStore } from './reminders/childSlot'
 
 /**
  * Qué cuaderno está abierto. `real` es el de la familia; `prueba` es un cuaderno aparte, con su
@@ -159,9 +161,13 @@ export function useServices(): Services {
 const randomDeviceId = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 8)
 
 const booting = new Map<Notebook, Promise<Services>>()
+/** El último cuaderno pedido: solo se cierra el otro. */
+let wanted: Notebook = 'real'
 
 /** Arranque único por cuaderno (React en modo estricto monta los efectos dos veces en desarrollo). */
 export function bootstrap(notebook: Notebook = 'real'): Promise<Services> {
+  wanted = notebook
+  void closeOther(notebook === 'real' ? 'prueba' : 'real')
   let p = booting.get(notebook)
   if (!p) {
     p = start(notebook).catch((e) => {
@@ -173,8 +179,32 @@ export function bootstrap(notebook: Notebook = 'real'): Promise<Services> {
   return p
 }
 
+/** En la web, el cuaderno que se deja se guarda y se suelta, para poder abrirlo en otra pestaña. En Android no hace falta. */
+async function closeOther(notebook: Notebook): Promise<void> {
+  const opened = booting.get(notebook)
+  const sv = await opened?.catch(() => undefined)
+  if (!sv?.store.db.close) return
+  await sv.sync?.settle()
+  if (wanted === notebook || booting.get(notebook) !== opened) return
+  booting.delete(notebook)
+  await sv.store.db.close().catch((e: unknown) => {
+    console.error(e)
+    // No se ha podido guardar (sin espacio): sigue abierto aquí, con lo apuntado, para cuando se vuelva a él.
+    if (!booting.has(notebook)) booting.set(notebook, opened!)
+  })
+}
+
 async function start(notebook: Notebook): Promise<Services> {
   const db = createDb(await capacitorDriver(notebook === 'real' ? 'cuaderno' : 'cuaderno-prueba'))
+  try {
+    return await openServices(notebook, db)
+  } catch (e) {
+    await db.close?.().catch(() => undefined)
+    throw e
+  }
+}
+
+async function openServices(notebook: Notebook, db: Db): Promise<Services> {
   await migrate(db)
   const bare = new Store(db, 'pending')
   let device = await bare.getMeta('device_id')
@@ -184,7 +214,10 @@ async function start(notebook: Notebook): Promise<Services> {
   }
   const store = new Store(db, device)
   await store.init()
-  if (notebook === 'prueba') return { notebook, store, files: capacitorFileStore('prueba/'), sync: null }
+  if (notebook === 'prueba') {
+    markDemoStore(store)
+    return { notebook, store, files: capacitorFileStore('prueba/'), sync: null }
+  }
   const raw = capacitorFileStore('')
   const sync = new SyncService(store, raw)
   await sync.init()

@@ -61,6 +61,34 @@ const FIRE: [string, number | null, string][] = [
   ['no para de vomitar', 200, 'deshidratacion'],
   ['tiene mucha tos y respira mal', 300, 'respirar'],
   ['esta febril', 20, 'fiebre-menos-3-meses'],
+  // 030: frases de susto que se quedaban sin aviso.
+  ['ha dejado de respirar', D.m4, 'respirar'],
+  ['se ha quedado sin respirar un momento', D.m4, 'respirar'],
+  ['no puede coger aire', D.m8, 'respirar'],
+  ['le falta el aire', D.a3, 'respirar'],
+  ['hace pausas al respirar', D.s6, 'respirar'],
+  ['se ha puesto azul', D.m4, 'color'],
+  ['se ha puesto morado', D.m4, 'color'],
+  ['se está poniendo gris', D.m8, 'color'],
+  ['tiene las uñas azules', D.m4, 'color'],
+  ['no consigo despertarla', D.m4, 'no-despierta'],
+  ['no podemos despertarlo', D.m8, 'no-despierta'],
+  ['tiene fiebre 3 días', D.m14, 'fiebre-dias'],
+  ['tiene 39: ¿vamos a urgencias?', D.s6, 'fiebre-menos-3-meses'],
+  ['temperatura:39', D.s6, 'fiebre-menos-3-meses'],
+  ['está a 40: ¿qué hago?', D.m14, 'fiebre-40'],
+  ['sus uñas están moradas', D.m4, 'color'],
+  ['tiene uñas un poco azules', D.m4, 'color'],
+  ['tiene fiebre, 5 días de vida', D.m14, 'fiebre-menos-3-meses'],
+  ['no me responde', D.m14, 'no-despierta'],
+  ['ha perdido la conciencia', D.a3, 'convulsion'],
+  ['no ha mojado el pañal en todo el día', D.m4, 'deshidratacion'],
+  ['lleva todo el día vomitando', D.m8, 'deshidratacion'],
+  ["está a 37'8", D.s6, 'fiebre-menos-3-meses'],
+  ['tiene 37 y medio', D.s6, 'fiebre-menos-3-meses'],
+  ['tiene 39 y 6 semanas', D.m8, 'fiebre-menos-3-meses'],
+  ['tiene 39 con 5', D.m4, 'fiebre-39-de-3-a-6-meses'],
+  ['ya no se despierta por la noche, pero hoy no responde', D.m8, 'no-despierta'],
 ]
 
 /** Frases que **no** tienen que saltar (ninguna regla), a su edad. */
@@ -96,6 +124,16 @@ const QUIET: [string, number | null][] = [
   ['¿cuántas semanas tiene? ¿39 semanas?', D.s2],
   ['tiene 36.5', D.s2],
   ['le molesta la luz para dormir', D.m4],
+  // 030: las horas, los minutos y otras cifras no son una temperatura; «alimento» no es «aliento».
+  ['ha comido a las 15:38', D.m2],
+  ['se ha despertado a las 7:39', D.s6],
+  ['¿a las 16:40 le toca otra toma?', D.s6],
+  ['ha dormido 38 min', D.m2],
+  ['está en el percentil 40', D.m2],
+  ['nació en la semana 40', D.s2],
+  ['no puede tomar ese alimento', D.m8],
+  ['ya no se despierta por la noche', D.m8],
+  ['le hemos comprado unas zapatillas azules', D.m14],
 ]
 
 describe('Señales de alarma: lo que salta (H19)', () => {
@@ -132,5 +170,12 @@ describe('La edad que dice la pregunta', () => {
     expect(mentionedAgeDays('es recién nacida')).toEqual([0])
     expect(mentionedAgeDays('tiene fiebre desde hace 3 dias')).toEqual([])
     expect(mentionedAgeDays('lleva 2 semanas con mocos')).toEqual([])
+    expect(mentionedAgeDays('tiene fiebre 3 días')).toEqual([])
+    expect(mentionedAgeDays('3 días de fiebre')).toEqual([])
+    expect(mentionedAgeDays('lleva más de dos días con fiebre')).toEqual([])
+    expect(mentionedAgeDays('un bebé con fiebre de 3 días')).toEqual([3])
+    expect(mentionedAgeDays('tiene fiebre y 2 meses')).toEqual([60])
+    expect(mentionedAgeDays('fiebre, 5 días de vida')).toEqual([5])
+    expect(mentionedAgeDays('lleva 5 días de vida')).toEqual([5])
   })
 })

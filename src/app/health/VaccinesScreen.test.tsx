@@ -3,9 +3,10 @@
  * Vacunas con el calendario de su comunidad (018): quién lo publica, el aviso de fuente, la campaña de la temporada
  * y lo puesto que el calendario elegido no tiene. Un cuaderno de antes (sin valor) sigue con el andaluz.
  */
-import { cleanup, fireEvent, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { VaccinesScreen } from './VaccinesScreen'
+import { EditorScreen } from '../editor/EditorScreen'
 import { renderScreen, testServices } from '../../test/render'
 
 const WAIT = { timeout: 5000 }
@@ -70,6 +71,45 @@ describe('Vacunas por comunidad (018)', { timeout: 20_000 }, () => {
   })
 })
 
+describe('La fecha de una vacuna', { timeout: 20_000 }, () => {
+  it('el formulario no guarda una que aún no ha llegado', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-22T10:00'))
+    const ctx = await testServices({ ageDays: 55 })
+    renderScreen(<EditorScreen />, ctx, { params: { type: 'vaccine', dose: 'hexa-1', name: 'Hexavalente' } })
+    fireEvent.change(await screen.findByLabelText('Cuándo', undefined, WAIT), { target: { value: '2026-12-30' } })
+    fireEvent.click(document.querySelector<HTMLButtonElement>('.topbar__save')!)
+    expect(await screen.findByRole('alert', undefined, WAIT)).toHaveTextContent('Esa fecha aún no ha llegado')
+    expect(await ctx.services.store.list({ types: ['vaccine'] })).toHaveLength(0)
+  })
+
+  it('al apuntar una de otro día, no ofrece las que ya están puestas después', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-22T10:00'))
+    const ctx = await testServices({ ageDays: 75 })
+    await ctx.services.store.create({ type: 'vaccine', childId: ctx.child.id, date: '2026-12-15', data: { name: 'Hexavalente', doseIds: ['hexa-1'], files: [] } })
+    renderScreen(<EditorScreen />, ctx, { params: { type: 'vaccine', date: '2026-12-10' } })
+    await screen.findByRole('button', { name: /Meningococo B/ }, WAIT)
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Hexavalente · 1/ })).toBeNull(), WAIT)
+  })
+})
+
+describe('Un hermano mayor', { timeout: 20_000 }, () => {
+  it('las de los 12 años salen cuando Hoy las anuncia, y no antes', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-22T10:00'))
+    const ctx = await testServices({ ageDays: 4373 })
+    renderScreen(<VaccinesScreen />, ctx)
+    expect(await screen.findByText('Virus del papiloma humano', undefined, WAIT)).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: '14 años' })).toBeNull()
+    cleanup()
+    const younger = await testServices({ ageDays: 3000 })
+    renderScreen(<VaccinesScreen />, younger)
+    expect(await screen.findByRole('heading', { name: '6 años' }, WAIT)).toBeInTheDocument()
+    expect(screen.queryByText('Virus del papiloma humano')).toBeNull()
+  })
+})
+
 describe('Recién nacido sin nada apuntado', { timeout: 20_000 }, () => {
   it('«Al nacer» no queda plegado bajo «Ya puestas · 0 dosis»', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
@@ -78,5 +118,17 @@ describe('Recién nacido sin nada apuntado', { timeout: 20_000 }, () => {
     renderScreen(<VaccinesScreen />, ctx)
     expect(await screen.findByRole('heading', { name: 'Al nacer' }, WAIT)).toBeInTheDocument()
     expect(screen.queryByText('Ya puestas')).toBeNull()
+  })
+})
+
+describe('Abierta de un día para otro', { timeout: 20_000 }, () => {
+  it('los días que faltan se cuentan desde el día nuevo', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-22T22:00'))
+    renderScreen(<VaccinesScreen />, await testServices({ ageDays: 58 }))
+    expect(await screen.findByText(/^en 3 días/, undefined, WAIT)).toBeInTheDocument()
+    vi.setSystemTime(new Date('2026-12-23T08:00'))
+    act(() => void document.dispatchEvent(new Event('visibilitychange')))
+    expect(await screen.findByText(/^en 2 días/, undefined, WAIT)).toBeInTheDocument()
   })
 })

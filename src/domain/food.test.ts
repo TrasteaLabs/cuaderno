@@ -71,4 +71,19 @@ describe('Mapa de alimentos', () => {
     // La fecha es la de la última sin reacción, no la de una prueba sin anotar.
     expect(historyLine(h([t('2026-03-01', 'ninguna'), t('2026-03-05', null)]), fmt)).toBe('1 vez sin reacción · la última, el 03-01')
   })
+
+  it('dos veces el mismo día van por su hora, venga la lista como venga', () => {
+    const t = (id: string, time: string | null, reaction: Reaction, createdAt = '2026-01-20T21:00:00Z') =>
+      ({ id, type: 'food_try', childId: 'c', date: '2026-01-20', time, createdAt, data: { foodId: 'huevo', foodName: 'Huevo', reaction, files: [] } }) as unknown as Entry<'food_try'>
+    const line = (xs: Entry<'food_try'>[]) => historyLine(foodHistories(xs).get('huevo')!, (d) => d.slice(5))
+    const lunch = t('comida', '13:00', 'ninguna')
+    const dinner = t('cena', '20:00', 'algo')
+    // La pantalla los pide de más nuevo a más viejo; el asistente, al revés.
+    for (const list of [[dinner, lunch], [lunch, dinner]]) {
+      expect(foodHistories(list).get('huevo')!.tries.map((x) => x.id)).toEqual(['comida', 'cena'])
+      expect(line(list)).toBe('El 01-20 notasteis algo')
+    }
+    // Sin hora, por el orden en que se apuntaron.
+    expect(line([t('b', null, 'ninguna', '2026-01-20T20:00:00Z'), t('a', null, 'algo', '2026-01-20T13:00:00Z')])).toBe('El 01-20 notasteis algo · después, 1 vez sin reacción')
+  })
 })

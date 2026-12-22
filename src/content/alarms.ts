@@ -23,6 +23,8 @@ export interface AlarmRule {
   id: string
   /** Grupos de raíces normalizadas; salta si casa una raíz de cada grupo. */
   patterns: string[][]
+  /** Frases normales que casarían con una raíz: se quitan antes de mirar esta regla (el resto de la pregunta sigue contando). */
+  except?: string[]
   maxAgeDays?: number
   minAgeDays?: number
   action: 'urgencias' | 'pediatra'
@@ -129,7 +131,7 @@ export const ALARMS: AlarmRule[] = [
   // ── Urgencias (apartados 6 y 8; quién atiende, apartado 7) ──
   {
     id: 'convulsion',
-    patterns: [['convuls', 'ojos en blanco', 'quedado rigida', 'pone rigida', 'puesto rigida', 'quedado rigido', 'pone rigido', 'puesto rigido', 'perdido el conocimiento', 'pierde el conocimiento', 'perdio el conocimiento', 'inconscient', 'desmay', 'sacudidas']],
+    patterns: [['convuls', 'ojos en blanco', 'quedado rigida', 'pone rigida', 'puesto rigida', 'quedado rigido', 'pone rigido', 'puesto rigido', 'perdido el conocimiento', 'pierde el conocimiento', 'perdio el conocimiento', 'perdido la conciencia', 'pierde la conciencia', 'perdio la conciencia', 'inconscient', 'desmay', 'sacudidas']],
     action: 'urgencias',
     call: '112',
     title: 'Una convulsión es para urgencias',
@@ -141,8 +143,9 @@ export const ALARMS: AlarmRule[] = [
   {
     id: 'respirar',
     patterns: [
-      ['respir', 'aliento', 'ahog', 'asfixi', 'hunde la tripa', 'hunden las costillas', 'tiraje'],
-      ['cuesta', 'dificil', 'dificultad', 'deprisa', 'rapid', 'mal', 'raro', 'fatig', 'queja', 'no puede', 'no respira', 'ahog', 'asfixi', 'hunde', 'tiraje'],
+      // «alient», y no «aliento»: a una letra de «alimento».
+      ['respir', 'alient', 'falta el aire', 'falta aire', 'coger aire', 'coge aire', 'ahog', 'asfixi', 'hunde la tripa', 'hunden las costillas', 'tiraje'],
+      ['cuesta', 'dificil', 'dificultad', 'deprisa', 'rapid', 'mal', 'raro', 'fatig', 'queja', 'no puede', 'no respira', 'no coge', 'dejado de respir', 'deja de respir', 'sin respir', 'pausas', 'falta el aire', 'falta aire', 'ahog', 'asfixi', 'hunde', 'tiraje'],
     ],
     action: 'urgencias',
     call: '112',
@@ -165,6 +168,14 @@ export const ALARMS: AlarmRule[] = [
         'decaid',
         'adormilad',
         'no responde',
+        'no me responde',
+        'no nos responde',
+        'no consigo despertar',
+        'no conseguimos despertar',
+        'no puedo despertar',
+        'no podemos despertar',
+        'no logro despertar',
+        'no logramos despertar',
         'no reacciona',
         'aletargad',
         'no deja de llorar',
@@ -172,6 +183,7 @@ export const ALARMS: AlarmRule[] = [
         'muy irritable',
       ],
     ],
+    except: ['ya no se despierta por la noche', 'ya no se despierta por las noches', 'ya no se despierta de noche'],
     action: 'urgencias',
     call: '112',
     title: 'Si el bebé está muy decaído o cuesta despertarlo, es para urgencias',
@@ -196,8 +208,38 @@ export const ALARMS: AlarmRule[] = [
   {
     id: 'color',
     patterns: [
-      // Pálida, azulada o amoratada saltan solas (están en los dos grupos); gris o fría, con una parte del cuerpo.
-      ['labio', 'piel', 'cara', 'boca', 'manos', 'pies', 'dedos', 'unas', 'palid', 'azulad', 'amoratad', 'cianos'],
+      // Pálida, azulada, amoratada o «se ha puesto azul» saltan solas (están en los dos grupos); gris o fría, con una parte
+      // del cuerpo. «Uñas» cuenta como «dedos» (`alarmTokens`); escrita «unas», solo con su artículo o su color, para no casar con «unas zapatillas azules».
+      [
+        'puesto azul',
+        'puesto morad',
+        'puesto gris',
+        'puesta azul',
+        'puesta morad',
+        'puesta gris',
+        'pone azul',
+        'pone morad',
+        'pone gris',
+        'poniendo azul',
+        'poniendo morad',
+        'poniendo gris',
+        'las unas',
+        'sus unas',
+        'unas azul',
+        'unas morad',
+        'unas gris',
+        'labio',
+        'piel',
+        'cara',
+        'boca',
+        'manos',
+        'pies',
+        'dedos',
+        'palid',
+        'azulad',
+        'amoratad',
+        'cianos',
+      ],
       ['azul', 'morad', 'amoratad', 'azulad', 'gris', 'palid', 'cianos', 'muy fria', 'muy frios', 'heladas', 'helados'],
     ],
     action: 'urgencias',
@@ -223,6 +265,8 @@ export const ALARMS: AlarmRule[] = [
       [
         'deshidrat',
         'no moja',
+        'no ha mojado',
+        'sin mojar',
         'moja menos',
         'panal seco',
         'panales secos',
@@ -233,6 +277,9 @@ export const ALARMS: AlarmRule[] = [
         'sin lagrimas',
         'vomita una y otra',
         'vomita sin parar',
+        'vomitando sin parar',
+        'dia vomitando',
+        'no deja de vomitar',
         'no para de vomitar',
         'vomita todo',
         'vomitos seguidos',

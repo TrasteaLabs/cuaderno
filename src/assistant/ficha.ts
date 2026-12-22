@@ -1,6 +1,7 @@
 import type { Entry } from '../domain/types'
 import { normalizeText } from '../store/text'
-import type { FichaCard } from './ask'
+import { fichaIds } from '../domain/procedures'
+import type { FichaCard, ReadStore } from './ask'
 
 /**
  * Los números de la Ficha no salen del móvil (H28, plan del 005 › «La Ficha»). `fichaValues` los reúne,
@@ -19,6 +20,20 @@ export function fichaValues(child: Entry<'child'> | null): string[] {
   if (!child) return []
   const { ids = [], insurance } = child.data
   return [...ids.map((i) => i.value), insurance?.policy, insurance?.memberNumber].map((v) => (v ?? '').trim()).filter((v) => v.length > 0)
+}
+
+/** Lo más corto que se tapa de un documento: su «Número» es libre y «2026» taparía el año en toda la conversación. */
+const MIN_DOCUMENT_NUMBER = 6
+
+/**
+ * Todos los números que no salen: los de la Ficha (también los que enseña del resultado de un trámite, D57) y los de los
+ * documentos de Papeles, que suelen ser un DNI o un pasaporte de la familia.
+ */
+export async function secretValues(store: ReadStore, child: Entry<'child'> | null, procedures: Entry<'procedure'>[]): Promise<string[]> {
+  if (!child) return []
+  const documents = await store.list<'document'>({ types: ['document'] })
+  const numbers = documents.map((d) => (d.data.number ?? '').trim()).filter((n) => n.replace(/[^\p{L}\d]/gu, '').length >= MIN_DOCUMENT_NUMBER)
+  return [...new Set([...fichaValues(child), ...fichaIds({ ...child.data, ids: child.data.ids ?? [] }, procedures).map((i) => i.value.trim()), ...numbers])].filter((v) => v.length > 0)
 }
 
 const SEPARATORS = '[\\s.\\-/_·]*'
@@ -65,10 +80,10 @@ export function fichaAsk(question: string): FichaField[] {
 }
 
 /** La tarjeta local, con el número, de los campos pedidos. Solo en el móvil: nunca va al modelo. */
-export function fichaCards(child: Entry<'child'> | null, fields: FichaField[]): FichaCard[] {
+export function fichaCards(child: Entry<'child'> | null, fields: FichaField[], procedures: Entry<'procedure'>[] = []): FichaCard[] {
   if (!child) return []
   const out: FichaCard[] = []
-  if (fields.includes('ids')) for (const i of child.data.ids ?? []) if (i.value.trim()) out.push({ label: i.label, value: i.value, field: 'ids' })
+  if (fields.includes('ids')) for (const i of fichaIds({ ...child.data, ids: child.data.ids ?? [] }, procedures)) if (i.value.trim()) out.push({ label: i.label, value: i.value, field: 'ids' })
   if (fields.includes('insurance')) {
     const ins = child.data.insurance
     if (ins?.policy?.trim()) out.push({ label: 'Póliza', value: ins.policy, field: 'insurance' })

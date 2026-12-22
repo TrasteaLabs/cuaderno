@@ -1,6 +1,6 @@
 import { Icon } from '../../ui/icons/Icon'
 import { ageInMonthsExact } from '../../domain/age'
-import { isAppointment } from '../../domain/calendar'
+import { isComing } from '../../domain/calendar'
 import { groupContacts, healthContacts } from '../../domain/contacts'
 import { formatCompactDate, parseDate } from '../../domain/dates'
 import { measurementSummary, visitKindLabel } from '../../domain/kinds'
@@ -44,7 +44,7 @@ export function useHealthData(child: Entry<'child'>, day: IsoDate): HealthData |
         store.list<'question'>({ types: ['question'], childId: id }),
       ])
       const doubts = { total: questions.length, ped: questions.filter((q) => q.data.forPediatrician === true).length }
-      return { vaccines, measures, lastVisit: visits.find((v) => v.date && !isAppointment(v.date, v.time)) ?? null, contacts, medications, doubts }
+      return { vaccines, measures, lastVisit: visits.find((v) => v.date && !isComing(v)) ?? null, contacts, medications, doubts }
     },
     [child.id, day],
     ['vaccine', 'measurement', 'health', 'contact', 'medication', 'question'],

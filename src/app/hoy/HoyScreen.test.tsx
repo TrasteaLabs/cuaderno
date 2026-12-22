@@ -97,6 +97,16 @@ describe('Hoy por bloques', () => {
     })
   }
 
+  it('la cita de hoy sin hora sigue saliendo ese día', async () => {
+    vi.setSystemTime(new Date('2027-01-02T10:00:00'))
+    const ctx = await testServices({ ageDays: 69 })
+    const { store } = ctx.services
+    await store.create({ type: 'health', childId: ctx.child.id, date: '2027-01-03', time: null, data: { kind: 'revision', title: 'Revisión de los 2 meses', files: [] } })
+    vi.setSystemTime(new Date('2027-01-03T12:00:00'))
+    renderScreen(<HoyScreen />, ctx)
+    expect(await screen.findByRole('button', { name: /Revisión de los 2 meses/ })).toHaveTextContent(/Hoy/)
+  })
+
   it('«Tal día como hoy» de antes de nacer dice que fue antes de nacer, sin un « · » colgando', async () => {
     vi.setSystemTime(new Date('2028-10-26T10:00:00'))
     const ctx = await testServices({ ageDays: 400 })

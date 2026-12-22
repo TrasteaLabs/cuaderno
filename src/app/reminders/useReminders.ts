@@ -6,9 +6,15 @@ import { listChildren, useChild, useSiblings } from '../child'
 import { useServices } from '../services'
 import { openPathFromOutside, useNav } from '../router'
 import { ROUTES } from '../routes'
+import { alreadyGivenText } from '../../domain/medication'
 import { isKnownPath, type Path } from '../../domain/paths'
 import { useFeedback } from '../../ui/feedback'
 import type { RecordType } from '../../domain/types'
+import { closeCovers, hasUnsaved } from '../../ui/back'
+import { DISCARD } from '../leaving'
+import { useNotebook } from '../notebook'
+import { DEMO_OFFSET } from './childSlot'
+import { replaceRange } from './notify'
 import { DOSE_ACTION_TYPE, giveDose, syncCalendarReminders, syncMedicationReminders } from './sync'
 import { syncSleepReminders } from '../sleep/reminders'
 import { syncFoodReminders } from '../food/foodReminders'
@@ -41,22 +47,34 @@ export function tapTarget(extra: Record<string, string>, openId: string, childre
 /** La pantalla del aviso de un hermano, para cuando ya esté abierto (017): tocarlo cambia de niño y la app se monta de nuevo. */
 let pendingPath: Path | null = null
 
+/** Un aviso tocado; `given`, su botón «Dada»; `demo`, del cuaderno de prueba. */
+interface Tap {
+  given: boolean
+  demo: boolean
+  extra: Record<string, string>
+}
+
+/** Uno del cuaderno real tocado con el de prueba abierto, para cuando ya esté abierto el real. */
+let pendingTap: Tap | null = null
+
 /**
  * Avisos de medicación y calendario (D45). Se recalculan al abrir la app, al volver a ella y con
  * cada cambio de lo que los decide, también lo que llega del otro móvil. Al tocar un aviso se abre
  * lo suyo; el botón «Dada» de una toma la apunta sin más.
  *
  * Con hermanos (017), los de todos, no solo los del abierto: cada uno en su tramo de ids (`childSlot.ts`). Tocar el
- * aviso de otro lo abre a él (y después lo suyo).
+ * aviso de otro lo abre a él (y después lo suyo). Los del cuaderno de prueba van aparte (`DEMO_OFFSET`): con él abierto
+ * siguen los del real, y tocar uno vuelve al real.
  */
 export function useReminders() {
-  const { store } = useServices()
+  const { store, notebook } = useServices()
   const child = useChild()
   const nav = useNav()
-  const { toast } = useFeedback()
+  const { toast, confirm } = useFeedback()
   const { children, switchTo } = useSiblings()
-  const latest = useRef({ child, nav, toast, children, switchTo })
-  latest.current = { child, nav, toast, children, switchTo }
+  const { switchTo: openNotebook } = useNotebook()
+  const latest = useRef({ child, nav, toast, confirm, children, switchTo, openNotebook })
+  latest.current = { child, nav, toast, confirm, children, switchTo, openNotebook }
 
   // Lo que quedó por abrir al tocar el aviso de un hermano: ya está abierto.
   useEffect(() => {
@@ -73,6 +91,8 @@ export function useReminders() {
       window.clearTimeout(timers[which])
       timers[which] = window.setTimeout(() => {
         void (async () => {
+          // Con el real abierto, los que dejó el cuaderno de prueba se quitan.
+          if (which === 'med' && notebook === 'real') await replaceRange(DEMO_OFFSET, Infinity, [])
           for (const c of await listChildren(store)) await SYNC[which](store, c)
         })().catch(console.error)
       }, 1500)
@@ -93,34 +113,59 @@ export function useReminders() {
     })
     // Al volver a la app, como antes de haber hermanos, solo tomas y calendario: recalcular el sueño o la comida quitaría
     // de la barra un aviso suyo que ya está a la vista. Esos dos van al abrir y con cada cambio de lo suyo.
+    // Salvo si se acaba de dar el permiso en los ajustes de Android: entonces no había ninguno y van todos.
+    let allowed: boolean | undefined
+    const permission = async () => (await LocalNotifications.checkPermissions()).display === 'granted'
+    void permission().then((p) => (allowed ??= p), console.error)
     const resume = CapApp.addListener('resume', () => {
       later('med')
       later('cal')
+      void permission().then((p) => {
+        if (p && allowed === false) all()
+        allowed = p
+      }, console.error)
     })
-    const action = LocalNotifications.addListener('localNotificationActionPerformed', (a) => {
-      void (async () => {
-        const extra = (a.notification.extra ?? {}) as Record<string, string>
-        if (a.actionId === 'given' && extra.medId) {
-          const med = await store.get<'medication'>(extra.medId)
-          if (med && !med.deletedAt) {
-            await giveDose(store, med, { slot: extra.slot })
-            latest.current.toast(`Toma de ${med.data.name} apuntada`)
-          }
-          return
+    const onTap = async (tap: Tap) => {
+      const { extra } = tap
+      const given = tap.given && extra.medId
+      if (tap.demo !== (notebook === 'prueba')) {
+        // Uno de prueba que quedó en la barra: ese cuaderno ya no está abierto.
+        if (tap.demo || (!given && !(await mayLeave(true)))) return
+        pendingTap = tap
+        latest.current.openNotebook('real')
+        return
+      }
+      if (given) {
+        const med = await store.get<'medication'>(extra.medId)
+        if (med && !med.deletedAt) {
+          const { already } = await giveDose(store, med, { slot: extra.slot })
+          latest.current.toast(already ? alreadyGivenText(already, new Date()) : `Toma de ${med.data.name} apuntada`)
         }
-        const { child: open, children: kids, switchTo: switchChild } = latest.current
-        const go = tapTarget(extra, open.id, kids)
-        if (go.child) {
-          pendingPath = go.path
-          switchChild(go.child)
-        } else if (go.path) openPathFromOutside(latest.current.nav, go.path)
-      })()
+        return
+      }
+      const { child: open, children: kids, switchTo: switchChild } = latest.current
+      const go = tapTarget(extra, open.id, kids)
+      if ((!go.child && !go.path) || !(await mayLeave(!!go.child))) return
+      // Lo que se va a abrir, a la vista: una hoja o el visor lo taparían.
+      closeCovers()
+      if (go.child) {
+        pendingPath = go.path
+        switchChild(go.child)
+      } else if (go.path) openPathFromOutside(latest.current.nav, go.path)
+    }
+    /** Sin preguntar no se pierde lo escrito en una hoja ni, al cambiar de niño o de cuaderno (`everything`), en un formulario. */
+    const mayLeave = async (everything: boolean) => !hasUnsaved(everything) || (await latest.current.confirm(DISCARD))
+    const action = LocalNotifications.addListener('localNotificationActionPerformed', (a) => {
+      void onTap({ given: a.actionId === 'given', demo: a.notification.id >= DEMO_OFFSET, extra: (a.notification.extra ?? {}) as Record<string, string> }).catch(console.error)
     })
+    const waiting = pendingTap
+    pendingTap = null
+    if (waiting) void onTap(waiting).catch(console.error)
     return () => {
       unsub()
       for (const t of Object.values(timers)) window.clearTimeout(t)
       void resume.then((s) => s.remove())
       void action.then((s) => s.remove())
     }
-  }, [store])
+  }, [store, notebook])
 }

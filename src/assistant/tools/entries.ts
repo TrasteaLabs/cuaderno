@@ -182,7 +182,7 @@ export const proposeEntriesTool: Tool = {
   async run(raw, { store, child, now }) {
     const list = (raw as { items: unknown }).items
     if (!Array.isArray(list)) throw new ArgsError('items: tiene que ser una lista')
-    if (list.length > MAX_ITEMS) throw new ArgsError(`items: como mucho ${MAX_ITEMS}; separad el resto en otra vez`)
+    if (list.length > MAX_ITEMS) throw new ArgsError(`items: como mucho ${MAX_ITEMS}. Prepara las ${MAX_ITEMS} primeras y pide a la familia que cuente el resto después de apuntarlas`)
     const items = list.map(readItem)
     // Lo que se empareja en el móvil y no sale (H9): los alimentos propios, los sueños (solape y el que sigue en marcha)
     // y las palabras ya apuntadas.

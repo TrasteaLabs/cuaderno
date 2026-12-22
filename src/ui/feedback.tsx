@@ -12,7 +12,8 @@ export const UNDO_MS = 6000
 interface Toast {
   id: number
   text: string
-  action?: { label: string; run: () => void }
+  /** `opens`: abre una pantalla (los «Deshacer», no). */
+  action?: { label: string; run: () => void; opens?: true }
 }
 
 interface ConfirmOptions {
@@ -26,6 +27,8 @@ interface ConfirmOptions {
 interface Feedback {
   toast(text: string, action?: Toast['action']): void
   confirm(o: ConfirmOptions): Promise<boolean>
+  /** Quita el aviso que abre una pantalla: al cambiar de niño, sería la del anterior. */
+  dropOpener(): void
 }
 
 const FeedbackContext = createContext<Feedback | null>(null)
@@ -56,6 +59,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const confirm = useCallback((o: ConfirmOptions) => new Promise<boolean>((resolve) => setDialog({ ...o, resolve })), [])
+  const dropOpener = useCallback(() => setToast((t) => (t?.action?.opens ? null : t)), [])
   useEffect(() => {
     toastSink = showToast
     return () => {
@@ -67,7 +71,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
     dialog?.resolve(v)
     setDialog(null)
   }
-  useBackHandler(!!dialog, () => close(false))
+  useBackHandler(!!dialog, () => close(false), {})
 
   // El aviso y el diálogo salen como entraron (D61): siguen pintados, con lo que tenían, mientras se van.
   const lastToast = useRef(toast)
@@ -88,7 +92,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
   const shownDialog = dialog ?? (dlg.mounted ? lastDialog.current : null)
 
   return (
-    <FeedbackContext.Provider value={{ toast: showToast, confirm }}>
+    <FeedbackContext.Provider value={{ toast: showToast, confirm, dropOpener }}>
       {children}
       {shownToast &&
         createPortal(

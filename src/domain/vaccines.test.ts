@@ -40,6 +40,12 @@ describe('calendario de vacunas', () => {
     expect(after.find((s) => s.dose.id === 'menb-1')!.status).toBe('pendiente')
   })
 
+  it('una apuntada con fecha futura no cuenta como puesta hasta ese día', () => {
+    const status = (day: string) => doseStates(planOf('comun'), birth, day, [given(['hexa-1'], '2026-05-18')]).find((s) => s.dose.id === 'hexa-1')!.status
+    expect(status('2026-05-12')).toBe('pendiente')
+    expect(status('2026-05-18')).toBe('puesta')
+  })
+
   it('no avisa de estacionales ni opcionales', () => {
     const states = doseStates(planOf('comun'), birth, '2026-09-05', [])
     const ids = dueSoon(states, '2026-09-05').map((s) => s.dose.id)

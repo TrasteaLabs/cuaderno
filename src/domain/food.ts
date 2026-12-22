@@ -76,7 +76,9 @@ export const isNoticed = (r: Reaction | null | undefined) => r === 'algo' || r =
  */
 export function foodHistories(tries: Entry<'food_try'>[]): Map<string, FoodHistory> {
   const map = new Map<string, FoodHistory>()
-  const sorted = [...tries].sort((a, b) => ((a.date ?? '') < (b.date ?? '') ? -1 : 1))
+  // Dentro del día, por su hora: «después, sin reacción» no puede salir de una prueba de antes.
+  const compare = (a: string | null, b: string | null) => ((a ?? '') < (b ?? '') ? -1 : (a ?? '') > (b ?? '') ? 1 : 0)
+  const sorted = [...tries].sort((a, b) => compare(a.date, b.date) || compare(a.time, b.time) || compare(a.createdAt, b.createdAt))
   for (const t of sorted) {
     const key = t.data.foodId || `nombre:${normalizeText(t.data.foodName)}`
     const h = map.get(key) ?? { foodId: key, foodName: t.data.foodName, status: 'en_observacion' as FoodStatus, first: t.date, last: t.date, tries: [] }

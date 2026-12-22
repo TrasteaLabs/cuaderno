@@ -36,9 +36,9 @@ export function AlbumPageView({
 }) {
   const geo = geometry(page.template, page.photos.map((p) => p.w / p.h))
   const editable = mode === 'preview' && !!handlers
-  // Las fotos de su primer mes, día a día, se cambian en «Su primer mes», no en el álbum.
+  // Las fotos de su primer mes, día a día, y las de las cartas se cambian donde están, no en el álbum.
   const photo = (p: PoolPhoto, s: Slot, i: number) => (
-    <SlotView key={`${p.fileId}-${i}`} slot={s} photo={p} file={files.get(p.fileId)} focal={prefs[p.fileId]} caption={s.caption ? page.captions[p.fileId] : undefined} mode={mode} onImg={onImg} onClick={editable && page.template !== 'daily' ? () => handlers!.onPhoto?.(page, i) : undefined} index={i} />
+    <SlotView key={`${p.fileId}-${i}`} slot={s} photo={p} file={files.get(p.fileId)} focal={prefs[p.fileId]} caption={s.caption ? page.captions[p.fileId] : undefined} mode={mode} onImg={onImg} onClick={editable && page.template !== 'daily' && page.template !== 'letter' ? () => handlers!.onPhoto?.(page, i) : undefined} index={i} />
   )
   const textButton = (children: ReactNode, className: string, style?: CSSProperties) =>
     editable && handlers?.onText && (page.editable.title || page.editable.text || page.editable.sub) ? (

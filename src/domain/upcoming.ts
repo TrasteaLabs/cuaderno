@@ -23,7 +23,8 @@ export interface Upcoming {
 /** Próximo cumplemés (o el de hoy) y si ya tiene su foto. */
 export function nextMonthly(birth: IsoDate, at: IsoDate, monthlies: Entry<'monthly'>[]): Upcoming | null {
   const age = ageAt(birth, at)
-  if (age.days < 0 || age.months >= 36) return null
+  // Hasta los 3 años, y la de ese día se puede hacer los tres siguientes, como las demás.
+  if (age.days < 0 || age.months > 36) return null
   const done = new Set(monthlies.map((m) => m.data.month))
   // Si hoy cumple meses (o hace ≤ 3 días) y falta la foto, eso primero.
   if (age.months >= 1 && age.daysIntoMonth <= 3 && !done.has(age.months)) {
@@ -38,6 +39,7 @@ export function nextMonthly(birth: IsoDate, at: IsoDate, monthlies: Entry<'month
     }
   }
   const n = age.months + 1
+  if (n > 36) return null
   const date = monthBirthday(birth, n)
   const days = diffDays(at, date)
   if (days > 7) return null

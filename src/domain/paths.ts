@@ -65,7 +65,8 @@ export const to = {
   /** Un álbum sugerido que aún no se ha guardado. */
   albumIdea: (rec: string) => path(`/recuerdos/album${query({ rec })}`),
   together: path('/recuerdos/juntas'),
-  camera: (params?: { mes?: number; dia?: number }) => path(`/recuerdos/camara${query(params)}`),
+  /** Con `formulario`, la foto vuelve al formulario que la abrió (`cameraReturn.ts`). */
+  camera: (params?: { mes?: number; dia?: number; formulario?: boolean }) => path(`/recuerdos/camara${query(params)}`),
   photoChoice: (params?: { dia?: number; mes?: number }) => path(`/recuerdos/foto${query(params)}`),
   archive: path('/ajustes/archivo'),
   backup: path('/ajustes/copia'),

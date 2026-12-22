@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { doseTarget, isActive, lastDay, medEnd, medStatus, pickSlot, scheduleText, shiftFrom, slotsBetween, statusText, type GivenDose } from './medication'
+import { alreadyGivenText, doseTarget, isActive, lastDay, medEnd, medStatus, pickSlot, scheduleText, shiftFrom, slotsBetween, statusText, type GivenDose } from './medication'
 import type { Entry, MedicationData } from './types'
 
 const med = (data: Partial<MedicationData>, date = '2026-10-17', time: string | null = '20:00') =>
@@ -21,6 +21,22 @@ describe('Medicación (D45)', () => {
   it('con fecha de fin, incluye ese día entero', () => {
     const m = med({ everyHours: 12, endDate: '2026-10-19' })
     expect(slotsBetween(m, at('2026-10-01T00:00'), at('2026-11-01T00:00')).map((d) => d.getHours())).toEqual([20, 8, 20, 8, 20])
+  })
+
+  it('el último día es el de la última toma, no el del final del plazo', () => {
+    expect(lastDay(med({ everyHours: 24, days: 5 }, '2026-12-22', '10:00'))).toBe('2026-12-26')
+    expect(lastDay(med({ days: 5 }, '2026-12-18', '07:00'))).toBe('2026-12-22')
+    // Hasta una fecha y con el horario movido una hora: sigue siendo ese día.
+    const m = med({ everyHours: 24, endDate: '2026-12-24' }, '2026-12-20', '10:00')
+    expect(lastDay({ ...m, data: shiftFrom(m, at('2026-12-20T10:00'), at('2026-12-20T11:00')).data })).toBe('2026-12-24')
+    // Sin horario («si hace falta»), el del plazo.
+    expect(lastDay(med({ everyHours: null, days: 5 }, '2026-12-22', null))).toBe('2026-12-26')
+  })
+
+  it('«hasta una fecha» acaba con el día también cuando cambia la hora', () => {
+    const slots = (m: Entry<'medication'>) => slotsBetween(m, at('2026-01-01T00:00'), at('2028-01-01T00:00')).at(-1)
+    expect(slots(med({ endDate: '2026-10-25' }, '2026-10-20', '07:00'))).toEqual(at('2026-10-25T23:00'))
+    expect(slots(med({ endDate: '2027-03-28' }, '2027-03-20', '08:00'))).toEqual(at('2027-03-28T16:00'))
   })
 
   it('sin fin, sigue; parar antes la termina', () => {
@@ -50,6 +66,10 @@ describe('Medicación (D45)', () => {
     // Dada: la siguiente, mañana a las 4.
     const d = [given(at('2026-10-17T20:00'), 'Papá')]
     expect(statusText(m, medStatus(m, d, now), now)).toBe('Dada a las 20:00 (Papá) · la siguiente, mañana a las 04:00')
+  })
+
+  it('de una toma ya dada dice quién la dio y a qué hora', () => {
+    expect(alreadyGivenText(given(at('2026-10-17T13:50'), 'Papá'), at('2026-10-17T17:05'))).toBe('Esa toma ya está apuntada, dada a las 13:50 (Papá)')
   })
 
   it('una toma que pasó sin marcar no se reclama para siempre', () => {

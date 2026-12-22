@@ -57,7 +57,7 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
 - **Cada toma dada es otro registro** (`dose`, hijo de la medicina), con la hora, la toma prevista que cubre y quién la dio (la firma de «Este móvil»).
   - **Por qué registros y no una lista dentro de la medicina**: si los dos móviles marcan a la vez, una lista se pisaría al sincronizar; dos registros se suman.
   - Dar una toma cubre la prevista más cercana dentro de un margen (la mitad del intervalo y como mucho 3 h). Fuera de ese margen, se apunta como «fuera de pauta».
-  - Una toma que pasó sin marcar no se reclama: se sigue con la siguiente.
+  - Una toma que pasó sin marcar no se reclama: se sigue con la siguiente. La última del último día sigue a la vista ese mismo margen, aunque ya sea el día siguiente.
   - **Para no dar una toma dos veces**: si ya hay una apuntada en ese margen, o si es «si hace falta» y no han pasado las horas de la pauta, «Dada» pregunta antes, con quién la dio y a qué hora.
 - **Dónde se ve**: mientras dura, una fila por medicina en Hoy y arriba en Salud, con lo que toca («Toca ahora, la de las 14:00»; «Dada a las 14:05 (la otra persona) · la siguiente, a las 22:00») y el botón «Dada». Salud → Medicación reúne lo de ahora y lo anterior. La ficha de una medicina muestra la pauta, las tomas apuntadas (se pueden quitar), la visita en que la mandaron y «Dejar de darla», que termina los avisos sin borrar nada.
 - **Avisos** (Ajustes → Notificaciones, encendidos por defecto porque salen de lo apuntado o del calendario oficial):
@@ -65,7 +65,7 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
   - **citas**: 2 días antes a las 20:00 (se puede elegir el mismo día, uno, dos o tres días antes) y el mismo día, dos horas antes, o a las 9 si no tiene hora; nunca antes de las 7;
   - **vacunas que tocan**: el día que toca una dosis del calendario de Andalucía sin registrar, salvo si hay una cita apuntada 10 días antes o después;
   - **plazos de trámites abiertos**: 3 días antes y el último día, a las 10.
-  - **Límite**: en el iPhone (la versión web) no hay avisos. Quien usa el iPhone ve en Hoy y en Salud lo que toca, y lo que marque llega al Android al sincronizar. Un aviso ya programado en el Android puede sonar aunque el otro móvil haya dado ya la toma, si aún no ha llegado la sincronización; al abrirlo, se ve quién la dio.
+  - **Límite**: en el iPhone (la versión web) no hay avisos. Quien usa el iPhone ve en Hoy y en Salud lo que toca, y lo que marque llega al Android al sincronizar. Un aviso ya programado en el Android puede sonar aunque el otro móvil haya dado ya la toma, si aún no ha llegado la sincronización; al abrirlo, se ve quién la dio, y si ya ha llegado, su «Dada» no apunta otra.
 - **De paso**: en Hoy, «Lo próximo» ya no muestra una visita de hoy que ya pasó (solo las citas, como en Salud).
 
 ---
@@ -78,10 +78,11 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
   - si no, una hoja en el sitio pregunta por esa toma: **«Se la acabo de dar»** (esa toma y todas las siguientes se corren a esa hora: cada 8 h desde las 11 en vez de desde las 10), **«Se la di a su hora»** (se olvidó apuntarla; el horario no cambia) o **«A otra hora…»** (la mueve si está a más de 15 minutos de la suya). Cada opción dice cómo queda la próxima;
   - **el número de tomas no cambia**: el final del tratamiento se corre lo mismo («7 días cada 8 h» siguen siendo 21 tomas);
   - una toma olvidada cuenta como esa toma dada tarde, no como la siguiente adelantada, salvo que la siguiente esté a menos de 15 minutos;
-  - «Deshacer» quita la toma y deja el horario como estaba.
+  - «Deshacer» quita la toma y deja el horario como estaba. Quitarla después en la ficha, también, si fue la última en moverlo y la siguiente no queda antes de tiempo.
+- **Al corregir la pauta con tomas ya dadas**: si cambia el día, la hora o la frecuencia, lo que se había movido el horario se olvida. Una toma cuya hora prevista ya no existe cubre la prevista más cercana a cuando se dio, así no se pide otra vez. En las de una vez al día manda la hora nueva desde la siguiente toma. En las de varias al día, la siguiente nunca toca antes de un intervalo desde la última que se dio (con 15 minutos de margen): si no, el horario se mueve desde ahí, salvo que esa última sea tan vieja que el intervalo ya haya pasado. Al cambiar solo la frecuencia a mitad de tratamiento, cuenta justo desde esa última toma.
 - **Cómo está hecho**: `shifts` en la medicina (desde qué toma y cuántos minutos; se suman). `slotsBetween` y `medEnd` los aplican, y los avisos se recalculan solos. Sin migración: es un campo opcional.
 - **Sin valorar**: la app no dice si conviene darla tarde o saltarla; eso lo dice el pediatra. Solo apunta lo que se hizo y recoloca el horario.
-- **El aviso de la barra** («Dada» en la notificación) no pregunta: apunta la toma como hasta ahora.
+- **El aviso de la barra** («Dada» en la notificación) no pregunta: apunta la toma como hasta ahora. Si esa toma ya estaba dada, no apunta nada y dice quién la dio y a qué hora.
 
 ---
 

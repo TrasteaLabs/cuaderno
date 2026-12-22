@@ -64,8 +64,8 @@ beforeAll(async () => {
   await store.create({ type: 'word', childId, date: '2026-06-18', data: { word: 'Papá' } })
   await store.create({ type: 'word', childId, date: '2026-06-25', data: { word: 'agua' } })
   // Recuerdos del mes.
-  await store.create({ type: 'milestone', childId, date: '2026-06-14', data: { title: 'Primera risa', text: 'Se rió con la abuela', files: [], captions: { f1: 'Riéndose' } } })
-  await store.create({ type: 'note', childId, date: '2026-06-16', data: { title: 'En la playa', text: `Su primera vez en la playa, con el DNI ${DNI} en el bolsillo`, people: ['Papá'], files: [], captions: { f2: 'Con el gorro' } } })
+  await store.create({ type: 'milestone', childId, date: '2026-06-14', data: { title: 'Primera risa', text: 'Se rió con la abuela', files: ['f1'], captions: { f1: 'Riéndose' } } })
+  await store.create({ type: 'note', childId, date: '2026-06-16', data: { title: 'En la playa', text: `Su primera vez en la playa, con el DNI ${DNI} en el bolsillo`, people: ['Papá'], files: ['f2'], captions: { f2: 'Con el gorro' } } })
   await store.create({ type: 'daily', childId, date: '2026-06-17', data: { day: 107, text: 'Día tranquilo', files: [] } })
   // Lo que no entra.
   await store.create({ type: 'note', childId, date: '2026-06-18', data: { title: 'Privado', text: 'Cosa PRIVADA', private: true, files: [] } })
@@ -224,5 +224,14 @@ describe('monthText', () => {
     const sent = redactFicha(text, fichaValues(child))
     expect(sent).toContain('[dato de la Ficha]')
     expect(sent).not.toContain(DNI)
+  })
+})
+
+describe('los pies del mes', () => {
+  it('solo los de las fotos que siguen en su recuerdo', async () => {
+    const note = await store.create({ type: 'note', childId: child.id, date: '2026-06-22', data: { title: 'En la piscina', files: ['sigue'], captions: { quitada: 'Con el flotador', sigue: 'En el bordillo' } } })
+    const facts = monthFacts(await input({ memories: [note] }))
+    expect(facts.memories.map((m) => m.captions)).toEqual([['En el bordillo']])
+    expect(monthText(facts, child)).not.toContain('Con el flotador')
   })
 })

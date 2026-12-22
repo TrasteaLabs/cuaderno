@@ -11,7 +11,8 @@ import { knownPeople, knownPlaces, MEMORY_TYPES } from '../../domain/memories'
 import { schoolNames } from '../../domain/contacts'
 import type { Geo, IsoDate, MemoryFields } from '../../domain/types'
 import { captionFacts, captionText } from '../../domain/memoryDraft'
-import { fichaValues, redactFicha } from '../../assistant/ficha'
+import { redactFicha } from '../../assistant/ficha'
+import { useSecretValues } from '../assistant/useSecretValues'
 import { AiMark } from '../assistant/AiMark'
 import { MemoryDraft } from './MemoryDraft'
 import { currentGeo } from '../../native/location'
@@ -121,15 +122,15 @@ function CaptionsField({ files, value, onChange, entry, data }: { files: string[
   const [openId, setOpenId] = useState<string | null>(null)
   const [used, setUsed] = useState<Record<string, string>>({})
   const rows = useRef(new Map<string, HTMLElement | null>())
+  const secret = useSecretValues()
   const visuals = (loaded ?? []).filter(isVisual)
   if (!visuals.length) return null
-  const canDraft = !!entry && !!data && !data.private
-  const ficha = fichaValues(child)
+  const canDraft = !!entry && !!data && !data.private && !!secret
   return (
     <div className="captions">
       {visuals.map((f, i) => {
         const facts = canDraft ? captionFacts({ name: child.data.name, birth: child.data.birthDate, type: entry.type, date: entry.date, data, fileId: f.id }) : null
-        const text = facts ? redactFicha(captionText(facts), ficha) : null
+        const text = facts ? redactFicha(captionText(facts), secret!) : null
         const current = value[f.id] ?? ''
         return (
           <div key={f.id} className="captions__item" ref={(el) => void rows.current.set(f.id, el)}>
@@ -211,7 +212,7 @@ function PlaceField({ place, geo, setData }: { place: string; geo: Geo | null; s
           <span className="field__hint">Otras veces</span>
           <div className="chips">
             {recent.map((p) => (
-              <button key={p} type="button" className="chip chip--sm" onClick={() => setData({ place: p, geo: null })}>
+              <button key={p} type="button" className="chip chip--sm" onClick={() => setData({ place: p, ...(geo ? { geo: null } : {}) })}>
                 {p}
               </button>
             ))}
@@ -222,11 +223,18 @@ function PlaceField({ place, geo, setData }: { place: string; geo: Geo | null; s
   )
 }
 
+/** Los pies tras recortar una foto (el suyo pasa a la nueva) o quitarla (se va con ella). Al añadir, nada: no cambian. */
+export function captionsAfter(data: { files: string[]; captions?: Record<string, string> }, files: string[], replaced?: { from: string; to: string }): Pick<MemoryFields, 'captions'> {
+  if (!data.captions || (!replaced && files.length >= data.files.length)) return {}
+  const kept = Object.entries(data.captions).map(([id, t]) => [id === replaced?.from ? replaced.to : id, t] as const)
+  return { captions: Object.fromEntries(kept.filter(([id]) => files.includes(id))) }
+}
+
 /** Los campos comunes, en una superficie: con quién (en una hoja), dónde y el pie de cada foto. */
 export function MemoryExtras({ data, setData, entry }: { data: CaptionData; setData: (p: Partial<MemoryFields>) => void; entry?: MemoryEntryInfo }) {
   const people = data.people ?? []
   const captions = data.captions ?? {}
-  const withCaption = Object.values(captions).filter(Boolean).length
+  const withCaption = data.files.filter((id) => captions[id]).length
   const [peopleOpen, setPeopleOpen] = useState(false)
   return (
     <div className="folds">

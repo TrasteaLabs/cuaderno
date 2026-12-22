@@ -11,7 +11,8 @@ import { aidsFor, amountFor, keepMoney } from '../../domain/aids'
 import { homeOf } from '../../domain/region'
 import { AID_STATUS_LABEL } from '../../domain/labels'
 import { aidOpensOn, bornInWindow, effectiveDue, procedureFromTemplate } from '../../domain/procedures'
-import { addDays, diffDays, formatLongDate, formatShortDate, today } from '../../domain/dates'
+import { addDays, diffDays, formatLongDate, formatShortDate } from '../../domain/dates'
+import { useToday } from '../../ui/clock'
 import type { ChildData, Entry, ProcedureStatus } from '../../domain/types'
 import { haptic } from '../../native/haptics'
 import { to } from '../../domain/paths'
@@ -55,7 +56,7 @@ function isOver(a: AidGuide, child: ChildData, day: string): boolean {
 export function AidsTab({ procs }: { procs: Entry<'procedure'>[] }) {
   const child = useChild()
   const nav = useNav()
-  const day = today()
+  const day = useToday()
   const tracked = trackedBy(procs)
   const fam = aidsFor(homeOf(child))
   const shown = new Set(fam.aids.map((a) => a.id))
@@ -219,6 +220,7 @@ export function AidScreen() {
   const { store } = useServices()
   const { toast } = useFeedback()
   const { data: procs } = useLive(({ store }) => store.list<'procedure'>({ types: ['procedure'], childId: child.id }), [child.id], ['procedure'])
+  const day = useToday()
   if (!a) {
     return (
       <Screen title="Ayudas">
@@ -227,7 +229,6 @@ export function AidScreen() {
     )
   }
   const p = procs ? trackedBy(procs).get(a.id) : undefined
-  const day = today()
   const due = p ? effectiveDue(p.data, child.data) : a.deadline ?? (a.deadlineDays != null && child.data.born !== false ? effectiveDue(procedureFromTemplate(a.id), child.data) : null)
   const opens = aidOpensOn(a.id, child.data)
   const inWindow = bornInWindow(a.id, child.data)
@@ -236,7 +237,7 @@ export function AidScreen() {
   async function track(status: ProcedureStatus) {
     const e = await store.create({ type: 'procedure', childId: child.id, date: day, data: procedureFromTemplate(a!.id, status) })
     haptic()
-    toast(status === 'no_aplica' ? 'Apuntado: no os corresponde' : 'Apuntada en vuestras ayudas', { label: 'Notas y archivos', run: () => nav.push(to.entry(e.id)) })
+    toast(status === 'no_aplica' ? 'Apuntado: no os corresponde' : 'Apuntada en vuestras ayudas', { label: 'Notas y archivos', opens: true, run: () => nav.push(to.entry(e.id)) })
   }
 
   return (
@@ -358,6 +359,7 @@ export function AidScreen() {
 export function AidProcedureGuide({ p, a }: { p: Entry<'procedure'>; a: AidGuide }) {
   const nav = useNav()
   const child = useChild()
+  const day = useToday()
   const due = effectiveDue(p.data, child.data)
   return (
     <>
@@ -371,7 +373,7 @@ export function AidProcedureGuide({ p, a }: { p: Entry<'procedure'>; a: AidGuide
           footer={
             <>
               <div className="aid-key__actions">
-                {a.applyUrl && !isOver(a, child.data, today()) && (
+                {a.applyUrl && !isOver(a, child.data, day) && (
                   <a className="guide__link" href={a.applyUrl} target="_blank" rel="noopener noreferrer">
                     {a.applyLabel ?? 'Solicitar'} <Icon name="open_in_new" size="sm" />
                   </a>

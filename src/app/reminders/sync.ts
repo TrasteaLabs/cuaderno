@@ -3,7 +3,7 @@ import { Capacitor } from '@capacitor/core'
 import type { Store } from '../../store/records'
 import type { Entry } from '../../domain/types'
 import { planCalendarReminders, planDoseReminders } from '../../domain/reminders'
-import { pickSlot, givenDoses } from '../../domain/medication'
+import { currentSlot, doseFor, givenDoses, pickSlot, type GivenDose } from '../../domain/medication'
 import { toIsoDate, toIsoTime } from '../../domain/dates'
 import { META_AUTHOR } from '../memories/parts'
 import { readCalendarPrefs } from './prefs'
@@ -70,24 +70,40 @@ export async function syncCalendarReminders(store: Store, child: Entry<'child'>)
 
 /**
  * Apunta una toma dada (D45). Cubre la toma prevista que se diga (la del aviso) o, si no, la más
- * cercana; queda quién la dio (la firma de este móvil).
+ * cercana; queda quién la dio (la firma de este móvil). Si la que se dice ya estaba dada, no apunta
+ * nada y la devuelve en `already`: apuntarla en la siguiente dejaría sin aviso una que falta.
  */
-export async function giveDose(store: Store, med: Entry<'medication'>, opts: { at?: Date; slot?: string | null } = {}): Promise<Entry<'dose'>> {
+export async function giveDose(store: Store, med: Entry<'medication'>, opts: { at?: Date; slot?: string | null } = {}): Promise<{ dose: Entry<'dose'> | null; already: GivenDose | null }> {
   const at = opts.at ?? new Date()
   const doses = givenDoses(await store.list<'dose'>({ types: ['dose'], parentId: med.id }))
-  const wanted = opts.slot && !doses.some((d) => d.slot === opts.slot) ? opts.slot : null
-  const slot = wanted ?? pickSlot(med, doses, at)?.toISOString() ?? null
+  // El horario se ha podido mover después de programar el aviso.
+  const asked = opts.slot ? currentSlot(med, new Date(opts.slot)) : null
+  const already = asked && doseFor(med, asked, doses)
+  if (already) {
+    await clearDoseNotices(med.id, [opts.slot!, asked.toISOString()])
+    return { dose: null, already }
+  }
+  const slot = (asked ?? pickSlot(med, doses, at))?.toISOString() ?? null
   const by = (await store.getMeta(META_AUTHOR)) ?? undefined
   const dose = await store.create({ type: 'dose', childId: med.childId, parentId: med.id, date: toIsoDate(at), time: toIsoTime(at), data: { at: at.toISOString(), slot, by } })
-  // El aviso de esa toma, si ya estaba en la barra, sobra.
-  if (Capacitor.isNativePlatform()) {
-    try {
-      const delivered = await LocalNotifications.getDeliveredNotifications()
-      const stale = delivered.notifications.filter((n) => n.extra?.medId === med.id && (!slot || n.extra?.slot === slot))
-      if (stale.length) await LocalNotifications.removeDeliveredNotifications({ notifications: stale })
-    } catch (e) {
-      console.error(e)
-    }
+  await clearDoseNotices(med.id, slot ? [slot, ...(opts.slot ? [opts.slot] : [])] : null)
+  return { dose, already: null }
+}
+
+/** Quita de la barra los avisos de esas tomas (todos los de la medicina, con `null`), que ya sobran. */
+async function clearDoseNotices(medId: string, slots: string[] | null): Promise<void> {
+  if (!Capacitor.isNativePlatform()) return
+  try {
+    const { notifications } = await LocalNotifications.getDeliveredNotifications()
+    if (!notifications.length) return
+    // En Android los de la barra llegan sin nuestro `extra` (y en `data`, solo lo del sistema): está en los guardados, por su id.
+    const saved = await LocalNotifications.getByIds({ ids: notifications.map((n) => n.id) })
+    const stale = notifications.filter((n) => {
+      const extra = [n.extra, n.data, saved.notifications.find((s) => s.id === n.id)?.extra].find((x) => x?.medId) as Record<string, string> | undefined
+      return extra?.medId === medId && (!slots || slots.includes(extra.slot))
+    })
+    if (stale.length) await LocalNotifications.removeDeliveredNotifications({ notifications: stale })
+  } catch (e) {
+    console.error(e)
   }
-  return dose
 }

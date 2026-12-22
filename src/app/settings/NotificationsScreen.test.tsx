@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Capacitor } from '@capacitor/core'
 import { NotificationsScreen } from './NotificationsScreen'
@@ -156,5 +156,19 @@ describe('Notificaciones por tema (014)', { timeout: 20000 }, () => {
     await until(async () => expect(await meta(META_FOOD_REMINDERS)).toMatchObject({ weeklyHour: 18 }))
     await until(async () => expect(screen.getByRole('button', { name: /^Una idea para probar/ })).toHaveTextContent('Los lunes a las 18:00'))
     expect(await meta(META_FOOD_REMINDERS)).toEqual({ followUp: true, followUpHour: 20, weekly: true, weekday: 1, weeklyHour: 18 })
+  })
+})
+
+describe('El permiso de Android', { timeout: 20000 }, () => {
+  it('al darlo en los ajustes y volver, deja de decir que no llegará ninguna', async () => {
+    vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true)
+    const { LocalNotifications } = await import('@capacitor/local-notifications')
+    const check = vi.spyOn(LocalNotifications, 'checkPermissions').mockResolvedValue({ display: 'denied' })
+    await setup()
+    expect(await screen.findByText(/No llegará ninguna/, {}, { timeout: 5000 })).toBeInTheDocument()
+    check.mockResolvedValue({ display: 'granted' })
+    act(() => void document.dispatchEvent(new Event('visibilitychange')))
+    await waitFor(() => expect(screen.queryByText(/No llegará ninguna/)).toBeNull(), { timeout: 5000 })
+    check.mockRestore()
   })
 })

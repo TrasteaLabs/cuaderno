@@ -2,7 +2,7 @@ import { fileRefsIn } from '../domain/fileRefs'
 import type { Entry, FileMeta } from '../domain/types'
 import { decryptBytes, decryptStream, deriveKey, encryptBytes, BackupError, CHUNK, DEFAULT_ITERATIONS, EncryptedWriter, HEADER_LEN, newHeader, TAG, type ByteSource } from '../store/backup/crypto'
 import { ENTRY_MANIFEST, readPack, writePackEnd, writePackEntry, writePackStart } from '../store/backup/pack'
-import { base64ToBytes, bytesToBase64, mediaPath, thumbPath, type FileStore } from '../store/files'
+import { base64ToBytes, bytesToBase64, mediaPath, settleDeletedFiles, thumbPath, type FileStore } from '../store/files'
 import { mergeInto } from '../store/merge'
 import { SCHEMA_VERSION } from '../store/migrate'
 import type { Store } from '../store/records'
@@ -289,6 +289,16 @@ export async function syncOnce(o: SyncOptions): Promise<SyncResult> {
   }
 }
 
+/**
+ * La vuelta siguiente pide las listas enteras y repasa todos los archivos: lo que hay que subir o bajar ha cambiado sin
+ * que lo diga ninguna marca nueva (027). Con `resend`, además vuelve a subir todo lo de este móvil. El valor es
+ * distinto cada vez: una vuelta en marcha ve que ya no es el suyo y no guarda encima hasta dónde ha llegado.
+ */
+export async function restartCursor(store: Store, resend = false): Promise<void> {
+  await store.setMeta(META_SYNC_CURSOR, JSON.stringify({ restart: crypto.randomUUID() }))
+  if (resend) await store.setMeta(META_SYNC_PUSHED, null)
+}
+
 async function round(o: SyncOptions): Promise<SyncResult> {
   const { store, files, remote, passphrase } = o
   const keep = typeof o.keepOriginal === 'function' ? o.keepOriginal : () => o.keepOriginal as boolean
@@ -302,6 +312,10 @@ async function round(o: SyncOptions): Promise<SyncResult> {
 
   // Solo lo nuevo (027): desde la fecha de creación de lo último visto, con un margen. Las listas enteras, la primera
   // vez, en otra carpeta, tras un fallo y una vez al día.
+  const started = await store.getMeta(META_SYNC_CURSOR)
+  // Hasta dónde se ha llegado, salvo que entretanto se haya pedido empezar de nuevo (`restartCursor`).
+  const advance = (key: string, value: string) =>
+    store.db.run('INSERT OR REPLACE INTO meta (key, value) SELECT ?, ? WHERE (SELECT value FROM meta WHERE key = ?) IS ?', [key, value, META_SYNC_CURSOR, started])
   const saved = await readJson<Cursor>(store, META_SYNC_CURSOR)
   const cursor: Cursor | null = saved && saved.folder === folderId(info) ? saved : null
   const full = !cursor || !cursor.full || !(now - Date.parse(cursor.full) < FULL_EVERY_MS)
@@ -437,13 +451,14 @@ async function round(o: SyncOptions): Promise<SyncResult> {
     const { received, metas } = await mergeBatch(store, batch, pulled)
     merged = metas
     result.received += received
-    for (const f of metas) {
-      // Lo quitado en el otro móvil se borra también aquí (D36).
-      if (f.deletedAt) {
-        await files.remove(mediaPath(f.id, f.ext))
-        await files.remove(thumbPath(f.id))
-      }
-    }
+    // Lo quitado en el otro móvil se borra también aquí (D36), si tras fusionar nadie lo usa. Se miran también los archivos
+    // de los registros que llegan: pueden usar uno que se quitó en este.
+    const ids = new Set(metas.filter((f) => f.deletedAt).map((f) => f.id))
+    for (const m of batch) for (const r of m.records) if (!r.deletedAt) uuidsIn(r.data, ids)
+    const touched: FileMeta[] = []
+    for (let i = 0; i < ids.size; i += 500) touched.push(...(await store.getFiles([...ids].slice(i, i + 500))))
+    const inFolder = async (f: FileMeta) => !!(await remote.find('archivos', remoteMediaName(f)))
+    await settleDeletedFiles(store, files, touched.filter((f) => f.deletedAt), inFolder)
     // Quién y cuándo subió lo último de cada móvil: así se sabe hasta dónde está al día este (D65).
     for (const m of batch) {
       if (m.kind !== 'cambios' || m.device === own) continue
@@ -524,7 +539,7 @@ async function round(o: SyncOptions): Promise<SyncResult> {
     await store.setMeta(META_SYNC_SEQ, String(seq))
     result.sent = records.length
   } else if (newFolder) await store.setMeta(META_SYNC_SEQ, String(ownSeq))
-  if (top !== since) await store.setMeta(META_SYNC_PUSHED, top)
+  if (top !== since) await advance(META_SYNC_PUSHED, top)
 
   // Cada tantos paquetes, una foto del cuaderno entero (D42), para que un móvil nuevo o uno atrasado no tenga que
   // bajarlos todos. Dice hasta qué paquete de cada móvil incluye, también la serie de la app cerrada de este (D67): lo
@@ -603,7 +618,7 @@ async function round(o: SyncOptions): Promise<SyncResult> {
     archivos: latest(cursor && !full ? cursor.archivos : '', remoteList),
     files: result.pending > 0 ? '' : filesMark,
   }
-  await store.setMeta(META_SYNC_CURSOR, JSON.stringify(next))
+  await advance(META_SYNC_CURSOR, JSON.stringify(next))
   await store.setMeta(META_SYNC_FOLDER, folderId(info))
   return result
 }

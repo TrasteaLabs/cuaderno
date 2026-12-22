@@ -13,6 +13,18 @@ import { listChildren } from '../../domain/children'
  */
 export const REMINDER_SLOT_SIZE = 10_000
 
+/**
+ * Los avisos del cuaderno de prueba, a partir de aquí: abrirlo no toca los del real, que siguen llegando. Los de todos
+ * los hijos del real caben de sobra por debajo (`MAX_CHILDREN`).
+ */
+export const DEMO_OFFSET = 100_000
+
+const demoStores = new WeakSet<object>()
+/** Los avisos que salgan de este almacén son del cuaderno de prueba. */
+export function markDemoStore(store: object) {
+  demoStores.add(store)
+}
+
 export interface ReminderSlot {
   /** Lo que se suma a los ids de siempre. */
   offset: number
@@ -31,5 +43,6 @@ export function slotOf(children: Entry<'child'>[], child: Entry<'child'>): Remin
 }
 
 export async function reminderSlot(store: Pick<Store, 'list'>, child: Entry<'child'>): Promise<ReminderSlot | null> {
-  return slotOf(await listChildren(store), child)
+  const slot = slotOf(await listChildren(store), child)
+  return slot && demoStores.has(store) ? { ...slot, offset: slot.offset + DEMO_OFFSET } : slot
 }

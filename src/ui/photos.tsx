@@ -1,5 +1,7 @@
 import { Icon } from './icons/Icon'
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useAskBeforeLeaving } from '../app/leaving'
+import { useScreenActive } from '../app/router'
 import { useLive, useServices } from '../app/services'
 import type { FileMeta } from '../domain/types'
 import { mediaPath, NotHereYet, thumbPath, THUMB_STANDIN } from '../store/files'
@@ -367,35 +369,67 @@ const MAX_RECORD_MS = 5 * 60 * 1000
 export function Recorder({ onRecorded, onCancel }: { onRecorded: (f: FileMeta) => void; onCancel: () => void }) {
   const services = useServices()
   const { toast } = useFeedback()
-  const [state, setState] = useState<'idle' | 'recording' | 'saving'>('idle')
+  const [state, setState] = useState<'idle' | 'opening' | 'recording' | 'saving'>('idle')
   const [ms, setMs] = useState(0)
   const rec = useRef<MediaRecorder | null>(null)
-  const stream = useRef<MediaStream | null>(null)
-  const timer = useRef<number | null>(null)
+  const release = useRef<() => void>(() => undefined)
+  const gone = useRef(false)
+  // Lo que se hace con la grabación es lo de cuando acaba, no lo de cuando empezó: entre medias se sigue escribiendo.
+  const latest = useRef(onRecorded)
+  useLayoutEffect(() => {
+    latest.current = onRecorded
+  })
+  useAskBeforeLeaving(state === 'recording' || state === 'saving', useScreenActive())
 
-  useEffect(
-    () => () => {
-      if (timer.current) window.clearInterval(timer.current)
-      stream.current?.getTracks().forEach((t) => t.stop())
-    },
-    [],
-  )
+  // Al irse, el micrófono se suelta; lo grabado hasta ahí se guarda (en la entrevista, al empezar otra respuesta).
+  useEffect(() => {
+    gone.current = false
+    return () => {
+      gone.current = true
+      release.current()
+    }
+  }, [])
 
   async function start() {
+    setState('opening')
+    let mic: MediaStream
     try {
-      stream.current = await navigator.mediaDevices.getUserMedia({ audio: true })
+      mic = await navigator.mediaDevices.getUserMedia({ audio: true })
     } catch {
+      if (gone.current) return
       toast('Sin permiso para el micrófono. Se puede dar en los ajustes del móvil.')
       onCancel()
       return
     }
+    // Se ha ido mientras el móvil abría el micrófono.
+    if (gone.current) return mic.getTracks().forEach((t) => t.stop())
+    let timer = 0
+    let open = true
+    recordings += 1
+    release.current = () => {
+      if (!open) return
+      open = false
+      recordings -= 1
+      window.clearInterval(timer)
+      mic.getTracks().forEach((t) => t.stop())
+    }
     const mime = recorderMime()
-    const r = new MediaRecorder(stream.current, mime ? { mimeType: mime } : undefined)
+    let r: MediaRecorder
+    try {
+      r = new MediaRecorder(mic, mime ? { mimeType: mime } : undefined)
+      r.start(1000)
+    } catch (e) {
+      console.error(e)
+      release.current()
+      toast('No se ha podido empezar a grabar')
+      onCancel()
+      return
+    }
     const chunks: Blob[] = []
     r.ondataavailable = (e) => e.data.size && chunks.push(e.data)
     r.onstop = async () => {
-      stream.current?.getTracks().forEach((t) => t.stop())
-      if (timer.current) window.clearInterval(timer.current)
+      importing += 1
+      release.current()
       setState('saving')
       const type = (r.mimeType || mime || 'audio/webm').split(';')[0]
       const ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm'
@@ -403,18 +437,19 @@ export function Recorder({ onRecorded, onCancel }: { onRecorded: (f: FileMeta) =
       const name = `voz-${d.toISOString().slice(0, 10)}.${ext}`
       try {
         const meta = await importFile(services.store, services.files, new File(chunks, name, { type }))
-        onRecorded(meta)
+        latest.current(meta)
       } catch (e) {
         console.error(e)
         toast('No se ha podido guardar la grabación')
         onCancel()
+      } finally {
+        importing -= 1
       }
     }
     rec.current = r
-    r.start(1000)
     const began = Date.now()
     setState('recording')
-    timer.current = window.setInterval(() => {
+    timer = window.setInterval(() => {
       const t = Date.now() - began
       setMs(t)
       if (t >= MAX_RECORD_MS) r.stop()
@@ -423,9 +458,9 @@ export function Recorder({ onRecorded, onCancel }: { onRecorded: (f: FileMeta) =
 
   return (
     <div className="recorder" role="group" aria-label="Grabar su voz">
-      {state === 'idle' && (
+      {(state === 'idle' || state === 'opening') && (
         <>
-          <button type="button" className="recorder__main" onClick={() => void start()}>
+          <button type="button" className="recorder__main" disabled={state === 'opening'} onClick={() => void start()}>
             <Icon name="mic" size="lg" filled />
             Empezar a grabar
           </button>
@@ -455,6 +490,11 @@ export function Recorder({ onRecorded, onCancel }: { onRecorded: (f: FileMeta) =
 let importing = 0
 /** Mientras se prepara un archivo no se guarda el formulario: se guardaría sin él. */
 export const isImporting = () => importing > 0
+export const IMPORTING_TEXT = 'Aún se está preparando un archivo. Esperad a que termine y guardad.'
+
+/** Grabaciones en marcha: tampoco se guarda sin ellas. */
+let recordings = 0
+export const isRecording = () => recordings > 0
 
 /**
  * Editor de adjuntos de un formulario: añadir desde cámara o galería/archivos, quitar.
@@ -620,7 +660,7 @@ export function AttachmentsEditor({
           file={cropping}
           onCancel={() => setCropping(null)}
           onDone={(f) => {
-            onChange(value.map((v) => (v === cropping.id ? f.id : v)), { from: cropping.id, to: f.id })
+            onChange(valueRef.current.map((v) => (v === cropping.id ? f.id : v)), { from: cropping.id, to: f.id })
             setCropping(null)
           }}
         />
@@ -630,7 +670,7 @@ export function AttachmentsEditor({
           onCancel={() => setRecording(false)}
           onRecorded={(f) => {
             setRecording(false)
-            onChange([...value, f.id])
+            onChange([...valueRef.current, f.id])
           }}
         />
       )}

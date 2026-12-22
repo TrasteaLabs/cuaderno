@@ -1,7 +1,7 @@
 import { createContext, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react'
 import { App as CapApp } from '@capacitor/app'
 import { Capacitor } from '@capacitor/core'
-import { handleBack } from '../ui/back'
+import { handleBack, hasBackHandlers } from '../ui/back'
 import type { Path } from '../domain/paths'
 
 export { matchPath } from '../domain/paths'
@@ -116,6 +116,8 @@ export function RouterProvider({ children, restore, onPlace }: { children: React
   const stackRef = useRef(stack)
   // La pestaña, al momento (la cambia `setTab`).
   const tabRef = useRef(tab)
+  // El siguiente `popstate` lo ha pedido la app (la cruz, el gesto, el atrás de Android): ya se ha preguntado.
+  const goingBack = useRef(false)
   const [change, setChange] = useState<NavChange>(null)
 
   // El historial del arranque se escribe una vez (en desarrollo, React monta los efectos dos veces).
@@ -135,7 +137,18 @@ export function RouterProvider({ children, restore, onPlace }: { children: React
     // a su sitio cuando se suelta el dedo.
     const onPop = (e: PopStateEvent) => {
       const depth = typeof e.state?.depth === 'number' ? e.state.depth : 0
-      if (depth < stackRef.current.length) {
+      const asked = goingBack.current
+      goingBack.current = false
+      const { length } = stackRef.current
+      // «Adelante» no abre nada: se vuelve a donde está la pila, o el siguiente volver se gastaría en el historial.
+      if (depth > length) return window.history.go(length - depth)
+      // El atrás del navegador, con algo abierto o a medio escribir: se deshace y lo atiende eso, como el de Android.
+      if (depth < length && !asked && hasBackHandlers()) {
+        for (let i = depth; i < length; i++) window.history.pushState({ depth: i + 1 }, '', `#${stackRef.current[i].path}`)
+        handleBack()
+        return
+      }
+      if (depth < length) {
         setChange({ kind: 'back' })
         stackRef.current = stackRef.current.slice(0, depth)
       }
@@ -173,7 +186,9 @@ export function RouterProvider({ children, restore, onPlace }: { children: React
   }, [])
 
   const back = useCallback(() => {
-    if (stackRef.current.length > 0) window.history.back()
+    if (stackRef.current.length === 0) return
+    goingBack.current = true
+    window.history.back()
   }, [])
 
   const setTab = useCallback((t: Tab) => {
@@ -216,14 +231,14 @@ export function RouterProvider({ children, restore, onPlace }: { children: React
     if (!Capacitor.isNativePlatform()) return
     const sub = CapApp.addListener('backButton', () => {
       if (handleBack()) return
-      if (stackRef.current.length > 0) window.history.back()
+      if (stackRef.current.length > 0) back()
       else if (tabRef.current !== 'hoy') setTab('hoy')
       else void CapApp.minimizeApp()
     })
     return () => {
       void sub.then((s) => s.remove())
     }
-  }, [setTab])
+  }, [setTab, back])
 
   const [nav] = useState<Nav>(() => ({
     get tab() {

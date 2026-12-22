@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { Sheet } from '../../ui/Sheet'
 import { DateField, TimeField } from '../../ui/fields'
-import { AttachmentsEditor } from '../../ui/photos'
+import { AttachmentsEditor, IMPORTING_TEXT, isImporting } from '../../ui/photos'
 import { useFeedback } from '../../ui/feedback'
 import { haptic } from '../../native/haptics'
 import { toIsoTime, today } from '../../domain/dates'
 import { useChild } from '../child'
 import { useServices } from '../services'
 import { BirthFields } from './Onboarding'
-import { saveBirth, type BirthForm } from './birth'
+import { birthMeasureError, saveBirth, type BirthForm } from './birth'
 
 /** «Ha nacido»: se confirma la fecha real y se guardan los datos del nacimiento. */
 export function BirthSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -20,8 +20,12 @@ export function BirthSheet({ open, onClose }: { open: boolean; onClose: () => vo
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const future = f.date > today()
+
   async function save() {
-    if (!f.date || saving) return
+    if (!f.date || future || saving) return
+    const wrong = isImporting() ? IMPORTING_TEXT : birthMeasureError(f)
+    if (wrong) return setError(wrong)
     setSaving(true)
     setError(null)
     try {
@@ -44,7 +48,7 @@ export function BirthSheet({ open, onClose }: { open: boolean; onClose: () => vo
       title={`Ha nacido ${child.data.name}`}
       full
       footer={
-        <button className="btn btn--primary btn--block" disabled={saving || !f.date} onClick={() => void save()}>
+        <button className="btn btn--primary btn--block" disabled={saving || !f.date || future} onClick={() => void save()}>
           Guardar el nacimiento
         </button>
       }
@@ -53,7 +57,7 @@ export function BirthSheet({ open, onClose }: { open: boolean; onClose: () => vo
         Lo que no sepáis, lo completáis luego en su perfil.
       </p>
       <div className="field-row">
-        <DateField label="Fecha" value={f.date} onChange={(date) => set({ date })} max={today()} />
+        <DateField label="Fecha" value={f.date} onChange={(date) => set({ date })} max={today()} hint={future ? 'Aún no ha llegado' : undefined} />
         <TimeField label="Hora" value={f.time} onChange={(time) => set({ time })} />
       </div>
       <BirthFields value={f} set={set} />

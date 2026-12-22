@@ -7,7 +7,8 @@ import { classifySleep, sleepConflict } from './sleep'
 import type { Entry, IsoDate } from './types'
 import { specOf } from './types/registry'
 import { findWord, wordDay, wordKey, wordShown } from './words'
-import { REACTION_LABEL } from './labels'
+import { formatMeasure, REACTION_LABEL } from './labels'
+import { readSleeps } from './sleepKinds'
 
 /** «¿Le gustó?», como en su formulario. */
 const LIKED_LABEL: Record<-1 | 0 | 1, string> = { 1: 'Le gustó', 0: 'Indiferente', [-1]: 'No le gustó' }
@@ -140,9 +141,10 @@ function latestPast(times: Date[], now: Date): Date | null {
  * El instante de lo dicho, con `now` del móvil. Día: hoy por defecto; «anoche», la noche que acaba hoy. Una hora de 1 a
  * 12 sin parte del día: de las dos de ese día, la más tardía que no esté en el futuro y, si las dos lo están (sin día
  * dicho), la de ayer. Con `after` (el fin de un sueño): el primer instante de esa hora tras el inicio. Sin hora: la de
- * ahora (en el día dicho) o la de su parte del día, con `guessed`.
+ * ahora (en el día dicho) o la de su parte del día, con `guessed`; «anoche» sola, la de la noche. Con `shared`, el día y
+ * la parte se dijeron una vez para las dos horas de un sueño («por la noche, de once a siete»): el fin puede caer fuera.
  */
-export function resolveTime(t: SpokenTime | undefined, now: Date, opts: { after?: Date } = {}): { at: Date; guessed: boolean } {
+export function resolveTime(t: SpokenTime | undefined, now: Date, opts: { after?: Date; shared?: boolean } = {}): { at: Date; guessed: boolean } {
   const m = t?.time?.trim().match(/^(\d{1,2})(?::(\d{2}))?$/)
   const hour = m ? Number(m[1]) : NaN
   const minutes = m?.[2] ? Number(m[2]) : 0
@@ -151,8 +153,9 @@ export function resolveTime(t: SpokenTime | undefined, now: Date, opts: { after?
 
   if (!m || hour > 23 || minutes > 59) {
     // Sin hora (o una que no se entiende): la de su parte del día, o la de ahora.
-    if (t?.part) {
-      const hours = lastNight && PART_HOUR[t.part] < 12 ? PART_HOUR[t.part] + 24 : PART_HOUR[t.part]
+    const part = t?.part ?? (lastNight ? 'night' : undefined)
+    if (t && part) {
+      const hours = lastNight && PART_HOUR[part] < 12 ? PART_HOUR[part] + 24 : PART_HOUR[part]
       if (t.day) return { at: at(baseDay(t.day, now), hours, 0), guessed: true }
       const today = at(startOfDay(now), hours, 0)
       return { at: today <= now ? today : at(baseDay('yesterday', now), hours, 0), guessed: true }
@@ -165,8 +168,9 @@ export function resolveTime(t: SpokenTime | undefined, now: Date, opts: { after?
   const after = opts.after
   if (after) {
     // El fin de un sueño: el primer instante de esa hora tras el inicio, en el día dicho o en el del inicio y el siguiente.
-    const days = explicitDay ? [baseDay(t!.day, now)] : [startOfDay(after), at(startOfDay(after), 24, 0)]
-    const all = days.flatMap((d) => (lastNight ? candidates(hour, t?.part, false) : hours).map((h) => at(d, h, minutes)))
+    const days = explicitDay && !opts.shared ? [baseDay(t!.day, now)] : [startOfDay(after), at(startOfDay(after), 24, 0)]
+    const ends = [...(lastNight ? candidates(hour, t?.part, false) : hours), ...(opts.shared ? candidates(hour, undefined, false) : [])]
+    const all = days.flatMap((d) => ends.map((h) => at(d, h, minutes)))
     const next = all.filter((x) => x > after).sort((a, b) => a.getTime() - b.getTime())[0]
     if (next) return { at: next, guessed: false }
     return { at: latestPast(all, now) ?? all[0], guessed: false }
@@ -199,7 +203,7 @@ function dayLine(d: Date, now: Date): string {
 
 const hm = (d: Date) => toIsoTime(d)
 const number = (n: number, decimals: number) => n.toFixed(decimals).replace(/\.?0+$/, '').replace('.', ',')
-const kg = (n: number) => `${n.toFixed(2).replace('.', ',')} kg`
+const kg = (n: number) => `${formatMeasure('weight', n)} kg`
 const cm = (n: number) => `${number(n, 1)} cm`
 const capital = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s)
 const firstLine = (s: string, max = 60) => {
@@ -267,8 +271,8 @@ function mergeKey(item: Pending['item'], ctx: ProposalContext, index: number): s
     case 'sleep':
       return `sleep:${resolveTime(item.start, ctx.now).at.getTime()}`
     case 'food':
-      // Con hora dicha, la hora entra en la clave: dos tomas del mismo alimento a horas distintas son dos filas.
-      return `food:${normalizeText(item.name)}${item.at?.time?.trim() ? `@${resolveTime(item.at, ctx.now).at.getTime()}` : ''}`
+      // Con la hora, la parte del día u otro día dichos, entran en la clave: por la mañana y por la tarde son dos filas.
+      return `food:${normalizeText(item.name)}${said(item.at) || (item.at?.day && item.at.day !== 'today') ? `@${resolveTime(item.at, ctx.now).at.getTime()}` : ''}`
     case 'word':
       return `word:${wordKey(item.word)}`
     case 'measurement':
@@ -300,6 +304,15 @@ const RANGES = [
 
 type Built = Omit<ProposalRow, 'key' | 'checked'>
 
+/** El día y la parte, dichos una vez para las dos horas de un sueño: el modelo los pone iguales en las dos. */
+const sharedWhen = (start: SpokenTime | undefined, end: SpokenTime | undefined) => !!start?.part && start.part === end?.part && (!end?.day || end.day === start.day)
+
+/** «Fresas» → «fresa», «nueces» → «nuez»: el catálogo tiene casi todo en singular. */
+function singulars(name: string): string[] {
+  const n = name.trim()
+  return [/ces$/i.test(n) ? `${n.slice(0, -3)}z` : null, /s$/i.test(n) ? n.slice(0, -1) : null, /es$/i.test(n) ? n.slice(0, -2) : null].filter((x): x is string => !!x && x.length > 2)
+}
+
 function pickFood(name: string, foods: CatalogFood[]): { food: CatalogFood } | { problem: NonNullable<ProposalRow['problem']> } {
   const n = normalizeText(name)
   if (!n) return { problem: { code: 'unknown_food', text: 'No habéis dicho qué alimento.', fix: 'pick_food' } }
@@ -307,6 +320,7 @@ function pickFood(name: string, foods: CatalogFood[]): { food: CatalogFood } | {
   const exact = found.filter((f) => normalizeText(f.name) === n)
   if (exact.length === 1) return { food: exact[0] }
   if (found.length === 1) return { food: found[0] }
+  if (!found.length) for (const one of singulars(name)) if (searchFoods(foods, one).length) return pickFood(one, foods)
   if (!found.length || !n) return { problem: { code: 'unknown_food', text: `«${capital(name.trim())}» no está en el catálogo ni entre los vuestros.`, fix: 'pick_food' } }
   const names = (exact.length ? exact : found).slice(0, 3).map((f) => f.name)
   return { problem: { code: 'ambiguous_food', text: `«${capital(name.trim())}» puede ser ${names.join(', ').replace(/, ([^,]*)$/, ' o $1')}${found.length > 3 ? '…' : ''}: elegid cuál.`, fix: 'pick_food' } }
@@ -326,7 +340,7 @@ function buildRow(item: Pending['item'], ctx: ProposalContext): Built | Redirect
       if (!said(item.end)) return sleepRedirect('sleep_start', ctx)
       if (!said(item.start)) return sleepRedirect('sleep_end', ctx)
       const start = resolveTime(item.start, ctx.now)
-      const end = resolveTime(item.end, ctx.now, { after: start.at })
+      const end = resolveTime(item.end, ctx.now, { after: start.at, shared: sharedWhen(item.start, item.end) })
       const kind = classifySleep(start.at, end.at)
       const draft: Draft<'sleep'> = {
         type: 'sleep',
@@ -340,7 +354,8 @@ function buildRow(item: Pending['item'], ctx: ProposalContext): Built | Redirect
       return {
         type: 'sleep',
         draft,
-        title: `${kind === 'noche' ? 'Noche' : 'Siesta'} · ${formatDuration(minutes)}`,
+        // Como lo dirá el Diario (D115): lo guardado al apuntar puede leerse de otra forma.
+        title: `${readSleeps([{ id: '', type: 'sleep', data: draft.data } as Entry<'sleep'>], ctx.now)[0].data.kind === 'noche' ? 'Noche' : 'Siesta'} · ${formatDuration(minutes)}`,
         line: `${dayLine(start.at, ctx.now)} · de ${hm(start.at)} a ${hm(end.at)}`,
         ...(guessed ? { note: 'No habéis dicho la hora exacta: revisadla.' } : half ? { note: halfDayNote(half) } : {}),
       }

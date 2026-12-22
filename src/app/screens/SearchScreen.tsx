@@ -12,7 +12,12 @@ export function SearchScreen() {
   const [q, setQ] = useState('')
   const query = useDeferredValue(q.trim())
   const { data } = useLive(
-    async ({ store }) => (query.length < 2 ? null : store.list({ search: query, childId: child.id, limit: 200 })),
+    async ({ store }) => {
+      if (query.length < 2) return null
+      const [own, contacts] = await Promise.all([store.list({ search: query, childId: child.id, limit: 200 }), store.list({ types: ['contact'], search: query })])
+      // Los contactos son de la casa (017): también los apuntados con un hermano.
+      return [...own.filter((e) => e.type !== 'contact'), ...contacts]
+    },
     [query, child.id],
     // Busca en todo y solo vive abierta: `'all'` a propósito.
     'all',

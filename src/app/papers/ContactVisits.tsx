@@ -4,10 +4,11 @@ import { useLive } from '../services'
 import { useNav } from '../router'
 import { AgendaList } from '../agenda'
 import { appointmentItems } from '../../domain/upcoming'
-import { isAppointment } from '../../domain/calendar'
+import { isComing } from '../../domain/calendar'
 import { visitKindLabel, visitKindNote } from '../../domain/kinds'
 import { centerOf, contactKind, contactLabel } from '../../domain/contacts'
-import { addDays, formatCompactDate, today } from '../../domain/dates'
+import { addDays, formatCompactDate } from '../../domain/dates'
+import { useToday } from '../../ui/clock'
 import type { Entry } from '../../domain/types'
 import { to } from '../../domain/paths'
 
@@ -18,14 +19,14 @@ import { to } from '../../domain/paths'
 export function ContactVisits({ contact }: { contact: Entry<'contact'> }) {
   const child = useChild()
   const nav = useNav()
-  const day = today()
+  const day = useToday()
   const { data } = useLive(
     async ({ store }) => (await store.list<'health'>({ types: ['health'], childId: child.id, topLevel: true })).filter((v) => v.data.contactId === contact.id && v.date),
     [child.id, contact.id],
     ['health'],
   )
   const visits = data ?? []
-  const coming = visits.filter((v) => isAppointment(v.date!, v.time))
+  const coming = visits.filter((v) => isComing(v))
   const past = visits.filter((v) => !coming.includes(v))
   const agenda = appointmentItems(coming, day, () => undefined, Infinity).sort((a, b) => a.date!.localeCompare(b.date!))
 

@@ -5,10 +5,11 @@ import { useNav } from '../router'
 import { Screen, Section } from '../../ui/Screen'
 import { Fold, Folds } from '../../ui/fields'
 import { GuideBlock, GuideSource } from '../guides/Guide'
-import { doseCovers, doseOrdinal, doseStates, groupByAge, outsidePlan, planForChild, type DoseState } from '../../domain/vaccines'
+import { doseCovers, doseOrdinal, doseStates, dueSoon, groupByAge, outsidePlan, planForChild, type DoseState } from '../../domain/vaccines'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useFresh } from '../../ui/fresh'
-import { diffDays, formatLongDate, formatShortDate, today } from '../../domain/dates'
+import { diffDays, formatLongDate, formatShortDate } from '../../domain/dates'
+import { useToday } from '../../ui/clock'
 import { CAMPAIGN_ASK, GRIPE, VACCINE_DISCLAIMER, VRS, type VaccinePlan } from '../../content/vaccines'
 import { to } from '../../domain/paths'
 import { TurtlePerch } from '../assistant/TurtlePerch'
@@ -19,10 +20,12 @@ export function VaccinesScreen() {
   const nav = useNav()
   const plan = planForChild(child)
   const { data, error } = useLive(({ store }) => store.list<'vaccine'>({ types: ['vaccine'], childId: child.id }), [child.id], ['vaccine'])
+  const day = useToday()
   if (error) throw error
-  const day = today()
   const states = doseStates(plan, child.data.birthDate, day, data ?? [])
-  const groups = groupByAge(states).filter((g) => g.ageMonths <= 72 || g.doses.some((d) => d.status === 'puesta'))
+  // Las de los 12 y 14 años, cuando ya las anuncia Hoy (que trae aquí) o si están puestas.
+  const soon = new Set(dueSoon(states, day))
+  const groups = groupByAge(states).filter((g) => g.ageMonths <= 72 || g.doses.some((d) => d.status === 'puesta' || soon.has(d)))
   // Lo puesto que este calendario no tiene (de otra comunidad o de otra cohorte) y lo apuntado sin dosis: nunca desaparece.
   const outside = outsidePlan(plan, child.data.birthDate, data ?? [])
   const loose = (data ?? []).filter((v) => v.data.doseIds.length === 0)

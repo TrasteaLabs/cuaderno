@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { Onboarding } from './Onboarding'
 import { addDays, today } from '../../domain/dates'
 import { ServicesProvider, type Services } from '../services'
 import { memoryStore } from '../../test/memoryStore'
 import { memoryFileStore } from '../../store/files'
 import { FeedbackProvider } from '../../ui/feedback'
+import * as photos from '../../ui/photos'
 
 async function mount() {
   const mem = memoryFileStore()
@@ -123,5 +124,37 @@ describe('Ha nacido ya', { timeout: 30_000 }, () => {
     expect(screen.getByRole('button', { name: 'Crear el cuaderno' })).toBeDisabled()
     fireEvent.change(date, { target: { value: today() } })
     expect(screen.getByRole('button', { name: 'Crear el cuaderno' })).toBeEnabled()
+  })
+})
+
+describe('El alta con datos del nacimiento', { timeout: 30_000 }, () => {
+  async function filled() {
+    const services = await mount()
+    fireEvent.change(screen.getByLabelText('¿Cómo se llama?'), { target: { value: 'Pablo' } })
+    fireEvent.click(screen.getByRole('radio', { name: 'Sí' }))
+    fireEvent.click(screen.getByRole('radio', { name: /^Niño$/ }))
+    fireEvent.change(screen.getByLabelText('Fecha de nacimiento'), { target: { value: addDays(today(), -3) } })
+    const count = () => services.store.count({ types: ['child'] })
+    return { services, count, create: screen.getByRole('button', { name: 'Crear el cuaderno' }) }
+  }
+
+  it('con su foto a medio preparar no crea el cuaderno y lo dice', async () => {
+    const { count, create } = await filled()
+    const spy = vi.spyOn(photos, 'isImporting').mockReturnValue(true)
+    fireEvent.click(create)
+    expect(await screen.findByText(/^Aún se está preparando un archivo/)).toBeInTheDocument()
+    expect(await count()).toBe(0)
+    spy.mockRestore()
+    fireEvent.click(create)
+    await waitFor(async () => expect(await count()).toBe(1), { timeout: 5000 })
+  })
+
+  it('unas medidas que no pueden ser se dicen y no se guardan', async () => {
+    const { count, create } = await filled()
+    fireEvent.click(screen.getByRole('button', { name: /Añadir datos del nacimiento/ }))
+    fireEvent.change(screen.getByLabelText(/^Peso/), { target: { value: '35' } })
+    fireEvent.click(create)
+    expect(await screen.findByText(/^El peso no parece correcto/)).toBeInTheDocument()
+    expect(await count()).toBe(0)
   })
 })

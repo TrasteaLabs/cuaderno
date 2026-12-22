@@ -5,7 +5,7 @@ import { useNav } from '../router'
 import { useFeedback } from '../../ui/feedback'
 import { useNow } from '../../ui/clock'
 import { haptic } from '../../native/haptics'
-import { atText, doseTarget, givenDoses, graceMs, isActive, LATE_MS, medStatus, pickSlot, shiftFrom, slotsBetween, statusText, type GivenDose } from '../../domain/medication'
+import { alreadyGivenText, atText, doseTarget, givenDoses, graceMs, isActive, LATE_MS, medStatus, pickSlot, shiftFrom, slotsBetween, statusText, type GivenDose } from '../../domain/medication'
 import { combine, toIsoDate, toIsoTime, theHour } from '../../domain/dates'
 import { Sheet } from '../../ui/Sheet'
 import { TimeField } from '../../ui/fields'
@@ -25,17 +25,18 @@ export function useActiveMeds(childId: string) {
 
 /** Lo mismo, con el estado entero de la consulta: quien lo pinta dice si no se ha podido leer (su expediente). */
 export function useActiveMedsLive(childId: string) {
-  return useLive(
+  // Una puede acabar con la pantalla abierta, sin que cambie nada en el almacén: se mira con la hora de ahora.
+  const now = useNow()
+  const live = useLive(
     async ({ store }) => {
       const meds = await store.list<'medication'>({ types: ['medication'], childId, order: 'asc' })
-      const now = new Date()
-      const active = meds.filter((m) => isActive(m, now))
-      const doses = active.length ? await store.list<'dose'>({ types: ['dose'], parentIn: active.map((m) => m.id) }) : []
-      return active.map((med) => ({ med, doses: givenDoses(doses.filter((d) => d.parentId === med.id)) }))
+      const doses = meds.length ? await store.list<'dose'>({ types: ['dose'], parentIn: meds.map((m) => m.id) }) : []
+      return meds.map((med) => ({ med, doses: givenDoses(doses.filter((d) => d.parentId === med.id)) }))
     },
     [childId],
     ['medication', 'dose'],
   )
+  return { ...live, data: live.data?.filter((x) => isActive(x.med, now, x.doses)) }
 }
 
 /**
@@ -72,22 +73,23 @@ export function MedicationRows({ items }: { items: MedNow[] }) {
       })
       if (!ok) return
     }
-    const dose = await giveDose(store, med, { at })
+    const { dose } = await giveDose(store, med, { at })
     haptic()
-    toast(`Toma de ${med.data.name} apuntada`, { label: 'Deshacer', run: () => void store.remove(dose.id) })
+    toast(`Toma de ${med.data.name} apuntada`, { label: 'Deshacer', run: () => void (dose && store.remove(dose.id)) })
   }
 
   /** Apunta la toma de `slot` dada a las `at`; si no fue a su hora, esa y las siguientes se mueven. */
   async function record(med: Entry<'medication'>, slot: Date, at: Date) {
     setAsk(null)
     const moved = Math.abs(at.getTime() - slot.getTime()) > LATE_MS
-    let dose: Entry<'dose'>
-    if (moved) {
-      const s = shiftFrom(med, slot, at)
-      await store.update<'medication'>(med.id, { data: s.data })
-      dose = await giveDose(store, { ...med, data: s.data }, { at, slot: s.slot.toISOString() })
-    } else {
-      dose = await giveDose(store, med, { at, slot: slot.toISOString() })
+    const s = moved ? shiftFrom(med, slot, at) : null
+    if (s) await store.update<'medication'>(med.id, { data: s.data })
+    const { dose, already } = await giveDose(store, s ? { ...med, data: s.data } : med, { at, slot: (s?.slot ?? slot).toISOString() })
+    if (!dose) {
+      // La apuntó la otra persona con la hoja abierta.
+      if (moved) await store.update<'medication'>(med.id, { data: med.data })
+      if (already) toast(alreadyGivenText(already, new Date()))
+      return
     }
     haptic()
     const undo = async () => {

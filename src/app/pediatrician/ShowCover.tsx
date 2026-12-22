@@ -48,7 +48,7 @@ export function ShowCover({ text, onClose }: { text: string; onClose(): void }) 
   const closeBtn = useRef<HTMLButtonElement>(null)
   const leave = useCover(root)
   const close = () => leave(onClose)
-  useBackHandler(true, close)
+  useBackHandler(true, close, {})
 
   useEffect(() => {
     void KeepScreen.keepOn(true)

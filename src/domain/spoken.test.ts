@@ -365,3 +365,36 @@ describe('de la revisión de P1: lo que podía salir mal en silencio', () => {
     expect(r.checked).toBe(false)
   })
 })
+
+describe('030: lo que salía mal sin decirlo', () => {
+  it('«por la noche, de once a siete»: el día y la parte valen para el inicio, y el fin es la mañana siguiente', () => {
+    const r = only([{ kind: 'sleep', start: { day: 'yesterday', part: 'night', time: '11:00' }, end: { day: 'yesterday', part: 'night', time: '7:00' } }])
+    expect(r.title).toBe('Noche · 8 h')
+    expect(r.problem).toBeUndefined()
+    expect(only([{ kind: 'sleep', start: { day: 'yesterday', part: 'afternoon', time: '4:00' }, end: { day: 'yesterday', part: 'afternoon', time: '7:00' } }]).title).toBe('Siesta · 3 h')
+    expect(only([{ kind: 'sleep', start: { day: 'yesterday', part: 'morning', time: '11:30' }, end: { day: 'yesterday', part: 'morning', time: '1:00' } }]).title).toBe('Siesta · 1 h 30 min')
+  })
+
+  it('el mismo alimento por la mañana y por la tarde, o ayer y hoy, son dos', () => {
+    expect(propose([{ kind: 'food', name: 'plátano', at: { part: 'morning' } }, { kind: 'food', name: 'plátano', at: { part: 'afternoon' } }]).rows).toHaveLength(2)
+    expect(propose([{ kind: 'food', name: 'plátano', at: { day: 'yesterday' } }, { kind: 'food', name: 'plátano' }]).rows).toHaveLength(2)
+  })
+
+  it('«anoche» sin hora es la noche de ayer, no la hora de ahora', () => {
+    expect(only([{ kind: 'food', name: 'calabacín', at: { day: 'last_night' } }]).line).toContain('Ayer, mié 11 nov · 22:00')
+  })
+
+  it.each([['fresas', 'Fresa'], ['nueces', 'Nuez'], ['uvas', 'Uva'], ['gambas', 'Gamba']])('«%s» encuentra el del catálogo, que va en singular', (said, title) => {
+    const r = only([{ kind: 'food', name: said }])
+    expect(r.title.startsWith(title) || r.problem?.code === 'ambiguous_food').toBe(true)
+    expect(r.problem?.code).not.toBe('unknown_food')
+  })
+
+  it('el peso se enseña con los gramos que se han dicho', () => {
+    expect(only([{ kind: 'measurement', weight: { value: 3255, unit: 'g' } }]).title).toContain('3,255 kg')
+  })
+
+  it('la noche que empieza antes de las siete se titula como la leerá el Diario', () => {
+    expect(only([{ kind: 'sleep', start: { day: 'yesterday', time: '18:30' }, end: { day: 'today', time: '6:30' } }]).title).toBe('Noche · 12 h')
+  })
+})

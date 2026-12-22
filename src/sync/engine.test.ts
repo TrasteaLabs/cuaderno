@@ -3,9 +3,11 @@ import { memoryStore, manualClock } from '../test/memoryStore'
 import { memoryFileStore, mediaPath, thumbPath } from '../store/files'
 import { decryptBytes, encryptBytes } from '../store/backup/crypto'
 import { ENTRY_MANIFEST, writePackEnd, writePackEntry, writePackStart } from '../store/backup/pack'
-import { encryptedSize, fetchRemoteFile, folderId, packageName, pullInBackground, pushInBackground, syncOnce, SyncError, type FolderInfo } from './engine'
+import { encryptedSize, fetchRemoteFile, folderId, packageName, pullInBackground, pushInBackground, restartCursor, syncOnce, SyncError, type FolderInfo } from './engine'
 import { memoryRemote, RemoteError } from './remote'
+import { mergeInto } from '../store/merge'
 import type { Store } from '../store/records'
+import { dropFile, swapFile, tidyFiles } from '../app/storage/storage'
 import { base64ToBytes } from '../store/files'
 
 const ITER = 1000
@@ -128,6 +130,86 @@ describe('sincronización por la carpeta de Drive (D39)', { timeout: 30_000 }, (
     expect(await notes(a.store)).toEqual([])
     expect(await a.files.exists(mediaPath(photo.id, 'jpg'))).toBe(false)
     expect(await a.store.list({ types: ['note'], includeDeleted: true })).toHaveLength(1)
+  })
+
+  describe('una foto cambiada en un móvil mientras en el otro, sin conexión, se edita su nota', () => {
+    /** Los dos con la nota y su foto; Mamá la recorta (otra foto, y la vieja se borra) y Papá cambia el texto. */
+    async function crossed(first: 'recorte' | 'texto', how: 'recorta' | 'quita' = 'recorta') {
+      const remote = memoryRemote()
+      const clock = manualClock()
+      const dad = await device('papa0001', true, clock)
+      const mum = await device('mama0001', false, clock)
+      const old = await addPhoto(dad)
+      const note = await inNote(dad, old.id)
+      await sync(dad, remote)
+      await sync(mum, remote)
+      const crop = async () => {
+        clock.advance(60_000)
+        const cut = await addPhoto(mum, new Uint8Array([5, 5]))
+        if (how === 'recorta') await swapFile(mum.store, mum.files, old, cut.id)
+        else await dropFile(mum.store, mum.files, old)
+        return cut
+      }
+      const edit = async () => {
+        clock.advance(60_000)
+        await dad.store.update<'note'>(note.id, { data: { text: 'Con los patos', files: [old.id] } })
+      }
+      if (first === 'texto') await edit()
+      const cut = await crop()
+      if (first === 'recorte') await edit()
+      const inNow = async (d: Dev) => (await d.store.get<'note'>(note.id))!.data.files
+      /** Unas vueltas más en los dos: la última no manda ni baja nada. */
+      const settle = async () => {
+        for (let i = 0; i < 3; i++) for (const d of [dad, mum]) await sync(d, remote)
+        const before = remote.dirs.get('cambios')!.size
+        for (const d of [dad, mum]) expect(await sync(d, remote)).toMatchObject({ sent: 0, received: 0, uploaded: 0, downloaded: 0, pending: 0 })
+        expect(remote.dirs.get('cambios')!.size).toBe(before)
+      }
+      return { remote, dad, mum, old, cut, note, inNow, settle }
+    }
+
+    it.each(['mamá', 'papá'])('si se quitó y gana la edición, la foto que usa vuelve a los dos (primero sincroniza %s)', async (who) => {
+      const { remote, dad, mum, old, inNow, settle } = await crossed('recorte', 'quita')
+      for (const d of who === 'mamá' ? [mum, dad] : [dad, mum]) await sync(d, remote)
+      await settle()
+      for (const d of [dad, mum]) {
+        expect(await inNow(d)).toEqual([old.id])
+        expect((await d.store.getFile(old.id))!.deletedAt).toBeNull()
+        expect(await d.files.exists(thumbPath(old.id))).toBe(true)
+      }
+      expect(await dad.files.readBytes(mediaPath(old.id, 'jpg'))).toEqual(new Uint8Array([1, 2, 3, 4]))
+      expect(await fetchRemoteFile(remote, PASS, mum.files, old)).toBe(true)
+    })
+
+    it.each(['mamá', 'papá'])('si gana la edición, lleva el texto nuevo y la foto recortada, también sin el original aquí (primero sincroniza %s)', async (who) => {
+      const { remote, dad, mum, old, cut, note, inNow, settle } = await crossed('recorte')
+      // Como en el iPhone: del original solo tiene la miniatura.
+      await dad.files.remove(mediaPath(old.id, 'jpg'))
+      for (const d of who === 'mamá' ? [mum, dad] : [dad, mum]) await sync(d, remote)
+      await settle()
+      for (const d of [dad, mum]) {
+        await tidyFiles(d.store, d.files)
+        expect(await inNow(d)).toEqual([cut.id])
+        expect((await d.store.get<'note'>(note.id))!.data.text).toBe('Con los patos')
+        expect((await d.store.getFile(cut.id))!.deletedAt).toBeNull()
+      }
+      expect(await mum.files.readBytes(mediaPath(cut.id, 'jpg'))).toEqual(new Uint8Array([5, 5]))
+      expect(await fetchRemoteFile(remote, PASS, dad.files, cut)).toBe(true)
+    })
+
+    it('si gana la que ya no la usa, se quita de los dos', async () => {
+      const { remote, dad, mum, old, cut, inNow, settle } = await crossed('texto')
+      await sync(mum, remote)
+      await sync(dad, remote)
+      await settle()
+      for (const d of [dad, mum]) {
+        expect(await inNow(d)).toEqual([cut.id])
+        expect((await d.store.getFile(old.id))!.deletedAt).not.toBeNull()
+        expect(await d.files.exists(mediaPath(old.id, 'jpg'))).toBe(false)
+        expect(await d.files.exists(thumbPath(old.id))).toBe(false)
+      }
+      expect(remote.dirs.get('archivos')!.has(`${old.id}.jpg`)).toBe(false)
+    })
   })
 
   it('con otra frase de paso no lee ni sube nada', async () => {
@@ -1083,6 +1165,37 @@ describe('la carpeta de Drive, ligera (027, D113)', { timeout: 60_000 }, () => {
     expect(r.pending).toBe(0)
     expect(remote.calls).toContain('list archivos')
     expect(remote.calls.filter((c) => c.startsWith('put archivos/'))).toEqual([`put archivos/${late.id}.jpg`])
+  })
+
+  it('una copia cargada mientras se sube otra cosa también llega, con su foto, en la vuelta siguiente', async () => {
+    const remote = memoryRemote()
+    const a = await device('aaaa', true)
+    await write(a, 'Uno')
+    await run(a, remote)
+    const old = await device('viejo', true, manualClock('2026-01-01T10:00:00.000Z'))
+    const photo = await addPhoto(old)
+    const lost = await inNote(old, photo.id)
+    const put = remote.put.bind(remote)
+    remote.put = async (dir, name, bytes) => {
+      if (dir === 'cambios') {
+        remote.put = put
+        // Lo que hace «Traer datos de una copia».
+        await a.files.write(mediaPath(photo.id, 'jpg'), new Uint8Array([1, 2, 3, 4]))
+        await a.files.write(thumbPath(photo.id), new Uint8Array([9, 9]))
+        await mergeInto(a.store, [lost], [photo])
+        await restartCursor(a.store, true)
+      }
+      return put(dir, name, bytes)
+    }
+    await write(a, 'Dos')
+    await run(a, remote)
+    await run(a, remote)
+    const b = await device('bbbb', true)
+    await run(b, remote)
+    expect(await notes(b.store)).toEqual(['Dos', 'Fotos', 'Uno'])
+    expect(await b.files.exists(mediaPath(photo.id, 'jpg'))).toBe(true)
+    // Y ya está: la siguiente no vuelve a subir nada.
+    expect(await run(a, remote)).toMatchObject({ sent: 0, uploaded: 0, pending: 0 })
   })
 
   it('con la app cerrada, si a un móvil le falta un paquete no lo salta: lo deja para la app', async () => {

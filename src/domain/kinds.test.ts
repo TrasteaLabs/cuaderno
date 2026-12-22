@@ -8,6 +8,10 @@ describe('Etiqueta de una visita (D49)', () => {
   it('lo que aún no ha llegado es una cita, sin tipo; lo pasado, su tipo', () => {
     expect(visitKindLabel({ date: addDays(today(), 3), time: null, data: { kind: 'revision' } })).toBe('Cita')
     expect(visitKindLabel({ date: addDays(today(), -3), time: null, data: { kind: 'revision' } })).toBe('Revisión')
+    // La de hoy sin hora: cita si se apuntó antes de hoy; si no, una consulta de hoy.
+    const now = { date: today(), time: null, data: { kind: 'revision' as const } }
+    expect(visitKindLabel({ ...now, createdAt: new Date(`${addDays(today(), -1)}T10:00`).toISOString() })).toBe('Cita')
+    expect(visitKindLabel({ ...now, createdAt: new Date().toISOString() })).toBe('Revisión')
     expect(visitKindLabel({ date: null, time: null, data: { kind: 'urgencias' } })).toBe('Urgencias')
   })
 })

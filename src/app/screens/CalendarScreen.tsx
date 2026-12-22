@@ -4,7 +4,8 @@ import { useChild } from '../child'
 import { useLive } from '../services'
 import { useNav, useParams } from '../router'
 import { Screen } from '../../ui/Screen'
-import { addDays, formatLongDate, monthName, parseDate, today, weekday } from '../../domain/dates'
+import { addDays, formatLongDate, monthName, parseDate, weekday } from '../../domain/dates'
+import { useToday } from '../../ui/clock'
 import { formatAge } from '../../domain/age'
 import { monthGrid, plannedItems, shiftMonth, type PlannedItem } from '../../domain/calendar'
 import { TIMELINE_TYPES, type Category } from '../../domain/kinds'
@@ -23,9 +24,18 @@ export function CalendarScreen() {
   const child = useChild()
   const nav = useNav()
   const params = useParams()
-  const day = today()
+  const day = useToday()
   const [selected, setSelected] = useState(params.dia ?? day)
   const [month, setMonth] = useState(selected.slice(0, 7))
+  // Abierto de un día para otro: si se miraba «hoy», se sigue mirando hoy.
+  const [lastDay, setLastDay] = useState(day)
+  if (lastDay !== day) {
+    setLastDay(day)
+    if (selected === lastDay) {
+      setSelected(day)
+      setMonth(day.slice(0, 7))
+    }
+  }
   const swipe = useRef<{ x: number; y: number } | null>(null)
 
   const weeks = monthGrid(month)

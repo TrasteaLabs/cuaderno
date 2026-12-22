@@ -67,7 +67,7 @@ Cada registro lleva `child_id`. La interfaz se centra en una hija, y añadir un 
   - alergias y condiciones, si las hay;
   - las **3 últimas consultas** y «Ver todas», que abre el historial completo (`/salud/consultas`).
   - **Por qué Crecimiento dentro**: se mide en las revisiones y el pediatra lo mira como parte de su salud. Alimentación y Sueño siguen fuera porque son del día a día y tienen sus guías.
-- **Cita frente a consulta** (`isAppointment` en `src/domain/calendar.ts`): un registro de salud para otro día, o para hoy a una hora que aún no ha llegado, es una cita.
+- **Cita frente a consulta** (`isAppointment` en `src/domain/calendar.ts`): un registro de salud para otro día, o para hoy a una hora que aún no ha llegado, es una cita. Una sin hora, apuntada antes de su día, lo sigue siendo ese día entero (`isComing`); apuntada el mismo día, es una consulta.
   - El formulario de una cita pide solo: qué cita es (revisión, consulta, prueba u otro), para qué, día y hora, con quién o dónde, y notas («qué preguntar, qué llevar»). Una línea explica que saldrá en Hoy y en el calendario.
   - Cuando el día llega (o se cambia la fecha a una pasada), el mismo formulario muestra lo de una consulta. Medidas, vacunas puestas y diagnóstico y tratamiento van **plegados**, con un resumen de lo escrito. En una revisión, las medidas salen abiertas. Notas e informes, siempre a la vista.
   - Tipos: los cuatro habituales a la vista y «Más…» para prueba, medicación, ingreso y otro.

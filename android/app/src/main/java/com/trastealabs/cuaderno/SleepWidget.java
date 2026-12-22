@@ -216,20 +216,62 @@ final class SleepWidget {
      * llega a las 23:00).
      */
     static String runningKind(String kind, long start, long now) {
-        if ("noche".equals(kind) || start <= 0) return kind;
+        return "noche".equals(kind) || start <= 0 || !nightSpan(start, now) ? kind : "noche";
+    }
+
+    /** Un trozo que solo puede ser de noche, por sus horas: como `nightSpan` en la app (D115). */
+    private static boolean nightSpan(long start, long end) {
         Calendar c = Calendar.getInstance();
         c.setTimeInMillis(start);
         int h = c.get(Calendar.HOUR_OF_DAY);
-        if (h < 6) return "noche";
-        if (h < 16) return kind;
-        c.add(Calendar.DAY_OF_MONTH, 1);
+        if (h < 6) return true;
+        if (h < 16) return false;
+        long midnight = midnightOf(start);
+        return end > midnight || (h >= 18 && (end >= midnight - 60 * MIN || end - start >= 150 * MIN));
+    }
+
+    /** La medianoche de la noche a la que toca: desde el mediodía, la que viene. */
+    private static long midnightOf(long at) {
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(at);
+        if (c.get(Calendar.HOUR_OF_DAY) >= 12) c.add(Calendar.DAY_OF_MONTH, 1);
         c.set(Calendar.HOUR_OF_DAY, 0);
         c.set(Calendar.MINUTE, 0);
         c.set(Calendar.SECOND, 0);
         c.set(Calendar.MILLISECOND, 0);
-        long midnight = c.getTimeInMillis();
-        if (now > midnight) return "noche";
-        return h >= 18 && (now >= midnight - 60 * MIN || now - start >= 150 * MIN) ? "noche" : kind;
+        return c.getTimeInMillis();
+    }
+
+    /**
+     * Si volverse a dormir a esa hora sigue la noche o ya es otro sueño, como la app al pasar el toque (D115): sigue tras
+     * un despertar de 45 min o menos, y tras uno más largo si los dos trozos son de la misma noche. La que se dejó abierta
+     * por la mañana no llega hasta la siesta.
+     */
+    static boolean continues(long start, long wokeAt, long at) {
+        if (at - wokeAt <= 45 * MIN) return true;
+        return midnightOf(start) == midnightOf(at) && nightSpan(start, wokeAt) && nightSpan(at, at + 180 * MIN);
+    }
+
+    /** «Se ha dormido»: un sueño nuevo. */
+    static void fallAsleep(State s, long at) {
+        s.mode = Mode.ASLEEP;
+        s.kind = classify(at);
+        s.since = at;
+        s.sleepStart = at;
+        s.wakes = 0;
+        s.awakeMs = 0;
+    }
+
+    /** «Se ha dormido» con la noche abierta: la sigue, o empieza otro sueño si ya había terminado. */
+    static void backToSleep(State s, long at) {
+        if (!continues(s.sleepStart, s.since, at)) {
+            fallAsleep(s, at);
+            return;
+        }
+        s.mode = Mode.ASLEEP;
+        s.awakeMs += Math.max(0, at - s.since);
+        s.since = s.sleepStart;
+        s.wakes++;
     }
 
     static State compute(Context ctx, long now) {
@@ -293,12 +335,7 @@ final class SleepWidget {
             if (!allowed(s, action)) continue;
             switch (action) {
                 case "sleep":
-                    s.mode = Mode.ASLEEP;
-                    s.kind = classify(at);
-                    s.since = at;
-                    s.sleepStart = at;
-                    s.wakes = 0;
-                    s.awakeMs = 0;
+                    fallAsleep(s, at);
                     sleepTaps.add(at);
                     break;
                 case "wake":
@@ -322,10 +359,9 @@ final class SleepWidget {
                     s.since = at;
                     break;
                 case "backToSleep":
-                    s.mode = Mode.ASLEEP;
-                    s.awakeMs += Math.max(0, at - s.since);
-                    s.since = s.sleepStart;
-                    s.wakes++;
+                    backToSleep(s, at);
+                    // Si ha empezado otro sueño, la propuesta de la foto ya no vale.
+                    if (s.sleepStart == at) sleepTaps.add(at);
                     break;
                 case "endNight":
                     // Si estaba despierta, la noche terminó cuando se despertó.

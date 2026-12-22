@@ -7,8 +7,14 @@ const file = (id: string, createdAt: string): FileMeta => ({ id, mime: 'image/jp
 describe('Almacenamiento', () => {
   it('lo que no usa nadie, si tiene más de un día', () => {
     const now = new Date('2026-10-16T12:00:00Z').getTime()
-    const u: Usage = { files: [file('a', '2026-10-10T00:00:00Z'), file('b', '2026-10-10T00:00:00Z'), file('c', '2026-10-16T11:00:00Z')], uses: new Map([['a', []]]) }
+    const u: Usage = { files: [file('a', '2026-10-10T00:00:00Z'), file('b', '2026-10-10T00:00:00Z'), file('c', '2026-10-16T11:00:00Z')], uses: new Map([['a', []]]), device: 'd' }
     expect(unusedFiles(u, now).map((f) => f.id)).toEqual(['b'])
+  })
+
+  it('lo que nadie usa de otro móvil, solo pasados 30 días: su recuerdo puede no haber llegado aún', () => {
+    const now = new Date('2026-10-16T12:00:00Z').getTime()
+    const u: Usage = { files: [file('reciente', '2026-09-20T00:00:00Z'), file('antiguo', '2026-09-10T00:00:00Z')], uses: new Map(), device: 'otro' }
+    expect(unusedFiles(u, now).map((f) => f.id)).toEqual(['antiguo'])
   })
 
   it('escribe los tamaños en español', () => {
@@ -39,10 +45,11 @@ describe('Un solo archivo por foto (D36)', () => {
     const { store, files, add, mediaPath } = await setup()
     const old = await add('a')
     await add('b')
-    const e = await store.create({ type: 'note', date: '2026-10-16', data: { title: 'x', text: '', files: ['a'], coverFileId: 'a' } as never })
+    const e = await store.create({ type: 'note', date: '2026-10-16', data: { title: 'x', text: '', files: ['a'], coverFileId: 'a', captions: { a: 'Chapotea' } } as never })
     const { swapFile } = await import('./storage')
     await swapFile(store, files, old, 'b')
     const after = await store.get<'note'>(e.id)
+    expect(after?.data.captions).toEqual({ b: 'Chapotea' })
     expect(after?.data.files).toEqual(['b'])
     expect((after?.data as { coverFileId?: string }).coverFileId).toBe('b')
     expect(await files.exists(mediaPath('a', 'jpg'))).toBe(false)
@@ -65,6 +72,17 @@ describe('Un solo archivo por foto (D36)', () => {
     expect(await files.exists(mediaPath('usado', 'jpg'))).toBe(true)
     expect(await files.exists(mediaPath('quitado', 'jpg'))).toBe(false)
     expect(await files.exists('tmp/a.mp4')).toBe(false)
+  })
+
+  it('un archivo borrado que aún usa un registro vivo se recupera en vez de quedarse sin bytes', async () => {
+    const { store, files, add, mediaPath } = await setup()
+    await add('usada')
+    await store.create({ type: 'note', date: '2026-10-16', data: { title: 'x', text: '', files: ['usada'] } })
+    await store.removeFile('usada')
+    const { tidyFiles } = await import('./storage')
+    await tidyFiles(store, files)
+    expect(await files.exists(mediaPath('usada', 'jpg'))).toBe(true)
+    expect((await store.getFile('usada'))?.deletedAt).toBeNull()
   })
 
   it('al descartar un formulario, sus fotos se borran ya; las que usa un registro, no', async () => {

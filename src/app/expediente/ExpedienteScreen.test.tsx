@@ -40,6 +40,17 @@ describe('Lucía es su expediente', () => {
     expect(await screen.findByRole('button', { name: /^Papeles/ })).toHaveTextContent(/3 trámites abiertos · el plazo más cercano, el 16.nov$/)
   })
 
+  it('la cita de hoy sin hora está en «Ahora», no como la última consulta', async () => {
+    vi.setSystemTime(new Date('2027-01-02T10:00:00'))
+    const ctx = await testServices({ ageDays: 69 })
+    const { store } = ctx.services
+    await store.create({ type: 'health', childId: ctx.child.id, date: '2027-01-03', time: null, data: { kind: 'revision', title: 'Revisión de los 2 meses', files: [] } })
+    vi.setSystemTime(new Date('2027-01-03T12:00:00'))
+    renderScreen(<ExpedienteScreen />, ctx)
+    expect(await screen.findByText('Ahora')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Consultas/ })).toHaveTextContent(/Ninguna todavía/)
+  })
+
   it('las ayudas no cuentan como trámites: van aparte, como en Papeles', async () => {
     vi.setSystemTime(new Date('2026-10-25T10:00:00'))
     const ctx = await testServices({ ageDays: 11 })

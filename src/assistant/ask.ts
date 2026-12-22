@@ -6,7 +6,7 @@ import { matchAlarm, type AlarmNotice } from './alarms'
 import type { Store } from '../store/records'
 import { CiteFilter } from './cite'
 import { buildContext, factLines } from './context'
-import { fichaAsk, fichaCards, fichaValues, redactFicha } from './ficha'
+import { fichaAsk, fichaCards, redactFicha, secretValues } from './ficha'
 import { systemPrompt } from './instructions'
 import { MODELS } from './models'
 import { answerOrigin, saveAsQuestion } from './origin'
@@ -96,7 +96,8 @@ export type AskEvent =
   | { type: 'text'; delta: string }
   | { type: 'card'; card: Card }
   | { type: 'fact'; text: string }
-  | { type: 'proposal'; proposal: Proposal }
+  /** `more`: en la misma vuelta que la anterior; es otra parte de lo dicho, no una corrección. */
+  | { type: 'proposal'; proposal: Proposal; more?: boolean }
   | { type: 'done'; answer: Answer }
   | { type: 'error'; error: ProviderError; partial: string }
 
@@ -209,6 +210,12 @@ export async function* ask(input: AskInput, deps: AskDeps): AsyncGenerator<AskEv
   }
   // `partial`: lo que ha visto la familia, sin las citas `[registro:id]` (`cite.ts`), que se quedan en `cites.ids`.
   let partial = ''
+  // El texto de cada vuelta va en su párrafo, como en la conversación (`useConversation`).
+  let gap = false
+  const addShown = (shown: string) => {
+    partial += (gap && partial.trim() && !/\s$/.test(partial) ? '\n\n' : '') + shown
+    gap = false
+  }
   const cites = new CiteFilter()
 
   try {
@@ -236,10 +243,12 @@ export async function* ask(input: AskInput, deps: AskDeps): AsyncGenerator<AskEv
     const key = await readKey(store, provider.id)
     if (!key && provider.id !== 'fake') throw new ProviderError('no_key')
 
-    const values = fichaValues(child)
+    // La Ficha enseña también los números que dan los trámites (D57).
+    const procedures = child ? await store.list<'procedure'>({ types: ['procedure'], childId: child.id }) : []
+    const values = await secretValues(store, child, procedures)
     // Si pregunta por la Ficha, la tarjeta local sale ya, sin esperar al modelo (el número no pasa por él).
     const shownFicha = new Set(fichaAsk(input.question))
-    for (const card of fichaCards(child, [...shownFicha])) yield { type: 'ficha', card }
+    for (const card of fichaCards(child, [...shownFicha], procedures)) yield { type: 'ficha', card }
     const tools = deps.tools ?? notebookTools(store, child, now, values)
     // «Lo que sabe de vosotros» sale con cada pregunta (H24), también sin números de la Ficha.
     // Si no se pueden leer, la pregunta sigue sin ellos: no son imprescindibles para responder.
@@ -251,6 +260,7 @@ export async function* ask(input: AskInput, deps: AskDeps): AsyncGenerator<AskEv
     const toolsUsed: string[] = []
     const cards: Card[] = []
     const proposals: Proposal[] = []
+    let factProposed = false
     // Lo que ha dado cada herramienta usada; la tarjeta local de la Ficha cuenta como cuaderno.
     const origins: (Origin | null)[] = shownFicha.size ? [{ kind: 'notebook' }] : []
     // Los registros que han dado las herramientas en esta conversación: solo esos pueden salir como tarjeta (H16).
@@ -279,7 +289,7 @@ export async function* ask(input: AskInput, deps: AskDeps): AsyncGenerator<AskEv
           text += ev.delta
           const shown = cites.push(ev.delta)
           if (!shown) continue
-          partial += shown
+          addShown(shown)
           // Mientras quien pregunta tiene el evento en la mano, el reloj no corre: no es el proveedor el que tarda.
           clearTimeout(timer)
           yield { type: 'text', delta: shown }
@@ -291,7 +301,7 @@ export async function* ask(input: AskInput, deps: AskDeps): AsyncGenerator<AskEv
       // Lo retenido por si era una cita: al acabar la vuelta ya no lo es (y una cita a medias no se enseña).
       const rest = cites.flush()
       if (rest) {
-        partial += rest
+        addShown(rest)
         yield { type: 'text', delta: rest }
       }
       if (!done) throw new ProviderError('cut')
@@ -314,8 +324,8 @@ export async function* ask(input: AskInput, deps: AskDeps): AsyncGenerator<AskEv
           cards.push(card)
           yield { type: 'card', card }
         }
-        // Sin texto, sin tarjetas y sin la de la Ficha no hay respuesta: es un rechazo callado, no una respuesta vacía.
-        if (!partial.trim() && cards.length === 0 && shownFicha.size === 0) throw new ProviderError('refused')
+        // Sin texto, sin tarjetas, sin la de la Ficha y sin nada propuesto para apuntar no hay respuesta: es un rechazo callado, no una respuesta vacía.
+        if (!partial.trim() && cards.length === 0 && shownFicha.size === 0 && !proposals.some((p) => p.rows.length || p.redirects.length) && !factProposed) throw new ProviderError('refused')
         const origin = answerOrigin(origins)
         // Si la última vuelta solo dio tarjetas (sin texto), la pregunta no se queda sin respuesta en el historial.
         const history = compactHistory(messages)
@@ -327,6 +337,7 @@ export async function* ask(input: AskInput, deps: AskDeps): AsyncGenerator<AskEv
 
       const known = new Set(defs.map((d) => d.name))
       const results: ToolResult[] = []
+      let proposedThisRound = false
       for (const [i, call] of calls.entries()) {
         if (i >= MAX_TOOL_CALLS) results.push(errorResult(call, `Como mucho ${MAX_TOOL_CALLS} herramientas por vuelta`))
         else if (!known.has(call.name)) results.push(errorResult(call, 'Esa herramienta no existe'))
@@ -359,18 +370,28 @@ export async function* ask(input: AskInput, deps: AskDeps): AsyncGenerator<AskEv
           const args = (call.args ?? {}) as { field?: unknown; text?: unknown }
           if (call.name === 'show_ficha_card' && (args.field === 'ids' || args.field === 'insurance') && !shownFicha.has(args.field)) {
             shownFicha.add(args.field)
-            for (const card of fichaCards(child, [args.field])) yield { type: 'ficha', card }
+            const own = fichaCards(child, [args.field], procedures)
+            for (const card of own) yield { type: 'ficha', card }
             origins.push({ kind: 'notebook' })
+            // Sin nada que enseñar, el modelo tiene que saberlo: si no, diría que ahí está.
+            if (!own.length) results[results.length - 1] = { callId: call.id, name: call.name, content: JSON.stringify({ result: 'No hay ninguno apuntado en la Ficha: díselo. No se ha enseñado nada' }) }
           }
-          if (call.name === 'propose_fact' && typeof args.text === 'string') yield { type: 'fact', text: redactFicha(args.text, values) }
+          if (call.name === 'propose_fact' && typeof args.text === 'string') {
+            factProposed = true
+            yield { type: 'fact', text: redactFicha(args.text, values) }
+          }
           // Lo que propone apuntar `propose_entries` (006 P2): va a la app, no se escribe nada (H1).
           if (output.proposal) {
-            proposals.push(output.proposal)
-            yield { type: 'proposal', proposal: output.proposal }
+            // Dos a la vez comparten la hora y, con ella, el id: cada una lleva el suyo.
+            const proposal = proposals.some((p) => p.id === output.proposal!.id) ? { ...output.proposal, id: `${output.proposal.id}-${proposals.length + 1}` } : output.proposal
+            proposals.push(proposal)
+            yield { type: 'proposal', proposal, ...(proposedThisRound ? { more: true } : {}) }
+            proposedThisRound = true
           }
         }
       }
       messages = [...messages, { role: 'tool', results }]
+      gap = true
     }
   } catch (e) {
     let error = toProviderError(e)

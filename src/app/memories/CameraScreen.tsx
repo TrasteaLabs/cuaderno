@@ -18,6 +18,7 @@ import { galleryName } from '../../ui/photos'
 import { ARCHIVE, saveEncoded } from '../../store/media'
 import { encodeImage, type Encoded } from '../../store/imageEncode'
 import { META_AUTHOR } from './parts'
+import { photoReceiver } from './cameraReturn'
 import { photoTitle } from './photoTitle'
 import { to } from '../../domain/paths'
 
@@ -142,6 +143,7 @@ export function CameraScreen() {
   const n = Number(params.mes ?? 0)
   const dia = params.dia != null ? Number(params.dia) : null
   const what = photoTitle(n, dia)
+  const toForm = () => (params.formulario ? photoReceiver() : null)
   const video = useRef<HTMLVideoElement>(null)
   const stream = useRef<MediaStream | null>(null)
   const [facing, setFacing] = useState<'environment' | 'user'>('environment')
@@ -344,6 +346,13 @@ export function CameraScreen() {
       // También a la galería del móvil (D36): una foto hecha en la app no depende solo de ella. La
       // del sensor entera, si la hay (sin recortar); si no, la que se guarda.
       void saveToGallery(services.files, shot.original ?? shot.img.fullBlob, galleryName({ name: 'foto.jpg', type: 'image/jpeg' }))
+      const give = toForm()
+      if (give) {
+        give(meta.id)
+        haptic()
+        nav.back()
+        return
+      }
       const author = (await services.store.getMeta(META_AUTHOR)) ?? undefined
       let id: string
       if (dia != null) {
@@ -364,7 +373,7 @@ export function CameraScreen() {
       void attachGeo(services.store, id, { type: dia != null ? 'daily' : 'monthly', date, data: { files: [meta.id] } }, true)
       haptic()
       nav.back()
-      toast(`Guardada la ${what.replace(/^Foto/, 'foto')}`, { label: 'Ver', run: () => nav.push(to.entry(id)) })
+      toast(`Guardada la ${what.replace(/^Foto/, 'foto')}`, { label: 'Ver', opens: true, run: () => nav.push(to.entry(id)) })
     } catch (e) {
       console.error(e)
       toast('No se pudo guardar la foto')
@@ -469,7 +478,7 @@ export function CameraScreen() {
             </button>
           </>
         ) : error ? (
-          <button className="btn btn--primary" onClick={() => nav.replace(dia != null ? to.create('daily', { day: dia }) : to.create('monthly', { month: n }))}>
+          <button className="btn btn--primary" onClick={() => (toForm() ? nav.back() : nav.replace(dia != null ? to.create('daily', { day: dia }) : to.create('monthly', { month: n })))}>
             Usar la cámara del móvil
           </button>
         ) : (

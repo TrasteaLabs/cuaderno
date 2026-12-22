@@ -1,5 +1,5 @@
 import { Icon } from './icons/Icon'
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useBackHandler } from './back'
 import { useLayer } from './layers'
@@ -23,7 +23,8 @@ export function Sheet({
   onExited,
 }: {
   open: boolean
-  onClose: () => void
+  /** `false` si no se cierra ahora (leyendo una copia): el «atrás» la sigue encontrando después. */
+  onClose: () => void | boolean
   title?: ReactNode
   children: ReactNode
   footer?: ReactNode
@@ -33,7 +34,12 @@ export function Sheet({
   /** Cuando ha terminado de bajar y se ha quitado. */
   onExited?: () => void
 }) {
-  useBackHandler(open, onClose)
+  // Si se ha escrito algo desde que se abrió: un aviso que abre otra pantalla pregunta antes de cerrarla.
+  const typed = useRef(false)
+  useEffect(() => {
+    if (open) typed.current = false
+  }, [open])
+  useBackHandler(open, onClose, { unsaved: () => typed.current })
   const ref = useRef<HTMLDivElement>(null)
   const backdrop = useRef<HTMLDivElement>(null)
   const head = useRef<HTMLDivElement>(null)
@@ -103,7 +109,7 @@ export function Sheet({
             </div>
           )}
         </div>
-        <div className="sheet__body" ref={body}>
+        <div className="sheet__body" ref={body} onInput={() => (typed.current = true)}>
           {view.children}
         </div>
         {view.footer && <div className="sheet__foot">{view.footer}</div>}

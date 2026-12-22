@@ -170,6 +170,13 @@ export function createUpdater(deps: UpdaterDeps): Updater {
     phase = p
     refresh()
   }
+  /** Sin betas, una encontrada o ya bajada deja de ofrecerse, y se mira qué estable hay (si se buscan solas). */
+  const dropBeta = () => {
+    if (prefs.beta || !prefs.found?.prerelease) return
+    phase = { kind: 'idle' }
+    save({ found: null, lastCheck: 0 })
+    void updater.checkIfDue()
+  }
   refresh()
 
   const updater: Updater = {
@@ -222,8 +229,9 @@ export function createUpdater(deps: UpdaterDeps): Updater {
       save({ auto: on })
     },
     setBeta(on) {
-      // Sin betas, una beta encontrada deja de ofrecerse; con ellas, se mira otra vez a la próxima.
-      save({ beta: on, found: !on && prefs.found?.prerelease ? null : prefs.found, lastCheck: on ? 0 : prefs.lastCheck })
+      // Con betas, se mira otra vez a la próxima.
+      save({ beta: on, lastCheck: on ? 0 : prefs.lastCheck })
+      if (phase.kind !== 'downloading') dropBeta()
     },
     async download() {
       const found = prefs.found
@@ -238,6 +246,7 @@ export function createUpdater(deps: UpdaterDeps): Updater {
       } catch (err) {
         setPhase({ kind: 'failed', problem: apkProblemOf(err) })
       }
+      dropBeta()
     },
     async install() {
       const native = deps.native

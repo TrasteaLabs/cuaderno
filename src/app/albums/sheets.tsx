@@ -45,13 +45,22 @@ export function PhotoSheet({
   const file = files.get(photo.fileId)
   const [caption, setCaption] = useState(prefs[photo.fileId]?.caption ?? page.captions[photo.fileId] ?? '')
   const hasCaption = !!slot?.caption
+  const savedCaption = prefs[photo.fileId]?.caption ?? page.captions[photo.fileId] ?? ''
+  const saveCaption = () => {
+    if (caption.trim() !== savedCaption) onPrefs(photo.fileId, { caption: caption.trim() })
+  }
+  // Con «atrás» o bajando la hoja, el campo se quita sin perder antes el foco: se guarda también al cerrar.
+  const close = () => {
+    saveCaption()
+    onClose()
+  }
   const special = page.template === 'cover' || page.template === 'back'
   const low = file?.width && file.height ? isLowRes({ w: file.width, h: file.height }, inner) : false
   const others = candidates.filter((p) => p.fileId !== photo.fileId)
 
   if (mode === 'swap') {
     return (
-      <Sheet open full onClose={onClose} title="Cambiar por otra">
+      <Sheet open full onClose={close} title="Cambiar por otra">
         {!special && (
           <p className="quiet-note" style={{ marginTop: 0 }}>
             Fotos del mismo apartado.
@@ -76,10 +85,10 @@ export function PhotoSheet({
     return (
       <Sheet
         open
-        onClose={onClose}
+        onClose={close}
         title="Recolocar"
         footer={
-          <button className="btn btn--primary btn--block" onClick={onClose}>
+          <button className="btn btn--primary btn--block" onClick={close}>
             Listo
           </button>
         }
@@ -91,7 +100,7 @@ export function PhotoSheet({
   }
 
   return (
-    <Sheet open onClose={onClose} title={page.template === 'cover' ? 'Foto de portada' : page.template === 'back' ? 'Foto de la contraportada' : 'Foto'}>
+    <Sheet open onClose={close} title={page.template === 'cover' ? 'Foto de portada' : page.template === 'back' ? 'Foto de la contraportada' : 'Foto'}>
       <div style={{ display: 'flex', gap: 'var(--s-3)', alignItems: 'center', marginBottom: 'var(--s-4)' }}>
         <Photo file={file} style={{ width: 72, height: 72, borderRadius: 'var(--r-sm)', flex: 'none' }} />
         <span className="muted">{[photo.title, page.label].filter(Boolean).join(' · ')}</span>
@@ -102,7 +111,7 @@ export function PhotoSheet({
           label="Pie de foto (opcional)"
           value={caption}
           onChange={setCaption}
-          onBlur={() => onPrefs(photo.fileId, { caption: caption.trim() })}
+          onBlur={saveCaption}
           placeholder={photo.kind === 'milestone' ? photo.title : 'Con los pies en el agua…'}
           maxLength={40}
         />
@@ -203,9 +212,17 @@ export function TextSheet({ page, onClose, onSave }: { page: AlbumPage; onClose:
 /** Ajustes del álbum: título, portada, medidas, cartas, volver a empezar y borrar. */
 export function SettingsSheet({ album, saved, onClose, onChange, onReset, onDelete }: { album: AlbumData; saved: boolean; onClose: () => void; onChange: (p: Partial<AlbumData>) => void; onReset: () => void; onDelete: () => void }) {
   const [title, setTitle] = useState(album.title)
+  const saveTitle = () => {
+    if (title.trim() && title.trim() !== album.title) onChange({ title: title.trim() })
+  }
+  // Como el pie: al cerrar con «atrás» el campo no llega a perder el foco.
+  const close = () => {
+    saveTitle()
+    onClose()
+  }
   return (
-    <Sheet open onClose={onClose} title="Ajustes del álbum">
-      <TextField label="Título" value={title} onChange={setTitle} onBlur={() => title.trim() && title !== album.title && onChange({ title: title.trim() })} maxLength={40} />
+    <Sheet open onClose={close} title="Ajustes del álbum">
+      <TextField label="Título" value={title} onChange={setTitle} onBlur={saveTitle} maxLength={40} />
       <div className="field">
         <span className="field__label">Portada</span>
         <div className="chips" role="radiogroup" aria-label="Portada">

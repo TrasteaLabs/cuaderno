@@ -1,4 +1,4 @@
-import { isAppointment } from './calendar'
+import { isComing } from './calendar'
 import type { HealthKind, ProcedureStatus, Reaction } from './types'
 
 /**
@@ -31,12 +31,12 @@ export const HEALTH_KIND_LABEL: Record<HealthKind, string> = {
 }
 
 /** Qué es una visita en una palabra: «Cita» si aún no ha llegado (no tiene tipo, D49); si no, su tipo. */
-export function visitKindLabel(v: { date: string | null; time: string | null; data: { kind: HealthKind } }): string {
-  return v.date && isAppointment(v.date, v.time) ? 'Cita' : HEALTH_KIND_LABEL[v.data.kind]
+export function visitKindLabel(v: { date: string | null; time: string | null; createdAt?: string; data: { kind: HealthKind } }): string {
+  return isComing(v) ? 'Cita' : HEALTH_KIND_LABEL[v.data.kind]
 }
 
 /** Lo mismo para la segunda línea de una fila: `null` si su título ya lo dice («Revisión de los 2 meses») o no tiene. */
-export function visitKindNote(v: { date: string | null; time: string | null; data: { kind: HealthKind; title?: string } }): string | null {
+export function visitKindNote(v: { date: string | null; time: string | null; createdAt?: string; data: { kind: HealthKind; title?: string } }): string | null {
   const label = visitKindLabel(v)
   return !v.data.title || v.data.title.toLowerCase().startsWith(label.toLowerCase()) ? null : label
 }

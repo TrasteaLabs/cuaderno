@@ -124,6 +124,33 @@ describe('El actualizador (021)', () => {
     expect(updater.get().found).toBeNull()
   })
 
+  it('al quitar las betas con una ya bajada, vuelve a mirar y ofrece la estable, sin decir «al día»', async () => {
+    const { updater } = make({ fetch: (async () => json([release('v2.19.0-beta.2'), release('v2.18.0', false)])) as unknown as typeof fetch, native: fakeNative({ versionName: '2.17.0-beta.1' }).native })
+    updater.setBeta(true)
+    await updater.check()
+    await updater.download()
+    expect(updater.get().phase.kind).toBe('ready')
+    updater.setBeta(false)
+    expect(updater.get()).toMatchObject({ found: null, lastCheck: 0, phase: { kind: 'idle' } })
+    await vi.waitFor(() => expect(updater.get().found?.tag).toBe('v2.18.0'))
+  })
+
+  it('si se quitan mientras baja una beta, al acabar no se ofrece instalarla', async () => {
+    let finish!: () => void
+    const { native } = fakeNative({ versionName: '2.17.0-beta.1', download: () => new Promise((r) => (finish = () => r({ path: '/cache/update/x.apk' }))) })
+    const { updater } = make({ fetch: (async () => json([release('v2.19.0-beta.2'), release('v2.18.0', false)])) as unknown as typeof fetch, native })
+    updater.setBeta(true)
+    await updater.check()
+    const downloading = updater.download()
+    updater.setBeta(false)
+    // Mientras baja, la tarjeta sigue diciendo cuál.
+    expect(updater.get()).toMatchObject({ phase: { kind: 'downloading' }, found: { tag: 'v2.19.0-beta.2' } })
+    finish()
+    await downloading
+    expect(updater.get().phase.kind).toBe('idle')
+    await vi.waitFor(() => expect(updater.get().found?.tag).toBe('v2.18.0'))
+  })
+
   it('baja, comprueba e instala; sin permiso, lo pide y se vuelve a pulsar', async () => {
     const { native, emit } = fakeNative({
       install: vi

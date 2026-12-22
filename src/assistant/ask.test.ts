@@ -476,6 +476,40 @@ describe('Una pregunta con las herramientas del cuaderno (P2)', () => {
     expect(lastResults(provider)[0].content).toContain('Tarjeta enseñada')
   })
 
+  it('sin nada de ese campo en la Ficha, el modelo lo sabe y no dice que ahí está', async () => {
+    const nb = await vera()
+    await nb.store.update(nb.child.id, { data: { ...nb.child.data, insurance: undefined } } as never)
+    const provider = fakeProvider([[{ tool: 'show_ficha_card', args: { field: 'insurance' } }], [{ text: 'No la tenéis apuntada.' }]])
+    const ev = await run(ask(input({ question: '¿Me lo enseñas?' }), { store: nb.store, provider, now: TEST_NOW }))
+    expect(ev.filter((e) => e.type === 'ficha')).toEqual([])
+    expect(lastResults(provider)[0].content).toContain('No hay ninguno apuntado')
+  })
+
+  it('preparar algo para apuntar sin decir nada más es una respuesta, no un rechazo', async () => {
+    const nb = await vera()
+    const provider = fakeProvider([[{ tool: 'propose_entries', args: { items: [{ kind: 'food', name: 'plátano' }] } }], []])
+    const ev = await run(ask(input(), { store: nb.store, provider, now: PROPOSAL_NOW }))
+    expect(errorOf(ev)).toBeUndefined()
+    expect(doneOf(ev)!.answer.proposals).toHaveLength(1)
+  })
+
+  it('dos propuestas en la misma vuelta son dos partes de lo dicho, cada una con su id', async () => {
+    const nb = await vera()
+    const propose = (name: string) => ({ tool: 'propose_entries', args: { items: [{ kind: 'food', name }] } })
+    const provider = fakeProvider([[propose('plátano'), propose('calabacín')], [{ text: 'Ahí van.' }]])
+    const ev = await run(ask(input(), { store: nb.store, provider, now: PROPOSAL_NOW }))
+    const proposals = ev.filter((e): e is Extract<AskEvent, { type: 'proposal' }> => e.type === 'proposal')
+    expect(proposals.map((e) => e.more ?? false)).toEqual([false, true])
+    expect(new Set(proposals.map((e) => e.proposal.id)).size).toBe(2)
+  })
+
+  it('el texto de dos vueltas va en dos párrafos', async () => {
+    const nb = await vera()
+    const provider = fakeProvider([[{ text: 'Voy a mirar.' }, { tool: 'vaccines' }], [{ text: 'Le tocan ' }, { text: 'dos.' }]])
+    const ev = await run(ask(input(), { store: nb.store, provider, now: TEST_NOW }))
+    expect(doneOf(ev)!.answer.text).toBe('Voy a mirar.\n\nLe tocan dos.')
+  })
+
   it('propose_fact da un evento fact y no guarda nada', async () => {
     const nb = await vera()
     const before = await nb.store.count({})

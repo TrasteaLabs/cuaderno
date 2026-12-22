@@ -118,4 +118,46 @@ public class SleepWidgetTest {
         s.since = at(20, 3, 0);
         assertEquals(at(20, 3, 0), SleepWidget.clockStart(s));
     }
+
+    /** 030: la noche que se dejó abierta al levantarse no sigue contando en la primera siesta. */
+    @Test
+    public void laSiestaTrasLaNocheAbiertaEmpiezaDeCero() {
+        SleepWidget.State s = night(at(20, 7, 30));
+        SleepWidget.backToSleep(s, at(20, 9, 40));
+        assertEquals(SleepWidget.Mode.ASLEEP, s.mode);
+        assertEquals("siesta", s.kind);
+        assertEquals(at(20, 9, 40), SleepWidget.clockStart(s));
+        assertEquals(0, s.wakes);
+        // Y la noche siguiente tampoco es la misma.
+        s = night(at(20, 7, 30));
+        SleepWidget.backToSleep(s, at(20, 21, 0));
+        assertEquals("noche", s.kind);
+        assertEquals(at(20, 21, 0), SleepWidget.clockStart(s));
+    }
+
+    @Test
+    public void unDespertarDeLaMismaNocheLaSigue() {
+        // A las 7:30, 20 minutos.
+        SleepWidget.State s = night(at(20, 7, 30));
+        SleepWidget.backToSleep(s, at(20, 7, 50));
+        assertEquals("noche", s.kind);
+        assertEquals(at(19, 21, 0), s.sleepStart);
+        assertEquals(at(19, 21, 20), SleepWidget.clockStart(s));
+        assertEquals(1, s.wakes);
+        // De madrugada, aunque sea de más de 45 minutos.
+        s = night(at(20, 2, 0));
+        SleepWidget.backToSleep(s, at(20, 3, 30));
+        assertEquals(at(19, 21, 0), s.sleepStart);
+        assertEquals(1, s.wakes);
+    }
+
+    /** Dormida desde las 21:00 y despierta desde esa hora, con la noche abierta. */
+    private static SleepWidget.State night(long wokeAt) {
+        SleepWidget.State s = new SleepWidget.State();
+        s.mode = SleepWidget.Mode.NIGHT_WAKE;
+        s.kind = "noche";
+        s.sleepStart = at(19, 21, 0);
+        s.since = wokeAt;
+        return s;
+    }
 }

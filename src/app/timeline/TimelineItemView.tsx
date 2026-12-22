@@ -11,6 +11,8 @@ import { moduleOf, type TypeTimeline } from '../types/registry'
 import type { TimelineItem } from './buildTimeline'
 import type { AnyEntry } from '../../domain/types'
 import { to } from '../../domain/paths'
+import { plural } from '../../domain/plural'
+import { isAudio, isImage, isVideo } from '../../store/media'
 import { keep } from '../../ui/text'
 import './timeline.css'
 
@@ -95,10 +97,13 @@ function childrenSummary(parent: AnyEntry, children: AnyEntry[]): string {
 }
 
 function ItemPhotos({ ids }: { ids: string[] }) {
-  const { data } = useFiles(ids.slice(0, 4))
+  const { data } = useFiles(ids)
   if (!data?.length) return null
-  const images = data.filter((f) => f.mime.startsWith('image/'))
-  const docs = data.length - images.length
+  const images = data.filter(isImage)
+  const videos = data.filter(isVideo).length
+  const audios = data.filter(isAudio).length
+  const docs = data.length - images.length - videos - audios
+  const others = [videos && plural(videos, 'vídeo', 'vídeos'), audios && plural(audios, 'grabación', 'grabaciones'), docs && plural(docs, 'documento', 'documentos')].filter(Boolean)
   return (
     <span className={`tl-photos tl-photos--${Math.min(images.length, 3)}`}>
       {images.slice(0, 3).map((f, i) => (
@@ -107,7 +112,7 @@ function ItemPhotos({ ids }: { ids: string[] }) {
           {i === 2 && ids.length > 3 && <span className="tl-photos__more">+{ids.length - 3}</span>}
         </span>
       ))}
-      {images.length === 0 && docs > 0 && <span className="tag">{docs === 1 ? '1 documento' : `${docs} documentos`}</span>}
+      {images.length === 0 && <span className="tag">{others.join(' · ')}</span>}
     </span>
   )
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { memoryStore } from '../test/memoryStore'
-import { fichaAsk, fichaCards, fichaValues, redactFicha, REDACTED } from './ficha'
+import type { Entry } from '../domain/types'
+import { fichaAsk, fichaCards, fichaValues, redactFicha, REDACTED, secretValues } from './ficha'
 import { FICHA, testNotebook } from './testNotebook'
 
 describe('La Ficha (H28)', () => {
@@ -66,5 +67,18 @@ describe('La Ficha (H28)', () => {
     ])
     expect(fichaCards(child, ['insurance'])).toEqual([{ label: 'Póliza', value: FICHA.policy, field: 'insurance' }])
     expect(fichaCards(null, ['ids'])).toEqual([])
+  })
+
+  it('el número que da un trámite se enseña y se tapa como los de la Ficha; el de un documento se tapa', async () => {
+    const { store, child: vera } = await testNotebook(await memoryStore())
+    const child = { ...vera, data: { ...vera.data, ids: [] } } as Entry<'child'>
+    const procedures = [{ id: 'p', type: 'procedure', data: { templateId: 'tarjeta-sanitaria-pediatra', title: 'Tarjeta sanitaria', result: 'AN9988776655' } }] as unknown as Entry<'procedure'>[]
+    expect(fichaCards(child, ['ids'], procedures)).toEqual([{ label: 'NUHSA (tarjeta sanitaria)', value: 'AN9988776655', field: 'ids' }])
+    await store.create({ type: 'document', childId: child.id, date: '2026-05-01', data: { title: 'DNI', kind: 'dni', number: '87654321X', files: [] } } as never)
+    await store.create({ type: 'document', childId: child.id, date: '2026-05-01', data: { title: 'Libro', kind: 'otro', number: '2026', files: [] } } as never)
+    const values = await secretValues(store, child, procedures)
+    expect(values).toEqual(expect.arrayContaining(['AN9988776655', '87654321X', FICHA.policy]))
+    // «2026» taparía el año en toda la conversación.
+    expect(values).not.toContain('2026')
   })
 })

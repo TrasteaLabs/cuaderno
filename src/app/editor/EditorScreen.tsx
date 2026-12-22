@@ -9,13 +9,13 @@ import { haptic } from '../../native/haptics'
 import type { DataByType, Entry, RecordType } from '../../domain/types'
 import { draftFromEntry, newDraft, type Draft } from './drafts'
 import { GoneError, saveDraft, validate } from './save'
-import { useBackHandler } from '../../ui/back'
+import { useAskBeforeLeaving } from '../leaving'
 import { attachGeo } from '../memories/geo'
 import { purgeUnusedIn } from '../storage/storage'
 import { to } from '../../domain/paths'
 import { moduleOf } from '../types/registry'
 import { onSaved, takeDraft } from './handoff'
-import { isImporting } from '../../ui/photos'
+import { IMPORTING_TEXT, isImporting, isRecording } from '../../ui/photos'
 
 /**
  * Crear (`/nuevo/:type`) o editar (`/editar/:id`) un registro. Con `?propuesta=<clave>` (006 P4, «Corregir» en la
@@ -27,7 +27,7 @@ export function EditorScreen() {
   const child = useChild()
   const nav = useNav()
   const { store, files } = useServices()
-  const { toast, confirm } = useFeedback()
+  const { toast } = useFeedback()
   const [state, setState] = useState<{ draft: Draft; existing: Entry | null; children: Entry[]; initial: string } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -80,9 +80,7 @@ export function EditorScreen() {
 
   const dirty = !!state && JSON.stringify(state.draft) !== state.initial
   // Evita perder lo escrito por un «atrás» accidental.
-  useBackHandler(dirty && !saving && active, () => {
-    void confirm({ title: '¿Descartar los cambios?', confirm: 'Descartar', cancel: 'Seguir editando', danger: true }).then((ok) => ok && nav.back())
-  })
+  useAskBeforeLeaving(dirty && !saving, active)
 
   if (missing) return <Screen title=""><EmptyState icon={<Icon name="link_off" size="xl" />} title="Este registro ya no existe" /></Screen>
   // Mientras se arma el borrador (lee el almacén): su título y la forma de los campos, no una hoja vacía que se llena a
@@ -99,10 +97,8 @@ export function EditorScreen() {
   async function save() {
     if (!state || saving) return
     // Con un vídeo a medio preparar se guardaría sin él, y parecería que no se ha subido.
-    if (isImporting()) {
-      setError('Aún se está preparando un archivo. Esperad a que termine y guardad.')
-      return
-    }
+    if (isRecording()) return setError('Parad la grabación antes de guardar.')
+    if (isImporting()) return setError(IMPORTING_TEXT)
     // Lo mínimo, y lo que su tipo compruebe con el almacén (que un sueño no choque con otro).
     let err = validate(state.draft)
     if (!err && editor?.check) err = await editor.check(state.draft, { store, child, existing: state.existing })
@@ -119,7 +115,7 @@ export function EditorScreen() {
       haptic()
       nav.back()
       if (!state.existing) {
-        toast('Guardado', { label: 'Ver', run: () => nav.push(to.entry(id)) })
+        toast('Guardado', { label: 'Ver', opens: true, run: () => nav.push(to.entry(id)) })
       }
     } catch (e) {
       console.error(e)

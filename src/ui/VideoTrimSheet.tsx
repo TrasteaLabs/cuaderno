@@ -35,7 +35,7 @@ export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar' }:
   // Una cubierta (encargo 002, M8): sube al abrirse y baja al irse.
   const root = useRef<HTMLDivElement>(null)
   const leave = useCover(root)
-  useBackHandler(true, () => leave(onCancel))
+  useBackHandler(true, () => leave(onCancel), { unsaved: () => true })
   useLayer(true, [root], () => leave(onCancel))
 
   // Fotogramas de la tira, con un vídeo aparte para no mover el que se ve.
@@ -93,7 +93,8 @@ export function VideoTrimSheet({ url, onConfirm, onCancel, action = 'Guardar' }:
     const v = video.current
     if (!v) return
     setPos(v.currentTime)
-    if (v.currentTime >= range.end) {
+    // Parado en el final es que se está eligiendo: se queda ahí, para verlo.
+    if (playing && v.currentTime >= range.end) {
       v.pause()
       v.currentTime = range.start
       setPlaying(false)

@@ -1,4 +1,4 @@
-import { isAppointment } from '../../domain/calendar'
+import { isComing } from '../../domain/calendar'
 import { addDays } from '../../domain/dates'
 import { to } from '../../domain/paths'
 import type { Entry, IsoDate } from '../../domain/types'
@@ -23,7 +23,7 @@ export function useNowData(child: Entry<'child'>, day: IsoDate): NowData | 'erro
       const [visits, contacts] = await Promise.all([store.list<'health'>({ types: ['health'], childId: child.id, topLevel: true, from: day, order: 'asc' }), store.list<'contact'>({ types: ['contact'] })])
       const names = new Map(contacts.map((c) => [c.id, c.data.name]))
       const placeOf = (v: Entry<'health'>) => (v.data.contactId ? names.get(v.data.contactId) : undefined) ?? v.data.place
-      const coming = visits.filter((v) => v.date && isAppointment(v.date, v.time)).sort((a, b) => `${a.date} ${a.time ?? ''}`.localeCompare(`${b.date} ${b.time ?? ''}`))
+      const coming = visits.filter((v) => isComing(v)).sort((a, b) => `${a.date} ${a.time ?? ''}`.localeCompare(`${b.date} ${b.time ?? ''}`))
       return appointmentItems(coming, day, placeOf, Infinity)[0] ?? null
     },
     [child.id, day],

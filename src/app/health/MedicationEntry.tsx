@@ -2,7 +2,7 @@ import { Icon } from '../../ui/icons/Icon'
 import { useNav } from '../router'
 import { useLive, useServices } from '../services'
 import { useFeedback } from '../../ui/feedback'
-import { givenDoses, isActive, lastDay, medEnd, scheduleText } from '../../domain/medication'
+import { givenDoses, isActive, lastDay, medEnd, scheduleText, withoutDose, type GivenDose } from '../../domain/medication'
 import { formatCompactDate, formatLongDate, toIsoDate, toIsoTime, weekday } from '../../domain/dates'
 import { visitKindLabel, visitKindNote } from '../../domain/kinds'
 import { plural } from '../../domain/plural'
@@ -23,7 +23,7 @@ export function MedicationEntry({ e, children }: { e: Entry<'medication'>; child
   const { data: visit } = useLive(({ store }) => (e.parentId ? store.get<'health'>(e.parentId) : Promise.resolve(null)), [e.parentId], ['health'])
   const doses = givenDoses(children.filter((c): c is Entry<'dose'> => c.type === 'dose'))
   const now = new Date()
-  const active = isActive(e, now)
+  const active = isActive(e, now, doses)
   const d = e.data
   const end = lastDay(e)
 
@@ -34,9 +34,16 @@ export function MedicationEntry({ e, children }: { e: Entry<'medication'>; child
     toast('Medicina terminada', { label: 'Deshacer', run: () => void store.update(e.id, { data: { ...d, stoppedAt: null } }) })
   }
 
-  async function removeDose(id: string) {
-    await store.remove(id)
-    toast('Toma quitada', { label: 'Deshacer', run: () => void store.restore(id) })
+  async function removeDose(dose: GivenDose) {
+    const data = withoutDose(e, dose, doses.filter((x) => x.id !== dose.id))
+    const moved = data !== e.data
+    await store.remove(dose.id)
+    if (moved) await store.update<'medication'>(e.id, { data })
+    const undo = async () => {
+      await store.restore(dose.id)
+      if (moved) await store.update<'medication'>(e.id, { data: e.data })
+    }
+    toast('Toma quitada', { label: 'Deshacer', run: () => void undo() })
   }
 
   return (
@@ -91,7 +98,7 @@ export function MedicationEntry({ e, children }: { e: Entry<'medication'>; child
                       </span>
                       <span className="row__sub">{[x.by, x.slot ? (toIsoTime(new Date(x.slot)) !== toIsoTime(at) ? `la de las ${toIsoTime(new Date(x.slot))}` : null) : d.everyHours ? 'fuera de pauta' : null].filter(Boolean).join(' · ')}</span>
                     </span>
-                    <button className="icon-btn icon-btn--small" aria-label="Quitar esta toma" onClick={() => void removeDose(x.id)}>
+                    <button className="icon-btn icon-btn--small" aria-label="Quitar esta toma" onClick={() => void removeDose(x)}>
                       <Icon name="close" size="md" />
                     </button>
                   </li>

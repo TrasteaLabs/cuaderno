@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { fichaValues, redactFicha } from '../../assistant/ficha'
+import { redactFicha } from '../../assistant/ficha'
+import { useSecretValues } from '../assistant/useSecretValues'
 import { formatAge } from '../../domain/age'
 import { addDays, formatCompactDate, formatDuration, formatShortDate, today as todayOf, weekday } from '../../domain/dates'
 import { formatPercentile, INDICATORS, whoSource } from '../../domain/growth'
@@ -82,14 +83,14 @@ export function PediatricianScreen() {
   )
 
   const failed = (!!visits.error && !visits.data) || (!!data.error && !data.data)
-  const summary = data.data ?? null
+  const secret = useSecretValues()
+  const summary = secret ? (data.data ?? null) : null
   const visit = visitId ? (visits.data?.find((v) => v.id === visitId && v.date) ?? null) : null
   const sub = visit ? `${visit.data.title || visitKindLabel(visit)} · ${dayLabel(visit.date!, now)}${visit.time ? `, ${visit.time}` : ''}` : born ? formatAge(birth, today) : null
 
-  const ficha = fichaValues(child)
   const visitTitle = visit?.data.title
-  const baseText = summary ? redactFicha(summaryText(summary, child, { visitTitle }), ficha) : null
-  const shareText = () => (summary ? redactFicha(summaryText(summary, child, { visitTitle, draft: draft ?? undefined }), ficha) : '')
+  const baseText = summary ? redactFicha(summaryText(summary, child, { visitTitle }), secret!) : null
+  const shareText = () => (summary ? redactFicha(summaryText(summary, child, { visitTitle, draft: draft ?? undefined }), secret!) : '')
   // Si cambian las cifras (otro periodo, o algo apuntado mientras tanto), el párrafo de antes ya no vale.
   const [draftBase, setDraftBase] = useState(baseText)
   if (baseText !== null && draftBase !== baseText) {

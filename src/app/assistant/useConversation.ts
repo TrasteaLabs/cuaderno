@@ -251,9 +251,10 @@ export function useConversation(deps: ConversationDeps = {}): Conversation {
                 break
               case 'proposal':
                 // Una sola tarjeta por respuesta (pendiente de P2): si el modelo propone otra vez, la nueva sustituye a
-                // la que aún no se ha tocado, para no apuntar dos veces lo mismo; una ya apuntada (o apuntándose) se queda.
+                // la que aún no se ha tocado, para no apuntar dos veces lo mismo; una ya apuntada (o apuntándose) se queda. Dos en la
+                // misma vuelta (`more`) son dos partes de lo dicho: se quedan las dos.
                 patch(id, (t) => {
-                  const kept = t.proposals.filter((p) => t.entries[p.id] && !['open', 'discarded'].includes(t.entries[p.id].status))
+                  const kept = t.proposals.filter((p) => t.entries[p.id] && (ev.more || !['open', 'discarded'].includes(t.entries[p.id].status)))
                   const entries = Object.fromEntries(kept.map((p) => [p.id, t.entries[p.id]]))
                   return {
                     proposals: [...kept, ev.proposal],

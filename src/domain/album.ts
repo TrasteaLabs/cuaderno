@@ -44,11 +44,12 @@ export interface PoolPhoto {
 /**
  * Fotos que pueden entrar en un álbum: las de sus recuerdos (foto del mes, hitos y momentos), sin lo
  * marcado «Solo para nosotros» ni las cartas. Solo fotos: un vídeo en papel sería un fotograma pequeño.
+ * Con `letters`, solo las de las cartas, para la página de cada una.
  */
-export function photoPool(birth: IsoDate, entries: AnyEntry[], files: Map<string, FileMeta>): PoolPhoto[] {
+export function photoPool(birth: IsoDate, entries: AnyEntry[], files: Map<string, FileMeta>, letters = false): PoolPhoto[] {
   const out: PoolPhoto[] = []
   for (const e of entries) {
-    if (!isMemory(e) || !e.date || isLetter(e) || e.type === 'interview') continue
+    if (!isMemory(e) || !e.date || isLetter(e) !== letters || e.type === 'interview') continue
     const f = memoryFields(e)
     if (f.private) continue
     const ids = (e.data as { files?: string[] }).files ?? []
@@ -76,7 +77,21 @@ export function photoPool(birth: IsoDate, entries: AnyEntry[], files: Map<string
       })
     }
   }
-  return out.sort(byTime)
+  return oncePerFile(out).sort(byTime)
+}
+
+/** Una por archivo: la de un momento puesta como foto del mes está en los dos. Cuenta como la del mes, con lo que dice el momento. */
+function oncePerFile(photos: PoolPhoto[]): PoolPhoto[] {
+  const out = new Map<string, PoolPhoto>()
+  for (const p of photos) {
+    const q = out.get(p.fileId)
+    if (!q) out.set(p.fileId, p)
+    else if ((p.kind === 'monthly') !== (q.kind === 'monthly')) {
+      const [monthly, other] = p.kind === 'monthly' ? [p, q] : [q, p]
+      out.set(p.fileId, { ...other, kind: 'monthly', month: monthly.month, cover: monthly.cover, favorite: monthly.favorite || other.favorite, geo: other.geo ?? monthly.geo })
+    }
+  }
+  return [...out.values()]
 }
 
 /**
@@ -121,6 +136,9 @@ export interface Section {
 
 const FEM_ORDINAL = ['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava', 'novena', 'décima']
 
+/** La sección de las fotos de antes de nacer (una ecografía), al agrupar por meses o por semanas. */
+const BEFORE = 'before'
+
 /** «5 de agosto»: corto, para que quepa en el título de la página. */
 function dayTitle(date: IsoDate): string {
   const d = parseDate(date)
@@ -133,8 +151,11 @@ export function sectionsOf(birth: IsoDate, photos: PoolPhoto[], grouping: Groupi
     let key: string
     let title: string
     let month: number | undefined
-    if (grouping === 'month') {
-      month = Math.max(0, p.month)
+    if (grouping !== 'day' && p.month < 0) {
+      key = BEFORE
+      title = monthLabel(-1)
+    } else if (grouping === 'month') {
+      month = p.month
       key = `m${month}`
       title = monthLabel(month)
     } else if (grouping === 'week') {
@@ -148,7 +169,7 @@ export function sectionsOf(birth: IsoDate, photos: PoolPhoto[], grouping: Groupi
     if (!map.has(key)) map.set(key, { key, title, month, photos: [] })
     map.get(key)!.photos.push(p)
   }
-  const order = (s: Section) => (s.month != null ? String(s.month).padStart(4, '0') : s.photos[0].date)
+  const order = (s: Section) => (s.key === BEFORE ? '' : s.month != null ? String(s.month).padStart(4, '0') : s.photos[0].date)
   return [...map.values()].sort((a, b) => order(a).localeCompare(order(b)))
 }
 
@@ -479,6 +500,8 @@ export interface AlbumInput {
   measures: Entry<'measurement'>[]
   /** Las fotos de su primer mes, día a día (`dailyPool`). */
   dailies?: PoolPhoto[]
+  /** Las de las cartas (`photoPool` con `letters`): solo salen en la página de su carta. */
+  letterPhotos?: PoolPhoto[]
 }
 
 export interface AlbumLayout {
@@ -503,7 +526,8 @@ export function layoutAlbum(input: AlbumInput): AlbumLayout {
   const texts = album.texts ?? {}
   const prefs = album.photo ?? {}
   const byId = new Map(input.pool.map((p) => [p.fileId, p]))
-  const selected = (album.selection ?? []).map((id) => byId.get(id)).filter((p): p is PoolPhoto => !!p)
+  // Sin repetidas: un álbum guardado antes puede llevar dos veces la foto del mes.
+  const selected = [...new Set(album.selection)].map((id) => byId.get(id)).filter((p): p is PoolPhoto => !!p)
   const theme = DOODLE_THEMES[kind] ?? DOODLE_THEMES.default
   const all: AlbumPage[] = []
 
@@ -651,11 +675,12 @@ export function layoutAlbum(input: AlbumInput): AlbumLayout {
 
   // Cartas abiertas.
   if (album.letters) {
+    const letterPhotos = new Map((input.letterPhotos ?? []).map((p) => [p.fileId, p]))
     const letters = input.entries
       .filter((e): e is Entry<'note'> => isLetter(e) && !!e.date && e.date >= album.from && e.date <= album.to && !isSealed(e, input.today) && !memoryFields(e).private)
       .sort((a, b) => a.date!.localeCompare(b.date!))
     for (const l of letters) {
-      const ph = l.data.files.map((id) => byId.get(id)).find(Boolean)
+      const ph = l.data.files.map((id) => letterPhotos.get(id)).find(Boolean)
       all.push(page({ key: `l:${l.id}`, template: 'letter', alternatives: [], paper: 'sage', photos: ph ? [ph] : [], label: l.data.title || 'Carta', suggested: {}, letter: l, removable: true, editable: {} }))
     }
   }

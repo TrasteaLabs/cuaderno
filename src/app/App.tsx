@@ -18,6 +18,7 @@ import { seedDemo } from './demo/demoData'
 import { ErrorBoundary } from '../ui/ErrorBoundary'
 import type { SeedOptions } from '../dev/seed'
 import { googleReturnPath } from '../sync/auth'
+import { NotebookOpenError } from '../store/db/notebookLock'
 
 /**
  * Vacía el cuaderno de prueba (D13): registros y archivos, de verdad. Es el único borrado físico de la app
@@ -34,6 +35,8 @@ export function App() {
   const [notebook, setNotebook] = useState<Notebook>(lastNotebook)
   const [services, setServices] = useState<Services | null>(null)
   const [error, setError] = useState<unknown>(null)
+  // Sube con «Volver a probar».
+  const [attempt, setAttempt] = useState(0)
   // Cambia al vaciar el cuaderno de prueba para volver a montar todo desde cero.
   const [generation, setGeneration] = useState(0)
   // Lo que `__demo` necesita en cada momento (los servicios abiertos y cómo rehacer el cuaderno de prueba).
@@ -43,8 +46,10 @@ export function App() {
   useEffect(() => {
     let cancelled = false
     let stopCatchUp: (() => void) | undefined
+    let tidying: ReturnType<typeof setTimeout> | undefined
     setServices(null)
-    bootstrap(notebook).then((sv) => {
+    const opening = bootstrap(notebook)
+    opening.then((sv) => {
       if (cancelled) return
       setServices(sv)
       sv.sync?.start()
@@ -53,7 +58,7 @@ export function App() {
       // ¿Hay una versión nueva en GitHub? Solo en Android, como mucho una vez al día y si no lo han apagado (021, D107).
       if (updaterAvailable()) void appUpdater().checkIfDue()
       // Orden de archivos (D36), sin hacer esperar al arranque.
-      setTimeout(() => void import('./storage/storage').then((m) => m.tidyFiles(sv.store, sv.files)).catch((e) => console.error(e)), 4000)
+      tidying = setTimeout(() => void import('./storage/storage').then((m) => m.tidyFiles(sv.store, sv.files)).catch((e) => console.error(e)), 4000)
       // Solo en desarrollo: datos de ejemplo desde la consola (await __seed(), __seed(730, { reset: true, noSleep: true })).
       // Pruebas de la versión web con Google real (VITE_DEBUG_SERVICES en .env.web.local, nunca al publicar).
       if (import.meta.env.VITE_DEBUG_SERVICES === '1') Object.assign(window, { __services: sv })
@@ -84,9 +89,10 @@ export function App() {
     return () => {
       cancelled = true
       stopCatchUp?.()
-      void bootstrap(notebook).then((sv) => sv.sync?.stop(), () => undefined)
+      clearTimeout(tidying)
+      void opening.then((sv) => sv.sync?.stop(), () => undefined)
     }
-  }, [notebook])
+  }, [notebook, attempt])
 
   useEffect(() => {
     void applyNativeChrome()
@@ -100,6 +106,7 @@ export function App() {
     rememberNotebook(n)
     // Al cambiar de cuaderno se empieza siempre desde Hoy.
     history.replaceState(null, '', '#/')
+    setError(null)
     setNotebook(n)
   }, [])
 
@@ -117,14 +124,30 @@ export function App() {
   }, [services, resetDemo])
 
   if (error) {
+    const elsewhere = error instanceof NotebookOpenError
+    const retry = () => {
+      setError(null)
+      setAttempt((n) => n + 1)
+    }
     return (
       <div className="center-fill">
         <div>
-          <p className="empty__title">No se ha podido abrir el cuaderno</p>
-          <p className="muted">Vuestros datos no se han tocado. Cerrad la app y volved a abrirla.</p>
-          <p className="faint">Detalle: {String((error as Error)?.message ?? error)}</p>
+          {elsewhere ? (
+            <>
+              <p className="empty__title">Abierto en otra pestaña</p>
+              <button className="btn btn--primary" onClick={retry}>
+                Volver a probar
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="empty__title">No se ha podido abrir el cuaderno</p>
+              <p className="muted">Vuestros datos no se han tocado. Cerrad la app y volved a abrirla.</p>
+              <p className="faint">Detalle: {String((error as Error)?.message ?? error)}</p>
+            </>
+          )}
           {notebook === 'prueba' && (
-            <button className="btn btn--primary" onClick={() => switchTo('real')}>
+            <button className={elsewhere ? 'btn btn--ghost' : 'btn btn--primary'} onClick={() => switchTo('real')}>
               Volver al cuaderno real
             </button>
           )}
@@ -259,6 +282,9 @@ export function ResumingRouter({ children }: { children: ReactNode }) {
     })
   }, [notebook, store, slot])
   const [onPlace] = useState(() => (p: Place) => savePlace(notebook, p, Date.now(), slot))
+  // Al irse este enrutador (otro niño, otro cuaderno), se va con él un «Ver» que aún siga a la vista.
+  const { dropOpener } = useFeedback()
+  useEffect(() => dropOpener, [dropOpener])
   if (restore === undefined) return <div className="center-fill" aria-busy="true" />
   return (
     <RouterProvider restore={restore} onPlace={onPlace}>

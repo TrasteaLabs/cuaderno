@@ -2,6 +2,7 @@ import { parseWeight } from '../editor/save'
 import { parseDecimal } from '../../ui/fields'
 import { isBirthMeasurement } from '../timeline/buildTimeline'
 import type { ChildData, Entry } from '../../domain/types'
+import { measurementFromStrings, sanityMeasurement } from '../../domain/types/measurement'
 import type { Store } from '../../store/records'
 
 /** La foto al nacer. En los cuadernos anteriores a tenerla aparte, era la de perfil. */
@@ -17,6 +18,16 @@ export interface BirthForm {
   head: string
   place: string
   photo: string[]
+}
+
+/**
+ * Qué corregir en las medidas al nacer antes de guardarlas. Un texto que no es un número se guardaría como «sin medida»
+ * y borraría la que había; y al nacer nadie pesa más de 10 kg (35 es un 3,5 sin coma).
+ */
+export function birthMeasureError(f: Pick<BirthForm, 'weight' | 'length' | 'head'>): string | null {
+  if ([f.weight, f.length, f.head].some((t) => t.trim() !== '' && parseDecimal(t) == null)) return 'Hay una medida que no es un número'
+  const m = measurementFromStrings(f)
+  return sanityMeasurement(m) ?? (m.weightKg != null && m.weightKg > 10 ? 'El peso no parece correcto (en kg, p. ej. 3,25)' : null)
 }
 
 /**

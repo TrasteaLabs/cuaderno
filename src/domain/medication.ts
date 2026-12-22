@@ -28,21 +28,38 @@ export function medEnd(m: Pick<Entry<'medication'>, 'date' | 'time' | 'data'>): 
     const s = medStart(m)
     ends.push(new Date(s.getFullYear(), s.getMonth(), s.getDate() + m.data.days, s.getHours(), s.getMinutes()).getTime() + moved)
   }
-  if (m.data.endDate) ends.push(combine(m.data.endDate, '00:00').getTime() + 24 * HOUR + moved)
+  if (m.data.endDate) {
+    // El día siguiente en el calendario, no 24 h después: el del cambio de hora dura 23 o 25.
+    const d = combine(m.data.endDate, '00:00')
+    ends.push(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime() + moved)
+  }
   if (m.data.stoppedAt) ends.push(new Date(m.data.stoppedAt).getTime())
   return ends.length ? new Date(Math.min(...ends)) : null
 }
 
-/** En curso o por empezar. */
-export function isActive(m: Entry<'medication'>, now: Date): boolean {
+/** La última toma prevista antes del fin, o null sin horario o sin fin. */
+function lastSlot(m: Entry<'medication'>): Date | null {
   const end = medEnd(m)
-  return !end || end.getTime() > now.getTime()
+  if (!end || !m.data.everyHours) return null
+  return slotsBetween(m, new Date(end.getTime() - 2 * m.data.everyHours * HOUR), end).at(-1) ?? null
+}
+
+/**
+ * En curso o por empezar. Con sus tomas (`doses`), también mientras se pueda dar la última: la de las 23:00 del último
+ * día sigue tocando pasada la medianoche, con el mismo margen que «Toca ahora».
+ */
+export function isActive(m: Entry<'medication'>, now: Date, doses?: GivenDose[]): boolean {
+  const end = medEnd(m)
+  if (!end || end.getTime() > now.getTime()) return true
+  if (!doses || !m.data.everyHours || (m.data.stoppedAt && new Date(m.data.stoppedAt).getTime() === end.getTime())) return false
+  const last = lastSlot(m)
+  return !!last && last.getTime() >= now.getTime() - graceMs(m.data.everyHours) && !doseFor(m, last, doses)
 }
 
 /** Último día con tomas (para «hasta el 22 oct»), o null si no tiene fin. */
 export function lastDay(m: Entry<'medication'>): IsoDate | null {
   const end = medEnd(m)
-  return end ? toIsoDate(new Date(end.getTime() - 1)) : null
+  return end ? toIsoDate(lastSlot(m) ?? new Date(end.getTime() - 1)) : null
 }
 
 /** Lo que se ha corrido el horario en total, en milisegundos. */
@@ -93,7 +110,7 @@ export function doseTarget(m: Entry<'medication'>, doses: GivenDose[], at: Date)
   const every = m.data.everyHours
   if (!every) return null
   const t = at.getTime()
-  const open = (from: number, to: number) => slotsBetween(m, new Date(from), new Date(to)).filter((s) => !covered(s, doses))
+  const open = (from: number, to: number) => slotsBetween(m, new Date(from), new Date(to)).filter((s) => !doseFor(m, s, doses))
   const now = open(t - LATE_MS, t + LATE_MS + 1)
   if (now.length) return now.sort((a, b) => Math.abs(a.getTime() - t) - Math.abs(b.getTime() - t))[0]
   const lastAt = doses.length ? new Date(doses[doses.length - 1].at).getTime() : -Infinity
@@ -131,10 +148,84 @@ export function graceMs(every: number): number {
   return Math.min(every / 2, 3) * HOUR
 }
 
-/** ¿Está cubierta esta toma prevista? */
-function covered(slot: Date, doses: GivenDose[]): boolean {
+/** La prevista más cercana a `at`, a menos de medio intervalo, o null. */
+function nearestSlot(m: Entry<'medication'>, at: Date): Date | null {
+  const half = ((m.data.everyHours ?? 0) * HOUR) / 2
+  const away = (s: Date) => Math.abs(s.getTime() - at.getTime())
+  return slotsBetween(m, new Date(at.getTime() - half + 1), new Date(at.getTime() + half)).sort((a, b) => away(a) - away(b))[0] ?? null
+}
+
+/**
+ * La toma dada que cubre esta prevista, si la hay: la apuntada en ella o, si al corregir la pauta su hora prevista ya
+ * no existe, la que se dio más cerca de esta. Las de fuera de pauta no cubren ninguna.
+ */
+export function doseFor(m: Entry<'medication'>, slot: Date, doses: GivenDose[]): GivenDose | null {
   const iso = slot.toISOString()
-  return doses.some((d) => d.slot === iso)
+  const half = ((m.data.everyHours ?? 0) * HOUR) / 2
+  const inPlan = (s: Date) => slotsBetween(m, s, new Date(s.getTime() + 1)).length > 0
+  return (
+    doses.find((d) => d.slot === iso) ??
+    // Lo barato, antes: esto se mira por cada prevista, y una vitamina junta cientos de tomas.
+    doses.filter((d) => d.slot && Math.abs(new Date(d.at).getTime() - slot.getTime()) < half).find((d) => !inPlan(new Date(d.slot!)) && nearestSlot(m, new Date(d.at))?.getTime() === slot.getTime()) ??
+    null
+  )
+}
+
+/**
+ * La toma de un aviso ya programado, a la hora a la que está ahora: si después se movió el horario (D55), se corre lo
+ * mismo. Si no se encuentra, la prevista más cercana.
+ */
+export function currentSlot(m: Entry<'medication'>, slot: Date): Date {
+  const inPlan = (s: Date) => slotsBetween(m, s, new Date(s.getTime() + 1)).length > 0
+  const shifts = [...(m.data.shifts ?? [])].sort((a, b) => a.from.localeCompare(b.from))
+  // El aviso lleva sumados los movimientos anteriores a él: se prueba sin ninguno más, con el último, con los dos últimos…
+  for (let k = shifts.length; k >= 0; k--) {
+    let t = slot.getTime()
+    for (const s of shifts.slice(k)) if (new Date(s.from).getTime() <= t) t += s.minutes * 60_000
+    if (inPlan(new Date(t))) return new Date(t)
+  }
+  return nearestSlot(m, slot) ?? slot
+}
+
+/**
+ * Los datos de una medicina al corregir su pauta (`next`) con tomas ya dadas. Si cambia el día, la hora o la frecuencia,
+ * lo que se había movido el horario ya no vale. En una de varias al día, la siguiente no puede tocar antes de un
+ * intervalo desde la última que se dio, si aún no ha pasado: el horario se mueve desde ahí. En una de una vez al día
+ * manda la hora que se ha puesto. Otra primera toma posterior a dejarla la pone en marcha.
+ */
+export function rescheduled(prev: Entry<'medication'>, next: Entry<'medication'>, doses: GivenDose[], now: Date): MedicationData {
+  const every = next.data.everyHours
+  const newEvery = every !== prev.data.everyHours
+  const sameStart = prev.date === next.date && (prev.time ?? '') === (next.time ?? '')
+  if (sameStart && !newEvery) return next.data
+  const start = medStart(next).getTime()
+  const { stoppedAt } = next.data
+  const m = { ...next, data: { ...next.data, shifts: [], stoppedAt: stoppedAt && start > new Date(stoppedAt).getTime() ? null : stoppedAt } }
+  const last = doses.at(-1)
+  if (!every || !last) return m.data
+  const lastAt = new Date(last.at).getTime()
+  const target = lastAt + every * HOUR
+  // Con una última toma vieja (las demás, sin apuntar), no hay nada que esperar.
+  if (target <= now.getTime()) return m.data
+  const half = (every * HOUR) / 2
+  const following = slotsBetween(m, new Date(lastAt - half + 1), new Date(lastAt + 3 * every * HOUR)).find((s) => !doseFor(m, s, doses))
+  if (!following) return m.data
+  const tooSoon = every < 24 && following.getTime() < target - LATE_MS
+  // Con otra frecuencia y la misma primera toma, cuenta justo desde la última; si no, manda la hora que se ha puesto.
+  return tooSoon || (newEvery && sameStart) ? shiftFrom(m, following, new Date(target)).data : m.data
+}
+
+/**
+ * Los datos de la medicina al quitar la toma `dose` (quedan `left`). Si fue la que movió el horario, vuelve a como
+ * estaba, salvo que así la siguiente tocara antes de tiempo.
+ */
+export function withoutDose(m: Entry<'medication'>, dose: GivenDose, left: GivenDose[]): MedicationData {
+  const shifts = m.data.shifts ?? []
+  const s = shifts.at(-1)
+  if (!s || !dose.slot || new Date(s.from).getTime() + s.minutes * 60_000 !== new Date(dose.slot).getTime()) return m.data
+  const last = left.at(-1)
+  if (last && (last.at > dose.at || new Date(s.from).getTime() < new Date(last.at).getTime() + (m.data.everyHours ?? 0) * HOUR - LATE_MS)) return m.data
+  return { ...m.data, shifts: shifts.slice(0, -1) }
 }
 
 /**
@@ -145,7 +236,7 @@ export function pickSlot(m: Entry<'medication'>, doses: GivenDose[], at: Date): 
   const every = m.data.everyHours
   if (!every) return null
   const g = graceMs(every)
-  const near = slotsBetween(m, new Date(at.getTime() - g), new Date(at.getTime() + g + 1)).filter((s) => !covered(s, doses))
+  const near = slotsBetween(m, new Date(at.getTime() - g), new Date(at.getTime() + g + 1)).filter((s) => !doseFor(m, s, doses))
   near.sort((a, b) => Math.abs(a.getTime() - at.getTime()) - Math.abs(b.getTime() - at.getTime()))
   return near[0] ?? null
 }
@@ -167,9 +258,8 @@ export interface MedStatus {
 
 export function medStatus(m: Entry<'medication'>, doses: GivenDose[], now: Date): MedStatus {
   const start = medStart(m)
-  const end = medEnd(m)
   const last = doses.length ? doses[doses.length - 1] : null
-  const ended = !!end && end.getTime() <= now.getTime()
+  const ended = !isActive(m, now, doses)
   const every = m.data.everyHours
   const base = { last, ended, startsAt: null, due: null, next: null, notBefore: null }
   if (!every) {
@@ -181,10 +271,10 @@ export function medStatus(m: Entry<'medication'>, doses: GivenDose[], now: Date)
   if (start.getTime() > now.getTime() + soon && !doses.length) return { ...base, startsAt: start, next: start }
   const g = graceMs(every)
   const window = slotsBetween(m, new Date(now.getTime() - g), new Date(now.getTime() + soon + 1))
-  const due = window.filter((s) => !covered(s, doses))[0] ?? null
+  const due = window.filter((s) => !doseFor(m, s, doses))[0] ?? null
   // Una toma que pasó sin marcar no se reclama: se sigue con la próxima.
   const from = due ? new Date(due.getTime() + 1) : now
-  const next = slotsBetween(m, from, new Date(from.getTime() + 3 * every * HOUR)).find((s) => !covered(s, doses)) ?? null
+  const next = slotsBetween(m, from, new Date(from.getTime() + 3 * every * HOUR)).find((s) => !doseFor(m, s, doses)) ?? null
   return { ...base, due, next }
 }
 
@@ -213,9 +303,15 @@ export function scheduleText(m: Pick<Entry<'medication'>, 'data'>): string {
   return [doseText(m), span].filter(Boolean).join(' · ')
 }
 
+/** «a las 13:50 (Papá)»: cuándo se dio una toma y quién la dio. */
+const givenText = (d: GivenDose, now: Date) => `${atText(new Date(d.at), now)}${d.by ? ` (${d.by})` : ''}`
+
+/** El aviso corto al decir «Dada» en una toma que ya lo estaba. */
+export const alreadyGivenText = (d: GivenDose, now: Date) => `Esa toma ya está apuntada, dada ${givenText(d, now)}`
+
 /** La línea de estado para Hoy y el expediente. */
 export function statusText(m: Entry<'medication'>, s: MedStatus, now: Date): string {
-  const lastText = s.last ? `Dada ${atText(new Date(s.last.at), now)}${s.last.by ? ` (${s.last.by})` : ''}` : ''
+  const lastText = s.last ? `Dada ${givenText(s.last, now)}` : ''
   if (!m.data.everyHours) {
     if (!s.last) return 'Ninguna toma apuntada'
     return s.notBefore ? `${lastText} · según la pauta, no antes de ${theHour(hhmm(s.notBefore))}` : lastText

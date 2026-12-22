@@ -100,6 +100,7 @@ export function createDb(driver: Driver, { waitMs = 20_000 }: CreateDbOptions = 
       }),
     // Detrás de lo que esté en la cola: lo escrito antes de llamarla queda guardado.
     flush: () => enqueue(async () => driver.flush?.()),
+    close: driver.close && (() => enqueue(() => driver.close!())),
   }
   return db
 }

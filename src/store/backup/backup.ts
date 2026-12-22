@@ -75,7 +75,7 @@ export interface RestoreResult extends MergeResult {
 
 const SAFE_PATH = /^(media|thumbs)\/[0-9a-f-]{36}\.[a-z0-9]{1,8}$/
 
-export async function restoreBackup(store: Store, files: FileStore, source: ByteSource, passphrase: string, opts: { onProgress?: (p: Progress) => void } = {}): Promise<RestoreResult> {
+export async function restoreBackup(store: Store, files: FileStore, source: ByteSource, passphrase: string, opts: { onProgress?: (p: Progress) => void; beforeMerge?: () => Promise<void> } = {}): Promise<RestoreResult> {
   let manifest: Manifest | null = null
   let filesWritten = 0
   let seen = 0
@@ -88,9 +88,18 @@ export async function restoreBackup(store: Store, files: FileStore, source: Byte
     if (entry.type === ENTRY_FILE) {
       // Los nombres vienen de un archivo externo: solo se aceptan rutas internas conocidas.
       if (!SAFE_PATH.test(entry.name)) continue
-      // Los archivos son inmutables: si ya existe, es el mismo.
-      if (!(await files.exists(entry.name))) {
-        await files.write(entry.name, entry.bytes)
+      // Los archivos son inmutables: si ya existe y no le falta nada, es el mismo.
+      const size = await files.size(entry.name)
+      if (size === null || size < entry.bytes.length) {
+        // Se escribe aparte y se mueve al acabar: si se corta, no queda uno a medias que parezca bueno.
+        const tmp = `tmp/restore-${entry.name.replace('/', '-')}`
+        try {
+          await files.write(tmp, entry.bytes)
+          await files.move(tmp, entry.name)
+        } catch (e) {
+          await files.remove(tmp)
+          throw e
+        }
         filesWritten++
       }
       seen++
@@ -98,6 +107,7 @@ export async function restoreBackup(store: Store, files: FileStore, source: Byte
     }
   }
   if (!manifest) throw new Error('La copia no contiene datos')
+  await opts.beforeMerge?.()
   const result = await mergeInto(store, manifest.records, manifest.files, (id) => {
     const f = manifest!.files.find((x) => x.id === id)
     return f ? files.exists(mediaPath(f.id, f.ext)) : Promise.resolve(false)

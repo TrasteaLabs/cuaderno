@@ -1,3 +1,4 @@
+import { today } from '../dates'
 import type { TypeSpec } from './registry'
 
 export const vaccineSpec: TypeSpec<'vaccine'> = {
@@ -8,5 +9,8 @@ export const vaccineSpec: TypeSpec<'vaccine'> = {
   summarize: (e) => ({ title: e.data.name, subtitle: e.data.place }),
   inTimeline: true,
   capture: [{ kind: 'vaccine', group: 'salud' }],
-  validate: (d) => (String(d.data.name ?? '').trim() ? null : 'Falta el nombre de la vacuna'),
+  validate(d) {
+    if (!String(d.data.name ?? '').trim()) return 'Falta el nombre de la vacuna'
+    return d.date > today() ? 'Esa fecha aún no ha llegado' : null
+  },
 }

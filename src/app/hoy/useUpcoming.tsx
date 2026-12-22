@@ -2,7 +2,7 @@ import { Icon } from '../../ui/icons/Icon'
 import type { ComponentProps } from 'react'
 import { nextDaily } from '../../domain/daily'
 import { addDays } from '../../domain/dates'
-import { isAppointment } from '../../domain/calendar'
+import { isComing } from '../../domain/calendar'
 import { missingStarterTemplates } from '../../domain/procedures'
 import { appointmentItems, backupReminder, birthdayItems, foodItems, nextMonthly, procedureItems, visitFollowUps, type Upcoming } from '../../domain/upcoming'
 import type { Entry, IsoDate, RecordType } from '../../domain/types'
@@ -73,7 +73,7 @@ export function useUpcoming(child: Entry<'child'>, day: IsoDate, shared: { tries
   upcoming.push(...procedureItems(data.procs, day, child.data), ...foodItems(shared.tries, day), ...vaccineUpcoming(child, day, data.vaccines))
   const contactName = new Map(data.contacts.map((c) => [c.id, c.data.name]))
   // Solo las citas (D44): una consulta de hoy que ya pasó no es «lo próximo».
-  upcoming.push(...appointmentItems(data.visits.filter((v) => v.date && isAppointment(v.date, v.time, now)), day, (v) => (v.data.contactId ? contactName.get(v.data.contactId) : undefined) ?? v.data.place))
+  upcoming.push(...appointmentItems(data.visits.filter((v) => isComing(v, now)), day, (v) => (v.data.contactId ? contactName.get(v.data.contactId) : undefined) ?? v.data.place))
   // La cita que ya pasó sin apuntar (P-01): sus medidas y vacunas llenan Crecimiento y Vacunas.
   upcoming.push(...visitFollowUps(data.visits, now))
   if (expecting && missingStarterTemplates(data.procs).length > 0) upcoming.push({ id: 'birth-papers', kind: 'procedure', title: 'Trámites del nacimiento', detail: 'Qué hay que hacer y en qué plazo', date: null, path: to.papers, priority: 1 })

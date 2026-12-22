@@ -154,8 +154,8 @@ describe('las cubiertas (M8)', () => {
   // Revisión de P3: con la foto recortada escribiéndose, cancelar (la cruz o atrás) no hace nada.
   it('recortar foto no se cancela mientras guarda', () => {
     const src = readFileSync(join(UI, 'CropSheet.tsx'), 'utf8')
-    expect(src).toMatch(/const cancel = \(\) => \{\s*if \(!saving\) leave\(onCancel\)/)
-    expect(src).toMatch(/useBackHandler\(true, cancel\)/)
+    expect(src).toMatch(/const cancel = \(\) => \{\s*if \(saving\) return false\s*leave\(onCancel\)/)
+    expect(src).toMatch(/useBackHandler\(true, cancel,/)
     expect(src).toMatch(/onClick=\{cancel\} disabled=\{saving\}/)
   })
 })

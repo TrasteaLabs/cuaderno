@@ -12,11 +12,11 @@ async function geoEnabled(store: Store): Promise<boolean> {
  * Ubicación de un recuerdo al guardarlo (D35, revisada en U3-04): cualquier recuerdo, con fotos o sin
  * ellas (momentos, hitos, cartas, la foto del mes y la del día, entrevistas). La de sus fotos si la traen; si no, y
  * es un recuerdo de hoy o de ayer, la del móvil. Un recuerdo antiguo apuntado desde casa no se queda
- * con la de casa.
+ * con la de casa. Con `geo: null`, la quitó la familia: se queda sin ella.
  */
 async function geoFor(store: Store, draft: { type: string; date: string | null; data: unknown }, isNew: boolean): Promise<{ lat: number; lon: number } | null> {
   const d = draft.data as { files?: string[]; geo?: unknown }
-  if (!['note', 'milestone', 'monthly', 'daily', 'interview'].includes(draft.type) || d.geo) return null
+  if (!['note', 'milestone', 'monthly', 'daily', 'interview'].includes(draft.type) || d.geo !== undefined) return null
   if (!(await geoEnabled(store))) return null
   for (const id of d.files ?? []) {
     const g = photoGeo.get(id)
@@ -32,7 +32,7 @@ export async function attachGeo(store: Store, id: string, draft: { type: string;
     const geo = await geoFor(store, draft, isNew)
     if (!geo) return
     const e = await store.get(id)
-    if (!e || (e.data as { geo?: unknown }).geo) return
+    if (!e || (e.data as { geo?: unknown }).geo !== undefined) return
     await store.update(id, { data: { ...e.data, geo } as never })
   } catch {
     // Sin ubicación.

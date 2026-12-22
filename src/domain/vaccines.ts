@@ -29,10 +29,10 @@ export const inCohort = (dose: PlannedDose, birth: IsoDate): boolean => (!dose.b
 /** Días antes de la fecha en que una dosis pasa a «próxima». */
 const SOON_DAYS = 21
 
-/** Estado de cada dosis del calendario según la edad y las vacunas registradas. */
+/** Estado de cada dosis del calendario en `at` según la edad y las vacunas registradas; una con fecha posterior aún no está puesta. */
 export function doseStates(plan: VaccinePlan, birth: IsoDate, at: IsoDate, given: Entry<'vaccine'>[]): DoseState[] {
   const byDose = new Map<string, Entry<'vaccine'>>()
-  for (const v of given) for (const id of v.data.doseIds) if (!byDose.has(id)) byDose.set(id, v)
+  for (const v of given.filter((g) => !g.date || g.date <= at)) for (const id of v.data.doseIds) if (!byDose.has(id)) byDose.set(id, v)
   return plan.doses.filter((dose) => inCohort(dose, birth)).map((dose) => {
     const dueDate = addMonths(birth, dose.ageMonths)
     const g = byDose.get(dose.id) ?? null

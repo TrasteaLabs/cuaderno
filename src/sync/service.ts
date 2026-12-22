@@ -640,6 +640,14 @@ export class SyncService {
     this.stopAuto = null
   }
 
+  /** Para y espera a la vuelta en marcha: después se puede cerrar la base de datos. */
+  async settle(): Promise<void> {
+    this.stop()
+    await this.running?.catch(() => undefined)
+    // Lo que esa vuelta haya dejado programado, salvo que entretanto se haya vuelto a este cuaderno.
+    if (!this.stopAuto) clearTimeout(this.timer)
+  }
+
   /** Los nombres de lo que hay en la carpeta de archivos (para saber qué se puede traer). */
   async remoteNames(): Promise<Set<string>> {
     const remote = this.remote()
@@ -720,10 +728,12 @@ export function withRemoteFiles<F extends FileStore>(files: F, sync: () => SyncS
 
 /**
  * Origen de una copia completa con la sincronización conectada (D40): lo que está en este móvil se lee
- * de aquí y lo que solo está en Drive se trae y se descifra, sin guardarlo en el móvil.
+ * de aquí y lo que solo está en Drive se trae y se descifra, sin guardarlo en el móvil. Si falta algo y no hay
+ * conexión, falla: nunca una copia incompleta sin decirlo.
  */
-export async function backupSource(files: FileStore, sync: SyncService): Promise<FileStore> {
-  const names = await sync.remoteNames()
+export function backupSource(files: FileStore, sync: SyncService): FileStore {
+  // La lista de la carpeta, solo si falta algo aquí: con todo en el móvil, la copia se hace también sin conexión.
+  let names: Promise<Set<string>> | undefined
   const remoteOf = (path: string) => {
     const m = MEDIA.exec(path)
     const t = THUMB.exec(path)
@@ -735,7 +745,7 @@ export async function backupSource(files: FileStore, sync: SyncService): Promise
     async exists(path: string) {
       if (await files.exists(path)) return true
       const r = remoteOf(path)
-      return !!r && names.has(r.name)
+      return !!r && (await (names ??= sync.remoteNames())).has(r.name)
     },
     async readBytes(path: string) {
       if (await files.exists(path)) return files.readBytes(path)

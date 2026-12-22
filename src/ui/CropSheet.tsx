@@ -38,9 +38,10 @@ export function CropSheet({ file, onDone, onCancel }: { file: FileMeta; onDone: 
   const leave = useCover(root)
   // Mientras guarda, no se cancela: la foto recortada ya se está escribiendo y se perdería (revisión de P3).
   const cancel = () => {
-    if (!saving) leave(onCancel)
+    if (saving) return false
+    leave(onCancel)
   }
-  useBackHandler(true, cancel)
+  useBackHandler(true, cancel, { unsaved: () => true })
   useLayer(true, [root], cancel)
 
   useEffect(() => {

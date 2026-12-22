@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { memoryStore, manualClock } from '../../test/memoryStore'
 import { memoryFileStore, mediaPath } from '../files'
-import { BackupError, bytesSource, CHUNK, decryptStream, deriveKey, EncryptedWriter, newHeader } from './crypto'
+import { BackupError, blobSource, bytesSource, CHUNK, decryptStream, deriveKey, EncryptedWriter, newHeader } from './crypto'
 import { createBackup, restoreBackup } from './backup'
 
 const ITER = 1000 // en tests, pocas iteraciones (la app usa 600.000)
@@ -63,6 +63,47 @@ describe('cifrado por bloques', { timeout: 120_000 }, () => {
 
 // Con el PC cargado (un emulador y Gradle de otra sesión), restaurar llegó a 94 s en el `check` (012); suelto, 30.
 describe('copia de seguridad', { timeout: 180_000 }, () => {
+  it('si se corta a mitad de un vídeo, al repetir la carga queda entero', async () => {
+    const a = await memoryStore('a')
+    const fa = memoryFileStore()
+    const video = new Uint8Array(4000).map((_, i) => i & 255)
+    const add = async () => {
+      const f = await a.addFile({ id: crypto.randomUUID(), mime: 'video/mp4', name: 'x.mp4', ext: 'mp4', size: video.length, width: null, height: null, hasThumb: false, takenAt: null })
+      await fa.write(mediaPath(f.id, 'mp4'), video)
+      return mediaPath(f.id, 'mp4')
+    }
+    const [path, before] = [await add(), await add()]
+    const copy = async () => {
+      const parts: Uint8Array[] = []
+      await createBackup(a, fa, 'frase', async (b) => void parts.push(b), { iterations: ITER })
+      return blobSource(new Blob(parts as BlobPart[]))
+    }
+    const blob = await copy()
+
+    const b = await memoryStore('b')
+    const fb = memoryFileStore()
+    // Uno a medias de una carga cortada con una versión anterior.
+    await fb.write(before, video.slice(0, 3000))
+    // La escritura va por trozos: al cerrarse la app, queda lo escrito hasta ahí.
+    const write = fb.write.bind(fb)
+    fb.write = async (p, bytes) => {
+      await write(p, bytes.slice(0, 3000))
+      throw new Error('La app se ha cerrado')
+    }
+    await expect(restoreBackup(b, fb, blob, 'frase')).rejects.toThrow('La app se ha cerrado')
+    expect(await fb.exists(path)).toBe(false)
+    fb.write = write
+    expect((await restoreBackup(b, fb, blob, 'frase')).filesWritten).toBe(2)
+    expect(await fb.readBytes(path)).toEqual(video)
+    expect(await fb.readBytes(before)).toEqual(video)
+    expect([...fb.files.keys()].filter((k) => k.startsWith('tmp/'))).toEqual([])
+    // Repetir no reescribe nada, y una copia con el vídeo a medias no pisa el entero.
+    expect((await restoreBackup(b, fb, blob, 'frase')).filesWritten).toBe(0)
+    await fa.write(path, video.slice(0, 3000))
+    await restoreBackup(b, fb, await copy(), 'frase')
+    expect(await fb.readBytes(path)).toEqual(video)
+  })
+
   it('restaura registros y archivos en un móvil vacío', async () => {
     const a = await memoryStore('a')
     const fa = memoryFileStore()
@@ -78,7 +119,6 @@ describe('copia de seguridad', { timeout: 180_000 }, () => {
 
     const b = await memoryStore('b')
     const fb = memoryFileStore()
-    const { blobSource } = await import('./crypto')
     const r = await restoreBackup(b, fb, blobSource(blob), 'nuestra frase')
     expect(r.applied).toBe(1)
     expect(r.missingFileIds).toEqual([])
@@ -95,7 +135,6 @@ describe('copia de seguridad', { timeout: 180_000 }, () => {
     await createBackup(a, fa, 'p', async (b) => void parts.push(b), { iterations: ITER })
     clock.advance(10_000)
     await a.update(e.id, { data: { text: 'v2', files: [] } })
-    const { blobSource } = await import('./crypto')
     await restoreBackup(a, fa, blobSource(new Blob(parts as BlobPart[])), 'p')
     expect((await a.get<'note'>(e.id))?.data.text).toBe('v2')
   })

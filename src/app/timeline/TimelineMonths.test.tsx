@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
-import { fireEvent, render } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { TimelineMonths } from './TimelineMonths'
-import type { TimelineMonth } from './buildTimeline'
+import { buildTimeline, type TimelineMonth } from './buildTimeline'
+import { renderScreen, testServices } from '../../test/render'
 
 const css = readFileSync(join(__dirname, 'timeline.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 
@@ -83,5 +84,24 @@ describe('la cabecera del mes', () => {
     firstTop = 56
     fireEvent.scroll(scroller)
     expect(first).toHaveAttribute('data-stuck')
+  })
+})
+
+describe('los adjuntos de una fila sin fotos', () => {
+  it.each([
+    [['pdf', 'pdf', 'pdf', 'pdf', 'pdf', 'pdf'], '6 documentos'],
+    [['pdf'], '1 documento'],
+    [['mp4'], '1 vídeo'],
+    [['webm', 'webm'], '2 grabaciones'],
+    [['mp4', 'webm', 'pdf'], '1 vídeo · 1 grabación · 1 documento'],
+  ])('%j dice «%s»', async (exts, text) => {
+    const ctx = await testServices({ ageDays: 60 })
+    const { store } = ctx.services
+    const mime: Record<string, string> = { pdf: 'application/pdf', mp4: 'video/mp4', webm: 'audio/webm' }
+    for (const [i, ext] of exts.entries()) await store.addFile({ id: `f${i}`, mime: mime[ext], name: `f${i}`, ext, size: 10, width: null, height: null, hasThumb: false, takenAt: null })
+    const note = await store.create({ type: 'note', childId: ctx.child.id, date: ctx.child.data.birthDate, data: { title: 'Con adjuntos', files: exts.map((_, i) => `f${i}`) } })
+    renderScreen(<TimelineMonths months={buildTimeline([note], [], null, null)} birth={ctx.child.data.birthDate} />, ctx)
+    expect(await screen.findByText(text)).toBeInTheDocument()
+    cleanup()
   })
 })
