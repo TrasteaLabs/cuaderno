@@ -4,7 +4,7 @@ import { tokenMs } from '../motion'
 import { tokenCurve, type Curve } from './curve'
 
 /**
- * Arranque (encargo 001, H6; DISENO.md, «Movimiento y las tres firmas»): al abrir la app en frío y a la vista, su
+ * Arranque (encargo 001, H6; DISENO.md, «Movimiento y las clases de superficie»): al abrir la app en frío y a la vista, su
  * edad cuenta desde el último valor visto hasta el de hoy. El último valor se guarda en localStorage
  * (`cuaderno.boot.<clave>`), como el tema.
  *

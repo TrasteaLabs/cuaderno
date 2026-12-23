@@ -35,7 +35,7 @@ Los datos viven en el móvil y la app funciona siempre sin conexión. No hay bac
 
 ---
 
-## D11. Preparada para varios hijos en datos, no en interfaz · Tomada
+## D11. Preparada para varios hijos en datos, no en interfaz · Tomada · Sustituida en parte por D103
 
 Cada registro lleva `child_id`. La interfaz se centra en una hija, y añadir un segundo perfil más adelante no requiere migrar datos.
 
@@ -57,7 +57,7 @@ Cada registro lleva `child_id`. La interfaz se centra en una hija, y añadir un 
 
 ---
 
-## D44. La niña en cinco entradas, Salud como centro, calendario y citas cortas · Tomada (17/10/2026)
+## D44. La niña en cinco entradas, Salud como centro, calendario y citas cortas · Tomada (17/10/2026) · Cambiada en parte por D69
 
 - **Contexto**: tras unos días de uso real, la familia ve demasiadas entradas en la pestaña de la niña, y Salud era solo un histórico de consultas (lo mismo que el Diario). Pide además un calendario, formularios más fáciles al apuntar una cita, y quitar los favoritos y los «Otros detalles» del hito.
 - **La pestaña de la niña** (`EllaScreen`): Ficha, Salud, Alimentación, Sueño y Papeles, y Ajustes aparte. Salud dice la próxima cita o, si no hay, las vacunas que tocan.
@@ -102,11 +102,11 @@ Cada registro lleva `child_id`. La interfaz se centra en una hija, y añadir un 
 - **Contexto**: Cuaderno se escribió para una niña: textos en femenino, curvas de la OMS solo de niñas y el alta guardaba `sex: 'f'` siempre. El encargo 016 abre la app a cualquier familia.
 - **Qué se decide**: el alta pregunta «¿Es niña o niño?» (Niña, Niño, «Preferimos no decirlo» o, antes de nacer, «Aún no lo sabemos») y la Ficha lo cambia; `null` es «sin decirlo». Los textos se escriben en neutro y, donde no se puede, pasan por la única ayuda de género (`src/domain/gender.ts`: `o/a` y `{niña|niño|neutro}`), que se resuelve al leer. Crecimiento usa la tabla de la OMS de su sexo; sin sexo enseña las medidas sin percentiles ni bandas, con un enlace a la Ficha, y no se inventa una curva mixta. Un test cazador (`src/textosGenero.test.ts`) para cualquier femenino fijo nuevo.
 - **Datos**: no hay migración (`ChildData.sex` ya admitía `'m'` y `null`). Los cuadernos existentes conservan su `'f'`. Lo guardado no se reescribe: un hito apuntado sin sexo guarda su título tal como se vio. Los álbumes «Mayo en …» (con el nombre de la ciudad) guardados se conservan y se abren; solo se dejan de proponer.
-- **Dónde está el detalle**: `docs/encargos/016-cualquier-bebe/`.
+- **Dónde está el detalle**: el encargo 016 (su carpeta no está en el repo público).
 
 ## D103. Varios hijos en un cuaderno · Tomada (30/11/2026)
 
 - **Contexto**: Cuaderno tenía un solo `child` y todo cogía «el primero». El encargo 017 deja añadir otro hijo (también sin nacer, y gemelos) y cambiar de uno a otro.
 - **Qué se decide**: cada móvil recuerda qué niño tiene abierto en una clave local de `meta` (`active_child`), que no viaja: un móvil no le cambia el niño al otro. Si falta o apunta a uno que no está, se abre el primero creado. Los hermanos se ordenan por fecha de alta y, a igualdad, por id (`byCreation`), el mismo orden en todos los móviles aunque dos hayan añadido un hijo a la vez. Al cambiar de niño la app se monta de nuevo sobre él (nada en memoria del anterior). Es de cada niño todo lo que lleva su `childId`, también el archivo, los documentos, las dudas, los trámites y las ayudas; es de la casa lo que la familia comparte: contactos, `family_fact` del asistente, el catálogo de alimentos y los ajustes globales. Los ajustes de un niño en `meta` y `localStorage` llevan su id en la clave; el primero lee la clave vieja mientras no tenga la suya y la vieja no se borra. Los avisos de cada niño van en su tramo de ids (el primero, los de siempre; cada hermano, +10 000), con su nombre delante cuando hay hermanos; tocar el de otro abre a ese niño. El widget del sueño enseña al niño abierto y su foto lleva el id: cada toque va al niño que se veía al tocarlo. El asistente trabaja sobre el niño abierto y solo sabe el nombre de sus hermanos. Como mucho, 8 hijos.
 - **Datos**: sin migración ni registros nuevos; nada se reescribe ni se borra. Un cuaderno de un solo hijo se ve y avisa exactamente como antes; solo aparece «Añadir otro hijo».
-- **Dónde está el detalle**: `docs/encargos/017-varios-hijos/`.
+- **Dónde está el detalle**: el encargo 017 (su carpeta no está en el repo público).

@@ -1,5 +1,7 @@
 # Sonidos para dormir: ruido blanco y similares
 
+> **No está en la app.** Investigación para decidir; en `docs/decisiones/` no hay ninguna decisión sobre sonidos para dormir (23/12/2026).
+
 **Esto es información general. No describe a nuestra hija ni sustituye al pediatra.**
 Fecha de consulta de las fuentes: 2026-10-12. Tarea S10 de la lista de tareas (retirada del repo en el 021). Complementa a `sueno.md` y `sueno-patrones.md`.
 

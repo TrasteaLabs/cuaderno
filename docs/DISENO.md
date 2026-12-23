@@ -4,7 +4,7 @@
 - **Cristal**, el lenguaje de la casa, es la guía de Cuaderno desde el 07/11/2026 (D82, encargo 001). Sustituye a Salvia (D12), que queda abajo como historia.
 - Variante elegida: **B · Ventana de luz**, con la noche solo dentro del sueño (06/11/2026). (Su maqueta y el plan por paquetes del encargo 001 se retiraron del repo en el 021.)
 - Manual de la casa: `estilo/cristal.md` del plugin de Becario. Lo que dice esta guía para Cuaderno manda sobre el manual (las diferencias, en «Choques con el manual»).
-- Llegó por paquetes: P1 trae los tokens, la letra y esta guía; la escena y el cristal (P3), los componentes (P4), las firmas (P5) y las pantallas (P6, P7) vienen después. **Mientras una pantalla no se haya pasado, conserva su forma de Salvia**, pero ya con los tokens y la letra de Cristal; lo que se toque se hace en Cristal, nunca en Salvia.
+- Llegó por paquetes (encargo 001) y ya está en toda la app. Lo que se toque se hace en Cristal, nunca en Salvia.
 - Obligatoria para cualquier pantalla nueva o que se cambie. La skill `diseno-cuaderno` la resume para trabajar.
 
 ## Cristal en Cuaderno
@@ -40,7 +40,7 @@
 - Texto: `--ink`, `--ink-2`, `--ink-3` (claro `#1f332a` / `#3c4e45` / `#44544c`; oscuro, blanco al 93 / 74 / 70 %). Enlaces y su edad, `--link`. «Hoy», `--today` (melocotón oscuro) y su punto, `--dot`.
 - **Acción principal**: `--action` con `--on-action` (tinta en claro, blanco en oscuro, arena en la noche). El «+» de la barra también va en tinta.
 - Categorías (`--c-health`, `--c-growth`, `--c-food`, `--c-sleep`, `--c-papers`, `--c-memory` y su `-soft`): pastillas, puntos, iconos y el cristal de su color de chips y losetas (un tinte, no un bloque liso), nunca grandes bloques.
-- La noche: `--night` → `--night-deep` con resplandor `--night-glow` y arena `--night-seg-nap`, solo en lo del sueño.
+- La noche: `--night` → `--night-deep` con resplandor `--night-glow` y arena `--night-seg-nap`, solo en lo del sueño, la cámara de Recuerdos y «Mirar juntas».
 - **Primero se lee**: todo texto da 4,5:1 sobre su cristal y sobre la escena en sus extremos, en claro, oscuro, trabajo y noche. Lo comprueba `src/ui/tokens.contrast.test.ts`; un token de texto nuevo entra en ese test.
   - **Cristal 1.4 (011)**, todo medido en ese test: la escena «trabajo», el cristal de los controles, las pastillas `--c-*` usadas como texto, la noche (`--night-ink-2`, `--night-ink-3`, `--accent-text`, `--danger`) y los textos atenuados, que usan un solo token (`--fade-text`, 80 %) en vez de opacidades sueltas. El aro de foco `--focus` y los tonos de las gráficas, a 3:1. El texto de lo desactivado queda fuera (WCAG).
 
@@ -65,7 +65,7 @@
 
 ### Movimiento y las clases de superficie
 En Android mandan los criterios de Android (D84): Material 3. De Apple queda el cristal en las barras; al pulsar, la capa de estado de M3 (Cristal 1.3, 011).
-- **Muelles** (D83): todo lo que cambia de posición, tamaño o forma va con muelle, con amortiguación 0,9 (sin rebote visible) y la velocidad del dedo; son los rápido, por defecto y lento de M3. `--spring-fast` (1400: cerrar una hoja, volver de una pantalla, menús, chips), `--spring-normal` (700: abrir una hoja, entrar una pantalla, la píldora de la barra), `--spring-wide` (300: lo que ocupa toda la pantalla al subir, las cubiertas); `--spring-effect` para el velo. Desde JS, `animateSpring` y `tokenSpring` (`src/ui/motion/spring.ts`), integrados por tiempo. En CSS, para lo que se mueve sin dedo, `--ease-spring-*` con `--dur-spring-*`.
+- **Muelles** (D83): todo lo que cambia de posición, tamaño o forma va con muelle, con amortiguación 0,9 (sin rebote visible) y la velocidad del dedo; son los rápido, por defecto y lento de M3. `--spring-fast` (1400: volver de una pantalla, menús, chips), `--spring-normal` (700: entrar una pantalla, bajar una cubierta, la píldora de la barra), `--spring-wide` (300: lo que ocupa toda la pantalla al subir, las cubiertas); `--spring-effect` para el velo. Desde JS, `animateSpring` y `tokenSpring` (`src/ui/motion/spring.ts`), integrados por tiempo. En CSS, para lo que se mueve sin dedo, `--ease-spring-*` con `--dur-spring-*`. La hoja no va con muelle, sino por tiempo (D99, abajo).
 - **Curvas** (D84 y D27, Cristal 1.6): `--ease-standard` (`0.2, 0, 0, 1`) para fundidos y lo que cambia sin moverse; `--ease-enter` (*emphasized decelerate* de M3, la curva.entrada, `0.05, 0.7, 0.1, 1`; antes se llamaba `--ease-out`) para lo que entra por tiempo; `--ease-out` (`0.23, 1, 0.32, 1`) para pulsar y la cifra que viaja; `--ease-hoja` (`0.32, 0.72, 0, 1`) solo en la hoja. `--ease-house` vale la estándar. Nunca en lo que sigue al dedo, salvo la hoja por tiempo. Nunca `ease-in` ni rebotes.
 - **Tiempos**, solo para lo que va por tiempo (fundidos, el toque, el arranque): `--dur-fast` 200 ms, `--dur` 300, `--dur-wide` 420, `--dur-figure` 700, `--dur-scene` 900 (el viaje de la tortuga; la escena cambia en `--dur-wide` desde el 014). Desde JS, `tokenMs` y `tokenEase`; ningún tiempo escrito a mano.
 - **Arranque** (P5 del 001): al abrir en frío y con la app a la vista, la escena entra y su edad cuenta desde el último valor visto (la cifra que viaja, D27: 500 ms, `--dur-travel`, con `--ease-out`, como mucho 40 pasos, sin indicador de barra); si nada cambió, quieta; sin valor anterior, un fundido. Con menos animaciones, fundido de 150 ms si cambió.
@@ -153,10 +153,10 @@ El detalle, con sus medidas y estados, estaba en el diseño del encargo 007 (ret
 
 La lista de pantallas, con su número de `__demo`, está en [pantallas.md](pantallas.md).
 
-**Notificaciones (Ajustes › Avisos, 014).** Tres grupos: «Salud y citas», «Día a día» y «Recuerdos y papeles». Cada fila lleva su interruptor y, si tiene opciones, una línea con lo elegido. Tocar la fila abre una hoja pequeña con «Activado» y sus opciones, desactivadas mientras esté apagado. Mientras lee, esqueleto; el aviso de permiso denegado va arriba.
+**Notificaciones (Ajustes › Notificaciones, 014).** Tres grupos: «Salud y citas», «Día a día» y «Recuerdos y papeles». Cada fila lleva su interruptor y, si tiene opciones, una línea con lo elegido. Tocar la fila abre una hoja pequeña con «Activado» y sus opciones, desactivadas mientras esté apagado. Mientras lee, esqueleto; el aviso de permiso denegado va arriba.
 
 ### Las piezas: qué va para qué (015)
-Lo mismo se pinta siempre con la misma pieza; una pantalla nueva o que se toque no inventa la suya. La auditoría que las fijó, en `docs/encargos/015-pantallas-coherentes/auditoria.md`.
+Lo mismo se pinta siempre con la misma pieza; una pantalla nueva o que se toque no inventa la suya. La auditoría que las fijó es la del encargo 015 (su carpeta no está en el repo público).
 
 | Para | Pieza | Cómo es |
 |---|---|---|
@@ -171,10 +171,26 @@ Lo mismo se pinta siempre con la misma pieza; una pantalla nueva o que se toque 
 | Una sección sin nada | `AddCard` | Borde discontinuo con lo que se añade («Añadid su seguro privado») y, si hace falta, una línea. |
 | Lo secundario, cómo funciona | sección plegada: `Folds` con `Fold` (`src/ui/fields.tsx`) | El título y, a la derecha, su resumen («3 pasos», «10 dosis»). |
 
+### Fuera de la app (P8 del encargo 001)
+
+- **Avisos**: en la barra de estado, la «J.» monocroma (`ic_stat_cuaderno`), teñida con el color del aviso: el salvia de `--accent` para citas, tomas, fotos y alimentación, y el índigo de la noche (`widget_accent`) para los del sueño. Los colores viven en `NOTICE_COLOR` (`src/app/reminders/notify.ts`) y un test los ata a sus fuentes. Los textos dicen la hora exacta («en marcha desde las 14:20», «la de las 20:00»), sin «¡Atención!» ni «pronto».
+- **La notificación del sueño** (la que se queda mientras duerme o está despierta): la luna (`bedtime`) o el sol (`light_mode`) de Material Symbols Rounded, rellenos, en el índigo del widget, con el reloj que cuenta Android.
+- **Icono de app**: la «J.» con el acabado de Cristal. Tile salvia, de `--accent-text` arriba a `--accent` abajo, con la luz entrando desde abajo (el salvia claro del tema oscuro al 55 %); la J en `--paper` y el punto en `--dot`. En Android, adaptativo (`ic_launcher_background` y `_foreground`) y temático (`_monochrome`, una tinta); en la web, `public/icon.svg` (con esquinas y la firma más grande, para la pestaña) y los PNG a sangre (`any maskable`) y el del iPhone, que salen de `scripts/build-app-icon.mjs`. Si cambia uno, cambia el otro.
+
+### Sueño: Día, Semana y Evolución (D115)
+
+- **Una pantalla** (`SleepScreen`, `src/app/sleep/sleep.css`): el título, el `.segmented` con las tres vistas y, debajo, el control de fechas (`.sleep-period`): `‹`, las fechas y `›`, siempre en el mismo sitio. Deslizar a los lados hace lo mismo que las flechas. Al cambiar de vista o de fechas, un fundido.
+- **Día** (`DayPanel`): el arco grande con su estado en el centro, los botones, dos cifras (`.sleep-sums`) y «Lo apuntado», una lista agrupada como las demás. Los ratos sin dormir, en una línea pequeña entre las filas.
+- **Semana** (`WeekPanel`): la media con `Figure` y la barra de su edad (`HoursBar`, su media en tinta y la guía hueca, con su leyenda y sus fuentes), «Sus días» con una tira por día (se toca y lo abre) y «Lo habitual» en una lista de rangos.
+- **Evolución** (`ChangePanel`): una tarjeta por medida con una barra por semana. La cifra, solo en la primera y en la última, que es lo que se compara.
+- **Colores**: la noche en `--chart-night` y las siestas en `--chart-nap`, siempre los mismos dos. Lo que aguanta sin dormir no es sueño, y va en gris de tinta.
+- **Con la letra al 200 %**, el centro del arco va debajo de él, las horas del arco salen si caben y la tira de cada día ocupa su propia línea.
+- **Reglas**: el día es el de D52. Una cifra que necesita el día entero solo sale si está entero apuntado; si no, queda vacía y no cuenta como cero. Nada se compara con «otros bebés» (D19).
+
 ### Teclado, lector y toques (Cristal 1.4, 011)
 - **Capas** (`src/ui/layers.ts`, `useLayer`): hojas, diálogos y cubiertas forman una pila. Al abrir, el foco entra; lo de detrás queda `inert`; Esc cierra solo la de arriba; al cerrar, el foco vuelve a donde estaba. En el diálogo de borrar, el foco empieza en «Cancelar». Los campos llevan aro de foco (`:focus-visible`, `--focus`, 3:1).
 - **Lector de pantalla**: la edad que cuenta va con `aria-hidden` y una región `aria-live` la anuncia una vez; en las hojas con título hay un solo cierre anunciado (la franja de arrastre va `aria-hidden`).
-- **Gráficas** (`src/ui/svgScale.ts`, `--svg-k`): la letra del SVG a su tamaño real, 11 en ejes y 12 en datos (P3…P97 de crecimiento y figuras de las guías, a 12). Dos colores con significado (noche y siesta); la 2.ª a 4.ª siesta, en tonos del mismo color con su nombre al final de la línea; la media del periodo, en línea discontinua «Promedio». Los tonos, a 3:1 con el fondo.
+- **Gráficas** (`src/ui/svgScale.ts`, `--svg-k`): la letra del SVG a su tamaño real, 11 en ejes y 12 en datos (P3…P97 de crecimiento y figuras de las guías, a 12). Dos colores con significado (noche y siesta), siempre los mismos (D115). Los tonos, a 3:1 con el fondo.
 - **Pantallas en hoja** (registro, nuevo y editar): ya están en la pila de capas; Esc hace lo mismo que atrás y el foco entra y vuelve a lo que la abrió.
 - **Tests de diseño** (cristal.md §14): voz (`voice.test.ts`), contraste (`tokens.contrast.test.ts`), opaco (`tokens.opaque.test.ts`); lo prohibido, vigilado: desenfoque fuera de su sitio (`glass.test.ts`) y la luz que seguía al dedo (`stateLayer.test.ts`).
 - **Sello**: la firma del estudio (quién la hace y «Trastea Labs»), al final de «Acerca de».
@@ -205,16 +221,16 @@ La app se usa con una mano y con prisa: se lee lo que cabe en una mirada. Sincro
 
 ### Lo que no hacemos
 - Cristal sobre cristal; desenfoque en lo que se mueve o se desplaza; texto largo sobre cristal.
-- La noche fuera del sueño; una escena que respira o que dibuja.
+- La noche fuera del sueño, la cámara de Recuerdos y «Mirar juntas»; una escena que respira o que dibuja.
 - Nada de iOS en Android: ni interruptor de iPhone, ni «‹ Atrás», ni «Cancelar» abajo, ni ruedas de fecha.
 - Mayúsculas con espaciado, numeraciones 01/02/03 decorativas, emoji como marcador, icono en cuadrado redondeado como marcador de sección, «hover» o subida en cada bloque.
 - Valores escritos a mano: todo sale de `src/ui/tokens.css`. `npm run check:tokens` cuenta los que quedan, con un tope que solo baja (`/* token-ok: <porqué> */` para una excepción justificada).
 
 ### Choques con el manual (decididos en D82)
-1. El desenfoque, solo en las dos barras quietas; las tarjetas, sin `backdrop-filter`.
+1. El desenfoque, solo en la barra de pestañas (la del sueño salió con D85); las tarjetas, sin `backdrop-filter`.
 2. Hojas y detalles de material opaco.
 3. La escena no respira en reposo.
-4. La noche, solo dentro del sueño (pendiente de llevar al manual con `/becario:grafico`).
+4. La noche, solo dentro del sueño, la cámara de Recuerdos y «Mirar juntas» (pendiente de llevar al manual con `/becario:grafico`).
 5. Se mantiene el «vosotros».
 6. Fuera la entrada de pantallas estilo iOS. Desde D84 manda M3: *fade through* entre pestañas, pantallas de lado con el eje X y solo las hojas suben desde abajo y se bajan con el dedo (D83 queda para ellas).
 7. El «+», en tinta.
@@ -225,7 +241,7 @@ La app se usa con una mano y con prisa: se lee lo que cabe en una mirada. Sincro
 
 # Historia: Salvia (D12, del 09/10/2026 al 07/11/2026)
 
-Lo que sigue es la guía de Salvia tal como estaba al llegar Cristal. Sirve para entender las pantallas que aún no se han pasado y el porqué de muchas piezas (la agenda, el sueño, las guías, los álbumes), pero **no manda**: donde choque con lo de arriba, manda Cristal. Ya no valen, en concreto: Nunito Sans, la serif en titulares y cifras, los radios 10 y 16, `--ease-ios` y sus tiempos (ahora `--ease-house`, `--dur-wide`…), las pantallas que entran como en iOS, encoger al tocar y «nada de cristal».
+Lo que sigue es la guía de Salvia tal como estaba al llegar Cristal. Sirve para entender el porqué de muchas piezas (la agenda, el sueño, las guías, los álbumes), pero **no manda**: donde choque con lo de arriba, manda Cristal. Ya no valen, en concreto: Nunito Sans, la serif en titulares y cifras, los radios 10 y 16, `--ease-ios` y sus tiempos (ahora `--ease-house`, `--dur-wide`…), las pantallas que entran como en iOS y «nada de cristal».
 
 **Estado**:
 - Dirección elegida por la familia el 09/10/2026 (D12).
@@ -407,19 +423,3 @@ Referencias: las transiciones de iOS (los valores de Ionic: 540 ms, `cubic-bezie
 - **Cristal**: el bloque de Hoy, la barra y la hoja llevan un borde de 1 px de `--night-glow` al 26 % y una sombra suave del mismo tono.
 - **Pantalla de Sueño** (`.sleep-scope`): redefine los tokens de la página (`--paper`, `--surface`, `--ink*`, `--line*`, `--accent*`, gráficas y guía) con los de noche; sus hojas llevan la misma clase.
 - **Widget** (Android): fondo en degradado con resplandor, estrellas (`widget_stars.xml`) y borde de luz; el resumen del día en un panel algo más claro (`widget_panel.xml`). No desenfoca: el resplandor, el borde de luz y el cristal del panel van precalculados con su transparencia en `colors_widget.xml`, que es al widget lo que `tokens.css` a la app (los tonos son los `--night-*`; un test, `src/native/widgetRes.test.ts`, impide colores sueltos en sus layouts y fondos). Sus cuatro tamaños se miden en el móvil de pruebas antes de darlos por buenos (P8: ColorOS informa un 2×2 como 148×148 dp, un 4×1 como 312×84 y un 4×2 como 335×158, así que el cuadrado pide 140 de alto). El segundo botón (terminar la noche) solo sale en el cuadrado, apilado; en la tira, el ancho y el mínimo hay uno, y la notificación conserva los dos.
-
-### Fuera de la app (P8 del encargo 001)
-
-- **Avisos**: en la barra de estado, la «J.» monocroma (`ic_stat_cuaderno`), teñida con el color del aviso: el salvia de `--accent` para citas, tomas, fotos y alimentación, y el índigo de la noche (`widget_accent`) para los del sueño. Los colores viven en `NOTICE_COLOR` (`src/app/reminders/notify.ts`) y un test los ata a sus fuentes. Los textos dicen la hora exacta («en marcha desde las 14:20», «la de las 20:00»), sin «¡Atención!» ni «pronto».
-- **La notificación del sueño** (la que se queda mientras duerme o está despierta): la luna (`bedtime`) o el sol (`light_mode`) de Material Symbols Rounded, rellenos, en el índigo del widget, con el reloj que cuenta Android.
-- **Icono de app**: la «J.» con el acabado de Cristal. Tile salvia, de `--accent-text` arriba a `--accent` abajo, con la luz entrando desde abajo (el salvia claro del tema oscuro al 55 %); la J en `--paper` y el punto en `--dot`. En Android, adaptativo (`ic_launcher_background` y `_foreground`) y temático (`_monochrome`, una tinta); en la web, `public/icon.svg` (con esquinas y la firma más grande, para la pestaña) y los PNG a sangre (`any maskable`) y el del iPhone, que salen de `scripts/build-app-icon.mjs`. Si cambia uno, cambia el otro.
-
-### Sueño: Día, Semana y Evolución (D115)
-
-- **Una pantalla** (`SleepScreen`, `src/app/sleep/sleep.css`): el título, el `.segmented` con las tres vistas y, debajo, el control de fechas (`.sleep-period`): `‹`, las fechas y `›`, siempre en el mismo sitio. Deslizar a los lados hace lo mismo que las flechas. Al cambiar de vista o de fechas, un fundido.
-- **Día** (`DayPanel`): el arco grande con su estado en el centro, los botones, dos cifras (`.sleep-sums`) y «Lo apuntado», una lista agrupada como las demás. Los ratos sin dormir, en una línea pequeña entre las filas.
-- **Semana** (`WeekPanel`): la media con `Figure` y la barra de su edad (`HoursBar`, su media en tinta y la guía hueca, con su leyenda y sus fuentes), «Sus días» con una tira por día (se toca y lo abre) y «Lo habitual» en una lista de rangos.
-- **Evolución** (`ChangePanel`): una tarjeta por medida con una barra por semana. La cifra, solo en la primera y en la última, que es lo que se compara.
-- **Colores**: la noche en `--chart-night` y las siestas en `--chart-nap`, siempre los mismos dos. Lo que aguanta sin dormir no es sueño, y va en gris de tinta.
-- **Con la letra al 200 %**, el centro del arco va debajo de él, las horas del arco salen si caben y la tira de cada día ocupa su propia línea.
-- **Reglas**: el día es el de D52. Una cifra que necesita el día entero solo sale si está entero apuntado; si no, queda vacía y no cuenta como cero. Nada se compara con «otros bebés» (D19).

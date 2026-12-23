@@ -149,7 +149,7 @@ Son decisiones de diseño, no evidencia; están en `src/domain/sleepRhythm.ts` y
 
 ---
 
-## D31. «Su ritmo» y «Cómo cambia»: su día tipo y los cambios en sus patrones · Tomada (11/10/2026)
+## D31. «Su ritmo» y «Cómo cambia»: su día tipo y los cambios en sus patrones · Sustituida por D54 y D66 (23/10/2026)
 
 - **Contexto**: el análisis del sueño y el ritmo (retirado del repo en el 021) mostró información repetida:
   - las horas al día, 4 veces;

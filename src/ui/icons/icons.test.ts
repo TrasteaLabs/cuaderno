@@ -21,7 +21,8 @@ function walk(dir: string): string[] {
 /** El mismo cálculo que `scripts/build-fonts.mjs`. */
 export const namesHash = (names: readonly string[]) => createHash('sha256').update(names.join('\n')).digest('hex').slice(0, 16)
 
-describe('iconos', () => {
+// Recorre todo src/: con el PC cargado puede pasar de los 5 s de fábrica.
+describe('iconos', { timeout: 20_000 }, () => {
   it('no queda ningún import de Phosphor en src/', () => {
     const PHOSPHOR = ['@phosphor', 'icons/react'].join('-')
     const offenders = walk(SRC)

@@ -156,6 +156,8 @@ const SCREENS: { id: string; name: string; open?: Opener }[] = [
   // Del encargo 029.
   { id: '82', name: 'Sueño › Evolución', open: { path: to.sleep({ vista: 'evolucion' }) } },
   { id: '83', name: 'Guía de sueño', open: { path: to.sleepGuide } },
+  // Del encargo 017.
+  { id: '84', name: 'Añadir otro hijo', open: { path: to.addChild } },
 ]
 
 async function first<K extends 'milestone' | 'food_try' | 'album'>(s: Services, type: K): Promise<Entry<K> | undefined> {

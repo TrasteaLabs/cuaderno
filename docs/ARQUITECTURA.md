@@ -16,14 +16,14 @@
 │    · Navegador/tests: sql.js (SQLite en WebAssembly)                        │
 │  Archivos: almacenamiento privado de la app (fotos, miniaturas, PDFs)       │
 │  ─────────────────────────────────────────────────────────────────────    │
-│  Plugins nativos propios (Java): bloqueo biométrico, paquete cifrado        │
+│  Plugins nativos propios (Java): paquete cifrado                            │
 │    (copias/traspaso por streaming), impresión a PDF, cuenta de Google       │
 └────────────────────────────────────────────────────────────────────────────┘
 ```
 
 No hay servidor propio, cuentas ni analítica. Los datos viven en el móvil y solo salen de él cuando lo pedís: una copia cifrada o la sincronización por vuestra carpeta de Drive, también cifrada (D39), y, si activáis el asistente en un móvil (D86), lo justo de cada pregunta hacia la API del proveedor elegido (ver «El asistente»).
 
-**Versión web (D39)**: el mismo código, compilado con `npm run build:web` y publicado en Cloudflare (`cuaderno.trastealabs.com`, `wrangler.jsonc`, con cada estable; 022), es la app del iPhone, instalada en la pantalla de inicio. Usa sql.js e IndexedDB (como en desarrollo) y un service worker propio (`src/sw/`) para abrir sin conexión y actualizarse sola al publicar (D43). Cada cuaderno se abre en una sola pestaña (`src/store/db/notebookLock.ts`): la base de datos entera está en memoria, y dos se pisarían. Lo nativo de Android (avisos, Face ID, PDF de álbumes, archivo) no está en la web.
+**Versión web (D39)**: el mismo código, compilado con `npm run build:web` y publicado en Cloudflare (`cuaderno.trastealabs.com`, `wrangler.jsonc`, con cada estable; 022), es la app del iPhone, instalada en la pantalla de inicio. Usa sql.js e IndexedDB (como en desarrollo) y un service worker propio (`src/sw/`) para abrir sin conexión y actualizarse sola al publicar (D43). Cada cuaderno se abre en una sola pestaña (`src/store/db/notebookLock.ts`): la base de datos entera está en memoria, y dos se pisarían. Lo nativo de Android (avisos, widget, archivo, actualizador) no está en la web; el PDF de un álbum sale allí por el diálogo de impresión del navegador.
 
 ## Modelo de datos
 
@@ -50,7 +50,7 @@ records(
   hlc TEXT NOT NULL,            -- reloj lógico híbrido: ordena cambios entre dispositivos
   device TEXT NOT NULL          -- dispositivo que hizo el último cambio
 )
-files(id, mime, name, size, width, height, kind, created_at, deleted_at, hlc, device)
+files(id, mime, name, ext, size, width, height, has_thumb, taken_at, created_at, deleted_at, hlc, device)
 meta(key, value)                -- ajustes locales (no se sincronizan) y versión del esquema
 ```
 
@@ -89,7 +89,7 @@ Sobre esa fusión se construyen:
    - `archivos/`: cada archivo y su miniatura, cifrados por separado. Android baja todos los originales; el iPhone, solo las miniaturas, y cada original al abrirlo (`withRemoteFiles`).
    - Cifrado: el formato de las copias, con una sal común por carpeta (`cuaderno.json`) para derivar la clave una sola vez. `cuaderno.json` lleva un texto cifrado que comprueba la frase de paso antes de leer o subir nada.
    - Transporte: la API REST de Drive v3 con el permiso `drive.file` (`googleDrive.ts`). En desarrollo, `npm run dev` sirve una nube falsa en `/__fakedrive` (carpeta `.fakedrive/`) para sincronizar el navegador con el emulador sin cuenta.
-   - Cuenta: plugin `GoogleAuth` en Android (servicio de autorización de Google Play) y OAuth con PKCE en la web (`auth.ts`).
+   - Cuenta: plugin `GoogleAuth` en Android (servicio de autorización de Google Play) y, en la web, el flujo implícito de OAuth por redirección, con un permiso de una hora y sin secreto (`auth.ts`, D106).
    - Liberar espacio (D40): con `sync_keep_months`, Android borra el original de lo antiguo cuando está entero en la carpeta (`encryptedSize`) y lo trae al abrirlo; `backupSource` hace que la copia completa lo lea de Drive sin guardarlo (si no falta nada en el móvil, la copia no necesita conexión).
    - Casi en tiempo real (D41): con la app a la vista, `Remote.peek` cada 10 s pregunta qué se ha creado en la carpeta desde la última vez; si no lo ha creado este móvil (`SyncResult.created`), se sincroniza.
    - Al abrir, todos los paquetes pendientes se bajan en paralelo y se aplican en una sola fusión (D65); `SyncStatus` dice si quedan cambios propios por subir (`unsent`), si se está comprobando (`checking`) y cuándo subió lo último cada otro móvil (`peers`). Hoy lo muestra junto a la fecha, con un icono fijo y una línea reservada para los avisos (`HoySync`, D112).
@@ -103,10 +103,10 @@ Sobre esa fusión se construyen:
 - **Lo que queda en el móvil**:
   - Está en el almacenamiento privado de la app, que ninguna otra app puede leer.
   - Android lo cifra con la clave del dispositivo.
-  - Se añade **bloqueo de la app** con huella o el PIN del móvil, que se activa al volver a la app tras un tiempo configurable.
+  - La app no lleva bloqueo propio: basta con el del móvil (D50).
 - **Lo que sale del móvil**: siempre cifrado de extremo a extremo con vuestra frase de paso. Los paquetes de copia y de sincronización no se pueden leer sin ella.
 - **Sin copia automática de Android** (`allowBackup=false`): la información médica no se sube a la nube de Google sin que lo decidáis.
-- **Internet, para Google Drive y, si se activa, para el asistente** (D39, D87): la APK tiene el permiso por la sincronización, y la versión web tiene una política de seguridad (`connect-src` de `web/_headers`) que solo le deja hablar con Google y con las tres API de los proveedores (`api.anthropic.com`, `api.openai.com` y `generativelanguage.googleapis.com`, exactas y sin comodines; lo vigila `src/csp.test.ts`). Sin conectar la sincronización ni activar el asistente, no sale nada.
+- **Internet, para Google Drive, para mirar si hay versión nueva (solo Android) y, si se activa, para el asistente** (D39, D107, D87): la APK tiene el permiso por eso, y la versión web tiene una política de seguridad (`connect-src` de `web/_headers`) que solo le deja hablar con Google y con las tres API de los proveedores (`api.anthropic.com`, `api.openai.com` y `generativelanguage.googleapis.com`, exactas y sin comodines; lo vigila `src/csp.test.ts`). Sin conectar la sincronización ni activar el asistente, la app no envía nada del cuaderno: en Android solo pide a GitHub, una vez al día, la lista pública de versiones, y se apaga en Ajustes › Actualizaciones. El detalle, en [PRIVACY.md](../PRIVACY.md).
 - **Lo que sale por el asistente no va cifrado con la frase de paso** (C4, D86): va por TLS al proveedor, que lo lee. Por eso es lo mínimo (la pregunta, el nombre, la edad, los hechos y lo que piden las herramientas), nunca fotos ni los números de la Ficha (D92), y solo con el asistente activado en ese móvil.
 - **Recuperación**:
   - Si se pierde un móvil, el otro tiene todo.
@@ -115,7 +115,7 @@ Sobre esa fusión se construyen:
 
 ## Contenido orientativo
 
-Está en `src/content/` como JSON versionado. Cada afirmación incluye:
+Está en `src/content/`, versionado: en JSON (lo que genera `scripts/build-content.mjs` y las tablas de la OMS) o en TypeScript (vacunas, ayudas, trámites, alarmas y guías). Cada afirmación incluye:
 
 - la fuente: id y URL;
 - la solidez: `consenso`, `recomendacion` u `orientativo`;
@@ -132,12 +132,12 @@ Las **ideas de juego** (010, D97) siguen el mismo camino que el resto del conten
 ## Interfaz
 
 - **Pila técnica**: React 19 y TypeScript. Un enrutador propio mínimo, con pila de pantallas y botón atrás de Android. CSS con tokens (variables) y sin librería de componentes. Gráficas en SVG propias.
-- **Aspecto**: dirección «Salvia» (D12, [DISENO.md](DISENO.md)): fondo claro, tinta verde, DM Serif Display para títulos y fechas y Nunito Sans para el texto, todo desde `src/ui/tokens.css`. Las fuentes van incluidas en la app, sin peticiones a internet. Modo claro y oscuro.
+- **Aspecto**: Cristal, el lenguaje de la casa (D82, [DISENO.md](DISENO.md)), con Google Sans Flex en la interfaz y DM Serif Display, Newsreader y Caveat solo en sus momentos, todo desde `src/ui/tokens.css`. Las fuentes van incluidas en la app, sin peticiones a internet. Modo claro y oscuro.
 - **Accesibilidad**: zonas táctiles de 48 px o más, contraste AA, `prefers-reduced-motion` y textos escalables. En Android el WebView agranda la letra del sistema sin que los `rem` de anchos y consultas de contenedor se enteren: `src/ui/textScale.ts` pone el tramo en `<html>` (`data-text`) para las reglas que dependen de ella (D69).
 - **Rutas con tipos** (D69): cada ruta sale de `to` en `src/domain/paths.ts` y lleva el tipo `Path`, que solo fabrica `to`. `nav.push`, `nav.replace` y los `path` del dominio (lo próximo, el calendario, las sugerencias, los avisos) lo exigen, así que `tsc` señala cualquier cadena escrita a mano. Las pantallas están en `src/app/routes.tsx`; una ruta guardada por una versión anterior (un aviso ya programado) se comprueba con `isKnownPath` antes de abrirla.
 - **Pestañas con `<Activity>`** (`src/app/Shell.tsx`): cada pestaña visitada se queda montada; las ocultas, en pausa (sin efectos ni suscripciones, con su DOM y su estado). Cada una es un `TabRoot` que guarda su scroll al ocultarse y lo repone al volver. `push` va en `startTransition` después de escribir el historial; «atrás», `replace`, el final de un gesto y el cambio de pestaña, no. `useNav()` es un objeto estable (para navegar) y `useNavState()` da la pestaña y la pila que se pintan (solo el armazón lo lee), para que navegar no repinte cada pantalla. `src/ui/clock.ts` pone al día la hora y el día de una pestaña al volver a enseñarla.
 - **Volver donde se estaba** (D70, `src/app/resume.ts`): al navegar y al dejar la app (`visibilitychange`, `pagehide`, la pausa de Capacitor) se guarda en `localStorage` la pestaña y la última pantalla apilada, una clave por cuaderno (no viaja ni va en las copias). Al arrancar, `launchPlace` decide una vez: si se dejó hace menos de 2 horas, la pantalla está en `RESUMABLE` (consultas y registros, nunca formularios) y, si es un registro, sigue vivo, `ResumingRouter` la pasa al enrutador, que la monta ya apilada (sin subir) y escribe su entrada del historial en el mismo paso que la del arranque. La URL de arranque (widget, notificación) y la pestaña escrita en la dirección ganan; un aviso tocado la sustituye.
-- **Suscripciones por tipo** (`useLive` en `src/app/services.tsx`): cada consulta dice qué tipos de registro escucha y solo se repite cuando cambia uno de ellos. Una sola suscripción al almacén cuenta los cambios por tipo (`ChangesContext`); al volver a enseñarse una pestaña, cada consulta solo se repite si algo suyo cambió mientras estaba oculta. Las pestañas raíz y lo que pintan nunca escuchan `'all'` (lo vigila `src/app/subscriptions.test.tsx`); solo las pantallas apiladas que cuentan todo (Ajustes, Avisos, Almacenamiento, Buscar, Su archivo, Copia), que viven mientras están abiertas. Hoy (`useTodayFacts`) y su pestaña leen todo de una vez, una consulta por grupo de tipos, y sus bloques solo pintan. El detalle de un registro escucha su tipo y los hijos que puede ganar, fijos por tipo de padre (`CHILD_TYPES`).
+- **Suscripciones por tipo** (`useLive` en `src/app/services.tsx`): cada consulta dice qué tipos de registro escucha y solo se repite cuando cambia uno de ellos. Una sola suscripción al almacén cuenta los cambios por tipo (`ChangesContext`); al volver a enseñarse una pestaña, cada consulta solo se repite si algo suyo cambió mientras estaba oculta. Las pestañas raíz y lo que pintan nunca escuchan `'all'` (lo vigila `src/app/subscriptions.test.tsx`); solo las pantallas apiladas que cuentan todo (Ajustes, Almacenamiento, Buscar, Su archivo, Copia) y las tarjetas de la conversación (`CitedRecord`, `PhotoCard`), que viven mientras están abiertas. Hoy (`useTodayFacts`) y su pestaña leen todo de una vez, una consulta por grupo de tipos, y sus bloques solo pintan. El detalle de un registro escucha su tipo y los hijos que puede ganar, fijos por tipo de padre (`CHILD_TYPES`).
 - **Piezas comunes**: una sola fila (`Row`, `HubRow`, `ThumbRow` en `src/ui/rows.tsx`) y una sola cabecera de pestaña (`TabHeader`), con el engranaje de Ajustes en Hoy y en su pestaña.
 - **CSS por módulo**: los estilos base están en `src/ui/` (`tokens.css`, `base.css`, `app.css`, `rows.css`…); cada pantalla rehecha en la 2.0 lleva su CSS al lado y lo importa (`hoy/hoy.css`, `expediente/expediente.css`, `timeline/timeline.css`, `capture/capture.css`, `settings/settings.css`). Lo que aún queda en `app.css` saldrá al tocar su pantalla.
 - **Lógica de pantalla en el dominio**: lo que decide qué se enseña (los bloques de Hoy, `src/domain/today.ts`; las losetas y filas de «+», `src/domain/capture.ts`; la línea de Vacunas, `vaccineSummary`) es TypeScript puro con sus tests, y la pantalla solo lo pinta.
@@ -175,12 +175,12 @@ Tres capas, como el pediatra, sin tipos de registro, campos, migraciones ni toke
 
 ## Recuerdos (D32)
 
-- **Lógica pura** en `src/domain/memories.ts` (meses, capítulos, «Tal día como hoy», cartas cerradas, páginas del libro) con sus tests; pantallas en `src/app/memories/`.
-- **Vídeo y audio**: se guardan tal cual, escritos por trozos (`FileStore.writeBlob`). El vídeo lleva su fotograma como miniatura; la duración se lee del archivo al mostrarlo (sin columna nueva en `files`).
+- **Lógica pura** en `src/domain/memories.ts` (meses, capítulos, «Tal día como hoy», cartas cerradas) y `src/domain/album.ts` (las páginas de los álbumes, D34), con sus tests; pantallas en `src/app/memories/` y `src/app/albums/`.
+- **Vídeo y audio**: el audio se guarda tal cual, escrito por trozos (`FileStore.writeBlob`). El vídeo, de 60 s como mucho, se convierte en Android a 1080p y solo el fragmento elegido (D36); en la web, o si el móvil no puede convertirlo y no se había elegido fragmento, se guarda tal cual. El vídeo lleva su fotograma como miniatura; la duración se lee del archivo al mostrarlo (sin columna nueva en `files`).
 - **Plugins propios** (Java, `android/app/src/main/java/com/trastealabs/cuaderno/`):
-  - `Printer`: imprime la propia página con el diálogo de Android («Guardar como PDF»). El libro se maqueta con CSS de impresión (`.book-print`, A4).
+  - `Printer`: escribe la propia página en un PDF, sin diálogo y con su tamaño de página (`savePdf`). Los álbumes se maquetan con CSS de impresión (`.album-print`, 21 × 21 cm, D34).
   - `Archive`: ZIP cifrado con AES-256 (formato WinZip AE-2, ZIP64) escrito por trozos desde la carpeta de la app (`AesZipWriter`).
-- **Permisos**: micrófono y cámara, pedidos al usarlos (el micrófono también para dictar, D94; leer en voz alta no pide ninguno). Internet, desde D39 para Drive y desde D87 para el asistente, si se activa.
+- **Permisos**: micrófono, cámara y ubicación (dónde se hacen los recuerdos, D35), pedidos al usarlos (el micrófono también para dictar, D94; leer en voz alta no pide ninguno). Internet, para Drive (D39), el asistente si se activa (D87) y las versiones nuevas (D107), que además necesitan el permiso de instalar paquetes. La lista completa, en [PRIVACY.md](../PRIVACY.md).
 
 ## Pruebas
 
@@ -207,7 +207,7 @@ src/
   assistant/  el asistente sin pantallas: proveedores, ajustes, herramientas y una pregunta (D87, D88)
   store/      db (drivers), registros, archivos, HLC, fusión
   domain/     lógica por concepto (edad, crecimiento, vacunas, alimentos, sueño...)
-  content/    guías con fuentes (JSON)
+  content/    contenido con fuentes (JSON y TypeScript)
   native/     puentes a los plugins propios
 android/      proyecto Android (Capacitor) + plugins Java propios
 docs/         producto, arquitectura, decisiones, encargos, investigación

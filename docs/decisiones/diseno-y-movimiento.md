@@ -92,7 +92,7 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
 
 ---
 
-## D61. Animaciones con sistema: salir como se entra y el dedo manda · Tomada (19/10/2026)
+## D61. Animaciones con sistema: salir como se entra y el dedo manda · Tomada (19/10/2026) · Sustituida en parte por D82 y D83
 
 - **Contexto**: la familia pidió que el siguiente foco fueran las animaciones, «para que se vea más sofisticada y premium»: interactivas, que respondan al uso, sin ser invasivas. Al pasar recuerdos deslizando había un parpadeo.
 - **El parpadeo**: la hoja nueva llegaba vacía mientras leía el registro y la anterior desaparecía a medio camino. Ahora el registro de al lado se lee de antemano (una pequeña caché en `EntryScreen`) y la que sale termina su recorrido mientras entra la otra.
@@ -112,7 +112,7 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
 
 ---
 
-## D63. Movimiento como en iOS: revisión tras el vídeo de la 1.7 · Tomada (20/10/2026)
+## D63. Movimiento como en iOS: revisión tras el vídeo de la 1.7 · Tomada (20/10/2026) · Sustituida en parte por D82 y D83
 
 - **Contexto**: con la 1.7 en el móvil de pruebas, las animaciones se veían «un poco lageadas», con animaciones solapadas y «clunky». La familia mandó un vídeo y pidió una revisión a fondo, con referencias de cómo lo hacen las apps modernas y Apple.
 - **Lo que mostraba el vídeo** (analizado fotograma a fotograma):
@@ -161,7 +161,7 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
 - **Contraste**: todo texto da 4,5:1 sobre su cristal y sobre la escena más clara y la más oscura, en claro, oscuro, trabajo y noche (`src/ui/tokens.contrast.test.ts`). Para pasar, el terciario y «hoy» se oscurecieron en claro (`#44544c`, `#7e3e24`).
 - **Dónde está el detalle**: [DISENO.md](../DISENO.md) (Cristal en Cuaderno) y los tokens de `src/ui/tokens.css`. Salvia queda en DISENO.md como historia.
 
-## D83. La hoja sube y se baja con el dedo; todo lo que se mueve, con muelles · Tomada (08/11/2026) · Sustituida en parte por D84
+## D83. La hoja sube y se baja con el dedo; todo lo que se mueve, con muelles · Tomada (08/11/2026) · Sustituida en parte por D84 y D99
 
 - **Contexto**: la casa cambió la tercera firma de Cristal (D22 del departamento gráfico, 08/11/2026, en `estilo/cristal.md` §3 del plugin de Becario). Se vio en «Tal día como hoy» en el móvil de pruebas: la pantalla que crecía desde su miniatura «se abre como desde el centro» y no le gustó; prefiere que la hoja suba de abajo arriba y que se pueda bajar con el dedo, como en iOS y en Android. Lo lleva el paquete P9 del encargo 001.
 - **Qué cambia**: la decisión 5 de D82 («una fila abre su detalle naciendo de ella») y lo que quedaba de D61 y D63 sobre cómo termina un gesto (con la curva de la casa). Lo demás de D61 se queda: el dedo manda y salir es el camino de ida al revés.
@@ -174,7 +174,7 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
 - **El visor de fotos** sigue volando desde su miniatura: es la foto misma, no una tarjeta que crece (decisión del 08/11/2026). Va con muelles y se baja con el dedo con la misma regla.
 - **Muelles**: amortiguación 0,9 (sin rebote visible) con rigidez 1400 (rápido), 700 (normal) y 300 (amplio); `--spring-*` en `src/ui/tokens.css`, `animateSpring` en `src/ui/motion/spring.ts`, integrado por tiempo. Lo que se mueve por CSS sin dedo usa el mismo muelle precalculado en `linear()` (`--ease-spring-*`); Safari sin `linear()`, la curva de la casa. La curva de la casa queda para fundidos y el arranque.
 - **Fuera de este encargo**: el panel que entra por la derecha en pantallas grandes (Cuaderno solo se usa en dos móviles). Donde hoy se abre una hoja encima de otra, se apunta en `ESTADO.md`; no se rehace aquí.
-- **Dónde está el detalle**: [DISENO.md](../DISENO.md) («Movimiento y las tres firmas») y el plan del encargo 001 (retirado del repo en el 021).
+- **Dónde está el detalle**: [DISENO.md](../DISENO.md) («Movimiento y las clases de superficie») y el plan del encargo 001 (retirado del repo en el 021).
 
 ## D84. Android manda en Android: letra de M3, pantallas de lado y hojas de abajo · Tomada (09/11/2026)
 
@@ -199,7 +199,7 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
 
 ## D98. Cuaderno sigue Cristal 1.4 · Tomada (17/11/2026)
 
-- **Contexto**: el manual de la casa subió a la versión 1.4 (accesibilidad medida, no supuesta). El encargo 011 (`docs/encargos/011-cristal-1-4/`) pone Cuaderno al día. Sigue valiendo D82 (Cristal), D83 (muelles) y D84 (Android manda en Android); esto las completa y sustituye una cosa: la luz de contacto de D84.
+- **Contexto**: el manual de la casa subió a la versión 1.4 (accesibilidad medida, no supuesta). El encargo 011 (su carpeta no está en el repo público) pone Cuaderno al día. Sigue valiendo D82 (Cristal), D83 (muelles) y D84 (Android manda en Android); esto las completa y sustituye una cosa: la luz de contacto de D84.
 - **Qué cambia**:
   - **Contraste medido** (`src/ui/tokens.contrast.test.ts`): texto a 4,5:1 sobre la escena «trabajo», sobre el cristal de los controles, en las pastillas `--c-*` usadas como texto, en los atenuados (un solo token, `--fade-text`, en vez de opacidades sueltas) y en la noche; el aro de foco `--focus`, a 3:1, igual que los tonos de las gráficas.
   - **Al pulsar, la capa de estado de M3** en CSS (`src/ui/state-layer.css`, 10 % al pulsar y 8 % con ratón), en lugar de la luz de contacto, que se retira entera. La escena de Hoy ya no se mueve al abrir; la firma del arranque es la edad que cuenta.
@@ -209,11 +209,11 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
   - **Zonas táctiles de 48 px** también en los controles pequeños.
 - **Excepciones aceptadas** (escritas en `DESIGN.md`): el texto de lo desactivado queda fuera del contraste (WCAG); el foco del arco del sueño es un trazo de 30 px; el aro de la conversación del asistente va hacia dentro; «el dinero» del manual no aplica; las celdas del calendario a 360 px miden unos 46 de ancho; las zonas de `.food-chip` se rozan 2 px entre filas.
 - **Por qué**: la familia usa la app a diario y la accesibilidad tiene que estar medida con tests, no a ojo. Quita de D84 lo que dejaba de ser verdad (la luz de contacto).
-- **Dónde está el detalle**: [DISENO.md](../DISENO.md), `DESIGN.md` y `docs/encargos/011-cristal-1-4/`.
+- **Dónde está el detalle**: [DISENO.md](../DISENO.md) y `DESIGN.md`.
 
 ## D99. Cuaderno sigue Cristal 1.6 · Tomada (26/11/2026)
 
-- **Contexto**: el manual de la casa subió a la versión 1.6, cuya novedad es D27, el movimiento de la web con sus números. El encargo 012 (`docs/encargos/012-cristal-1-6/`) pone Cuaderno al día. Sigue valiendo D82, D84 y D98; de D83 (muelles) sustituye solo lo de la hoja, que pasa a tiempo y curva en la web.
+- **Contexto**: el manual de la casa subió a la versión 1.6, cuya novedad es D27, el movimiento de la web con sus números. El encargo 012 (su carpeta no está en el repo público) pone Cuaderno al día. Sigue valiendo D82, D84 y D98; de D83 (muelles) sustituye solo lo de la hoja, que pasa a tiempo y curva en la web.
 - **Qué cambia**:
   - **Curvas**: `--ease-enter` recibe la curva de M3 que antes era `--ease-out` (todos sus usos pasan a ella); `--ease-out` pasa a ser `0.23, 1, 0.32, 1` (pulsar y la cifra que viaja); `--ease-hoja` es `0.32, 0.72, 0, 1`, solo para la hoja.
   - **Al pulsar**, además de la capa de estado, el hundido a `scale(0.97)` (`--sink-scale`) en 160 ms; quieto con menos animaciones.
@@ -223,12 +223,12 @@ Una parte de las decisiones de Cuaderno; el índice de todas, con cómo se añad
   - **Más contraste** del sistema: todo opaco y el borde marcado. **Letra**: espaciado de −0,02 em en los display. **Radios** `--r-xs` y `--r-tile`, y la sombra suave de las tarjetas como recurso elegido (nunca en hojas, chips ni lo que se mueve).
   - **Sello** «Hecho en casa, 2026» (con el nombre de quien mantiene la app y la ciudad, que aquí se quitan) en «Acerca de».
 - **Por qué**: es el manual de la casa y la familia usa la app a diario: que lo pulsado se hunda y la hoja suba y baje con los mismos tiempos en todas las apps.
-- **Dónde está el detalle**: [DISENO.md](../DISENO.md), `DESIGN.md` y `docs/encargos/012-cristal-1-6/`.
+- **Dónde está el detalle**: [DISENO.md](../DISENO.md) y `DESIGN.md`.
 
 ## D101. Lo que tapa una pantalla entera no se pinta · Tomada (29/11/2026)
 
-- **Contexto**: el eje X de M3 (D84) apaga la pantalla de debajo en el primer 35 % y enciende la nueva desde el 35 %. Entre medias no se ve ninguna de las dos, y debajo seguía pintada la pestaña (transparente, sobre la escena) con su barra: abriendo una pantalla desde otra (Ajustes › Notificaciones), a mitad se veía Hoy. Lo encontró el inventario del encargo 014 (`docs/encargos/014-pulido-movimiento/inventario.md`) en 21 movimientos, a la ida y a la vuelta.
+- **Contexto**: el eje X de M3 (D84) apaga la pantalla de debajo en el primer 35 % y enciende la nueva desde el 35 %. Entre medias no se ve ninguna de las dos, y debajo seguía pintada la pestaña (transparente, sobre la escena) con su barra: abriendo una pantalla desde otra (Ajustes › Notificaciones), a mitad se veía Hoy. Lo encontró el inventario del encargo 014 (su carpeta no está en el repo público) en 21 movimientos, a la ida y a la vuelta.
 - **Qué se decide**: el movimiento no cambia (se eligió el eje X el 09/11/2026); se arregla lo que asoma. Lo que queda debajo de una pantalla entera (o una cubierta) **quieta** se oculta con `visibility: hidden` (`data-buried`): la pestaña, su barra y las pantallas de más abajo. La de arriba del todo no tapa (está entrando o saliendo) y lo que sale de la pila tampoco (deja ver lo de debajo mientras sale); una hoja no tapa. El cálculo es puro y con test: `coverIndex` (`src/app/stackCover.ts`), y lo aplica `Shell`. En el hueco solo se ve el fondo de la escena.
 - **Además**: una sola forma de hoja (la suelta y la de la pila comparten una regla: material, borde de arriba, esquinas, sombra y su propia capa); la escena cambia de foto a trabajo en `--dur-wide` (420 ms), al ritmo de la pantalla, y no en `--dur-scene` (900): al volver a Hoy su luz llegaba 650 ms tarde.
 - **Por qué**: es lo que la familia veía «raro de fondo» al abrir algo desde Ajustes. Y lo oculto no se pinta: menos trabajo mientras hay una pantalla encima.
-- **Dónde está el detalle**: [DISENO.md](../DISENO.md) («Movimiento y las clases de superficie») y `docs/encargos/014-pulido-movimiento/`.
+- **Dónde está el detalle**: [DISENO.md](../DISENO.md) («Movimiento y las clases de superficie»).

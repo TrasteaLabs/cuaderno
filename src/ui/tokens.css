@@ -306,8 +306,8 @@
 
   /*
    * Muelles (D83; cristal.md §3, D22 de la casa): amortiguación y rigidez. Todo lo que cambia de posición, tamaño o
-   * forma va con muelle y conserva la velocidad del dedo: rápido para cerrar una hoja, menús y chips; normal para
-   * abrirla y para que vuelva al soltarla; amplio para lo que ocupa toda la pantalla; efecto para el velo. Desde JS, `tokenSpring` y `animateSpring` (`src/ui/motion/spring.ts`).
+   * forma va con muelle y conserva la velocidad del dedo: rápido para volver de una pantalla, menús y chips; normal
+   * para entrar en ella y la píldora de la barra; amplio para lo que ocupa toda la pantalla; efecto para el velo. La hoja no va con muelle, sino por tiempo (D99). Desde JS, `tokenSpring` y `animateSpring` (`src/ui/motion/spring.ts`).
    */
   --spring-fast: 0.9 1400;
   --spring-normal: 0.9 700;

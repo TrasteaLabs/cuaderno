@@ -4,7 +4,7 @@ description: Testing guide for Capacitor apps and plugins. Covers web-layer unit
 ---
 <!-- Copiada de github.com/Cap-go/capgo-skills @ e90bb56 (skills/capacitor-testing), del 17/10/2026; licencia MIT en LICENSE.txt. Leída entera antes de copiarla, el 24/10/2026. No se actualiza sola: una versión nueva se lee y se copia a mano con su commit. -->
 
-> **En Cuaderno**: En Cuaderno: Vitest con Testing Library (`npm test`, `npm run check`) y el móvil de pruebas con la skill `pruebas-en-movil`. No hay iOS nativo, Appium ni Maestro; Playwright solo para el PDF (`scripts/album-pdf.mjs`) y, más adelante, los tests de interfaz de la 2.0.
+> **En Cuaderno**: En Cuaderno: Vitest con Testing Library (`npm test`, `npm run check`) y el móvil de pruebas con la skill `pruebas-en-movil`. No hay iOS nativo, Appium ni Maestro; Playwright (`playwright-core`, instalado con `--no-save`), solo en scripts sueltos: el PDF (`scripts/album-pdf.mjs`), el inventario de transiciones (`scripts/transiciones.mjs`) y el icono (`scripts/build-app-icon.mjs`).
 
 
 # Testing Capacitor Apps and Plugins

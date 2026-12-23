@@ -2,7 +2,7 @@
 
 Todas las pantallas de Cuaderno, con su número: `__demo.open('15')` abre la 15 en el cuaderno de prueba (`src/dev/demo.ts`) y `scripts/capturas.mjs --solo 1,4,15` la captura. `src/dev/demo.test.ts` comprueba que cada pantalla de `__demo.screens()` está aquí con su nombre. Una pantalla nueva entra en esta lista.
 
-**Revisión**: **completa** es `revisar-pantalla` entera (cinco estados con `__demo`, 375 y 430 px, claro y oscuro, letra al 200 %) y captura; **captura**, la que solo usa componentes compartidos: basta su captura en claro y en oscuro.
+**Revisión**: **completa** es `revisar-pantalla` entera (cinco estados con `__demo`, 375 y 412 px, claro y oscuro, letra al 200 %) y captura; **captura**, la que solo usa componentes compartidos: basta su captura en claro y en oscuro.
 
 **Tratamiento** (de `docs/DISENO.md`): foto (la luz de su foto arriba) · trabajo (escena casi lisa, cristal más opaco) · noche (`[data-night]`, solo lo del sueño) · hoja (material opaco; sube desde abajo y se baja con el dedo, D22) · papel (álbumes) · fuera (nativo).
 
@@ -146,3 +146,8 @@ Las columnas **Paquete** y **Hecho** son del encargo que la pasó a Cristal (001
 |---|---|---|---|---|---|---|
 | 82 | Sueño › Evolución | `/sueno?vista=evolucion` (`ChangePanel`) | noche | 029 | completa | [x] |
 | 83 | Guía de sueño | `/sueno/guia` (`SleepGuideScreen`) | noche | 029 | completa | [x] |
+
+## Varios hijos (encargo 017)
+| # | Pantalla | Dónde | Tratamiento | Paquete | Revisión | Hecho |
+|---|---|---|---|---|---|---|
+| 84 | Añadir otro hijo | `/hijo-nuevo` (`AddChildScreen`) | trabajo | 017 | captura | [ ] |

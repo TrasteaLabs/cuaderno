@@ -17,7 +17,7 @@ Hay dos apps y conviven, cada una con sus datos:
 | La de desarrollo | `com.trastealabs.cuaderno.dev` | Cuaderno dev | APK de depuración, con datos de prueba y la nube falsa de `npm run dev` |
 
 Reglas, sin excepción:
-- **Nunca** `adb uninstall` de las dos de la familia, `pm clear` ni nada que borre sus datos. Si algo pide desinstalarlas, se para y se pregunta.
+- **Nunca** `adb uninstall` de la app de la familia, `pm clear` ni nada que borre sus datos. Si algo pide desinstalarla, se para y se pregunta.
 - Todo lo de desarrollo (CDP, `__seed`, `__services`, la nube falsa) va **solo** contra `com.trastealabs.cuaderno.dev`.
 - **Nunca `am force-stop`, `am start` ni `monkey` con el identificador de la familia a secas**: el nombre del paquete lleva siempre `.dev`. En el 007 una sesión cerró por error la app de la familia (sin consecuencias; decidido por la coordinación, retro del 007).
 - **Antes de empezar una prueba o una batería**, `adb shell dumpsys window | grep isKeyguardShowing`: si da `true` (el móvil se bloquea con PIN cuando acaba el bucle que lo mantiene despierto), se le pide a quien mantiene la app que lo desbloquee y no se teclea el PIN. En el 007 la batería H12 se quedó parada por eso.

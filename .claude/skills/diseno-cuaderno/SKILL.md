@@ -5,13 +5,13 @@ description: Lenguaje visual de Cuaderno (Cristal, el lenguaje de la casa, D82).
 
 # Diseño de Cuaderno
 
-> **Cristal (D82).** Desde el 07/11/2026 Cuaderno sigue Cristal, el lenguaje de la casa de Becario, con la variante B «Ventana de luz». Llegó por paquetes (encargo 001): una pantalla aún sin pasar conserva su forma de Salvia, pero lo que se toque se hace en Cristal, nunca en Salvia.
+> **Cristal (D82).** Desde el 07/11/2026 Cuaderno sigue Cristal, el lenguaje de la casa de Becario, con la variante B «Ventana de luz». Llegó por paquetes (encargo 001) y ya está en toda la app: lo que se toque se hace en Cristal, nunca en Salvia.
 
 La fuente de verdad es `docs/DISENO.md` (la parte «Cristal en Cuaderno»; Salvia, debajo, es historia): léela antes de diseñar. Resumen operativo:
 
 1. **Todo sale de `src/ui/tokens.css`.** Nada de colores, letra, radios, sombras, tiempos, curvas ni desenfoques escritos a mano: `npm run check:tokens` los cuenta y su tope solo baja. Si falta un token, se añade en claro, en los dos bloques de oscuro y, si aplica, en noche; un token de texto nuevo entra en `tokens.contrast.test.ts`.
 2. **Escena y cristal**: la luz de su foto arriba en Hoy, el Diario, su pestaña, Recuerdos y su perfil; «trabajo» (casi lisa, cristal más opaco) en el resto. Tarjetas y listas en cristal **sin desenfoque**; desenfoque solo en la barra de pestañas. Hojas, diálogos, avisos, visor y texto largo, en opaco. Nunca cristal sobre cristal.
-3. **La noche, solo en lo del sueño** (`[data-night]`), nunca en `:root` ni en la escena.
+3. **La noche, solo en lo del sueño, la cámara de Recuerdos y «Mirar juntas»** (`[data-night]`), nunca en `:root` ni en la escena.
 4. **Letra**: Google Sans Flex (`--font-ui`) en todo, con los roles `--fs-*` / `--lh-*` / `--fw-*`. DM Serif Display solo en su nombre (Hoy, su pestaña, su inicial) y el título de las guías; Newsreader en cartas y su voz; Caveat en álbumes y notas pegadas. Lo vigila `src/ui/fonts.test.ts`.
 5. **Color**: tinta y blanco con opacidad; salvia, nube y melocotón (`--today`, `--dot`) son de Cuaderno; acción principal en `--action` (tinta en claro, blanco en oscuro).
 6. **Movimiento** (D83): lo que cambia de posición, tamaño o forma, con muelles (`--spring-*`; `animateSpring` y `tokenSpring` desde JS, `--ease-spring-*` en CSS) que conservan la velocidad del dedo; `--ease-house` y `--ease-enter` solo para fundidos y el arranque; la hoja va por tiempo (D27, D99: `--ease-hoja`, 500/350 ms, se cierra pasado el 40 % o a más de 0,11 px/ms) y los muelles quedan para cubiertas, deslizar y lo demás. Al pulsar, la capa de estado de M3 en CSS (`state-layer.css`) y el hundido a 0,97 con `--ease-out`. Las dos firmas: el arranque (con la escena quieta) y la hoja que sube y se baja con el dedo (`sheetDrag.ts`; ninguna fila crece hasta ser la hoja). Con «menos animaciones», fundidos cortos.

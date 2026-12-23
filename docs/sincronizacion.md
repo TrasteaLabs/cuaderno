@@ -118,7 +118,7 @@ Los fallos salen en Ajustes › Sincronización, cada uno con su salida. En ning
 
 - Un móvil nuevo o borrado se conecta y trae todo de la carpeta.
 - La carpeta Cuaderno de Drive no se toca a mano. Sus archivos están cifrados y su orden importa. Si se borra por error, está 30 días en la papelera de Drive.
-- La cuenta gratuita de Google tiene 15 GB, compartidos con Gmail y Google Fotos. Con fotos y vídeos, el cuaderno puede ocupar varios GB al año (ver [analisis-drive.md](analisis-drive.md)).
+- La cuenta gratuita de Google tiene 15 GB, compartidos con Gmail y Google Fotos. Con fotos y vídeos, el cuaderno puede ocupar varios GB al año.
 
 ## Probar sin Google (desarrollo)
 

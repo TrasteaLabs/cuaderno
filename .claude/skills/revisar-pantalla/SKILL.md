@@ -26,8 +26,8 @@ Por cada estado (vacía, con poco, con años, cargando, error):
 
 ## 3. Registrar
 
-- Las capturas de referencia van a `tests/capturas/<pantalla>/<estado>-<ancho>-<tema>.png` (cuando exista el proyecto Playwright, `toHaveScreenshot` las genera). Un cambio de captura sin cambio de intención es un hallazgo.
-- Lo que no cumple se arregla dentro del paquete; lo que no se puede arreglar ahora va a «Fuera de alcance encontrado» de `ESTADO.md`.
+- Las capturas sueltas van a `entregas/capturas/` (fuera de git); al repo, solo la hoja de contactos, mirándola antes (skill `pruebas-en-movil`). Un cambio de captura sin cambio de intención es un hallazgo.
+- Lo que no cumple se arregla dentro del paquete; lo que no se puede arreglar ahora va a «Pendiente» de `ESTADO.md`.
 - Después, invocar al agente `revisor-de-diseno` (contexto fresco), las skills `fixing-accessibility` y `web-design-guidelines` y el detector (`npm run detect -- http://localhost:5174 --viewport 412x915` con `npm run dev` en marcha). Si la pantalla muestra textos que vienen de los datos (nombres, notas, médicos), también `break-ui` con el cuaderno de prueba.
 
 ## 4. Lo que no vale

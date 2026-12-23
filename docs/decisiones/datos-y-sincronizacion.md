@@ -249,7 +249,7 @@ Ver [ARQUITECTURA.md](../ARQUITECTURA.md). Hace que la evolución durante años 
 
 ## D106. La web entra en Drive sin secreto, con un permiso de una hora · Tomada (30/11/2026) · Cambiada en parte por D112
 
-- **Contexto**: Cuaderno va a ser pública (encargo 020). La web canjeaba el código de Google con el secreto del cliente para guardar en el navegador un token de renovación (D39). Un secreto dentro de una web no protege nada y no puede ir en un repo público; y sin servidor (D2) no hay dónde guardarlo.
+- **Contexto**: Cuaderno va a ser pública (encargo 020). La web canjeaba el código de Google con el secreto del cliente para guardar en el navegador un token de renovación (D39). Un secreto dentro de una web no protege nada y no puede ir en un repo público; y sin servidor (D2) no hay dónde guardarlo. La investigación está en [sincronizacion-publica.md](../investigacion/sincronizacion-publica.md).
 - **Opciones valoradas**:
   - **Biblioteca de Google (GIS), modelo de token**: da el mismo permiso corto, pero por ventana emergente; renovarlo sin un toque lo bloquea el navegador, y en la web instalada del iPhone las ventanas emergentes salen mal.
   - **GIS, modelo de código**: necesita el secreto o un servidor que canjee el código.

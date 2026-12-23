@@ -134,7 +134,7 @@ Estado de cada repositorio sacado de GitHub el 29/11/2026: licencia y último ca
 | Opción | Automática | Qué exige |
 |---|---|---|
 | **Drive con `drive.file`** (o `drive.appdata`, una carpeta oculta y también no sensible, [Google](https://developers.google.com/workspace/drive/api/guides/appdata)) | Sí, en Android y en la web | Proyecto de Google en producción y verificación de marca; en la web, volver a dar permiso o un canje de token |
-| **Carpeta elegida en Android** (`ACTION_OPEN_DOCUMENT_TREE` con permiso permanente, [Android](https://developer.android.com/training/data-storage/shared/documents-files)) | Sí | Nada del estudio. Va con disco local, USB, SD y proveedores que ofrezcan carpetas. Según la prueba del proyecto (`docs/analisis-drive.md`), Google Drive no las ofrece |
+| **Carpeta elegida en Android** (`ACTION_OPEN_DOCUMENT_TREE` con permiso permanente, [Android](https://developer.android.com/training/data-storage/shared/documents-files)) | Sí | Nada del estudio. Va con disco local, USB, SD y proveedores que ofrezcan carpetas. Según la prueba del proyecto (en el análisis de Drive, retirado del repo en el 021), Google Drive no las ofrece |
 | **Dropbox (carpeta de la app)** | Sí | Producción a partir de 50 usuarios |
 | **iCloud o Archivos desde la web del iPhone** | No | Safari no deja elegir una carpeta para escribir sola (MDN: función «no Baseline»; sin comprobar en la tabla). Solo queda compartir la copia a mano y elegir «Guardar en Archivos». Con un Android en casa, ese ya guarda todo |
 | **R2 del estudio** | Sí | Unos 8 GB por familia y año con fotos y vídeos (~0,12 $/mes por familia y año acumulado). Solo como extra opcional, pagado con donaciones |

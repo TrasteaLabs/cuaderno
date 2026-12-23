@@ -20,7 +20,8 @@ const contacts = (ctx: Ctx) => ctx.services.store.list<'contact'>({ types: ['con
 const school = (ctx: Ctx) => ctx.services.store.create({ type: 'contact', childId: ctx.child.id, data: { name: 'EI Los Olivos', role: 'Escuela infantil', kind: 'escuela', phone: '957 000 111' } })
 const pediatra = (ctx: Ctx) => ctx.services.store.create({ type: 'contact', childId: ctx.child.id, data: { name: 'Marta Ruiz', role: 'Pediatra', kind: 'persona', sector: 'publica' } })
 
-describe('La escuela infantil como contacto (tarea 12)', () => {
+// Con el PC cargado puede pasar de los 5 s de fábrica.
+describe('La escuela infantil como contacto (tarea 12)', { timeout: 20_000 }, () => {
   it('el formulario la guarda con su rol fijo, sin sanidad ni roles', async () => {
     const ctx = await testServices({ ageDays: 330 })
     renderScreen(<EditorScreen />, ctx, { params: { type: 'contact' } })

@@ -1,7 +1,7 @@
 /**
  * Tipos de registro. Cada uno guarda sus campos en `data`; los comunes (fecha, hijo, padre…)
  * van en columnas. Añadir un campo opcional no requiere migración. Si un cambio no es
- * compatible, se sube la versión `v` del tipo y se normaliza al leer (ver normalize.ts).
+ * compatible, se sube la versión `v` del tipo y se normaliza al leer.
  */
 
 export type RecordType =

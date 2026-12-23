@@ -2,7 +2,7 @@
 import { act, screen, waitFor } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { useEffect, useState } from 'react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { today } from '../../domain/dates'
 import type { Entry } from '../../domain/types'
 import { renderScreen, testServices } from '../../test/render'
@@ -137,6 +137,15 @@ describe('SleepBlock (la noche dentro del sueño, encargo 001)', () => {
 })
 
 describe('el aviso de cronómetro olvidado (013)', () => {
+  // Reloj fijo a primera hora de la tarde: por la mañana, «hace 5 h» cae de madrugada y se lee como noche (D115).
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-04T15:00:00'))
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   const forgottenNap = (childId: string): Sleep => {
     const start = new Date(Date.now() - 5 * 3600_000)
     return { id: 'f1', type: 'sleep', childId, date: today(), time: '09:00', data: { start: start.toISOString(), end: null, kind: 'siesta', wakes: [] } } as unknown as Sleep

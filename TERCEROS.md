@@ -19,10 +19,10 @@ Cada licencia se ha comprobado en su fuente (022). Los textos que hay que acompa
 
 | Nombre | Uso | Licencia | Compatible con GPL-3.0 |
 |---|---|---|---|
-| AndroidX (appcompat, coordinatorlayout, core-splashscreen, sqlite) | base de la app en Android | Apache-2.0 | sí |
+| AndroidX (appcompat, coordinatorlayout, core-splashscreen, sqlite, webkit) | base de la app en Android | Apache-2.0 | sí |
 | AndroidX Media3 (transformer, effect, common) | recortar y convertir vídeos | Apache-2.0 | sí |
 | SQLCipher para Android (Zetetic, edición comunitaria) | base de datos cifrada | BSD-3-Clause, © Zetetic LLC ([texto de la 4.17.0](licencias/sqlcipher-android.LICENSE.txt), de [sqlcipher/sqlcipher-android](https://github.com/sqlcipher/sqlcipher-android)) | sí |
-| Google Play Services Auth | conectar con la cuenta de Google para Drive | [Android Software Development Kit License](https://developer.android.com/studio/terms) (la que declara su ficha en el Maven de Google); no es de código abierto | sí, con el [permiso adicional](PERMISO-ADICIONAL.md) de la sección 7 de la GPL-3.0 que da Cuaderno para enlazarla; la web no la lleva |
+| Google Play Services Auth y Location (esta llega con @capacitor/geolocation) | conectar con la cuenta de Google para Drive y saber el lugar de un recuerdo | [Android Software Development Kit License](https://developer.android.com/studio/terms) (la que declaran sus fichas en el Maven de Google); no es de código abierto | sí, con el [permiso adicional](PERMISO-ADICIONAL.md) de la sección 7 de la GPL-3.0 que da Cuaderno para enlazarlas; la web no las lleva |
 | Plugin de Gradle para Android y plugin de Google Services | solo al compilar, no van dentro de la app | Apache-2.0 | sí |
 | JUnit | solo en los tests, no va dentro de la app | EPL-1.0 | sí, no se distribuye |
 

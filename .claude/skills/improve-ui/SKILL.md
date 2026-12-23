@@ -4,7 +4,7 @@ description: Audit an existing product surface against its own design evidence, 
 ---
 <!-- Copiada de github.com/ibelick/ui-skills @ 55363c3 (skills/improve-ui), del 20/10/2026; licencia MIT en LICENSE.txt. Leída entera antes de copiarla, el 24/10/2026. No se actualiza sola: una versión nueva se lee y se copia a mano con su commit. -->
 
-> **En Cuaderno**: Las fuentes que gobiernan son `docs/DISENO.md`, `DESIGN.md`, `docs/DECISIONES.md` y `src/ui/tokens.css`; `propuesta-2.0/` es intención futura, no contrato. Los planes van a `design-plans/`.
+> **En Cuaderno**: Las fuentes que gobiernan son `docs/DISENO.md`, `DESIGN.md`, `docs/DECISIONES.md` y `src/ui/tokens.css`. Los planes van a `design-plans/`.
 
 
 # Improve UI

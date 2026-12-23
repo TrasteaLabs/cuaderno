@@ -5,7 +5,7 @@ disable-model-invocation: true
 ---
 <!-- Copiada de github.com/emilkowalski/skills @ 2d22863 (skills/review-animations), del 11/10/2026; licencia MIT en LICENSE.txt. Leída entera antes de copiarla, el 24/10/2026. No se actualiza sola: una versión nueva se lee y se copia a mano con su commit. -->
 
-> **En Cuaderno**: Decisiones de la casa que no son hallazgo: lo que cambia de posición, tamaño o forma va con muelles (`--ease-spring-*` con `--dur-spring-*`, o `animateSpring`; D83); en Android las pantallas entran de lado con el eje X de M3 (`screenMotion.ts`, D84) y solo las hojas suben; `--ease-house` y `--ease-out`, solo en fundidos y el arranque; con «menos animaciones», todas las duraciones a 0 (no «más suaves»). Las curvas de STANDARDS.md se comparan con las de `src/ui/tokens.css` (`--ease-ios` ya no existe; 003 P1).
+> **En Cuaderno**: Decisiones de la casa que no son hallazgo: lo que cambia de posición, tamaño o forma va con muelles (`--ease-spring-*` con `--dur-spring-*`, o `animateSpring`; D83); en Android las pantallas entran de lado con el eje X de M3 (`screenMotion.ts`, D84) y solo las hojas suben; `--ease-house` y `--ease-enter`, solo en fundidos y el arranque; `--ease-out`, para pulsar y la cifra que viaja; la hoja va por tiempo con `--ease-hoja` (D27, D99); con «menos animaciones», todas las duraciones a 0 (no «más suaves»). Las curvas de STANDARDS.md se comparan con las de `src/ui/tokens.css` (`--ease-ios` ya no existe; 003 P1).
 
 
 # Reviewing Animations
