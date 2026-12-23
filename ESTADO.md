@@ -18,8 +18,6 @@ El detalle de cada versión está en las entregas de `docs/encargos/` y en las r
 
 ## Del usuario
 - [oppo] En la app publicada (2.23.2), ¿acierta Sueño con la siguiente siesta tras unos días de verdad, y se ven bien los percentiles y el aviso de una medicina? · Todo bien / Algo falla · 030 · 2026-12-23
-- [sofá] `docs/PRODUCTO.md` aún define Cuaderno como «una app Android privada para la familia». ¿Lo cambio a «una app para la familia de un bebé, en Android y en la web, abierta a cualquier familia de España»? · Sí / No · recomiendo Sí · repaso · 2026-12-23
-- [sofá] ¿Borro las 62 APK antiguas de `entregas/` (de la 0.1 a la 2.12, 0,9 GB)? Son de la app con el identificador viejo, que ya no se usa. · Borrarlas / Guardarlas · recomiendo Borrarlas · repaso · 2026-12-23
 
 ## Pendiente
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.

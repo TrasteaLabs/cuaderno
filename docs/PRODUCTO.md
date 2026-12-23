@@ -4,7 +4,7 @@
 
 ## 1. Qué es
 
-Es una app Android privada para la familia. Funciona como **el cuaderno de vida de nuestra hija**: un único lugar donde queda registrado lo que le pasa, con fecha, y donde se puede volver atrás años después.
+Es una app para la familia de un bebé, en Android y en la web, abierta a cualquier familia de España. Funciona como **el cuaderno de vida de ese bebé**: un único lugar donde queda registrado lo que le pasa, con fecha, y donde se puede volver atrás años después.
 
 No es una app genérica para padres ni un tablero de métricas. Tiene tres usos, por orden de frecuencia:
 
