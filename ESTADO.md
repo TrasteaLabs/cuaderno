@@ -17,7 +17,7 @@ Ninguno. El último, el 030 (auditoría de fallos), está entregado en la 2.23.2
 El detalle de cada versión está en las entregas de `docs/encargos/` y en las releases de GitHub.
 
 ## Del usuario
-- [oppo] En la app publicada (2.23.2), ¿acierta Sueño con la siguiente siesta tras unos días de verdad, y se ven bien los percentiles y el aviso de una medicina? · Todo bien / Algo falla · 030 · 2026-12-23
+- Nada.
 
 ## Pendiente
 - **Enero de 2027: revisar los 20 calendarios de vacunas** (el Consejo Interterritorial aprueba el nuevo en diciembre); en septiembre, las 20 campañas. Filas en `src/content/REVISION.md`; lo que quedó sin verificar, en `docs/investigacion/vacunas-comunidades/README.md`.
